@@ -13,8 +13,8 @@ import { AuthContext } from "@site/src/components/AuthContext";
 import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
-import Link from "@docusaurus/Link";
-import { Flex, Segmented, FloatButton, Row, Col, Breadcrumb, Button } from "antd";
+import { Flex, Segmented, FloatButton, Row, Col, Button } from "antd";
+import { SiteBreadcrumb } from "@site/src/components/SiteBreadcrumb";
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
 import { HomeOutlined, WarningOutlined } from "@ant-design/icons";
 import { COMMU_TITLE, COMMU_DESCRIPTION, SITE_NAME } from "@site/src/data/constants";
@@ -337,14 +337,17 @@ const CommunityPrompts = () => {
         <section className="margin-bottom--sm">
           <div className="container">
             {/* Breadcrumb — plain, matches community-prompt detail page style */}
-            <Breadcrumb
+            <SiteBreadcrumb
               items={[
                 {
+                  to: "/",
                   title: (
-                    <Link to="/" style={{ color: "var(--site-color-tag-selected-text)" }}>
-                      <HomeOutlined style={{ marginInlineEnd: 4 }} />
-                      <Translate id="link.home">首页</Translate>
-                    </Link>
+                    <>
+                      <HomeOutlined />
+                      <span>
+                        <Translate id="link.home">首页</Translate>
+                      </span>
+                    </>
                   ),
                 },
                 {

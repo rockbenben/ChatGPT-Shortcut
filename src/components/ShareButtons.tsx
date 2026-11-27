@@ -216,4 +216,30 @@ function ShareButtons({ shareUrl, title, popOver }: ShareButtonsProps) {
   return popOver ? panel : <SharePopover>{panel}</SharePopover>;
 }
 
+export function SharePopoverTrigger({
+  shareUrl,
+  title,
+  placement = "topRight",
+  block = false,
+}: {
+  shareUrl: string;
+  title: string;
+  placement?: "topLeft" | "topRight";
+  block?: boolean;
+}) {
+  const [open, setOpen] = useState(true);
+  return (
+    <Popover
+      trigger="click"
+      placement={placement}
+      open={open}
+      onOpenChange={setOpen}
+      content={<ShareButtons shareUrl={shareUrl} title={title} popOver={true} />}>
+      <Button icon={<ShareAltOutlined />} className="comp-sheet-share-btn" block={block}>
+        <Translate id="action.share">分享</Translate>
+      </Button>
+    </Popover>
+  );
+}
+
 export default ShareButtons;

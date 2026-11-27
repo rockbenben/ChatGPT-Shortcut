@@ -4,9 +4,8 @@ import { voteLoginRequiredText, voteAlreadyVotedText, voteSuccessText, voteFaile
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
 import { AuthContext } from "@site/src/components/AuthContext";
 import CommunityPromptPage from "@site/src/components/CommunityPromptPage";
-import { getSingleCommPrompt, voteOnUserPrompt } from "@site/src/api";
 import { setCache, getPromptCacheKey, getPromptTTL } from "@site/src/utils/cache";
-import { dismissEarlyCommunityPrompt } from "@site/src/utils/communityPromptBoot";
+import { dismissEarlyCommunityPrompt, waitForEarlyPromptPaint } from "@site/src/utils/communityPromptBoot";
 import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
 
 /**
@@ -107,13 +106,17 @@ function CommunityPromptDetailInner() {
       try {
         if (retryNonce === 0) {
           const early = typeof window !== "undefined" ? window.__AISHORT_EARLY_PROMPT__ : undefined;
-          if (early && early.id === promptId) {
-            window.__AISHORT_EARLY_PROMPT__ = undefined;
+          if (early && early.id === promptId && !early.consumed) {
+            early.consumed = true;
             const earlyData = early.data ?? (await early.promise);
             if (cancelled) return;
             if (earlyData && !earlyData._unavailable) {
               if (!early.fromCache) {
                 setCache(getPromptCacheKey("commus", promptId), earlyData, getPromptTTL("commus"));
+              }
+              if (typeof document !== "undefined" && document.getElementById("aishort-early-cp")) {
+                await waitForEarlyPromptPaint();
+                if (cancelled) return;
               }
               setPrompt(earlyData);
               setLoadState({ key: promptKey, status: "ready" });
@@ -124,6 +127,7 @@ function CommunityPromptDetailInner() {
 
         // getSingleCommPrompt 内部走 lscache（已被 snapshotPrime 或上次列表流 prime/写入），
         // 多数场景命中 cache，无网络往返
+        const { getSingleCommPrompt } = await import("@site/src/api/prompts");
         const data = await getSingleCommPrompt(promptId);
         if (cancelled) return;
         // 收藏校验路径（src/api/prompts.ts 里 favoredNeedingValidation 那段）发现某条
@@ -185,6 +189,7 @@ function CommunityPromptDetailInner() {
       );
 
       try {
+        const { voteOnUserPrompt } = await import("@site/src/api/prompts");
         const response = await voteOnUserPrompt(id, action);
         if (response?.data?.counts) {
           const { upvotes, downvotes } = response.data.counts;

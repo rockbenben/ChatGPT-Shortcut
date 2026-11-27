@@ -4,6 +4,7 @@ import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
 export interface EarlyCommunityPromptHandle {
   id: number;
   fromCache: boolean;
+  consumed?: boolean;
   data: CommunityPrompt | null;
   promise: Promise<CommunityPrompt | null>;
   dismiss: () => void;
@@ -17,6 +18,65 @@ declare global {
 }
 
 /**
+ * Wait until #aishort-early-cp has emitted its LCP paint entry (or an explicit
+ * interaction / timeout occurs) so React does not dismiss the pre-hydration
+ * preview before Chromium attributes LCP to it.
+ */
+export function waitForEarlyPromptPaint(maxWaitMs = 800): Promise<void> {
+  if (
+    typeof window === "undefined" ||
+    typeof document === "undefined" ||
+    !document.getElementById("aishort-early-cp") ||
+    document.visibilityState === "hidden" ||
+    typeof PerformanceObserver === "undefined"
+  ) {
+    return Promise.resolve();
+  }
+
+  return new Promise<void>((resolve) => {
+    let done = false;
+    let observer: PerformanceObserver | null = null;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    const finish = () => {
+      if (done) return;
+      done = true;
+      try {
+        observer?.disconnect();
+      } catch {
+        // ignore
+      }
+      window.removeEventListener("pointerdown", finish);
+      window.removeEventListener("keydown", finish);
+      window.removeEventListener("scroll", finish);
+      if (timer !== null) {
+        clearTimeout(timer);
+      }
+      resolve();
+    };
+
+    window.addEventListener("pointerdown", finish, { once: true, passive: true });
+    window.addEventListener("keydown", finish, { once: true, passive: true });
+    window.addEventListener("scroll", finish, { once: true, passive: true });
+    timer = setTimeout(finish, maxWaitMs);
+
+    try {
+      observer = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if ((entry as any).element?.closest?.("#aishort-early-cp")) {
+            finish();
+            return;
+          }
+        }
+      });
+      observer.observe({ type: "largest-contentful-paint", buffered: true });
+    } catch {
+      finish();
+    }
+  });
+}
+
+/**
  * Remove the pre-hydration early prompt preview overlay and its style tag.
  * Always cleans up by DOM ID as a fallback in case the handle was already cleared.
  */
@@ -24,6 +84,7 @@ export function dismissEarlyCommunityPrompt(): void {
   if (typeof window === "undefined") return;
   try {
     window.__AISHORT_EARLY_PROMPT__?.dismiss?.();
+    window.__AISHORT_EARLY_PROMPT__ = undefined;
   } catch {
     // ignore
   }
@@ -82,6 +143,7 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
       ? Promise.resolve(cached)
       : fetch(${BULK_ENDPOINT}, {
           method: "POST",
+          priority: "high",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ids: [id] })
         })
@@ -92,13 +154,14 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
           })
           .catch(function() { return null; });
 
-    window.__AISHORT_EARLY_PROMPT__ = {
+    var handle = {
       id: id,
       fromCache: fromCache,
       data: cached,
       promise: promise,
       dismiss: dismiss
     };
+    window.__AISHORT_EARLY_PROMPT__ = handle;
 
     function buildCodeBody(container, text) {
       var parts = text.split(/(\\[[^\\[\\]\\n]{1,60}\\](?!\\())/g);
@@ -120,7 +183,7 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
     }
 
     function mount(item) {
-      if (claimed || root.getAttribute("data-has-hydrated") === "true" || !document.body) return;
+      if (claimed || !document.body) return;
       if (document.getElementById("aishort-early-cp")) return;
 
       var style = document.createElement("style");
@@ -201,7 +264,8 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
     }
 
     promise.then(function(item) {
-      if (!item || claimed || root.getAttribute("data-has-hydrated") === "true") return;
+      handle.data = item;
+      if (!item || claimed) return;
       if (document.body) {
         mount(item);
       } else {
