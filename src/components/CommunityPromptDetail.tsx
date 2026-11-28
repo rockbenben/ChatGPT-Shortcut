@@ -114,10 +114,8 @@ function CommunityPromptDetailInner() {
               if (!early.fromCache) {
                 setCache(getPromptCacheKey("commus", promptId), earlyData, getPromptTTL("commus"));
               }
-              if (typeof document !== "undefined" && document.getElementById("aishort-early-cp")) {
-                await waitForEarlyPromptPaint();
-                if (cancelled) return;
-              }
+              await waitForEarlyPromptPaint();
+              if (cancelled) return;
               setPrompt(earlyData);
               setLoadState({ key: promptKey, status: "ready" });
               return;

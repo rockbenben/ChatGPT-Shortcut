@@ -17,61 +17,23 @@ declare global {
   }
 }
 
-/**
- * Wait until #aishort-early-cp has emitted its LCP paint entry (or an explicit
- * interaction / timeout occurs) so React does not dismiss the pre-hydration
- * preview before Chromium attributes LCP to it.
- */
-export function waitForEarlyPromptPaint(maxWaitMs = 800): Promise<void> {
-  if (
-    typeof window === "undefined" ||
-    typeof document === "undefined" ||
-    !document.getElementById("aishort-early-cp") ||
-    document.visibilityState === "hidden" ||
-    typeof PerformanceObserver === "undefined"
-  ) {
+/** Give the preview one rendering opportunity before React replaces it. */
+export function waitForEarlyPromptPaint(): Promise<void> {
+  if (!document.getElementById("aishort-early-cp") || document.visibilityState === "hidden") {
     return Promise.resolve();
   }
 
   return new Promise<void>((resolve) => {
-    let done = false;
-    let observer: PerformanceObserver | null = null;
-    let timer: ReturnType<typeof setTimeout> | null = null;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(finish);
+    });
+    // A backgrounded tab can pause animation frames after the visibility check.
+    const timeout = setTimeout(finish, 100);
 
-    const finish = () => {
-      if (done) return;
-      done = true;
-      try {
-        observer?.disconnect();
-      } catch {
-        // ignore
-      }
-      window.removeEventListener("pointerdown", finish);
-      window.removeEventListener("keydown", finish);
-      window.removeEventListener("scroll", finish);
-      if (timer !== null) {
-        clearTimeout(timer);
-      }
+    function finish() {
+      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
       resolve();
-    };
-
-    window.addEventListener("pointerdown", finish, { once: true, passive: true });
-    window.addEventListener("keydown", finish, { once: true, passive: true });
-    window.addEventListener("scroll", finish, { once: true, passive: true });
-    timer = setTimeout(finish, maxWaitMs);
-
-    try {
-      observer = new PerformanceObserver((list) => {
-        for (const entry of list.getEntries()) {
-          if ((entry as any).element?.closest?.("#aishort-early-cp")) {
-            finish();
-            return;
-          }
-        }
-      });
-      observer.observe({ type: "largest-contentful-paint", buffered: true });
-    } catch {
-      finish();
     }
   });
 }
@@ -195,6 +157,7 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
       wrap.id = "aishort-early-cp";
       wrap.className = "aishort";
       wrap.setAttribute("aria-hidden", "true");
+      wrap.setAttribute("inert", "");
 
       var row = document.createElement("div");
       row.className = "ant-row ant-row-center";
@@ -208,12 +171,7 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
       col.appendChild(bcSpacer);
 
       var card = document.createElement("div");
-      card.className = "ant-card ant-card-bordered";
-      card.style.cssText = "border-radius:12px;border-color:var(--site-color-hairline);background:var(--ifm-background-surface-color)";
-
-      var cardBody = document.createElement("div");
-      cardBody.className = "ant-card-body";
-      cardBody.style.cssText = "padding:clamp(16px, 3vw, 32px)";
+      card.className = "comp-sheet-card";
 
       var outerFlex = document.createElement("div");
       outerFlex.style.cssText = "display:flex;flex-direction:column;gap:24px";
@@ -222,7 +180,7 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
       hero.style.cssText = "display:flex;flex-direction:column;gap:10px";
 
       var h1 = document.createElement("h1");
-      h1.className = "ant-typography comp-sheet-title";
+      h1.className = "comp-sheet-title";
       h1.textContent = item.title;
       hero.appendChild(h1);
 
@@ -253,8 +211,7 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
       bodySec.appendChild(codeBox);
 
       outerFlex.appendChild(bodySec);
-      cardBody.appendChild(outerFlex);
-      card.appendChild(cardBody);
+      card.appendChild(outerFlex);
       col.appendChild(card);
       row.appendChild(col);
       wrap.appendChild(row);
