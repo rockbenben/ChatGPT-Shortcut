@@ -1,12 +1,8 @@
-import React, { Suspense, useState } from "react";
-import { Button } from "antd";
+import React, { useState } from "react";
+import { Button, Popover, Spin } from "antd";
 import { ShareAltOutlined } from "@ant-design/icons";
 import Translate from "@docusaurus/Translate";
-import { lazyOptional } from "@site/src/utils/lazyRetry";
-
-const SharePopoverTrigger = lazyOptional(() =>
-  import("./ShareButtons").then((m) => ({ default: m.SharePopoverTrigger })),
-);
+import { retryImport } from "@site/src/utils/lazyRetry";
 
 interface SharePopoverButtonProps {
   shareUrl: string;
@@ -15,26 +11,37 @@ interface SharePopoverButtonProps {
   block?: boolean;
 }
 
-/**
- * Lazy-mounts Ant Design Popover and ShareButtons only after the user clicks Share,
- * keeping Popover / ShareButtons code out of detail route initial chunks.
- */
 export function SharePopoverButton({ shareUrl, title, placement = "topRight", block = false }: SharePopoverButtonProps) {
-  const [activated, setActivated] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [SharePanel, setSharePanel] = useState<typeof import("./ShareButtons").default>();
 
-  const staticButton = (
-    <Button icon={<ShareAltOutlined />} className="comp-sheet-share-btn" block={block} onClick={() => setActivated(true)}>
-      <Translate id="action.share">分享</Translate>
-    </Button>
-  );
+  async function handleOpenChange(nextOpen: boolean) {
+    setOpen(nextOpen);
+    if (!nextOpen || SharePanel || loading) return;
 
-  if (!activated) {
-    return staticButton;
+    setLoading(true);
+    try {
+      const { default: Panel } = await retryImport(() => import("./ShareButtons"));
+      setSharePanel(() => Panel);
+    } catch (error) {
+      console.error("Failed to load sharing controls:", error);
+      setOpen(false);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
-    <Suspense fallback={staticButton}>
-      <SharePopoverTrigger shareUrl={shareUrl} title={title} placement={placement} block={block} />
-    </Suspense>
+    <Popover
+      trigger="click"
+      placement={placement}
+      open={open}
+      onOpenChange={handleOpenChange}
+      content={SharePanel ? <SharePanel shareUrl={shareUrl} title={title} popOver /> : <Spin size="small" />}>
+      <Button icon={<ShareAltOutlined />} className="comp-sheet-share-btn" block={block} aria-expanded={open}>
+        <Translate id="action.share">分享</Translate>
+      </Button>
+    </Popover>
   );
 }

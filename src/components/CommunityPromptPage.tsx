@@ -1,5 +1,5 @@
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
-import React, { Suspense, useContext, useCallback, useMemo, useState, useEffect } from "react";
+import React, { useContext, useCallback, useMemo, useState, useEffect } from "react";
 import { Space, Flex, Row, Col, Button, Skeleton } from "antd";
 import { HeartOutlined, HeartFilled, UserOutlined, UpOutlined, DownOutlined, HomeOutlined, FileSearchOutlined, WarningOutlined } from "@ant-design/icons";
 import Layout from "@theme/Layout";
@@ -7,6 +7,7 @@ import Head from "@docusaurus/Head";
 import Translate, { translate } from "@docusaurus/Translate";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { CopyButton } from "@site/src/components/CopyButton";
+import { PromptPlaceholderBar } from "@site/src/components/PromptPlaceholderBar";
 import { SiteBreadcrumb } from "@site/src/components/SiteBreadcrumb";
 import { SharePopoverButton } from "@site/src/components/SharePopoverButton";
 import { AuthContext } from "./AuthContext";
@@ -17,11 +18,6 @@ import { EmptyState } from "@site/src/components/EmptyState";
 import { ActionLink } from "@site/src/components/ActionLink";
 import { useOnlineUrl } from "@site/src/utils/onlineUrl";
 import { toBcp47 } from "@site/src/utils/i18n";
-import { lazyWithRetry } from "@site/src/utils/lazyRetry";
-
-const PromptPlaceholderBar = lazyWithRetry(() =>
-  import("@site/src/components/PromptPlaceholderBar").then((m) => ({ default: m.PromptPlaceholderBar })),
-);
 
 interface CommunityPromptPageProps {
   prompt: CommunityPrompt | null;
@@ -280,18 +276,14 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
                     {hasFilledValues ? <Translate id="prompt.copyFilled">复制已填内容</Translate> : undefined}
                   </CopyButton>
                 </Flex>
-                {placeholders.length > 0 && (
-                  <Suspense fallback={null}>
-                    <PromptPlaceholderBar
-                      placeholders={placeholders}
-                      values={placeholderValues}
-                      onChange={handlePlaceholderChange}
-                      onClear={handleClearPlaceholders}
-                      focusKey={focusState.key}
-                      focusNonce={focusState.nonce}
-                    />
-                  </Suspense>
-                )}
+                <PromptPlaceholderBar
+                  placeholders={placeholders}
+                  values={placeholderValues}
+                  onChange={handlePlaceholderChange}
+                  onClear={handleClearPlaceholders}
+                  focusKey={focusState.key}
+                  focusNonce={focusState.nonce}
+                />
                 <div className="comp-sheet-code">{renderedPrompt}</div>
               </Flex>
 

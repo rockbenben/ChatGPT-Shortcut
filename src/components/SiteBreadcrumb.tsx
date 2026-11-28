@@ -1,9 +1,8 @@
 import React from "react";
-import clsx from "clsx";
 import Link from "@docusaurus/Link";
 import { translate } from "@docusaurus/Translate";
 
-export interface SiteBreadcrumbItem {
+interface SiteBreadcrumbItem {
   title: React.ReactNode;
   to?: string;
   href?: string;
@@ -12,15 +11,14 @@ export interface SiteBreadcrumbItem {
 
 interface SiteBreadcrumbProps {
   items: SiteBreadcrumbItem[];
-  className?: string;
   style?: React.CSSProperties;
 }
 
-export function SiteBreadcrumb({ items, className, style }: SiteBreadcrumbProps) {
+export function SiteBreadcrumb({ items, style }: SiteBreadcrumbProps) {
   return (
     <nav
       aria-label={translate({ id: "aria.breadcrumb", message: "面包屑导航" })}
-      className={clsx("site-breadcrumb", className)}
+      className="site-breadcrumb"
       style={style}>
       <ol className="site-breadcrumb-list">
         {items.map((item, index) => {

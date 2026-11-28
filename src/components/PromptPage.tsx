@@ -1,4 +1,4 @@
-import React, { Suspense, useMemo, useState, useEffect, useCallback } from "react";
+import React, { useMemo, useState, useEffect, useCallback } from "react";
 import { Space, Row, Col, Button, Flex } from "antd";
 import { LinkOutlined, FireFilled, HomeOutlined } from "@ant-design/icons";
 import Layout from "@theme/Layout";
@@ -7,6 +7,7 @@ import Link from "@docusaurus/Link";
 import Translate, { translate } from "@docusaurus/Translate";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { CopyButton } from "@site/src/components/CopyButton";
+import { PromptPlaceholderBar } from "@site/src/components/PromptPlaceholderBar";
 import { SiteBreadcrumb } from "@site/src/components/SiteBreadcrumb";
 import { SharePopoverButton } from "@site/src/components/SharePopoverButton";
 import { getWeight, formatCompactNumber } from "@site/src/utils/formatters";
@@ -15,14 +16,6 @@ import { Tags, type TagType } from "@site/src/data/tags";
 import { extractPlaceholders, applyPlaceholders, getPlaceholderValue, renderPromptWithPlaceholders, estimateTokens } from "@site/src/utils/promptRender";
 import { toBcp47 } from "@site/src/utils/i18n";
 import { toJsonLd } from "@site/src/utils/jsonLd";
-import { lazyWithRetry } from "@site/src/utils/lazyRetry";
-
-const PromptPlaceholderBar = lazyWithRetry(() =>
-  import("@site/src/components/PromptPlaceholderBar").then((m) => ({ default: m.PromptPlaceholderBar })),
-);
-// 评论必须懒加载：它拖着 Pagination、Form 和整条 react-markdown 解析链
-// （micromark / unified / mdast / vfile）。静态 import 时被三个路由共享，
-// webpack 会把整棵树提进 eager 的 common chunk，首页明明不渲染评论也要付这份钱。
 
 // Composition Sheet 复用样式（与 CommunityPromptPage 保持家族一致）
 const monoNum: React.CSSProperties = { fontVariantNumeric: "tabular-nums" };
@@ -340,18 +333,14 @@ function PromptPage({ prompt, currentLanguage }) {
                           {hasFilledValues ? <Translate id="prompt.copyFilled">复制已填内容</Translate> : undefined}
                         </CopyButton>
                       </Flex>
-                      {placeholders.length > 0 && (
-                        <Suspense fallback={null}>
-                          <PromptPlaceholderBar
-                            placeholders={placeholders}
-                            values={placeholderValues}
-                            onChange={handlePlaceholderChange}
-                            onClear={handleClearPlaceholders}
-                            focusKey={focusState.key}
-                            focusNonce={focusState.nonce}
-                          />
-                        </Suspense>
-                      )}
+                      <PromptPlaceholderBar
+                        placeholders={placeholders}
+                        values={placeholderValues}
+                        onChange={handlePlaceholderChange}
+                        onClear={handleClearPlaceholders}
+                        focusKey={focusState.key}
+                        focusNonce={focusState.nonce}
+                      />
                       <div itemScope itemType="https://schema.org/CreativeWork" className="comp-sheet-code" {...({ itemProp: "text" } as any)}>
                         <meta itemProp="name" content={title} />
                         <meta itemProp="inLanguage" content={bcp47Locale} />
