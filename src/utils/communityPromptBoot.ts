@@ -54,7 +54,7 @@ export async function fetchCommunityPromptFromShard(id: number): Promise<Communi
   }
   try {
     const res = await fetch(`/${COMMUNITY_SHARD_DIR}/${id % COMMUNITY_SHARD_MOD}.json`);
-    const contentType = res.headers.get("content-type") || "";
+    const contentType = (res.headers.get("content-type") || "").toLowerCase();
     if (!res.ok || !contentType.includes("json")) {
       return null;
     }
@@ -139,7 +139,7 @@ export function getCommunityPromptBootScript(useStaticShards: boolean): string {
       var shardUrl = "/" + ${SHARD_DIR_LITERAL} + "/" + (id % ${SHARD_MOD_LITERAL}) + ".json";
       return fetch(shardUrl, { priority: "high" })
         .then(function(r) {
-          var ct = r.headers ? (r.headers.get("content-type") || "") : "";
+          var ct = r.headers ? (r.headers.get("content-type") || "").toLowerCase() : "";
           if (!r.ok || ct.indexOf("json") === -1) return null;
           return r.json().then(function(obj) {
             var item = obj && obj[id];

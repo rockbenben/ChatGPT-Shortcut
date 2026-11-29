@@ -18,7 +18,7 @@
  * really do differ per branch:
  *
  *   - speedup/data-retrieval (this branch, the deployed one): the full set. It is
- *     the only branch with genCommunityData（配 plugin-community-pages.js），
+ *     the only branch with genCommunityData（配 plugin-community-shards.js），
  *     即社区提示词全量静态化的数据侧。
  *   - main: has genAntdCss / genPromptPages / genCommunitySnapshot, but **not**
  *     genCommunityData —— 社区提示词详情继续走 ?id= 的 CSR 壳。
@@ -75,5 +75,5 @@ await local("genPromptPages.mjs", "prompt-pages");
 remote("genCommunitySnapshot.mjs", "snapshot");
 
 // 社区提示词全量语料增量拉取：落盘到 src/data/community/。
-// 构建结束时由 plugin-community-pages.js 的 postBuild 打包成 /community-data/*.json 同源分片。
+// 构建结束时由 plugin-community-shards.js 的 postBuild 打包成 /community-data/*.json 同源分片。
 remote("genCommunityData.mjs", "community-data");

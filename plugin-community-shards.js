@@ -19,14 +19,14 @@ const path = require("path");
 
 const DATA_DIR = "src/data/community";
 
-module.exports = function communityPagesPlugin(context, options = {}) {
+module.exports = function communityShardsPlugin(context, options = {}) {
   const { siteDir, i18n } = context;
   // enabled: 总开关，见 docusaurus.config.js 顶部的 COMMUNITY_DATA_SHARDS。
   // 只在默认 locale 构建时写一次根产物，避免重复写入 18 次。
   const enabled = options.enabled !== false && i18n.currentLocale === i18n.defaultLocale;
 
   return {
-    name: "community-prompt-pages",
+    name: "community-data-shards",
 
     async postBuild({ outDir }) {
       if (!enabled) return;
@@ -42,14 +42,14 @@ module.exports = function communityPagesPlugin(context, options = {}) {
         Array.from({ length: COMMUNITY_SHARD_MOD }, async (_, idx) => {
           const srcPath = path.join(corpusDir, `shard-${idx}.json`);
           if (!fs.existsSync(srcPath)) {
-            throw new Error(`[community-pages] missing source shard shard-${idx}.json; run node scripts/genCommunityData.mjs --repack`);
+            throw new Error(`[community-shards] missing source shard shard-${idx}.json; run node scripts/genCommunityData.mjs --repack`);
           }
           const bucket = JSON.parse(await fs.promises.readFile(srcPath, "utf8"));
           totalItems += Object.keys(bucket).length;
           await fs.promises.writeFile(path.join(shardOutDir, `${idx}.json`), JSON.stringify(bucket), "utf8");
         }),
       );
-      console.log(`[community-pages] wrote ${COMMUNITY_SHARD_MOD} data shards (${totalItems} prompts) to ${COMMUNITY_SHARD_DIR}/`);
+      console.log(`[community-shards] wrote ${COMMUNITY_SHARD_MOD} data shards (${totalItems} prompts) to ${COMMUNITY_SHARD_DIR}/`);
     },
   };
 };
