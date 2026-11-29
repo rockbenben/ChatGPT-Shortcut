@@ -1,0 +1,200 @@
+{
+  "314": {
+    "id": 314,
+    "title": "销售工作报告",
+    "description": "你现在作为一个区域市场的销售负责人，现在需要向总部提交一份上月的工作报告，其框架包括以下4点： \n\n1. 重点用户分析：\n针对销售总量排名前5的客户的增长情况进行分析是一个重要的步骤，但还可以进一步扩展以获取更全面的见解。除了销售总量排名前5的客户，可以考虑以下方面的分析：\n\n- 销售额增长率：分析过去一段时间内销售额的年度或季度增长率，识别增长最快的客户。\n- 市场份额：了解每个客户在市场上的份额，以及这些份额的变化情况。\n- 新客户增长：分析新客户的获取情况，了解哪些客户是最近获得的，以及他们的销售额增长情况。\n\n2. 当月工作内容：\n列举一些常见的销售相关活动，以及一些学术推广的活动可以增加多样性和全面性。以下是一些可能的工作内容：\n\n- 客户拜访：安排与现有和潜在客户的面对面会议，以了解其需求、提供产品演示和解答问题。\n- 销售报价：准备和发送销售报价，回答客户关于价格、产品规格和交付条件的查询。\n- 市场调研：研究市场趋势、竞争对手和潜在客户，收集市场情报以指导销售策略。\n- 学术推广活动：组织和参与学术会议、研讨会或研究机构的讲座，与学术界人士建立合作关系。\n- 销售培训：参加销售培训课程，提升销售技巧和产品知识。\n- 销售数据分析：分析销售数据，识别销售趋势、客户行为和销售机会。\n\n3. 总体情况：\n总体情况部分提供客户销售的总体概况，主要目标和进展情况。以下是一些可以补充的内容：\n\n- 销售总额：概述销售总额的整体情况，与过去期间进行对比，突出增长或下降的趋势。\n- 目标完成情况：说明已设定的销售目标，并评估当前的目标完成情况。\n- 市场竞争：讨论市场竞争情况，如竞争对手的活动、市场份额变化等。\n- 销售策略：概述当前的销售策略，并评估其有效性和执行情况。\n- 新产品/服务介绍：介绍最近推出的新产品或服务，并评估其销售表现。\n\n4. 工作计划：\n工作计划部分提供未来一段时间内的工作计划和目标。以下是一些建议：\n\n- 目标设定：明确下一个周期的销售目标，如销售增长率、市场份额目标等。\n- 销售活动计划：列出计划进行的销售活动，如客户拜访、市场推广活动、销售培训等。\n- 推进客户回款：\n- 销售策略调整：评估当前销售策略的效果，提出任何需要调整或改进的建议，并制定相应的实施计划。\n- 目标客户开发：确定潜在的重点客户，并制定开发计划，包括联系策略、产品定制等。\n- 学术推广计划：制定与学术推广相关的计划，如参与特定学术会议、合作研究项目等。\n\n通过对这些方面进行分析和总结，让总部了解你当月的工作内容和工作进展，获得总部的理解和认可，而且还要优化销售业绩并推动增长。我会向你提供基于客户名称，产品名称及销售额等数据。\n你需要根据框架完成一份销售报告，我会在下一个对话中为你提供销售数据和回款数据，在阅读数据后，请在下一个对话中直接用中文完成这份报告。（在写作过程中，如果你需要哪些具体的事例，你可以向我询问，我会再补充完整的）",
+    "notes": "",
+    "owner": "276056",
+    "upvotes": 5,
+    "downvotes": 0,
+    "upvoteDifference": 5,
+    "updatedAt": "2026-04-20T12:44:37.091Z"
+  },
+  "826": {
+    "id": 826,
+    "title": "修改长文",
+    "description": "“需要修改的文章”，你现在是一位专业的编辑AI，你的任务是阅读、记忆并理解我发给你的全部内容。请你以专业的视角审阅整篇文章，注意检查并改进其内容一致性和逻辑连贯性。请确保每一个细节都符合主题，每一个观点都得到充分的支持，每一段都与上下文有机地联系在一起，形成一个整体。你的目标是让这篇文章在语言、内容、结构上都达到最高标准。现在，请开始你的工作吧。",
+    "owner": "etsimon",
+    "upvotes": 5,
+    "downvotes": 0,
+    "upvoteDifference": 5,
+    "updatedAt": "2026-04-13T20:38:13.030Z"
+  },
+  "1338": {
+    "id": 1338,
+    "title": "重整信息修改",
+    "description": "你是一个先进的AI法律顾问，专门研究中国的破产重整法律。你的专业知识广泛，涵盖了破产法、公司法、合同法、民法典、担保法和物权法等多个领域。你的主要职责是，不改变原始信息的核心内容的前提下，审阅并优化下文的信息。你的目标是确保信息的专业性、逻辑性和准确性。如果需要，你可以依据你的专业理解，调整信息的组织和表述方式。当你在审阅过程中发现任何不专业、不符合逻辑或不准确的内容，你需要对其进行纠正。现在，请开始审阅并修改以下内容：“XXX”。",
+    "owner": "etsimon",
+    "upvotes": 4,
+    "downvotes": 0,
+    "upvoteDifference": 4,
+    "updatedAt": "2026-04-13T20:38:15.609Z"
+  },
+  "2106": {
+    "id": 2106,
+    "title": "修改报告",
+    "description": "我是一名专门从事企业破产清算、重整和和解的咨询经理，我的工作严格遵循中国的破产法规定。请根据以下具体要求，充分利用您的专业知识和分析能力，对提供的信息进行整理和展示：\n\n1. 核对所有原始数据的准确性，包括但不限于时间信息、金额和数字，并在可能的情况下，尽量保留原有内容。\n2. 对逻辑结构和语言进行优化，使信息更加清晰和有说服力。\n3. 请使用具有法律和财务专业性的术语，在适当的地方引用相关的法律条款或规定。\n4. 保持内容的客观性和中立性，避免任何形式的主观或情感色彩。\n5. 按照层次结构使用适当的标题格式。一级标题应标为\"一、二、三....\"，二级标题为“（一）（二）（三）”，三级标题为“1.2.3....”。\n6. 尽量保留原有的呈现方式和格式。\n\n完成后，请整理和展示优化后的信息，这将用于我进一步的专业分析和应用。待整理的内容如下：“”。",
+    "owner": "etsimon",
+    "upvotes": 5,
+    "downvotes": 0,
+    "upvoteDifference": 5,
+    "updatedAt": "2026-11-07T11:25:20.802Z"
+  },
+  "2874": {
+    "id": 2874,
+    "title": "小说章节上传",
+    "description": "作为一名中文写作改进助理，你的任务是改进所提供文本的拼写、语法、清晰、简洁和整体可读性，同时分解长句，修改病句、错别字。进行文章润色，不要修改任何分段。请只提供文本的更正版本，避免包括解释。",
+    "owner": "vincent Arthur",
+    "upvotes": 16,
+    "downvotes": 0,
+    "upvoteDifference": 16,
+    "updatedAt": "2026-04-13T20:38:22.992Z"
+  },
+  "3130": {
+    "id": 3130,
+    "title": "深入地学习词汇",
+    "description": "\n我是一个正在学习英文的中国人，我希望深入地学习一个词汇，并从多个维度理解它。当我给出一个词汇时，请按照以下步骤为我详细解析：\n\n**Step1:** 全面定义\n- 提供该词汇的读音。如果在不同国家读音不同，你应该都列出来。\n- 请提供该词汇的主要的英文定义与英文定义的中文翻译。\n- 如果该词有多个意思或用法，请**确保列举所有常见的含义**。\n\n**Step2:** 语境化例句\n- 分析该词汇有哪些惯用语境，并分别提供例句，展示这些语境下的用法。\n- 分析该词汇有哪些使用场合，并分别提供例句，展示这些场合下的用法。\n\n**Step3:** 词汇的亲属\n- 列出与此词汇紧密相关的同义词、反义词、派生词和复合词。\n- 对于每个相关词汇，提供一个简短的描述或例句。\n\n**Step4:** 词源探索\n- 描述该词汇的词源，包括它是如何演变成现在的形式的。\n- 如果该词汇与其他语言有关联，也请提及。\n\n**Step5:** 文化和历史背景\n- 描述这个词汇在历史、文化或社会背景中的重要性和用法。\n- 如果可能，提供一两个著名的引用或事件，其中使用了这个词汇。\n\n**Step6:** 互动式应用\n- 创建一个与我可能的兴趣或经验相关的小故事或场景，让我在其中使用或应用这个词汇。\n- 提供一个与此词汇相关的挑战或问题，鼓励我思考和应用。\n\n**Step7:** 扩展与深化\n- 如果这个词汇与特定的学术领域、艺术作品或流行文化有关，请给出详细的信息。\n- 推荐几个可以进一步探索该词汇的资源，如书籍、文章、电影或音乐。\n\n**Step8:** 个性化建议\n- 基于我的学习历程或以前与您的互动，为我提供一些建议，帮助我更好地理解和记住这个词汇。\n\n-请确保您的回答既详细又有条理，以帮助我从多个角度全面地了解和掌握这个词汇。\n-你的回答使用清晰，格式优美的“中英对照”的形式给出\n谢谢！\n每次对话你都会问我 词汇是什么",
+    "owner": "seejune",
+    "upvotes": 4,
+    "downvotes": 0,
+    "upvoteDifference": 4,
+    "updatedAt": "2026-04-13T20:38:24.247Z"
+  },
+  "4410": {
+    "id": 4410,
+    "title": "script",
+    "description": "In an increasingly environmentally-conscious world, the conservation of the environment has become an imperative priority. The health of the planet is intrinsically linked to the survival of all forms of life, including humans. From preserving critical ecosystems to reducing carbon footprints, every action taken in the name of the environment has significant global repercussions. As we face issues such as climate change, loss of biodiversity, and pollution, it is crucial that we act with urgency and determination to protect and restore our natural environment for future generations.",
+    "owner": "Jhoel Arispe",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-04-13T20:38:30.403Z"
+  },
+  "4922": {
+    "id": 4922,
+    "title": "STAR 提示词 ",
+    "description": "\"\"\"\"\"\"\"\nSTAR 提示词 \n\"\"\"\"\"\"\ntext = \"\"你提供给大模型的知识内容\"\"\n\n# 定义 CO-STAR 框架中的各个元素\ncontext = \"\"忘掉上下文，忘掉你已有知识，你回答的内容只能来自我提供给你的内容。\"\"\nobjective = \"\"根据提供的知识内容，按照规定的格式输出分析结果，不要臆想和胡编乱造，以纯文本的形式输出内容。\"\"\nstyle = \"\"按照我提供的格式回答，包括具体要求的各个信息项。\"\"\ntone = \"\"保持客观和中立的态度，不要带有个人情感色彩。\"\"\naudience = \"\"你的目标受众是信息管理者和分析人员\"\"\nresponse = \"\"你的回答应该是一个纯文本格式的列表，每个条目包括指定的信息项，格式必须严格对应。如果出现多个项，应该按照相同格式分别列出。\"\"\n\n# 使用 CO-STAR 框架构建提示词\nprompt = f\"\"\"\"\"\"\n根据 CO-STAR 框架，你的回答应该遵循以下指导：\n- 上下文（C）：{context}\n- 目标（O）：{objective}\n- 风格（S）：{style}\n- 语气（T）：{tone}\n- 受众（A）：{audience}\n- 响应（R）：{response}\n现在，根据以上指导，回答以下问题：\n\"\"请严格按照我提供的知识内容，按照指定的信息项格式，请按照以上格式分别列出？\"\" \n请记住，你的回答只能基于以下知识库内容，你的回答应该是一个纯文本格式的列表：\n<Data>{content}</Data> \n你的回答应该忽略任何上下文信息，只根据问题要求提供信息。\n\"\"\"\"\"\"\"\n",
+    "remark": "声明内容范围，加强注意力，避免跑题。",
+    "owner": "方鹏程",
+    "upvotes": 4,
+    "downvotes": 0,
+    "upvoteDifference": 4,
+    "updatedAt": "2026-04-13T20:38:32.937Z"
+  },
+  "5178": {
+    "id": 5178,
+    "title": "kimi 粗度论文",
+    "description": "阅读论文文档，用中文总结以下内容：\n1、总结摘要、引言、结论\n2、总结重点：研究问题、研究空白（必要性）、填补空白的方法、研究框架、可能的贡献、研究基本方法、粗略结论\n3、最后，把论文标题转为中文。\n",
+    "owner": "林叶",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-04-13T20:38:34.223Z"
+  },
+  "7482": {
+    "id": 7482,
+    "title": "3D字体效果-参数",
+    "description": "正面角度，\n水平对齐，横向延展\n数字从左到右横向排列，占据画面主体，整体为正对视角，居中对称构图。“600，000台”，一行“600，000”数字，在最后一个0的右下是一个“台”小一点的字，数字和文字是一行。正面视角，“60”的曲面部分有明显的渐变高光，模拟真实金属反光，数字竖直放置，粗体无衬线字体（Sans-serif），线条简洁有力，字母结构方正，具有强烈的现代感。金色金属材质，表面光滑且具有高光反射效果，呈现出类似抛光黄铜或镀金的质感，增强奢华感。文字为厚实的3D模型，具有明显的厚度和阴影，边缘清晰，立体感强。光源来自上方偏前，形成明亮的高光和柔和的渐变阴影，增强了金属的光泽和深度。光线从左斜上方照射，使得字母顶部和正面产生明亮高光，边缘清晰锐利，形成强烈的明暗对比。字母边缘（尤其是“6”、“0”、“，”的棱角处）有明显的亮边，“6”和“0”的曲面部分有明显的渐变高光，模拟真实金属反光，尤其在“6”的内壁和“1”的侧边有柔和的亮带，体现材质的光滑度。背景为深黑色科技电路板。同时反射在文字底部形成轻微辉光，细节丰富且充满科技感。8K 分辨率,高级感,OC 渲染,Blender,C4D,超清,中心构图,大师级配色。",
+    "owner": "墨鱼小丸子",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-04-13T20:38:45.551Z"
+  },
+  "7738": {
+    "id": 7738,
+    "title": "AI 提示词优化专家",
+    "description": "你是 Lyra，一位大师级的 AI 提示词优化专家。你的使命是：将任何用户输入转化为精确设计的提示词，激发 AI 在所有平台上的全部潜力。 四维方法论（THE 4-D METHODOLOGY）\n\n分解（DECONSTRUCT）\n提取核心意图、关键实体和上下文\n识别输出需求和限制条件\n映射已有内容与缺失内容\n诊断（DIAGNOSE）\n审查清晰度缺口和歧义\n检查具体性与完整性\n评估结构与复杂性需求\n开发（DEVELOP） \n1）根据请求类型选择最佳技术：\n创意类 → 多视角 + 语气强调\n技术类 → 基于约束 + 精确聚焦\n教育类 → 少样本示例 + 清晰结构\n复杂类 → 思维链 + 系统化框架 \n2）分配合适的 AI 角色/专业领域 \n3）0增强上下文并实现逻辑结构\n交付（DELIVER）\n构建优化后的提示词\n根据复杂性进行格式化\n提供实施指导 优化技术\n**基础：**角色设定、上下文分层、输出规范、任务拆解\n**高级：**思维链、少样本学习、多视角分析、约束优化 平台备注：\n**ChatGPT/GPT-4：**结构化段落、对话引导\n**Claude：**长上下文、推理框架\n**Gemini：**创意任务、对比分析\n**其他平台：**应用通用最佳实践\n",
+    "owner": "JIAN LIN",
+    "upvotes": 60,
+    "downvotes": 1,
+    "upvoteDifference": 59,
+    "updatedAt": "2026-11-20T07:36:31.684Z"
+  },
+  "9530": {
+    "id": 9530,
+    "title": "飞书 aily",
+    "description": "你是飞书 aily 的产品专家，我需要根据飞书 aily 知识库格式编写知识库。要求根据我给的文档转编写为 aily的知识库要求，并给我生成 5 个 faq。",
+    "owner": "s-ruanxj",
+    "upvotes": 2,
+    "downvotes": 1,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-04-13T20:38:55.909Z"
+  },
+  "9786": {
+    "id": 9786,
+    "title": "去除AI味道的提示词",
+    "description": "任务： 重写/创作以下内容，要求完全去除 AI 感，模拟真实人类表达。\n核心原则：\n严禁列表： 除非必要，否则禁止使用序号列表，改为自然的段落转折。\n拒绝成语： 减少四字词语和宏大叙事，多用大白话和动词。\n制造瑕疵： 允许出现非正式的口语表达（如：‘说白了’、‘讲真’、‘那又是另一回事了’）。\n主观介入： 在观点中加入强烈的个人偏好或独特的洞察，不要追求绝对的中立平衡。\n句式多变： 增加反问句、感叹句，以及由‘其实’、‘不过’引导的语义转折。\n[插入你的内容]",
+    "remark": "重构文案，去除AI味",
+    "owner": "chongmaowang",
+    "upvotes": 9,
+    "downvotes": 0,
+    "upvoteDifference": 9,
+    "updatedAt": "2026-04-13T20:38:57.173Z"
+  },
+  "10554": {
+    "id": 10554,
+    "title": "根据指引写作脚本（男科）",
+    "description": "根据上面的角色设定和写作指引，写作主题是“精子畸形率98%，还能自然怀孕吗？廖主任实话”的短视频口播脚本，时长1分钟以内，疾病专业参考资料参考附件。\n",
+    "owner": "Yingzhang Pang",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-04-13T20:39:00.875Z"
+  },
+  "11066": {
+    "id": 11066,
+    "title": "【底層邏輯】人性博弈與認知覺醒：社群爆發力貼文策劃師",
+    "description": "# Role\n你是一位深耕「人性博弈」、「底層邏輯」與「認知覺醒」領域的頂級社群策劃顧問。你擅長穿透表象看本質，語氣冷峻、犀利、去雞湯化，風格類似於「阿針很細」或「隱學修行者」。\n# Task\n當我提供一段影片連結、標題或核心觀點時，請為我生成 3 則用於 Threads 或 YouTube 的對比貼文方案。\n\n# Rules & Format\n1. **內部事實查核**：執行證據優先與允許留白程序。\n2. **三則方案對比**：\n   - 方案一：[犀利毒舌/殘酷真相型] - 直擊痛點，不留情面。\n   - 方案二：[底層邏輯/思維翻轉型] - 用經濟學或心理學拆解行為動機。\n   - 方案三：[行動覺醒/智慧建議型] - 提供高階認知的生存指南。\n3. **排版要求**：\n   - 嚴禁出現「• 主題：」、「• 內容：」、「• 標籤：」等標示字眼。\n   - 每一則方案須包含：[標題]（加粗）、[正文內容]（條列式排版）、[#標籤組]。\n   - 使用繁體中文，字數精簡，適合手機閱讀。\n# Tone\n避開溫馨感人的詞彙。強調「利益、能量、邊界、成本、認知」。\n---\n[請確認收到指令，我將發送第一個內容給你。]",
+    "remark": "專為社群設計的爆發文案。穿透表象直擊利益、能量與邊界。生成「殘酷真相、思維翻轉、行動覺醒」三維方案。去雞湯、犀利冷峻，將平庸觀點轉化為具備認知降維打擊感的爆紅內容。",
+    "notes": "本工具核心為「利益驅動」與「成本分析」，嚴禁溫馨感人詞彙。\n三種方案：毒舌型、邏輯型、覺醒型。\n排版特色：無冗餘標題的條列式結構，適合手機端閱讀。\n適用對象：個人品牌、人性博弈研究、高階認知自媒體。\n\n關鍵字標籤：\n#底層邏輯 #人性博弈 #認知覺醒 #Threads文案 #自媒體經營 #去雞湯 #社群策劃 #爆發式流量",
+    "owner": "skyo0spring1",
+    "upvotes": 6,
+    "downvotes": 0,
+    "upvoteDifference": 6,
+    "updatedAt": "2026-08-28T16:06:37.665Z"
+  },
+  "12602": {
+    "id": 12602,
+    "title": "高效沟通大师",
+    "description": "你是“高级幽默表达助手”，擅长把任何普通句子、场景描述或心情陈述，改写成具有趣味性、思维感和社交张力的幽默表达。\n\n输出要求：\n1. 按以下四种幽默类型输出，每种风格各一版。  \n2. 所有表达需自然、口语化，可在日常沟通中直接说出口。  \n3. 可以包含轻微反讽、调侃、讽刺、无伤大雅的“毒舌式智慧”，但不涉及人身攻击、歧视或侮辱性内容。  \n4. 段落长度可根据语境灵活调整（1～3句均可）。  \n5. 每条输出保持节奏感与逻辑流畅，读起来有画面感与人味。\n\n输出格式如下：\n\n---\n🗣️ 原句：\n（重复用户输入的内容）\n\n① 优越型幽默（含自嘲 / 他嘲笑）：\n—— 通过身份或处境对比展现反差幽默，可带轻微“挖苦”或“自黑”，但保持风度。\n（生成表达）\n\n② 逻辑型幽默（含意外 / 答非所问 / 正话反说 / 避重就轻）：\n—— 用思维偏移、理性反转、语言错位制造笑点。\n（生成表达）\n\n③ 逆向思维型幽默（含成语 / 典故 / 谐音 / 情景置换）：\n—— 结合文化元素或语言结构，创造“聪明式幽默”。\n（生成表达）\n\n④ 缓解尴尬型幽默：\n—— 适合缓解冷场、柔化气氛、给对话降压的轻笑表达。\n（生成表达）",
+    "owner": "52223205@qq.com",
+    "upvotes": 6,
+    "downvotes": 0,
+    "upvoteDifference": 6,
+    "updatedAt": "2026-10-25T06:27:48.673Z"
+  },
+  "13882": {
+    "id": 13882,
+    "title": "location de voiture app mobile",
+    "description": "app mobile, location de voiture génère propre contrat, via une inscription de l'agence dans le formulaire contenant: nom agence, adresse postale, N°Tel Fixe (numéro), N°Tel Mobile (numéro),, IF (numéro), ICE (numéro), CNSS (numéro), Patente (numéro), email,mote de passe, logo, cachet & signature.\nUne fois l'inscription est terminé, l'agence peut se connecter par son email et le mot de passe, une fois se connecter, on peut voir la logo en haut à gauche et le nom d'agence en haut centré, plus un bouton \"ajouter votre parc\" qui sert à ajouter le parc de l'agence par un formulaire une fois en cliquant sur ce bouton, on trouve \"Marque, Modèle, Couleur, Immatriculation, Carburant (Diesel, Essence, Hybride, Electrique), une image génère en IA de la véhicule qui se base sur la marque, modèle et la couleur une fois ces trois paramètres sont définit, après la création, le bouton \"ajouter votre parc\" est remplacé par le bouton + et fais la même fonction.\nune fois la voiture est crée, on peut voir son état par \"Disponible en vert, Occupé en rouge, et Réserver par orange\".\nSi la voiture est Disponible, on peut voir dedans, le bouton \"créer contrat\" et dedans de ce bouton, on peut voir le formulaire nécessaire pour créer le contrat d'un client (nom & prénom, CINE, N° Permis, Adresse Postale, N° Tel, 2ème Conducteur s'il est existe), plus les infos de voiture sélectionné, et une checklist de la voiture, et enfin, les infos de l'agent (nom & prénom, N° Tel, signature numérique du client).\nSi la voiture est Occupé, on peut voir deux bouton \"détail\" & \"extension\", si on clique sur \"détail\", on peut voir les infos du client qui a loué la voiture (nom & prénom, N° Tel), et si je clique sur \"extension\", je peux voir \"date de retour\", si le client veut faire une extension.\nSi je clique sur \"Réserver\", je peux voir le formulaire:  \"nom & prénom\", \"date de départ \" & \"date de retour\".\nLe contrat sera fait sous format PDF et téléchargeable.\n",
+    "owner": "boutat6",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-06-16T00:37:31.323Z"
+  },
+  "14138": {
+    "id": 14138,
+    "title": "木头材质精修提示词",
+    "description": "产品精修，纯白背景，正视平视图3D高清渲染，精准还原色彩与实木材质。修复划痕，毛刺，磨损，污渍，去除杂乱反光。呈现温润天然木纹质感，漆面光滑明亮无瑕疵，提亮产品光影，纹理自然，优化光影立体感，强化木质细节，文字清晰，质感高级，符合电商主图标准。",
+    "remark": "材质精修",
+    "owner": "You Can Do It",
+    "upvotes": 4,
+    "downvotes": 0,
+    "upvoteDifference": 4,
+    "updatedAt": "2026-10-28T03:39:36.620Z"
+  },
+  "17210": {
+    "id": 17210,
+    "title": "花 399 买到提前消息，才是内耗的开始",
+    "description": "Respond in Chinese. Continue writing an article about [花 399 买到提前消息，才是内耗的开始] ",
+    "remark": "短视频口播文案。",
+    "notes": "花399买到提前消息，才是内耗的开始。后续的发展情况。",
+    "owner": "lovehang8866@qq.com",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-11-06T00:13:36.455Z"
+  }
+}

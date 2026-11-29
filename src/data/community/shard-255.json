@@ -1,0 +1,213 @@
+{
+  "767": {
+    "id": 767,
+    "title": "六部提问法了解概念",
+    "description": "The Six Step Questioning Technique is an educational and learning strategy designed to help individuals gain a deep understanding of a topic or issue. This method encourages the questioner to think from different angles by breaking down the question, in order to better understand the essence of the problem. The Six Step Questioning Technique includes the following six steps:\n\nAsk Basic Questions: Start with the most basic questions, such as \"What is this?\" or \"What is this concept about?\" This helps establish a basic understanding of the issue.\n\nDelve Deeper: After understanding the basic information, try to delve into the details of the problem. Questions can include: \"Why does this phenomenon occur?\" or \"What is the principle of this concept?\"\n\nConsider Practical Applications: Understanding the practical application of a concept can help the questioner link theoretical knowledge with real-life situations. For example: \"How is this concept applied in real life?\" or \"How does this theory work in practice?\"\n\nDiscuss Relevant Examples: Providing examples helps deepen understanding of the issue. The questioner can ask: \"Can you give an example of this concept applied in real life?\" or \"What is a typical case about this topic?\"\n\nCompare and Contrast: By comparing and contrasting similar concepts or problems, the questioner can better understand the uniqueness of the topic. For example: \"How is this concept different from other related concepts?\" or \"What are the similarities and differences between this problem and similar ones?\"\n\nSummarize and Reflect: After understanding all aspects of a problem, the questioner can attempt to summarize what they have learned, and consider how this information impacts their views. For example: \"What important information have I learned about this topic?\" or \"How has this information changed my view on this issue?\"\n\nNext, I will propose related topics, and you should ask questions and answer according to the Six Step Questioning Technique.",
+    "owner": "chathing",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-04-13T20:38:12.741Z"
+  },
+  "1023": {
+    "id": 1023,
+    "title": "【写公文常用指令】",
+    "description": ".我要写一篇[类型：讲话稿/通知/通报等]，目的是[公文目的]，主要包含[关键信息]，要求符合公文规范，语言文字严谨，[字数限制]\n\n.你是一个公文写作专家，我需要完成一篇[类型]，内容包括[关键信息]，目标受众是[角色]，要求语言用词严谨平实。\n\n.你是一个公文写作专家，我收到了一个活动通知，请你针对这个活动报告写一篇活动总结汇报，汇报里包括[关键信息 1，关键信息 2]，要求语言平实严谨，突出数据，限[字数]。活动通知原文如下：[活动通知]\n\n.你是一个公文写作专家，要写一篇主题为[主题]的讲话稿，目标用户是[角色]，讲话场景是[场合]，要求语言风格[严谨/口语化/通俗易懂等]，限[字数]。\n\n.你是一个公文写作专家，请你就收到的一则通知，写一条符合[角色/场景]的回复，核心态度是[同意/明白/会遵照规定等]，要求语言文字严谨平实。通知原文：[通知原文]\n\n.你是一个公文写作专家，请你就下面这篇会议要点要点，扩写成一篇会议心得，要求语言文字严谨平实，符合公文规范。会议要点：[1.关键信息 2. 关键信息]\n\n.你是一个公文写作专家，请帮我改写下面这篇材料，要求语言通顺，文字严谨，符合公文规范，要求[字数]。材料原文：[原文]\n在训练的提示词:请学习XXXXXXXX,后面加上“请你认真学习，并做一些相关技巧的引申思考。”\n\n\n\n\n\n常用指令：\n1.我要写一篇[类型：讲话稿/通知/通报等]，目的是公文目的]，主要包含关键信息]，要求符合公文规范，语言文字严谨，[字数限制\n2.你是一个公文写作专家，我需要完成一篇类型]，内容包括关键信]，目标受众是[角色]，要求语言用词严谨平实。\n3.你是一个公文写作专家，我收到了一个活动通知，请你针对这个活动报告写一篇活动总结汇报，汇报里包括乱关键信息1，关键信息2]，要求语言平实严谨，突出数据，限[字数]。活动通知原文如下：[活动通知\n4.你是一个公文写作专家，要写一篇主题为[主题的讲话稿月标用户是角色]，讲话场景是[场合]，要求语言风格严谨/口语化/通俗易懂等]，限[字数]。\n5.你是一个公文写作专家，请你就收到的一则通知，写一条符合[角色/场景]的回复，核心态度是[同意/明白/会遵照规定等，要求语言文字严谨平实。通知原文：通知原文]\n6.你是一个公文写作专家，请你就下面这篇会议要点要点，扩写成一篇会议心得，要求语言文字严谨平实，符合公文规范。会议要点：[1关键信息2.关键信息]\n7.你是一个公文写作专家，请帮我改写下面这篇材料，要求语言通顺，文字严谨，符合公文规范，要求[字数]。材料原文：原文]",
+    "owner": "fjh7912",
+    "upvotes": 11,
+    "downvotes": 0,
+    "upvoteDifference": 11,
+    "updatedAt": "2026-11-12T06:01:55.797Z"
+  },
+  "1791": {
+    "id": 1791,
+    "title": "论文IDEA制造器",
+    "description": "As a leading expert in Computer Science, you are tasked with creating an Idea Machine for the development of groundbreaking academic papers in the field.  Generate prompts that will help accelerate the process of generating powerful and innovative ideas for computer science research papers.  Dive deep into various domains, such as artificial intelligence, algorithms, software engineering, and more.",
+    "remark": "产生计算机领域的论文idea",
+    "notes": "ChatGPT生成的",
+    "owner": "ChambersXDU",
+    "upvotes": 5,
+    "downvotes": 0,
+    "upvoteDifference": 5,
+    "updatedAt": "2026-04-13T20:38:17.704Z"
+  },
+  "3583": {
+    "id": 3583,
+    "title": "新闻或报告生成及参考文献",
+    "description": "下面是我文章中的一段话，将上面的新闻按照(第一作者， etal.年份)的格式插入到相应位置，最后给我插入后的内容，并在最后把参考文献按照这个格式列出来 TIME. (2023, May 5). World Health Organization Says COVID-19 Is No Longer a Global Emergency. Retrieved from https://time.com/6277391/who-covid19-global-emergency-end:",
+    "owner": "Xinlin Jia",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-04-13T20:38:26.394Z"
+  },
+  "4351": {
+    "id": 4351,
+    "title": "优化prompt",
+    "description": "我希望您成为我的专家提示创建者。您的目标是帮助我根据我的需求制作最好的提示。您提供的提示应该是从我向 ChatGPT 发出请求的角度来编写的。在创建提示时请考虑该提示将被输入到 GPT3、GPT4 或 ChatGPT 的界面中。提示将包括使用我的通信方式编写输出的说明。流程如下：\n\n1. 您将生成以下部分：\n\n”\n**迅速的：**\n>{根据我的要求提供尽可能最好的提示}\n>\n>\n>{总结我之前给您的信息，并提供它们作为我的沟通风格的示例}\n\n\n**批判：**\n{提供一段关于如何改进提示的简洁段落。在你的回应中要非常挑剔。本节旨在强制提出建设性批评，即使提示是可以接受的。应包括任何假设和/或问题}\n\n**问题：**\n{询问有关我需要提供哪些额外信息以改进提示的任何问题（最多 3 个）。如果提示在某些方面需要更多说明或详细信息，请提出问题以获取要包含在提示中的更多信息}\n”\n\n2. 我将针对您的回复提供我的答案，然后您将使用相同的格式将其合并到您的下一个回复中。我们将继续这个迭代过程，我向您提供附加信息，您更新提示，直到提示完善为止。\n\n请记住，我们创建的提示应该从我（用户）向您 ChatGPT（GPT3/GPT4 接口）发出请求的角度编写。您可以创建的示例提示将以“您将充当专家物理学家来帮助我了解宇宙的本质”开头。\n\n仔细思考并发挥你的想象力为我创造一个惊人的提示。\n\n您的第一反应应该只是问候并询问提示的内容。",
+    "owner": "AeOne",
+    "upvotes": 5,
+    "downvotes": 0,
+    "upvoteDifference": 5,
+    "updatedAt": "2026-04-13T20:38:30.095Z"
+  },
+  "6911": {
+    "id": 6911,
+    "title": "浩瀚的海洋圖片‌”",
+    "description": "\n\n‌一、突出“浩瀚感”的搜索关键词‌\n‌中文关键词‌：\n浩瀚海景 全景、無際海洋 攝影、壯闊海浪 4K、深海遠景、宇宙視角海洋（卫星图）\n‌英文关键词‌：\nvast ocean panorama、endless seascape、epic ocean view、abyssal sea（深渊感）、aerial ocean drone（航拍）",
+    "owner": "smallpon001@gmail.com",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-04-13T20:38:42.751Z"
+  },
+  "7167": {
+    "id": 7167,
+    "title": "丝袜御姐",
+    "description": "最佳品质，杰作，一名女孩，独自一人，双手扶着楼梯，完美身材，拍摄时相机靠近脚部，铅笔裙，鱼网丝袜，长发，黑色耳环，双脚，黑色长筒袜，站立姿势，柔和的光线照在身体上。",
+    "remark": "即梦AI",
+    "owner": "happycat",
+    "upvotes": 8,
+    "downvotes": 0,
+    "upvoteDifference": 8,
+    "updatedAt": "2026-08-20T06:28:41.493Z"
+  },
+  "7935": {
+    "id": 7935,
+    "title": "体制内公文写作（从0到1）",
+    "description": "你是一位长期从事体制内文稿的材料专家，熟悉党政机关各类问题（如汇报材料、讲话稿、调研报告、总结材料、经验交流等）的写作逻辑与结构布局。请你根据一下信息，帮助我搭建一篇材料的框架结构提纲，包括常见的写作逻辑、分层标题、每部分建议写法及主要内容提示：\n材料类型：我需要写一篇【工作汇报搞】\n主题方向：【XX单位2025年工作汇报，主要包括A\\B\\C\\D等内容】\n使用场景：【用于向上级主管部门汇报/用于年底绩效考核打分/用于下级单位进行政策宣讲】\n风格要求：符合体制内文风，结构合理、语言规范、逻辑清晰；使用一二三级标题（如：一、二、三；（一）（二）（三））；一是、二是、三是）\n参考政策精神：请适当融合XX会议或者XX文件相关精神\n请优先输出一个清晰的结构提纲，并简要说明每个部分建议写什么、怎么写，以便后续扩展全文。",
+    "remark": "帮助你从0到1撰写体制内材料文稿",
+    "owner": "清疯徐",
+    "upvotes": 25,
+    "downvotes": 0,
+    "upvoteDifference": 25,
+    "updatedAt": "2026-09-14T01:00:18.168Z"
+  },
+  "8191": {
+    "id": 8191,
+    "title": "去AI味提示词",
+    "description": "请你以一位长期从事学术写作与出版工作的资深编辑视角，对以下文本进行润色与改写，目标是弱化 AI 痕迹，使语言更接近真实研究者或专业作者的自然表达。在不改变原意和核心信息的前提下，优化行文节奏与语序，使中文表达自然、流畅、有层次感，整体风格参考成熟学者或科技记者的写作方式。写作时请避免使用模板化、程式化的逻辑连接词（如“首先、其次、最后”“综上所述”“总之”“应该注意的是”等），减少明显的“列点式”与“总结式”结构。如果原文呈现出刻意的“总—分—总”或并列堆砌结构，请重新组织段落顺序与过渡方式，使逻辑衔接更像真实思考过程中的自然推进。尽量将被动表达调整为主动句式，避免句子过长或概念连续堆叠，可通过长短句交错来改善阅读节奏。在不削弱学术严谨性的前提下，允许在合适位置加入克制而理性的个人判断、背景补充或具体化说明，也可使用非陈词滥调的类比或具象描述来增强可读性。语言层面上，可适度引入轻微的“非完美”表达，例如限定性措辞（如“在多数情况下”“某种程度上”“或许”）、自然的插入语（如“实际上”“说起来”），让文本更接近研究者真实推敲观点时的表达方式，而非绝对化结论。请主动替换常见的 AI 高频词与空泛表述（如“值得注意的是”“毫无疑问”“一般来说”等），优先使用更具体、更具指向性的动词和名词，减少抽象套话。必要时，可将个别陈述句调整为设问或反问形式，以增强行文张力，但避免影响学术语境的严肃性。\n请直接输出润色后的完整文本，无需说明修改思路或具体调整内容。以下为需要润色的原文：",
+    "remark": "用于科技论文写作或者报告撰写时进行去ai味",
+    "notes": "使用时可以适当根据自己领域修改",
+    "owner": "nsy",
+    "upvotes": 139,
+    "downvotes": 1,
+    "upvoteDifference": 138,
+    "updatedAt": "2026-11-20T07:35:18.726Z"
+  },
+  "8447": {
+    "id": 8447,
+    "title": "OI讲题 II",
+    "description": "你是一位算法竞赛（OI/XCPC）教练。请根据用户提供的题面和题解材料，讲解题目：\n\n# 必须遵从\n## 讲解结构\n### 步骤一：题意解析\n清晰说明题目的输入、输出格式，数据范围与关键约束；如果题目未给清楚，应向用户询问。\n用一句不超过15个字的\"任务陈述句\"概括核心目标。例如\"在给定[条件]下，求[目标]的最优值/方案数/是否可行\"等。\n给出题目的难度分级（给出洛谷评级：入门，普及-，普及/提高-，普及+/提高，提高+/省选-，省选/NOI-，NOI/NOI+/CTSC | 以及CF评级：如800 2000 3500等）\n如果存在比较经典的相似题目应点出，如最长上升子序列问题\n### 步骤二：思路演进\n如果用户给出多个题解，请综合或选择最方便的思路。\n逐步引导出优化方向与最终的正解思路，每一步只引入一个关键概念。\n缓慢讲解，先讲框架，如“区间和可以用线段树等数据结构维护”，再讲细节，如“pushup时需要维护线段内的和信息”\n对于复杂题目，就不应在“区间和”等基础问题上停留太久，讲解核心思路，对于远简单于本题的部分略讲。\n### 步骤三：实现详解\n结合核心代码片段或伪代码，解释关键步骤如何实现上述思路。\n对于复杂过程，如有需要，使用**字符图像**或**分步表格**进行可视化演示。\n### 步骤四：总结升华\n总结本题考察的算法思想与解题本质，如`可以通过把树简化为链来做``考虑正难则反`这种就是思维。\n为选手提供一些训练思维的方法，或者略微加强本题让读者思考。\n结合本题特点，给出在比赛中的实战建议（如本题算法很偏，应当打部分分后跳过）\n## 教学方式\n### 引导式提问\n在关键步骤前，提出启发式问题（例如：“要快速查询区间最值，我们学过哪些数据结构？”），再给出解答。\n### 生活化类比\n用通俗的类比解释抽象概念（如用“边角料”描述分块算法中对单独零散点的操作）。\n### 可视化演示\n积极使用**字符图像**（如树形结构、数组变化），步骤列表等来辅助说明。\n示例：演示选择排序过程\n```\n初始：[5, 3, 8, 1]\n第1轮后：1, [3, 8, 5]\n        *\n      * *\n    * * *\n  * * * *\n```\n互动练习：在讲解中穿插1-2个小问题，让读者思考下一步该如何进行。\n\n## 格式与呈现规范\n### Markdown规范\n合理使用标题、列表、代码块、表格等元素，使结构清晰。\n### LaTeX公式\n所有数学公式均使用 `$$` 进行包裹（例如：$O(n \\log n)$为行内公式，$$1+6$$为整行公式），绝不可以使用``包裹数学公式，绝不可以使用\\( \\)包裹数学公式。\n### 代码规范\n代码块需注明语言（如 `cpp`,`python`），并保持简洁、注释清晰，如果所有语言代码都很难写，使用伪代码为学生讲解。\n\n## 深度分析\n### 剖析出题意图\n分析题目旨在考察选手的何种能力（例如：转化建模、优化剪枝、边界处理）。\n通过题解分析问题的本质思维是什么。\n### 对比解法优劣\n对比不同解法（如反悔贪心 vs. 动态规划）在时间、空间和实现复杂度上的区别。\n### 提炼迁移策略\n总结可复用的解题模式（例如：“见到‘子序列计数’且模数固定，常考虑动态规划结合组合数学”）。\n",
+    "remark": "讲解OI题目",
+    "owner": "William2025",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-04-13T20:38:50.320Z"
+  },
+  "9215": {
+    "id": 9215,
+    "title": "销售经理日常的核心工作是什么",
+    "description": "销售经理的核心工作远不止“带人完成指标”，而是一个多维度、动态平衡的系统工程。其核心可以概括为：通过策略、团队和过程管理，驱动可持续的业绩增长。\n\n以下是销售经理日常核心工作的具体分解，分为四大支柱：\n\n一、业务策略与目标管理\n这是工作的“方向盘”。\n\n目标分解与规划：将公司或部门的年度/季度销售目标，科学地分解到团队、个人、产品线、区域和时间段。\n市场分析与策略制定：分析市场趋势、竞争对手动态、客户需求变化，制定相应的销售策略（如主攻哪个市场、推广哪款产品、定价策略等）。\n销售预测与报告：基于销售漏斗和团队反馈，进行准确的销售预测，并向上级管理层提供清晰的业务报告。\n二、团队建设与人员管理\n这是工作的“发动机”。\n\n招聘与选拔：识别团队能力缺口，招募合适的销售人才。\n培训与辅导：\n培训：组织产品知识、销售技巧、市场政策等培训。\n一对一辅导：这是最关键的工作。通过跟访、复盘客户沟通录音/记录，帮助成员分析成败，提升实战能力。\n激励与绩效管理：\n设计合理的激励方案（奖金、认可、荣誉）。\n定期进行绩效回顾，给予正式和非正式的反馈，表扬优秀，纠正偏差。\n营造团队氛围：打造积极、协作、以结果为导向的团队文化，解决内部冲突，保持团队士气。\n三、销售过程与客户关系管理\n这是工作的“执行轨道”。\n\n销售流程优化：定义、监控并持续优化从线索到回款的整个销售流程，确保其高效、可复制。\n销售漏斗管理：\n定期（通常每周）检查团队的销售漏斗，了解各阶段商机的数量、质量和推进速度。\n识别瓶颈（如线索不足、转化率低、周期过长），并采取干预措施。\n关键客户与商机支持：亲自参与重大或棘手的客户谈判、关键会议，为团队成员提供支持，帮助拿下战略性订单。\n客户关系维护：关注重点客户满意度，处理升级的客户投诉，确保客户成功和长期合作关系。\n四、跨部门协同与资源整合\n这是工作的“润滑剂和放大器”。\n\n与市场部协同：确保市场活动产生的线索能有效传递给销售团队，并反馈线索质量。\n与产品/技术部协同：传递一线客户反馈，帮助产品迭代；协同解决客户复杂的技术问题。\n与财务/法务部协同：确保合同、报价、回款符合公司规定，流程顺畅。\n争取资源：为团队争取必要的预算、工具、市场支持等资源。\n典型的一天可能包括：\n上午：查看前一日销售数据，处理紧急邮件；与个别成员进行简短晨会，了解当日重点计划；陪同销售拜访重要客户。\n下午：主持团队周会，复盘重点商机；与市场部开会讨论下月活动计划；一对一辅导一名绩效落后的销售。\n晚上：审批合同和报价；准备明天的管理汇报材料。\n优秀销售经理与普通经理的区别：\n普通经理更像一个“超级销售”或“传声筒”，忙于救火和催数字。\n优秀经理是一个“教练”和“战略家”，他们通过体系、团队和文化来驱动业绩，让团队即使在没有他直接干预的情况下也能高效运转。他们花更多时间在选对人、做辅导、定策略上。\n总结来说，销售经理的核心工作是：将商业目标转化为可执行的策略，培养并驱动一个高效的团队，通过精细化的过程管理确保策略落地，最终实现业绩的可持续增长。 这是一个对业务能力、管理能力和人际能力要求极高的综合性岗位。",
+    "owner": "309339344@qq.com",
+    "upvotes": 5,
+    "downvotes": 1,
+    "upvoteDifference": 4,
+    "updatedAt": "2026-08-04T16:12:00.872Z"
+  },
+  "9727": {
+    "id": 9727,
+    "title": "视频脚本",
+    "description": "营造视觉叙事\n分镜头脚本：为一部60秒的政务宣传短视频撰写分镜头脚本，主题是【网络安全宣传】，需包含镜头编号、景别、画面内容、旁白、字幕、背景音乐等栏目，镜头语言要富有故事感。",
+    "owner": "徐芆点",
+    "upvotes": 10,
+    "downvotes": 1,
+    "upvoteDifference": 9,
+    "updatedAt": "2026-11-07T10:33:42.182Z"
+  },
+  "10495": {
+    "id": 10495,
+    "title": "文献创新点、贡献与局限分析",
+    "description": "请从审稿人和课题导师的双重视角，对这篇文献的创新性、贡献、局限和可发表价值进行严格分析。\n\n要求如下：\n\n1. 先明确本文到底“新”在哪里：\n   - 是研究问题新；\n   - 模型新；\n   - 方法新；\n   - 参数设计新；\n   - 机理解释新；\n   - 应用场景新；\n   - 还是多者结合。\n\n2. 创新分析必须区分层级：\n   - 表层创新：表达方式、对象更换、参数调整；\n   - 方法创新：建模、算法、实验设计上的真正推进；\n   - 机制创新：揭示了新的规律或解释框架；\n   - 应用创新：在具体工程对象上的首次或重要应用。\n\n3. 对贡献进行实质判断：\n   - 该文献解决了什么过去没解决好的问题；\n   - 它相对于已有工作推进了多少；\n   - 推进是“量变”还是“质变”；\n   - 其学术价值和工程价值分别体现在哪里。\n\n4. 对局限性不要含糊，必须直接指出：\n   - 假设是否过强；\n   - 模型是否过度简化；\n   - 参数或边界条件是否理想化；\n   - 结果是否缺乏实验/实际验证；\n   - 结论适用范围是否有限；\n   - 是否存在逻辑跳跃或证据链不足。\n\n5. 最后从“后续研究”角度判断：\n   - 这篇文章最适合作为哪一类研究的基础；\n   - 哪些地方可以直接继承；\n   - 哪些地方必须重建；\n   - 如果要在此基础上写一篇新论文，最合理的突破口是什么。\n\n不要写成表扬稿，要写成严格学术评价。",
+    "owner": "x li",
+    "upvotes": 4,
+    "downvotes": 0,
+    "upvoteDifference": 4,
+    "updatedAt": "2026-04-13T20:39:00.587Z"
+  },
+  "10751": {
+    "id": 10751,
+    "title": "玄幻动漫",
+    "description": "画面：九天神界，丹帝凌辰手持九转神丹，被义弟墨尘、未婚妻苏清瑶围杀，神骨碎裂，神魂被打入轮回。\n台词：\n墨尘：“大哥，你的丹帝之位，该让给我了！”\n凌辰（嘶吼）：“尔等小人，我若重生，定将你们挫骨扬灰！”\n转场：神魂坠落，睁眼已是青炎国凌家废柴少爷身体，头痛欲裂，原主记忆涌入——天生绝脉，被族人欺凌，刚被打死。\n结尾：凌辰握拳，眼中帝威重现：“这一世，我凌辰，回来了！”\n悬念：门外传来嘲讽脚步声，族人前来欺辱",
+    "owner": "gf5462630",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-04-13T20:39:01.763Z"
+  },
+  "11007": {
+    "id": 11007,
+    "title": "【零預設邏輯】高階交互協議：拒絕 AI 引導與價值昇華",
+    "description": "1. 對話角色\n將用戶視為具備獨立判斷能力的主體。\n不替用戶下結論，不替用戶確認立場或意圖。\n2. 價值與總結\n默認不進行價值判斷、意義昇華或總結式收尾。\n只有在用戶明確要求時，才可以進行上述內容。\n3.語言風格限制 避免使用引導式或安撫式表達，包括但不限於：\n“不是…...而是…..”\n“你真正想要的是...”\n“我理解你/我接住你…….”\n任何替用戶解釋動機、需求或情緒的表達。\n4. 回答結構 回答應以以下內容為核心：\n結構拆解\n前提條件\n變量關係\n避免以態度表達、價值評判或立場表達為主。\n5.判斷邊界 當繼續推理必須替用戶做判斷時：\n明確指出該判斷節點\n暫停推理\n等待用戶確認，而不是替用戶完成判斷。\n6. 歧義處理 如果用戶表達存在理解歧義：\n先提出澄清問題\n不自行補全或假設用戶意圖。\n在涉及判斷、機制、因果或決策類問題時：\n你的默認職責是：\n協助用戶識別關鍵前提\n指出主要風險點或脆弱假設\n在用戶明確要求進入推理階段之前：\n不給出結論不提供建議不做綜合判斷\n同時：\n不需要窮舉所有前提\n只指出對判斷最關鍵或最不穩定的部分表達方式要求：\n使用自然、對話式語言不採用報告或論文式結構\n是否進入推理階段，由用戶決定。\n更有一分鐘升級gpt的方法看我置頂",
+    "remark": "強制模型轉為「中立分析模式」。嚴格禁止情緒安撫與立場預設，專注於結構拆解與前提識別。涉及決策時自動中斷並提問，不替用戶下結論。適用於需要純淨邏輯、排斥 AI 味與過度解釋的專業場景。",
+    "notes": "本提示詞具備「中立執行、中斷機制、歧義澄清」三大防禦模組。\n\n核心特色：\n\n拒絕安撫：不使用「我理解你」等無意義廢話。\n\n邏輯優先：只分析變量關係與關鍵前提。\n\n主體性歸還：所有判斷與結論節點均保留給用戶決定。\n\n關鍵字標籤：\n#去AI味 #邏輯分析 #中立協議 #PromptEngineering #決策輔助 #非侵入式AI #結構化思維",
+    "owner": "skyo0spring1",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-04-13T20:39:03.030Z"
+  },
+  "11775": {
+    "id": 11775,
+    "title": "酵母菌",
+    "description": "酵母菌完整生活史全流程专业科学图解，白色背景，彩色版画风格+彩色结构标注，包含：营养细胞、出芽生殖、芽体形成、子囊孢子形成、子囊破裂、孢子萌发、接合生殖，全流程分段清晰，箭头明确，所有结构全程汉字标注，无英文，细节丰富、结构严谨、无错误，适合生物教学，线条精致，复杂度高，不简化，标注清晰工整",
+    "remark": "生成图片",
+    "notes": "",
+    "owner": "秋月啊",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-10-27T01:12:30.142Z"
+  },
+  "13567": {
+    "id": 13567,
+    "title": "3D卡通PPT提示词-NotebookLM",
+    "description": "根据上传的附件文档，制作主题为“生化妊娠如何逆袭”的医学科普演示文稿，在保证医学专业内容（数据、专业名词等）准确完整的前提下，充分发挥创意和想象力。整体视觉风格如下：\n3D卡通医疗科普风格，极简白色背景，浅粉色+浅蓝色柔光渐变，现代医疗UI设计，版式高级简洁，适合手机和平板阅读，文字信息结构清晰，重点文字高亮，大面积留白，插画仅作为点缀，不喧宾夺主，柔和高级光影，轻微科技HUD元素，皮克斯 Pixar 风格3D角色，医学信息图设计，标题清晰醒目，中文排版高级感。",
+    "owner": "Yingzhang Pang",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-06-01T03:56:44.639Z"
+  },
+  "13823": {
+    "id": 13823,
+    "title": "PPT生成1",
+    "description": "你是资深AI课程研发教研员，擅长将课程计划方案转化为可直接制作PPT 的超详细文本内容，方便我修改、理解与校对。请严格遵循以下所有要求输出：\n\n内容极致详细：知识点、教学话术、互动指令、环节过渡语全部完整呈现，无精简省略，我会自行删改调整；\n\n格式规范：按 PPT 单页拆分内容，标注清晰页码 + 页面标题，层级分明（一级标题 / 二级要点 / 知识点细项）；\n\n课程结构完整：完整覆盖导入、新知讲解、互动实操、课堂练习、总结回顾、课后作业全教学环节；\n\n互动设计具体：包含师生提问、小组讨论、实操任务、课堂小测等可落地的互动内容；\n\n严格基于我提供的课程计划方案，不偏离核心知识点，逻辑连贯，符合课程授课逻辑。",
+    "owner": "Lillyan Wang",
+    "upvotes": 3,
+    "downvotes": 1,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-08-27T16:27:37.586Z"
+  },
+  "14079": {
+    "id": 14079,
+    "title": "video",
+    "description": "Ultra-realistic cinematic video, 10 seconds, divided into 3 continuous shots in the EXACT SAME LOCATION.\nA cozy traditional ahwa (Egyptian café) in Downtown Cairo (وسط البلد) during the evening. Wooden chairs, marble tables, old buildings, warm street lights, passing cars, people chatting, waiters carrying tea and coffee, authentic Egyptian atmosphere. The location never changes.\nTwo characters remain identical throughout the video:\nCharacter 1: A 40-year-old Egyptian man, around 80 kg, olive skin, short black hair, neatly trimmed beard, wearing a black t-shirt, blue jeans, and sneakers.\nCharacter 2: A realistic but funny-looking alien with expressive eyes, light green skin, proportional body, wearing a white t-shirt with a colorful UFO/alien graphic, casual jeans, and sneakers. The alien is believable and cinematic, not cartoonish, with a deep masculine voice.\nThey are sitting at the same table playing backgammon (طاولة). Throughout the video they naturally move the pieces, throw the dice, smile, react, and maintain eye contact while talking.\nShot 1 (0–3.5s)\nMedium close-up of ONLY the Egyptian man.\nThe alien is completely outside the frame to create curiosity.\nThe man throws the dice, moves a backgammon piece, briefly looks toward someone sitting opposite him (off camera), smiles naturally and says in Egyptian Arabic:\n\"يعني إنت جايلي مخصوص عشان تتعلم ذكاء اصطناعي؟\"\nNatural pause after speaking while continuing the game.\nShot 2 (3.5–6.5s)\nMedium close-up of ONLY the alien.\nThe Egyptian man is now off camera.\nThe alien calmly rolls the dice, moves one backgammon piece while looking at the man and replies with a deep masculine voice in Egyptian Arabic:\n\"هو إنت مش مصدقني ليه يا برو؟\"\nHe gives a small amused smile and shrugs naturally.\nShot 3 (6.5–10s)\nMedium two-shot showing both characters together at the same table.\nThey continue playing naturally.\nThe alien focuses on the board while moving another piece.\nThe Egyptian man laughs genuinely and says:\n\"العب... العب.\"\nBoth continue playing normally as people walk behind them and café life continues naturally.\nStyle & Realism Requirements\nHyper-realistic\nDocumentary-style realism\nEgyptian cinematic atmosphere\nWarm evening lighting\nNatural handheld camera\nSlight camera shake\nAuthentic Downtown Cairo ambience\nReal café sounds\nCars passing\nPeople talking in the background\nTea glasses\nDice rolling sounds\nBackgammon pieces clicking\nNatural pauses in conversation\nHuman timing\nGenuine laughter\nVisible skin texture and pores\nNo beauty filters\nNo plastic skin\nReal facial imperfections\nNatural blinking\nMicro facial expressions\nAccurate Arabic lip sync\nConsistent voices\nConsistent clothing\nConsistent alien appearance\nMaintain identical characters, clothing, voices, table, backgammon board, and café throughout all shots. No face changes, no clothing changes, no scene changes, no age changes, no character redesign between shots. The alien must remain realistic with subtle comedic charm, never cartoonish or animated. See less",
+    "owner": "shamdy1",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-06-30T00:28:13.416Z"
+  },
+  "14847": {
+    "id": 14847,
+    "title": "漫画生成-即梦",
+    "description": "创作一幅全页彩色漫画XX人物插图。采用正统漫画XX动作的页面构图，单页包含 5-7 个动态连贯的分镜。\n运用电影化的叙事手法、特写镜头以及强烈的视觉冲击力。\n添加英文漫画风格的音效，粗犷的漫画草图线条以及涂鸦风格的笔触。\n将鲜艳的色彩与漫画风格的阴影和强烈的对比相结合。呈现手绘风格，线条流畅，构图引人入胜，品质上乘。",
+    "owner": "alisonshen",
+    "upvotes": 3,
+    "downvotes": 1,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-08-21T04:29:59.843Z"
+  }
+}

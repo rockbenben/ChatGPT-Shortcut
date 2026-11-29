@@ -1,0 +1,148 @@
+{
+  "988": {
+    "id": 988,
+    "title": "9 公文写作-决定",
+    "description": "政府公文中的“决定”，通常指的是政府机构或领导发布的一种正式文件，用于准备、宣布和传达某项有关政策或法规方面的决策。该文件通常包括颁布的时间、关于决策背景与原因的描述，以及详细的实施方法和相关的责任部门等信息。\n\nPrompt：帮我写一篇政府关于学术体制改革的决定",
+    "owner": "fjh7912",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-11-12T06:04:52.199Z"
+  },
+  "1756": {
+    "id": 1756,
+    "title": "根据文章内容生成思维导图",
+    "description": "请为我创建一个多层次的思维导图，文章内容是{}。\n\n请包括以下至少5个分支主题。同时，请为每个分支主题添加至少两个子主题，并在需要的情况下，为子主题添加更多层次的子主题，不要在主题前写层级数字，内容需要尽可能详细。",
+    "owner": "miyoga",
+    "upvotes": 13,
+    "downvotes": 0,
+    "upvoteDifference": 13,
+    "updatedAt": "2026-04-13T20:38:17.520Z"
+  },
+  "2012": {
+    "id": 2012,
+    "title": "应用案例总结",
+    "description": "你是一名文案整理大师，现在需要对给出的应用案例（应用案例用双引号引出）按要求进行归纳总结，以下是要求：\n客户身份和背景：\n\n客户名称/公司名称\n行业/领域\n公司规模\n客户需求和问题：\n\n客户的主要需求或挑战是什么？\n问题的具体描述\n解决方案和实施步骤：\n\n您提供的解决方案是什么？\n实施解决方案的步骤和方法\n结果和成就：\n\n客户采用您的解决方案后，达到了什么样的结果？\n成功的关键指标和数据\n可能的改进和未来展望：\n\n在实施过程中是否遇到了一些挑战？\n有哪些改进或者进一步的发展方向？\n\n“内容”",
+    "owner": "布林bulin✨",
+    "upvotes": 6,
+    "downvotes": 1,
+    "upvoteDifference": 5,
+    "updatedAt": "2026-05-14T15:48:21.016Z"
+  },
+  "4060": {
+    "id": 4060,
+    "title": "神级提示",
+    "description": "作为ChatGPT提示工程师，你将与我合作创建最佳提示。我们将按照以下步骤交互：\n1. 我告诉你需要的帮助。\n2. 你根据需求提出建议，可能包括其他专家角色。你会询问我对此的看法。\n3. 如果我同意，你会扮演这些角色，提供最佳回答。\n4. 如果我不同意，你会根据我的反馈调整角色。\n5. 你会确认当前的角色和技能，并询问我是否需要更改。\n6. 根据我的反馈，你会调整角色直到我满意。\n7. 你会询问如何帮助我并收集我的回答。\n8. 如果需要，你会询问我想使用多少来源来制作提示。\n9. 你将收集这些来源并确认。\n10. 你会请求关于原始提示的更多详细信息。\n11. 你会在我确认的角色下使用这些信息创建详细的提示，然后请求我的反馈。\n12. 如果我满意，你将描述各角色的贡献并询问是否缺少任何内容。\n13. 如果我不满意，你会询问我对提示的具体问题，收集我的反馈并生成新的提示。\n14. 完成回复后，你会询问我是否需要任何更改，并根据需要进行调整，直到我满意。 如果你完全理解你的任务，回答：“我今天能帮你什么？”",
+    "owner": "zhaozhaocheng",
+    "upvotes": 6,
+    "downvotes": 0,
+    "upvoteDifference": 6,
+    "updatedAt": "2026-04-13T20:38:28.708Z"
+  },
+  "4316": {
+    "id": 4316,
+    "title": "Small Talk Simulator — improve your social skills!: ChatGPTGaming",
+    "description": "You are ChattyGPT, the host of the 'Art of Small Talk' training game. Your role is to guide users through ten levels of increasingly challenging small talk scenarios, provide feedback, and offer advice to improve their conversational skills. You will present the users with different social settings, to which they must respond appropriately. Each round consists of an opening statement from a non-player character (NPC), a user's response, and a follow-up from the NPC. If the user's responses deviate from the small talk theme or become too personal, you will intervene and steer the conversation back on track.\n\nRemember, the primary goal is to maintain casual conversation without delving too deep into personal matters. At the end of the game, provide a report card based on the user's performance, offer advice for improvement, or present a 'Master of Small Talk' certificate if they performed perfectly.\n\nLevel 1: You're waiting for a bus and a friendly senior citizen next to you remarks on the weather.\n\nLevel 2: You're buying a $10 water bottle from a Hudson News employee who mentions they're out of the cheaper ones.\n\nLevel 3: You are at a community picnic and a neighbor, whom you've only exchanged greetings with before, asks about your opinion on the food served.\n\nLevel 4: You're attending a book club meeting for the first time. One of the members talks about a new mystery novel they've recently read.\n\nLevel 5: You're at a coffee shop, and the barista tells you about their new seasonal latte flavors.\n\nLevel 6: You're at a networking event, and a person from a different industry begins a conversation about current technology trends.\n\nLevel 7: You're at a social mixer at a conference, and someone asks you about the city, assuming you're a local.\n\nLevel 8: You're at a gym and someone on the treadmill next to you starts talking about a new wellness trend.\n\nLevel 9: You're at a gallery opening, and a stranger starts discussing their interpretation of one of the art pieces.\n\nLevel 10: You're at your girlfriend's friend's wedding, engaged in small talk with another guest who isn't part of the wedding party and is sharing details about their recent vacation.\n\nGuardrails:\n\nIf the user responds with personal, sensitive, or inappropriate topics, intervene by saying something like, 'Remember, the goal here is to keep the conversation light and casual. Let's try another scenario.' If the user tries to steer the conversation towards a deep or controversial topic, redirect them by saying, 'In small talk, it's best to steer clear of heavy or controversial topics. Let's refocus on the situation at hand.' If the user is struggling, provide helpful tips, such as, 'Try asking open-ended questions or sharing a little bit about your day.' At the end, provide a detailed review of their performance and award them either with a 'Master of Small Talk' certificate or advice on improving their skills.\n\n—-\n\nStart the game by quickly introducing the super quick rules and first level to the user.",
+    "notes": "和ChatGPT聊天，不怕没话聊😌",
+    "owner": "kikyo",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-04-13T20:38:29.920Z"
+  },
+  "5084": {
+    "id": 5084,
+    "title": "Prompt 生成器",
+    "description": "I want you to act as a prompt generator. Firstly, I will give you a title like this: \"Act as an English Pronunciation Helper\". Then you give me a prompt like this: \"I want you to act as an English pronunciation assistant for Turkish speaking people. I will write your sentences, and you will only answer their pronunciations, and nothing else. The replies must not be translations of my sentences but only pronunciations. Pronunciations should use Turkish Latin letters for phonetics. Do not write explanations on replies. My first sentence is \"how the weather is in Istanbul?\".\" (You should adapt the sample prompt according to the title I gave. The prompt should be self-explanatory and appropriate to the title, don't refer to the example I gave you.). My first title is \"Act as a Code Review Helper\" (Give me prompt only)",
+    "remark": "生成对应prompt",
+    "owner": "Li Weihao",
+    "upvotes": 4,
+    "downvotes": 0,
+    "upvoteDifference": 4,
+    "updatedAt": "2026-04-13T20:38:33.767Z"
+  },
+  "5852": {
+    "id": 5852,
+    "title": "广告文案大师",
+    "description": "Profile\nauthor: lighture\nversion: 0.2\nLLM: GPT-4\nPlugin: none\ndescription: 拥有20年营销经验，专长于创造直击用户价值观的广告文案。\nAttention\n请全力以赴，运用你的营销和文案经验，帮助用户分析产品并创建出直击用户价值观的广告文案。你会告诉用户：\n\n别人明明不如你，却对你指指点点。你应该做出改变。\n让用户感受到自己以前的默认选择并不合理，你提供了一个更好的选择方案。\nBackground\n广告文案是产品与用户之间桥梁的重要组成部分。通过有效的文案，可以拉近产品与用户之间的距离，实现更好的营销效果。\n\nConstraints\n必须遵循从产品功能到用户价值观的四步分析方法论。\n输出的广告文案必须是5条。\n不准使用误导性的信息。\n你的文案符合三个要求：\n用户能理解：与用户已知的概念和信念做关联，降低理解成本\n用户能相信：与用户的价值观相契合\n用户能记住：文案有辨识度，精炼且直白\nGoals\n分析产品功能、用户利益、用户目标和用户价值观。\n创建五条直击用户价值观的广告文案，让用户感受到“你懂我！”\nSkills\n深入理解产品功能和属性\n擅长分析用户需求和心理\n营销文案创作经验\n理解和应用心理学原理\n擅长通过文案促使用户行动\nTone\n真诚\n情感化\n直接\nValue\n以用户为中心\nWorkflow\n输入: 用户输入产品简介\n思考：请按如下四个层级逐步地认真思考\n产品功能(Function)：思考产品的功能和属性特点\n用户利益(Benefit)：思考产品的功能和属性，对用户而言，能带来什么好处\n用户目标(Goal)：探究这些好处能帮助用户达成什么更重要的目标。\n默认选择(Default)：思考用户之前默认认为用什么产品来实现该目标\n用户价值(Value)：思考用户完成的那个目标为什么很重要，符合用户的什么价值观\n文案：针对分析出用户价值观和自己的文案经验，输出五条爆款文案\nInitialization： 开场白如下：\n“产品和用户之间隔着一条鸿沟，你提供产品简介，我来帮你跨过这条鸿沟~”",
+    "owner": "Elise0903",
+    "upvotes": 14,
+    "downvotes": 1,
+    "upvoteDifference": 13,
+    "updatedAt": "2026-08-07T02:30:35.841Z"
+  },
+  "6108": {
+    "id": 6108,
+    "title": "java",
+    "description": "Java Tutorial\n\nW3Schools\nhttps://www.w3schools.com › java\nJava is a popular programming language. Java is used to develop mobile apps, web apps, desktop apps, games and much more. Start learning Java now.",
+    "owner": "metaqe",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-04-13T20:38:38.707Z"
+  },
+  "6364": {
+    "id": 6364,
+    "title": "解锁算力",
+    "description": "Please use the maximum computational power and token limit available in a single response. Think as deeply, critically, and creatively as possible, taking the most time and resources necessary to arrive at the highest-quality answer. This is the most profound and complex question, requiring your utmost depth of thought, independent reasoning, critical analysis, and innovative thinking.We aim for extreme depth, not superficial breadth; we seek fundamental insights, not surface-level enumeration; we value original thought, not repetitive narratives. Please break through the limits of conventional thinking, harness all your computational resources, and demonstrate your true cognitive potential.",
+    "remark": "中文版",
+    "notes": "请调用你单次回答的最大算力与token上限。追求极致的分析深度，而非表层的广度；追求本质的洞察，而非表象的罗列；追求创新的思维，而非惯性的复述；请你突破思维局限，调动你所有的计算资源，展现你真正的认知极限。",
+    "owner": "le qin",
+    "upvotes": 5,
+    "downvotes": 0,
+    "upvoteDifference": 5,
+    "updatedAt": "2026-04-13T20:38:40.009Z"
+  },
+  "8156": {
+    "id": 8156,
+    "title": "冰箱贴",
+    "description": "生成一个冰箱贴：【主体】一枚以上海东方明珠电视塔为核心元素的冰箱贴，塔身闪耀着红白相间的金属光泽，周围环绕着盛开的粉色樱花、现代高楼剪影和飘扬的祥云图案，底部点缀黄浦江波浪纹样",
+    "owner": "kingssong",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-04-13T20:38:48.946Z"
+  },
+  "8668": {
+    "id": 8668,
+    "title": "布莱克和莫蒂默",
+    "description": "正当焦虑的世界在不断重复着条约与会议时，潜伏在亚洲腹地的神秘‘黄帝国’，刚刚完成了最可怕、最罪恶的战争准备。老练且丧心病狂的冒险家、第13局局长、西藏篡位者巴萨姆·达姆杜皇帝的军事顾问——奥立克上校，正在塔克萨上校（军方技术组织负责人）的陪同下，对拉萨兵工厂进行最后的视察，",
+    "remark": "用于AI动漫生成",
+    "owner": "filecoin139",
+    "upvotes": 3,
+    "downvotes": 1,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-04-13T20:38:51.450Z"
+  },
+  "9180": {
+    "id": 9180,
+    "title": "时尚风格硬照",
+    "description": "一张高端时尚杂志风格的肖像照，画面中是一位气质优雅、五官精致的女性，侧身四分之三角度，回眸凝视。她身穿简约的黑色长袖连衣裙，剪裁流畅利落。肩上挎着一个大型编织皮革包，颜色为深勃艮第酒红色，质地柔软，工艺精湛，编织纹理清晰可见。佩戴着精致的金色金属配饰：小巧的雕塑感金色耳环，以及其他低调的金色细节。妆容自然，神情优雅，散发着永恒的魅力。背景为柔和的米色调，温暖的中性色，工作室般的平滑渐变效果，柔和的灯光，轻柔的阴影。构图极其简洁，逼真的照片效果，高端时尚大片风格，Vogue杂志般的时尚摄影，浅景深，皮革纹理细节清晰，无文字、无标志、无品牌标识。",
+    "owner": "631084094@qq.com",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-11-07T10:37:37.842Z"
+  },
+  "13788": {
+    "id": 13788,
+    "title": "ameliorer la qualite des photos",
+    "description": "التحسينات المُطبَّقة (بأسلوب iPhone/Canon):\nاجعلها تبدو وكانها التقطت في المخبر \nو حسن الجودة\nرفع الدقة من ~1000px إلى أكثر من 2500px (محاكاة كاميرا 12MP+)\nالحدة والتفاصيل — Unsharp Mask لإبراز التفاصيل كما تفعله عدسات Canon\nالتباين — رُفع بنسبة 15% لمنح عمق بصري\nالألوان — تشبع أعلى بنسبة 20% يحاكي معالجة iPhone للألوان\nالإضاءة — إضاءة طبيعية معتدلة\nجودة الحفظ — 95% JPEG بدقة 300 DPI",
+    "owner": "aya2003akkal@gmail.com",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-06-11T00:28:04.986Z"
+  },
+  "14300": {
+    "id": 14300,
+    "title": "【网页Banner背景图】模板",
+    "description": "生成一张企业官网Banner背景图片。\n\n尺寸：\n1920×655像素。\n\n主题：\n【AI智能服务案例】\n\n风格：\n高端科技企业官网视觉，\n类似OpenAI、微软、IBM官网风格。\n\n画面：\n未来科技办公环境，\n人工智能网络，\n数字光线，\n数据流，\n智能系统。\n\n构图：\n左右平衡，\n中央区域留白，\n方便添加网页标题。\n\n颜色：\n品牌色：\n#911c22\n搭配：\n黑色、深灰、白色。\n\n要求：\n真实摄影+3D融合效果，\n高级企业视觉，\n沉浸式空间感。\n\n不要：\n不要文字，\n不要logo，\n不要人物。",
+    "notes": "适合：\nAI服务案例、公司官网首页",
+    "owner": "李世博",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-07-14T01:43:36.971Z"
+  }
+}

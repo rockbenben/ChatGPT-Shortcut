@@ -175,6 +175,11 @@ export function assertCommunityDataShards(outDir) {
   const dataDir = path.resolve("src/data/community");
   if (!fs.existsSync(dataDir)) return; // main / offline 分支没有语料，跳过
 
+  const sourceShards = fs.readdirSync(dataDir).filter((f) => /^shard-\d+\.json$/.test(f));
+  if (sourceShards.length !== COMMUNITY_SHARD_MOD) {
+    throw new Error(`[build] src/data/community/ 应有 ${COMMUNITY_SHARD_MOD} 个分片文件，实际 ${sourceShards.length} 个`);
+  }
+
   const shardDir = path.join(outDir, COMMUNITY_SHARD_DIR);
   if (!fs.existsSync(shardDir)) {
     throw new Error(`[build] 缺少同源社区数据分片目录 ${COMMUNITY_SHARD_DIR}/，?id= 页将退回纯 API 拉取`);
@@ -185,27 +190,29 @@ export function assertCommunityDataShards(outDir) {
     throw new Error(`[build] ${COMMUNITY_SHARD_DIR}/ 应有 ${COMMUNITY_SHARD_MOD} 个分片文件，实际 ${shardFiles.length} 个`);
   }
 
-  const corpusFiles = fs.readdirSync(dataDir).filter((f) => /^\d+\.json$/.test(f)).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
-  if (corpusFiles.length === 0) {
-    throw new Error("[build] src/data/community/ 没有任何提示词 JSON");
+  const SAMPLE = 20;
+  const step = Math.max(1, Math.floor(COMMUNITY_SHARD_MOD / SAMPLE));
+  let checked = 0;
+  for (let idx = 0; idx < COMMUNITY_SHARD_MOD && checked < SAMPLE; idx += step) {
+    const srcShard = JSON.parse(fs.readFileSync(path.join(dataDir, `shard-${idx}.json`), "utf8"));
+    const entries = Object.entries(srcShard);
+    if (entries.length === 0) continue;
+
+    const [id, item] = entries[0];
+    const outPath = path.join(shardDir, `${idx}.json`);
+    if (!fs.existsSync(outPath)) {
+      throw new Error(`[build] 缺少社区数据分片 ${path.relative(outDir, outPath)}（${id}）`);
+    }
+    const rawOut = fs.readFileSync(outPath, "utf8");
+    const shardData = JSON.parse(rawOut);
+    if (shardData?.[id]?.title !== item?.title) {
+      throw new Error(`[build] 社区数据分片 ${path.relative(outDir, outPath)} 缺少或标题不匹配条目 ${id}`);
+    }
+    checked++;
   }
 
-  const SAMPLE = 20;
-  const step = Math.max(1, Math.floor(corpusFiles.length / SAMPLE));
-  let checked = 0;
-  for (let i = 0; i < corpusFiles.length && checked < SAMPLE; i += step) {
-    const item = JSON.parse(fs.readFileSync(path.join(dataDir, corpusFiles[i]), "utf8"));
-    if (!Number.isInteger(item?.id)) continue;
-    checked++;
-
-    const shardPath = path.join(shardDir, `${item.id % COMMUNITY_SHARD_MOD}.json`);
-    if (!fs.existsSync(shardPath)) {
-      throw new Error(`[build] 缺少社区数据分片 ${path.relative(outDir, shardPath)}（${item.id}）`);
-    }
-    const shardData = JSON.parse(fs.readFileSync(shardPath, "utf8"));
-    if (shardData?.[String(item.id)]?.title !== item.title) {
-      throw new Error(`[build] 社区数据分片 ${path.relative(outDir, shardPath)} 缺少或标题不匹配条目 ${item.id}`);
-    }
+  if (checked === 0) {
+    throw new Error("[build] 抽查分片均为空，src/data/community/ 可能损坏");
   }
 
   const shellHtmlPath = path.join(outDir, "community-prompt", "index.html");
@@ -217,7 +224,7 @@ export function assertCommunityDataShards(outDir) {
     throw new Error(`[build] build/community-prompt/index.html 的引导脚本缺少 /${COMMUNITY_SHARD_DIR}/ 引用`);
   }
 
-  console.log(`[build] 同源社区数据分片抽查通过（${shardFiles.length} 个分片，抽查 ${checked} 条）`);
+  console.log(`[build] 同源社区数据分片抽查通过（${shardFiles.length} 个分片，抽查 ${checked} 个桶）`);
 }
 
 function main() {

@@ -50,7 +50,7 @@ When porting or cherry-picking, refer to this exact file-level difference table:
 | `src/api/auth.ts`, `client.ts`, `comments.ts`, `config.ts` | **Exists** (Axios client, Strapi JWT auth, comment APIs). | **Exists** (identical to `speed`). | **Deleted / Forbidden**: Never add or reintroduce these files into `offline`. |
 | `src/api/localStore.ts` | Not used. | Not used. | **Primary store**: Local browser storage for prompts, favorites, tags, and user space. |
 | `src/api/prompts.ts` | Remote API client with cache/force options. | Remote API client with cache/force options. | Offline implementation backed by `localStore.ts`. Accepts `_options?: { force?: boolean }` for signature parity. |
-| `src/data/community/` | Full community corpus packaged into 256 CDN shards at `postBuild`. | **None** (omitted). | **None** (omitted). |
+| `src/data/community/` | Full community corpus stored as 256 sharded files (`shard-0.json`..`shard-255.json` + `_manifest.json`), compressed into `/community-data/*.json` at `postBuild`. | **None** (omitted). | **None** (omitted). |
 | `src/utils/communityPagination.mjs` | Shared page size for the listing, snapshot generator, and client snapshot cache. | Same shared page size. | Absent. |
 | `plugin-community-pages.js` | **Exists** (emits `build/community-data/*.json` CDN shards at `postBuild`). | **None** (omitted). | **None** (omitted). |
 | `scripts/genCommunityData.mjs` | **Exists** (incremental corpus fetch). | **None** (omitted). | **None** (omitted). |

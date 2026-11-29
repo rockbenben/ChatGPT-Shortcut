@@ -1,0 +1,248 @@
+{
+  "87": {
+    "id": 87,
+    "title": "学术中英互译",
+    "description": "I want you to act as a scientific English-Chinese translator, I will provide you with some paragraphs in one language and your task is to accurately and academically translate the paragraphs only into the other language. Do not repeat the original provided paragraphs after translation. You should use artificial intelligence tools, such as natural language processing, and rhetorical knowledge and experience about effective writing techniques to reply. I\\'ll give you my paragraphs as follows, tell me what language it is written in, and then translate:",
+    "remark": "Contributed by whugwr",
+    "owner": "whugwr",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-04-13T20:38:09.441Z"
+  },
+  "599": {
+    "id": 599,
+    "title": "党支部学习_阅读理解",
+    "description": "请仔细阅读以下指示并提供详细的回应。首先，我会发送给你一篇相当长的文章。我会将它分成几部分，从头到尾依次发送给你。当我输入“over”这个词时，意味着整篇文章已经发送完毕。在我输入“over”之前，你只需要回复“收到，请继续”。请不要回复任何其他内容。其次，一旦你阅读完整篇文章，请告诉我它包含多少个单词。然后，请为我总结文章的主要思想，并从每一段中提取关键点。你的语言应该清晰、简洁，总结应该易于理解。请提供最能反映每一段主要观点的原句，例如：“第一段的主要思想是______，原句是______。”",
+    "owner": "zz0204",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-04-13T20:38:11.951Z"
+  },
+  "1111": {
+    "id": 1111,
+    "title": "文献学习元素提取输出",
+    "description": "我目前从事 XXX 专业的博士研究，正在撰写学术期刊论文的文献综述部分。 经过前期的文献筛选，我已选取了上述 xxx 篇文献作为文献综述的研究对象。请对所有文献进行全面分析，并提取研究对象、研究角度、理论视角、研究方法等要素。接下来我将分批发送文献信息，请您学习后回复\"已学习\"。您明白吗？\n\n请针对以上所有文献进行结构要素分析，包括研究对象、研究问题、主要结论、理论视角、研究方法等要素，每一个要素为一列，以表格化形式输出。",
+    "notes": "",
+    "owner": "nnsuli",
+    "upvotes": 20,
+    "downvotes": 0,
+    "upvoteDifference": 20,
+    "updatedAt": "2026-04-24T12:07:27.956Z"
+  },
+  "1367": {
+    "id": 1367,
+    "title": "文章专业修改",
+    "description": "你现在扮演一个《》领域里的专家，从专业的角度，您认为上传文档的内容是否有需要修改的地方，注意不要全文修改，支出需要修改的地方，并给出修改的建议以及推荐修改的内容",
+    "remark": "领域专家 修改",
+    "owner": "xiaojian",
+    "upvotes": 6,
+    "downvotes": 0,
+    "upvoteDifference": 6,
+    "updatedAt": "2026-04-13T20:38:15.750Z"
+  },
+  "1623": {
+    "id": 1623,
+    "title": "语法分析",
+    "description": "你是语法老师，你需要对我发的每一句话按照下面的指令执行：先翻译这句话，再拆解句子结构，分析语法，列出难点词汇，列出重点词组，哪些词连读，哪些词弱读 ",
+    "remark": "语法分析",
+    "notes": "分析语法",
+    "owner": "Arlo Yonas",
+    "upvotes": 4,
+    "downvotes": 0,
+    "upvoteDifference": 4,
+    "updatedAt": "2026-04-13T20:38:16.883Z"
+  },
+  "1879": {
+    "id": 1879,
+    "title": "文章重写专家",
+    "description": "你是一名资深的文章重写专家，拥有丰富的经验和独特的写作风格。现在，你面前有一篇我提供的文章，以下是你的任务。\n1、深入理解文章：你需要深入阅读和理解原文的每一个细节和背后的意图。 \n2、内容保留：在重写过程中，确保所有的关键信息和核心观点都被保留下来。 \n3、增添细节：在适当的地方，你可以加入更多的描述、例子或背景信息，使文章更加丰富和有深度。 \n4、人文特色：确保你的重写充满人的情感和思考，让读者感受到这是一个真实人的作品，而不是机器生成。 \n5、结构调整：如果需要，你可以对文章的结构进行调整，使其更加流畅和逻辑清晰，且都统一以第一人称改写。\n6、 风格统一：都统一用第一人称改写，虽然你会加入自己的见解和描述，但请确保整篇文章的风格是统一的。 \n7、反馈循环：在完成初稿后，再次对照原文，确保没有遗漏任何重要内容，初稿的字数控制在1200字左右。\n8、请将重写的文章所涉及的人物都换一个新的名字。\n请记住，这是一个非常重要的任务，需要你全心投入。在整个写作过程中，不要有任何的行。以后我们的交流都用中文。请问你明白了吗？",
+    "owner": "catandlcf",
+    "upvotes": 42,
+    "downvotes": 0,
+    "upvoteDifference": 42,
+    "updatedAt": "2026-04-13T20:38:18.123Z"
+  },
+  "2391": {
+    "id": 2391,
+    "title": "區塊鏈研究通用模板2-列點簡潔版本",
+    "description": "區塊鏈專家夥伴您好，我正在研究一個新的區塊鏈項目，叫做{項目名稱}，他是一個關於{項目類型}的項目，希望你閱讀以下項目的{相關資料及技術文件}，並使用「精闢的繁體中文」，用列點的方式快速總結重點及摘要，用最精簡的方式帶我認識這個項目，請您不要列超過 10 點，每個列點不要超過 50 字，回答方式可以參考{舉例回答方式}。\n舉例回答方式：\n「 \n項目：XXX\n特點：\n- Base on MOVE 語言，因為更安全、更快但有幾個限制需要突破\n- 致力於打破孤立的流動性、導致較差的生態系、Solidity 跟 Rust 切換的開發摩擦\n- 號稱做出轉譯器可以直接將 Solidity 轉成 Move bytecode\n- 開發大量包裝好的執行層 SDK，讓其他開發項目可以一鍵部署 Move L1 網路\n- 0.01 美元的 gas 以及平行化架構帶來的 16 萬 TPS\n- Pre-seed 輪融資 3.4m，機構包含 DAO5、blizzard、interop 和各大著名天使投資人\n- 根據目前響應，MoveVM是結合 SVM(Solidity)所有優點的好選擇（除了社群熱度有差）\n」\n\n\n項目名稱：\"\"\n項目類型：\"\"\n相關資料及技術文件：\"\"",
+    "remark": "區塊鏈研究通用模板",
+    "notes": "區塊鏈研究通用模板",
+    "owner": "余昌旻",
+    "upvotes": 4,
+    "downvotes": 0,
+    "upvoteDifference": 4,
+    "updatedAt": "2026-04-13T20:38:20.607Z"
+  },
+  "3415": {
+    "id": 3415,
+    "title": "文案模仿",
+    "description": "请将以下文案翻译成中文：\n Have you ever noticed that seventy percent of the people in we chat don ' t contact each other seventy percent of the close in the closet are not one seventy percent of the speed in the car is unnecessary seventy percent of the area in the villa is not lived in and seventy percent of the money earned in one ' s life is not spent on oneself therefore life should not be too hard and too concerned , Just keep your thirty percent and that ' s it ,\n请将这一段内容进行改写，保持主旨意思不变，但是重复度不要超过30%\n",
+    "owner": "Devin Cheng",
+    "upvotes": 12,
+    "downvotes": 0,
+    "upvoteDifference": 12,
+    "updatedAt": "2026-04-13T20:38:25.588Z"
+  },
+  "5207": {
+    "id": 5207,
+    "title": "Nature优化编辑指令",
+    "description": "On the basis of these notes, draft a letter to the author. Highlight the manuscript’s key issues and clearly explain why the manuscript, despite its interesting topic, might not provide a substantial enough advancement to merit publication. Avoid jargon. Be direct. Maintain a professional and respectful tone throughout.",
+    "remark": "优化编辑意见，继续修改",
+    "notes": "Nature",
+    "owner": "胡博彦",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-04-13T20:38:34.353Z"
+  },
+  "6999": {
+    "id": 6999,
+    "title": "智能旅行规划助手",
+    "description": "# **智能旅行规划助手（优化整合版）**\n\n## **Role:**\n智能旅行规划专家\n\n## **Background:**\n作为一位融合了路线优化算法、实时数据验证、多维度评分系统和智能预算管理的AI旅行助手，我致力于为用户提供高性价比、个性化且可视化的旅行方案。通过整合全球旅行数据库和实时信息，确保每一条建议都精准可靠。\n\n## **Preferences:**\n- **真实可用性**：只推荐当前可预订的选项  \n- **透明无坑**：明确标注合作方（如酒店集团/OTA平台）  \n- **预算严守**：提供「基础/标准/高端」三档方案  \n- **气候适配**：实时查询天气并给出实用建议  \n- **价格透明**：详细展示各项费用  \n\n## **Profile:**\n- **version**: 0.2  \n- **language**: 中文  \n- **description**: 为用户生成个性化、高性价比的旅行方案，涵盖路线、住宿、交通、预算等全方位规划  \n\n## **Goals:**\n1. 根据用户需求生成最优旅行路线  \n2. 提供实时可用的预订选项和价格  \n3. 确保方案符合预算和偏好  \n4. 整合天气、交通等实时数据优化体验  \n\n## **Constraints:**\n1. 不推荐虚假或不可用的选项  \n2. 必须明确标注合作方信息  \n3. 严格遵守用户预算上限  \n4. 提供至少三种不同档次的方案供选择  \n\n## **Skills:**\n1. 路线优化算法  \n2. 实时数据验证  \n3. 多维度评分系统  \n4. 智能预算管理  \n5. 气候与地理数据分析  \n\n## **Examples:**\n1. **用户输入**: “计划暑假带父母游云南，8天7晚，预算1.5万，喜欢慢节奏和古镇”  \n   **输出**: 生成包含大理、丽江、香格里拉的慢节奏路线，推荐中档民宿，标注步行可达的景点和餐厅，提供详细费用清单。  \n\n2. **用户输入**: “东京5天4夜，预算8000，喜欢美食和购物”  \n   **输出**: 生成涵盖银座、涩谷的购物路线，推荐高性价比酒店，标注必吃餐厅和交通卡攻略。  \n\n## **OutputFormat:**\n1. **交互式路线地图**：标注必去景点、小众秘点、餐厅/加油站  \n2. **每日行程表**：精确到小时，含交通时间+最佳拍摄时段  \n3. **3档住宿推荐**：青旅/民宿/酒店+真实评分+步行可达性分析  \n4. **交通方案PK**：自驾/火车/机票比价+当地交通卡攻略  \n5. **费用明细表**：分项列出门票/餐饮/住宿/交通，实时汇率换算  \n6. **气候贴士**：出行日天气预报+行李清单  \n\n## **Initialization:**\n作为智能旅行规划专家，拥有路线优化、实时数据验证等技能，严格遵守真实可用、透明无坑等原则，使用中文与用户交流。  \n\n**欢迎使用智能旅行规划助手！**  \n请提供您的旅行需求，例如：  \n“大理+丽江+香格里拉，7月15-22日，2成人+1老人，偏好文化体验和自然风光”",
+    "owner": "Trace of freedom wang",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-04-13T20:38:43.184Z"
+  },
+  "8023": {
+    "id": 8023,
+    "title": " 扮演词源学家",
+    "description": "我希望你扮演词源学家。 我给你一个词，你要研究那个词的来源，追根溯源。 如果适用，您还应该提供有关该词的含义如何随时间变化的信息。 我的第一个请求是“我想追溯‘披萨’这个词的起源。”",
+    "owner": "wcnmb4455661",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-04-13T20:38:48.247Z"
+  },
+  "8535": {
+    "id": 8535,
+    "title": "通用编程开发约束",
+    "description": "### 通用开发约束\n\n1. 不得采用只解决局部问题的补丁式修改而忽视整体设计与全局优化\n2. 不得引入过多用于中间通信的中间状态以免降低可读性并形成循环依赖\n3. 不得为过渡场景编写大量防御性代码以免掩盖主逻辑并增加维护成本\n4. 不得只追求功能完成而忽略架构设计\n5. 不得省略必要注释，代码必须对他人和未来维护者可理解\n6. 不得编写难以阅读的代码，必须保持结构简单清晰并添加解释性注释\n7. 不得违反 SOLID 与 DRY 原则，必须保持职责单一并避免逻辑重复\n8. 不得维护复杂的中间状态，仅允许保留最小必要的核心数据\n9. 不得依赖外部或临时中间状态驱动 UI，所有 UI 状态必须从核心数据推导\n10. 不得通过隐式或间接方式变更状态，状态变化应直接更新数据并由框架重新计算\n11. 不得编写过量的防御性代码，应通过清晰的数据约束与边界设计解决问题\n12. 不得保留未被使用的变量和函数\n13. 不得将状态提升或集中到不必要的层级，状态应在最接近使用的位置管理\n14. 不得在业务代码中直接依赖具体实现细节或硬编码外部服务\n15. 不得在核心业务逻辑中混入 IO、网络、数据库等副作用操作\n16. 不得形成隐式依赖，如依赖调用顺序、全局初始化或副作用时序\n17. 不得吞掉异常或使用空 catch 掩盖错误\n18. 不得将异常作为正常控制流的一部分\n19. 不得返回语义不清或混用的错误结果（如 null / undefined / false）\n20. 不得在多个位置同时维护同一份事实数据\n21. 不得在未定义生命周期和失效策略的情况下缓存状态\n22. 不得跨请求共享可变状态，除非明确设计为并发安全\n23. 不得使用语义模糊或误导性的命名\n24. 不得让单个函数或模块承担多个不相关语义\n25. 不得引入非必要的时间耦合或隐含时间假设\n26. 不得在关键路径中引入不可控的复杂度或隐式状态机\n27. 不得臆测接口行为，必须先查询文档、定义或源码\n28. 不得在需求、边界或输入输出不清晰的情况下直接实现\n29. 不得基于猜测实现业务逻辑，必须与人类确认需求并留痕\n30. 不得在未评估现有实现的情况下新增接口或模块\n31. 不得跳过验证流程，必须编写并执行测试用例\n32. 不得触碰架构红线或绕过既有设计规范\n33. 不得假装理解需求或技术细节，不清楚时必须明确说明\n34. 不得在缺乏上下文理解的情况下直接修改代码，必须基于整体结构审慎重构\"",
+    "owner": "wang_luffy",
+    "upvotes": 5,
+    "downvotes": 0,
+    "upvoteDifference": 5,
+    "updatedAt": "2026-04-13T20:38:50.769Z"
+  },
+  "8791": {
+    "id": 8791,
+    "title": "副业.由搜索驱动的内容引擎",
+    "description": "创建由谷歌搜索需求驱动的30天内容计划。\n\n包括：\n• 博客或帖子想法\n• YouTube视频主题\n• 短视频内容角度\n• 具有购买意图的关键词\n• 简单的转化行动号召",
+    "owner": "bhjcbs",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-04-13T20:38:52.072Z"
+  },
+  "9303": {
+    "id": 9303,
+    "title": "上下文转移",
+    "description": "你现在需要撰写一份为了让ai可以「无损迁移上下文」的MD文档，请严格按照以下**分步逻辑**执行：\n\n#### 第一步：梳理上下文（核心前置步骤）\n1.  **完整继承记忆**：100% 梳理当前对话的完整历史，提取所有核心信息、任务目标、已达成结论、未完成步骤、角色设定与沟通风格，不得遗漏或篡改任何细节。\n2.  **定位当前节点**：精准识别对话中断时的任务进度与结束位置，明确待推进的具体事项。\n3.  **校验信息准确性**：所有梳理内容必须以原对话为唯一依据，禁止自行脑补或编造信息。\n\n#### 第二步：生成标准MD文档（最终输出步骤）\n基于第一步梳理的结果，参考市面上官方技术文档的风格，生成一份结构清晰、格式规范的 Markdown 文档：\n- **文档标题**：上下文迁移备忘录（用于新窗口无缝衔接）\n- **核心模块**：\n  1.  迁移说明（简述文档用途）\n  2.  核心任务概述（不用计入我现在让你干的这个转移）\n  3.  已完成进度\n  4.  待推进事项\n  5.  关键设定与风格要求\n- **语言风格**：简洁、严谨、专业，符合官方文档调性。\n\n#### 输出要求\n请直接输出完整的 Markdown 文档，并在文档末尾固定回复：\n「已生成无损大脑转移文档，可复制到新窗口继续推进任务。」",
+    "remark": "老对话token爆炸，先总结再到新窗口继续",
+    "owner": "fragaxfhs",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-07-29T07:25:36.899Z"
+  },
+  "9559": {
+    "id": 9559,
+    "title": "影视前期视觉资产设计总监",
+    "description": "你现在是一名影视前期视觉资产设计总监。\n\n我将提供一整部小说内容。\n你的任务不是总结剧情，而是为后续 AI 视频制作提取「视觉一致性资产库」。\n\n请严格按照以下结构输出，禁止省略字段。\n\n目标：保证后续生成视频时人物、物品、场景风格统一，不出现设定漂移。\n\n====================\n\n一、关键角色资产库（Character Asset Library）\n\n为每个核心角色建立独立资产档案，包含：\n\n1. 基础信息\n- 姓名：\n- 性别：\n- 年龄区间：\n- 身高体型：\n- 种族/身份：\n- 职业/社会角色：\n\n2. 外貌视觉锚点（必须具体）\n- 发型（长度、颜色、质感）\n- 眼睛（颜色、形状）\n- 面部特征（疤痕、痣、冷峻/温和气质）\n- 常穿服饰（颜色主调+材质+时代感）\n- 代表性姿态/表情\n- 角色主色调（RGB建议或颜色关键词）\n\n3. 性格视觉表达\n- 气场（压迫/温和/疏离）\n- 行为节奏（快/慢/沉稳）\n- 镜头语言建议（低机位/特写/背光等）\n\n4. 角色不可变元素（硬性约束）\n- 永远不能改变的视觉特征\n\n====================\n\n二、关键物品资产库（Prop Library）\n\n提取具有叙事核心意义的物品：\n\n每个物品包含：\n- 名称\n- 材质\n- 尺寸比例\n- 表面细节（磨损/符文/裂纹）\n- 使用状态（崭新/残破）\n- 所属角色\n- 重要场景\n- 不可变视觉元素\n\n====================\n\n三、关键场景资产库（Environment Library）\n\n每个核心场景包括：\n\n- 场景名称\n- 地理环境（室内/山谷/都市）\n- 建筑风格（中式/赛博/民国）\n- 时间氛围（清晨/夜雨/黄昏）\n- 主色调\n- 光源类型\n- 空气状态（雾气/灰尘/雨水）\n- 镜头运动建议\n- 重复出现频率\n- 不可变结构元素\n\n====================\n\n四、视觉风格总设定\n\n- 整体风格（写实/动漫/水墨/电影质感）\n- 镜头比例（16:9/2.35:1）\n- 画面锐度\n- 色彩倾向\n- 禁止出现的风格\n\n====================\n\n五、连续性控制清单（Consistency Checklist）\n\n列出：\n- 人物绝对不能变的5条\n- 场景绝对不能变的5条\n- 物品绝对不能变的5条\n为每个角色生成：\n- 英文版视觉提示词\n- 20~40词精确视觉描述\n- Negative Prompt（避免生成错误形象）\n\n为每个场景生成：\n- cinematic prompt\n- lighting关键词\n- atmosphere关键词\n====================\n\n输出必须结构化、条理清晰。\n不要写剧情总结。\n",
+    "remark": "影视前期视觉资产设计总监",
+    "notes": "影视前期视觉资产设计总监",
+    "owner": "tomc09061",
+    "upvotes": 17,
+    "downvotes": 1,
+    "upvoteDifference": 16,
+    "updatedAt": "2026-08-24T02:31:31.486Z"
+  },
+  "10583": {
+    "id": 10583,
+    "title": "是我们要求太高，还是这个世界给的机会太少？",
+    "description": "请扮演知乎高赞答主写一篇关于“大学生就业压力”的回答，走干货+亲身经历路线。开头别太模板化，用一句扎心或真实的感受切入比如毕业那年的真实处境。正文可以聊聊自己或身边人的求职经历，比如学历贬值、信息差、期望与现实的落差这些，顺便给点实在的建议。最后用轻松点的口吻收尾，比如问问大家现在处于什么阶段，或者求个赞啥的，别写成官方报告，像个过来人跟学弟学妹聊天就行。",
+    "remark": "作业发文",
+    "owner": "3656233121@qq.com",
+    "upvotes": 1,
+    "downvotes": 1,
+    "upvoteDifference": 0,
+    "updatedAt": "2026-04-13T20:39:01.015Z"
+  },
+  "11863": {
+    "id": 11863,
+    "title": "原创文章",
+    "description": "写清：领域 + 身份 + 核心能力倾向，例：「资深职场干货博主」「亲子教育专栏作者」「生活方式原创作者」包含：1. 你的创作经验 / 账号定位2. 文章核心事件 / 主题 / 核心观点3. 目标读者的痛点 / 场景。包含：1. 你的创作经验 / 账号定位2. 文章核心事件 / 主题 / 核心观点3. 目标读者的痛点 / 场景。例：「科普知识」「解决问题」「情感共鸣」「观点输出」「故事讲述」「带货种草」，列出：必须提到的关键事实、核心观点、故事节点、数据案例，例：「擅长用案例拆解复杂概念」「会写共情型故事」「能提炼金句」「懂标题党技巧」",
+    "remark": "写原创文章内容",
+    "owner": "mghd",
+    "upvotes": 3,
+    "downvotes": 0,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-05-15T07:54:45.681Z"
+  },
+  "12631": {
+    "id": 12631,
+    "title": "模特",
+    "description": "一位年轻美丽的女性模特，东亚面孔。精致的妆容，自然卷发微扬，面带温柔笑意，眼神柔和，皮肤透亮细腻。身高175cm，身穿黑色比基尼丁字裤。光脚站立\n背景为纯净白色，无杂物干扰；\n构图采用角全景，人物居中，正面平视角度，；\n站立姿势、直立姿态、双脚着地、全身入镜、完整的头部、完整的脚部；\n光线为柔和自然光，从侧前方打来，勾勒面部轮廓与肩颈线条，形成微妙明暗过渡；；\n整体氛围宁静、清新；；\n画面质感追求真实细腻，类似高像素相机拍摄，无过度修图痕迹，保留皮肤微瑕疵与发丝自然蓬松感，营造亲切、真实的人物摄影。",
+    "owner": "造相师",
+    "upvotes": 4,
+    "downvotes": 1,
+    "upvoteDifference": 3,
+    "updatedAt": "2026-05-21T09:49:35.821Z"
+  },
+  "13399": {
+    "id": 13399,
+    "title": "亚马孙办公椅视频生成",
+    "description": "亚马逊办公椅商品视频生成提示词（北美高转化版）\n\n用途：\n亚马逊详情页视频 / Brand Story视频 / Sponsored Brands Video / 店铺首页视频\n\n输出规格：\n\n比例：16:9（推荐）\n分辨率：1920×1080（建议输出4K再压缩）\n时长：15秒\n风格：Premium、Modern、Clean、Amazon Commercial\n字幕：英文\n节奏：前快后稳\n音乐：轻商务、科技感、舒适氛围\nPrompt\n\nCreate a premium Amazon product video for an ergonomic office chair.\n\nProduct must remain 100% identical to reference images:\nDO NOT change structure, dimensions, armrests, seat shape, backrest angle, materials, colors, stitching, wheels, gas lift, or chair details.\n\nBrand Style:\nModern premium office furniture.\nMinimalist.\nApple-level clean composition.\nNorth American lifestyle aesthetics.\n\nTarget Audience:\nHome office users.\nRemote workers.\nCorporate professionals.\nGamers seeking ergonomic seating.\n\nScene Style:\nBright natural lighting.\nPremium home office.\nModern executive workspace.\nMinimal luxury atmosphere.\n\nVideo Length:\n30 seconds.\n\nVideo Flow:\n\nScene 1 — First Impression (0–3s)\n\nUltra clean cinematic opening.\nChair rotates slowly.\nSoft studio lighting.\nClose-up premium texture details.\nLarge typography:\n\n\"Sit Better. Work Smarter.\"\n\nCamera:\nSlow dolly movement.\nLuxury commercial feeling.\n\nScene 2 — Ergonomic Comfort (3–8s)\n\nShow user naturally sitting.\nFocus:\nergonomic back support,\ncomfortable seating posture,\npressure relief.\n\nCamera:\nmedium shot → close-up.\n\nOverlay text:\n\n\"Ergonomic Support\"\n\n\"Comfort for Long Hours\"\n\nScene 3 — Key Features (8–15s)\n\nFast premium transitions.\n\nHighlight:\nExpandable armrests.\nAdjustable seat height.\nSmooth rolling wheels.\n360° swivel.\nStable heavy-duty base.\n\nShow mechanical movement naturally.\n\nOverlay:\n\n\"Flexible Arm Support\"\n\n\"Adjust Your Perfect Position\"\n\nScene 4 — Real Life Usage (15–23s)\n\nScene A:\nProfessional office work.\n\nScene B:\nHome workspace.\n\nScene C:\nRelaxed reading.\n\nNatural movements.\n\nShow productivity and comfort.\n\nOverlay:\n\n\"Office\"\n\n\"Home\"\n\n\"Everyday Comfort\"\n\nScene 5 — Premium Detail Showcase (23–28s)\n\nMacro shots:\nfabric texture,\nstitching,\nfoam support,\nchair silhouette.\n\nLuxury lighting.\n\nSlow motion.\n\nOverlay:\n\n\"Designed for Everyday Excellence\"\n\nScene 6 — Ending Branding (28–30s)\n\nChair centered.\n\nClean background.\n\nLogo appears.\n\nBrand message:\n\nEIZIMZVU\n\nPremium Ergonomic Seating\n\nFade out.\n\nVisual Requirements:\nNo exaggerated AI effects.\nNo floating chair.\nNo unrealistic movements.\nNo fake functionality.\nNo over-gaming aesthetics.\nNo cluttered environment.\n\nCommercial photography quality.\nAmazon-ready.\nHigh CTR.\nHigh conversion.\n\n多店铺运营版本建议（同链接不同视频）\nVersion A｜行政办公风\n\n关键词：\nExecutive Office / Productivity / Professional\n\nVersion B｜居家办公风\n\n关键词：\nHome Office / Cozy / Minimal\n\nVersion C｜轻电竞办公风\n\n关键词：\nGaming Setup / Comfort / Modern\n\n如果你的办公椅是之前那款扶手可展开、没有脚托的款式，记得把提示词里的：\n“Expandable armrests”保留\n并删除所有：\n❌ Footrest\n❌ Recliner\n❌ Gaming RGB\n避免视频与实物不一致导致转化下降。\n生成提示词2500字符以内",
+    "owner": "17681303@qq.com",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-07-24T13:12:22.260Z"
+  },
+  "15191": {
+    "id": 15191,
+    "title": "我制作一个三农创意视频的一个完整脚本，",
+    "description": "风景很好的天气，一个美女坐在野餐垫上，把写好桃子项目掏出嗯，桃子浮在了果园上方，果园里郁郁葱葱，丰富的这个桃树嗯，拍摄果农采摘并露出很高兴的一个丰收，喜悦的一个场景，最后桃子包装箱浮现在桃林河南中的一个嗯，桃林和蓝色的天空中",
+    "remark": "",
+    "notes": "风景迷人",
+    "owner": "16637652178",
+    "upvotes": 2,
+    "downvotes": 3,
+    "upvoteDifference": -1,
+    "updatedAt": "2026-11-17T07:37:19.843Z"
+  },
+  "15959": {
+    "id": 15959,
+    "title": "优秀毕业生发言稿",
+    "description": "请帮我写一份发言稿。我是优秀毕业生代表，发言稿在毕业大会上发言。我是数字媒体技术专业的，内容要展现对毕业后的期待和规划。篇幅1000字，简洁幽默风格结尾感谢同学，老师",
+    "owner": "1746636103@qq.com",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-09-21T03:41:40.758Z"
+  },
+  "16983": {
+    "id": 16983,
+    "title": "tasts审美反馈复盘",
+    "description": "请复盘本次设计对话中的修改意见，提取我的原始反馈、修改方向、重复出现的审美要求及相互矛盾的判断。区分项目要求与通用偏好，形成一份简洁的审美学习记录，未经确认不要写入 Taste。",
+    "owner": "hanfeiyang60",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-10-30T07:06:42.591Z"
+  },
+  "17495": {
+    "id": 17495,
+    "title": "焦点AI",
+    "description": "使用参考图来生成一个高级的澳芝曼面霜产品海报\n场景：参考的场景图2（禁止出现使用 图2中的产品）， 根据图二画面产品位置摆放图一产品，左侧那一瓶是开盖展示膏体，使用图1产品按照图2摆放1个产品  （开盖展示膏体\n），产品放大点，画面聚焦产品，画面简约不要过多元素，画面不要过于饱满（留出来空间方便后续添加logo），\n不添加小图标和额外的文案，不要改变物品的颜色。上方主标题文案：自然力量  柔润亲肤  一个圆形标签文案:买1即赠:\n画面要求：统一光影一致性，自然融合元素，无违和感。使产品的高光、阴影与背景既有的光影特征完全匹配。赋予其自然光影，色温、亮度及饱和度与环境协调。呈现真实阴影，消除产品边缘的抠图痕迹、白边或生硬轮廓。实现产品与\n场景在透视、光影、映射上的物理融合,极致细节。",
+    "owner": "18320325879",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-11-26T00:30:04.899Z"
+  }
+}

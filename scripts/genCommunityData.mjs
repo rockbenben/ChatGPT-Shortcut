@@ -2,27 +2,29 @@
  * 全量社区提示词数据的**增量**抓取器 —— 仅 speedup/data-retrieval 分支有此文件。
  *
  * 产物：
- *   src/data/community/<id>.json       每条提示词一个文件（入库，见下）
- *   src/data/community/_manifest.json  { generatedAt, items: { "<id>": "<updatedAt>" } }
+ *   src/data/community/shard-<bucket>.json  按 id % 256 归桶的分片（入库，0..255）
+ *   src/data/community/_manifest.json       { generatedAt, shardMod, items: { "<id>": "<updatedAt>" } }
  *
- * 为什么每条一个文件：src/pages/community-prompt/<id>.tsx 各自静态 import 自己那份，
- * webpack 按页拆包；合成一个大 JSON 会让每个详情页都拖上 6MB 全量数据。
- * 与 src/data/cards/ 同一套理由（那边是每 (id × locale) 一个文件）。
+ * 为什么按分片入库而不是 1 条 1 个文件：
+ *   全站已统一使用 ?id= 路由 + 同源 /community-data/*.json 分片，没有任何地方再单独按条 import。
+ *   源目录与 CDN 分片 1:1 对齐，固定 256 个分片文件 + 1 个清单（避免随语料增长线性膨胀），
+ *   同时保留按数值 ID 排序 + 2 空格缩进，变更某条提示词时 Git diff 只落在该分片对应几行。
  *
  * 为什么入库而不是 gitignore：文件里的 updatedAt 就是增量比对的输入，和 src/data/cards/
  * 一样是**带状态的输入**，不是纯派生物。gitignore 掉的话每次 CI fresh clone 都要
- * 全量拉 4409 条（~6.4MB / 90 个请求）；入库后稳态只拉 list 清单（45 个请求 / 233KB，
- * 每条只有 {id, updatedAt}）+ 变更条目的正文。
+ * 全量拉取；入库后稳态只拉 list 清单（每条只有 {id, updatedAt}）+ 变更条目的正文。
  *
  * 失败时降级：保留已有数据，warn 后正常退出——构建绝不能因为后端抖动而中断。
  *
  * ⚠️ 只在 src/data/community/ 已存在时才联网。该目录入库，speed 分支的 clone 天然有它；
  * main / offline 不带这份数据，于是**即便本脚本被合并过去也只会打一行日志退出，不会去抓 UGC**。
- * 首次建库（或换后端）用 `node scripts/genCommunityData.mjs --init` 显式开口子。
+ * 首次建库（或换后端）用 `node scripts/genCommunityData.mjs --init` 显式开口子；
+ * 修改 COMMUNITY_SHARD_MOD 或迁移旧版单条文件时用 `--repack` 离线重打包。
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { COMMUNITY_SHARD_MOD } from "../src/utils/communityDataShards.mjs";
 
 const API_URL = process.env.SNAPSHOT_API_URL || "https://api.newzone.top/api";
 const LIST_PAGE_SIZE = 100; // 后端硬上限，传更大也只回 100
@@ -31,7 +33,7 @@ const LIST_CONCURRENCY = 4;
 const BULK_CONCURRENCY = 3;
 const FETCH_TIMEOUT_MS = 30_000;
 // 清单条数相对上次跌破这个比例就不做删除：后端抖动/分页残缺时，
-// 宁可留下少量陈旧文件，也不要一次误删几千条正文。
+// 宁可留下少量陈旧条目，也不要一次误删几千条正文。
 const PRUNE_FLOOR_RATIO = 0.8;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -121,12 +123,60 @@ function projectPromptData(item) {
   return out;
 }
 
+function shardFilePath(bucket) {
+  return path.join(DATA_DIR, `shard-${bucket}.json`);
+}
+
+function writeShardFile(bucket, entriesMap) {
+  const sorted = {};
+  for (const id of [...entriesMap.keys()].sort((a, b) => a - b)) {
+    sorted[id] = entriesMap.get(id);
+  }
+  fs.writeFileSync(shardFilePath(bucket), JSON.stringify(sorted, null, 2) + "\n", "utf-8");
+}
+
+function readCorpusFromDisk() {
+  const corpus = new Map();
+  const shardFiles = [];
+  const legacyFiles = [];
+  if (!fs.existsSync(DATA_DIR)) return { corpus, shardFiles, legacyFiles };
+
+  for (const file of fs.readdirSync(DATA_DIR)) {
+    if (/^shard-\d+\.json$/.test(file)) {
+      shardFiles.push(file);
+      try {
+        const obj = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), "utf8"));
+        if (obj && typeof obj === "object") {
+          for (const item of Object.values(obj)) {
+            if (Number.isInteger(item?.id) && item.id > 0) {
+              corpus.set(item.id, projectPromptData(item));
+            }
+          }
+        }
+      } catch {
+        // damaged shard will be healed by repack or stale refetch
+      }
+    } else if (/^\d+\.json$/.test(file)) {
+      legacyFiles.push(file);
+      try {
+        const item = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), "utf8"));
+        if (Number.isInteger(item?.id) && item.id > 0) {
+          corpus.set(item.id, projectPromptData(item));
+        }
+      } catch {
+        // ignore damaged legacy file
+      }
+    }
+  }
+  return { corpus, shardFiles, legacyFiles };
+}
+
 function readManifest() {
   try {
     const raw = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
-    return raw?.items && typeof raw.items === "object" ? raw : { generatedAt: null, items: {} };
+    return raw?.items && typeof raw.items === "object" ? raw : { generatedAt: null, shardMod: null, items: {} };
   } catch {
-    return { generatedAt: null, items: {} };
+    return { generatedAt: null, shardMod: null, items: {} };
   }
 }
 
@@ -138,7 +188,51 @@ function writeManifest(items) {
     .sort((a, b) => a - b)) {
     sorted[id] = items[id];
   }
-  fs.writeFileSync(MANIFEST_PATH, JSON.stringify({ generatedAt: new Date().toISOString(), items: sorted }, null, 2) + "\n", "utf-8");
+  fs.writeFileSync(
+    MANIFEST_PATH,
+    JSON.stringify({ generatedAt: new Date().toISOString(), shardMod: COMMUNITY_SHARD_MOD, items: sorted }, null, 2) + "\n",
+    "utf-8",
+  );
+}
+
+function groupByBucket(corpus) {
+  const buckets = Array.from({ length: COMMUNITY_SHARD_MOD }, () => new Map());
+  for (const [id, item] of corpus) {
+    buckets[id % COMMUNITY_SHARD_MOD].set(id, item);
+  }
+  return buckets;
+}
+
+function repackAll(corpus, localItems, legacyFiles, shardFiles) {
+  const buckets = groupByBucket(corpus);
+  for (let b = 0; b < COMMUNITY_SHARD_MOD; b++) {
+    writeShardFile(b, buckets[b]);
+  }
+  for (const file of legacyFiles) {
+    fs.rmSync(path.join(DATA_DIR, file), { force: true });
+  }
+  for (const file of shardFiles) {
+    const m = /^shard-(\d+)\.json$/.exec(file);
+    if (m && Number(m[1]) >= COMMUNITY_SHARD_MOD) {
+      fs.rmSync(path.join(DATA_DIR, file), { force: true });
+    }
+  }
+  writeManifest(localItems);
+}
+
+function repackMode() {
+  if (!fs.existsSync(DATA_DIR)) {
+    console.log("[community-data] --repack: src/data/community/ 不在本分支，跳过");
+    return;
+  }
+  const local = readManifest();
+  const { corpus, shardFiles, legacyFiles } = readCorpusFromDisk();
+  const nextItems = {};
+  for (const [id, item] of corpus) {
+    nextItems[id] = item.updatedAt ?? local.items?.[id] ?? "";
+  }
+  repackAll(corpus, nextItems, legacyFiles, shardFiles);
+  console.log(`[community-data] repacked ${corpus.size} prompts into ${COMMUNITY_SHARD_MOD} shards`);
 }
 
 /** --ensure-only：不发网络请求，只保证 manifest 存在，让 tsc/webpack 的静态解析不炸。 */
@@ -157,6 +251,7 @@ function ensureOnlyMode() {
 
 async function main() {
   if (process.argv.includes("--ensure-only")) return ensureOnlyMode();
+  if (process.argv.includes("--repack")) return repackMode();
 
   // 数据目录的存在与否 = 本分支要不要这套东西。见文件头。
   if (!fs.existsSync(DATA_DIR) && !process.argv.includes("--init")) {
@@ -167,6 +262,9 @@ async function main() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   const local = readManifest();
   const localItems = { ...local.items };
+  const { corpus, shardFiles, legacyFiles } = readCorpusFromDisk();
+  const needsFullRepack =
+    local.shardMod !== COMMUNITY_SHARD_MOD || shardFiles.length !== COMMUNITY_SHARD_MOD || legacyFiles.length > 0;
 
   let remote;
   try {
@@ -174,17 +272,22 @@ async function main() {
     remote = await fetchManifestFromApi();
   } catch (err) {
     console.warn(`[community-data] manifest fetch failed: ${err?.message || err}; keeping ${Object.keys(localItems).length} existing entries`);
-    if (!fs.existsSync(MANIFEST_PATH)) writeManifest(localItems);
+    if (needsFullRepack && corpus.size > 0) {
+      repackAll(corpus, localItems, legacyFiles, shardFiles);
+    } else if (!fs.existsSync(MANIFEST_PATH)) {
+      writeManifest(localItems);
+    }
     return;
   }
 
   console.log(`[community-data] remote=${remote.items.size} (total=${remote.total}, pages=${remote.pageCount}), local=${Object.keys(localItems).length}`);
 
-  // 正文缺失也要重拉：manifest 说有、文件却不在（被手工删过 / 上次写盘中断）
-  const onDisk = new Set(fs.readdirSync(DATA_DIR).filter((f) => /^\d+\.json$/.test(f)));
+  const dirtyBuckets = new Set();
+
+  // 正文缺失也要重拉：manifest 说有、分片里却没有（被手工删过 / 上次写盘中断）
   const stale = [];
   for (const [id, updatedAt] of remote.items) {
-    if (localItems[id] !== updatedAt || !onDisk.has(`${id}.json`)) stale.push(id);
+    if (localItems[id] !== updatedAt || !corpus.has(id)) stale.push(id);
   }
 
   if (stale.length) {
@@ -197,8 +300,10 @@ async function main() {
       try {
         for (const item of await fetchBulk(ids)) {
           if (!Number.isInteger(item?.id)) continue;
-          fs.writeFileSync(path.join(DATA_DIR, `${item.id}.json`), JSON.stringify(projectPromptData(item), null, 2) + "\n", "utf-8");
+          const projected = projectPromptData(item);
+          corpus.set(item.id, projected);
           localItems[item.id] = item.updatedAt ?? remote.items.get(item.id) ?? "";
+          dirtyBuckets.add(item.id % COMMUNITY_SHARD_MOD);
         }
       } catch (err) {
         // 单块失败不影响其他块：这些 id 的 manifest 不更新，下次构建自然重试
@@ -219,18 +324,27 @@ async function main() {
       console.warn(`[community-data] remote list shrank ${prevCount} → ${remote.items.size} (<${PRUNE_FLOOR_RATIO * 100}%); skipping prune of ${gone.length} entries`);
     } else {
       for (const id of gone) {
-        fs.rmSync(path.join(DATA_DIR, `${id}.json`), { force: true });
+        corpus.delete(id);
         delete localItems[id];
+        dirtyBuckets.add(id % COMMUNITY_SHARD_MOD);
       }
       console.log(`[community-data] pruned ${gone.length} removed prompts`);
     }
   }
 
-  // 只在内容真有变化时落盘：否则每次 build 都会产生一个只改 generatedAt 的 diff，
-  // 让 `git status` 永远不干净。
   const changed = JSON.stringify(localItems) !== JSON.stringify(local.items) || !fs.existsSync(MANIFEST_PATH);
-  if (changed) writeManifest(localItems);
-  console.log(`[community-data] OK: ${Object.keys(localItems).length} prompts in src/data/community/${changed ? "" : " (no change)"}`);
+  if (needsFullRepack) {
+    repackAll(corpus, localItems, legacyFiles, shardFiles);
+  } else {
+    if (dirtyBuckets.size > 0) {
+      const buckets = groupByBucket(corpus);
+      for (const bucket of dirtyBuckets) {
+        writeShardFile(bucket, buckets[bucket]);
+      }
+    }
+    if (changed) writeManifest(localItems);
+  }
+  console.log(`[community-data] OK: ${Object.keys(localItems).length} prompts in ${COMMUNITY_SHARD_MOD} shards${changed || needsFullRepack ? "" : " (no change)"}`);
 }
 
 main();
