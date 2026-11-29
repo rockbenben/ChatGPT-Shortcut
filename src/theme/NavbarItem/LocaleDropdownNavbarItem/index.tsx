@@ -48,7 +48,7 @@ function stripLeadingLocales(pathname: string): string {
 function useLocaleDropdownUtils() {
   const {
     siteConfig,
-    i18n: {localeConfigs, defaultLocale},
+    i18n: {localeConfigs},
   } = useDocusaurusContext();
   const {pathname} = useLocation();
   const search = useHistorySelector((history) => history.location.search);
@@ -65,16 +65,14 @@ function useLocaleDropdownUtils() {
   // 关键：用「剥掉全部 locale 前缀后的页面后缀」重建链接，保证只拼一层目标前缀。
   const pathnameSuffix = stripLeadingLocales(pathname);
 
-  // /community-prompt/<id> 是**只有默认 locale 才存在**的静态页（plugin-community-pages.js
-  // 只在默认 locale 注册这些路由）。
-  // 照常拼前缀会得到 /en/community-prompt/6474 —— 那页不存在，切语言直接落到 404。
-  // 切到其他语言时改指该 id 的 CSR 壳 /en/community-prompt?id=6474（内容等价，只是客户端取数）。
+  // 历史外部链接或旧版静态路径 /community-prompt/<id> 切语言时，统一转成目标语言的
+  // /community-prompt?id=<id>（18 个语言共用同源分片与 ?id= 路由）。
   const staticCommunityId = /^community-prompt\/(\d+)$/.exec(pathnameSuffix)?.[1];
-  const usesIdQuery = (locale: string) => Boolean(staticCommunityId) && locale !== defaultLocale;
+  const usesIdQuery = Boolean(staticCommunityId);
 
   const getBaseURLForLocale = (locale: string) => {
     const localeConfig = getLocaleConfig(locale);
-    const suffix = usesIdQuery(locale) ? "community-prompt" : pathnameSuffix;
+    const suffix = usesIdQuery ? "community-prompt" : pathnameSuffix;
     // localeConfig.baseUrl 形如 "/fr/"（默认 locale 为 "/"），始终带前后斜杠。
     const localizedPath = `${localeConfig.baseUrl}${suffix}`;
     const isSameDomain = localeConfig.url === siteConfig.url;
@@ -87,7 +85,7 @@ function useLocaleDropdownUtils() {
 
   return {
     getURL: (locale: string, options: {queryString: string | undefined}) => {
-      const idQuery = usesIdQuery(locale) ? `?id=${staticCommunityId}` : undefined;
+      const idQuery = usesIdQuery ? `?id=${staticCommunityId}` : undefined;
       const finalSearch = mergeSearchStrings([search, options.queryString, idQuery], "append");
       return `${getBaseURLForLocale(locale)}${finalSearch}${hash}`;
     },

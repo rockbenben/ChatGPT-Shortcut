@@ -35,8 +35,6 @@ interface CommunityPromptPageProps {
   /** 加载失败时点「重试」触发重新拉取 */
   onRetry?: () => void;
   onVote?: (id: number, action: "upvote" | "downvote") => void;
-  /** 该条是否有构建期静态页（由 CommunityPromptDetail 算好传入），决定 canonical 形态 */
-  hasStaticPage?: boolean;
 }
 
 const monoNum: React.CSSProperties = { fontVariantNumeric: "tabular-nums" };
@@ -45,7 +43,7 @@ const monoNum: React.CSSProperties = { fontVariantNumeric: "tabular-nums" };
 const Eyebrow = ({ children }: { children: React.ReactNode }) => <span className="comp-sheet-eyebrow">{children}</span>;
 const Dot = () => <span style={{ opacity: 0.5 }}>·</span>;
 
-function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote, hasStaticPage }: CommunityPromptPageProps) {
+function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote }: CommunityPromptPageProps) {
   const { userAuth, getUserAuth } = useContext(AuthContext);
   const { siteConfig, i18n } = useDocusaurusContext();
   const { toggleFavorite } = useFavorite();
@@ -227,18 +225,8 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
   // 若全部 canonical 合并到根路径，Google 只收录中文界面版，英文搜索用户
   // 点进来满屏中文导航/按钮。权衡：接受跨 locale 的正文重复（Google 会自行聚类挑选），
   // 换取各语言用户落地到本地化界面。与 sitemap 的 per-locale 注入保持一致。
-  // 默认 locale 且静态化开关打开（docusaurus.config.js 的 COMMUNITY_STATIC_PAGES，经
-  // customFields 透过来）→ canonical 指向构建期直出正文的 /community-prompt/<id>。
-  // ?id= 的 CSR 壳也这么指，把 Search Console 里那 587 个 ?id= URL 收敛到静态页那一份。
-  // 站内卡片链接**故意仍用 ?id=**：列表页最新的条目正是上次构建之后才出现、还没有静态页的，
-  // 链过去就是 404；而卡片点击是客户端路由，CrUX 不计，静态页对它没有收益。
-  // 开关关闭 / 非默认 locale / 读不到 customFields → 自指 ?id=，与静态化之前完全一致。
-  // 静态页只在默认 locale 存在，且只有被选中的那 2000 条有（EdgeOne 20000 文件上限，
-  // 见 scripts/genCommunitySelection.mjs）。没静态页就自指 ?id=，
-  // 否则就是 canonical 到 404 —— 实测踩过 /community-prompt/15501。
-  const canonicalToStatic = hasStaticPage === true && siteConfig.customFields?.communityStaticPages === true && i18n.currentLocale === i18n.defaultLocale;
   const localePrefix = i18n.currentLocale === i18n.defaultLocale ? "" : `/${i18n.currentLocale}`;
-  const canonicalUrl = `${siteConfig.url}${localePrefix}${canonicalToStatic ? `/community-prompt/${prompt.id}` : `/community-prompt?id=${prompt.id}`}`;
+  const canonicalUrl = `${siteConfig.url}${localePrefix}/community-prompt?id=${prompt.id}`;
 
   return (
     <Layout title={seoTitle} description={seoDescription}>

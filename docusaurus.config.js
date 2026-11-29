@@ -12,21 +12,19 @@ import { withPromptLastmod } from "./scripts/sitemapPromptLastmod.mjs";
 import { defaultLocale, locales } from "./scripts/i18nLocales.mjs";
 import { communitySitemapItems } from "./scripts/sitemapCommunityItems.mjs";
 
-// ── 社区提示词全量静态化的总开关（本分支唯一的一处）──
-// true  = 默认 locale 的每条 UGC 有一个构建期直出正文的 /community-prompt/<id>
-//         （plugin-community-pages.js 注册路由，scripts/genCommunityData.mjs 抓正文）
-// false = 社区详情全部走 /community-prompt?id=N 的 CSR 壳，构建期不联网抓 UGC
+// ── 社区提示词同源 CDN 数据分片的总开关（本分支唯一的一处）──
+// true  = 构建期把 src/data/community/ 打包成 256 个 /community-data/*.json 同源分片
+//         （18 个语言共用，冷加载与 SPA 跳转直接从 EdgeOne CDN 读取，避免跨域 API 拖慢 LCP）
+// false = 社区详情全部走 ?id=N 直接请求 Strapi API，构建期不联网抓 UGC
 //
-// **同步到 main 时把这里改成 false 即可**：插件不注册路由、卡片链接与 canonical 回到 ?id=、
-// sitemap 回到精选 24 条。另外 main 不带 src/data/community/，genCommunityData 见目录不在
-// 会直接跳过（见该文件头），所以即使脚本被一起合过去也不会去抓。
-const COMMUNITY_STATIC_PAGES = true;
+// **同步到 main 时把这里改成 false 即可**：插件不产出分片、客户端直接走 API。
+// 另外 main 不带 src/data/community/，genCommunityData 见目录不在会直接跳过。
+const COMMUNITY_DATA_SHARDS = true;
 
-// 真正生效还要看正文数据在不在。src/data/community/ 入库但**不该**同步到 main，
-// 于是「只合了代码、忘了翻开关」这种半吊子状态也不会出事：没有数据 → 插件注册 0 条路由，
-// 若此时 customFields 仍说 true，卡片链接与 canonical 就会指向一批空路由。
-// 两个条件与在一起，安全的那一侧永远是默认值。
-const communityStaticActive = COMMUNITY_STATIC_PAGES && fs.existsSync("./src/data/community");
+// 真正生效还要看语料目录在不在。src/data/community/ 入库但**不该**同步到 main，
+// 于是「只合了代码、忘了翻开关」这种半吊子状态也不会出事：没有数据 → 插件不产出分片，
+// 若此时 customFields 仍说 true，客户端会白打一次 404 分片请求再回退 API。
+const communityDataShardsActive = COMMUNITY_DATA_SHARDS && fs.existsSync("./src/data/community");
 
 // 构建日期取 HEAD commit 时间而非 new Date()：
 // Docusaurus 对每个 locale 构建都会重新求值本 config，new Date() 会让 18 个 locale 的
@@ -78,8 +76,8 @@ const config = {
   // buildDate 用于 schema.org Article 的 datePublished / dateModified（HEAD commit 时间，见顶部 resolveBuildDate）
   customFields: {
     buildDate,
-    // 运行时读它决定社区详情页链接与 canonical 的形态，见 src/utils/i18n.ts
-    communityStaticPages: communityStaticActive,
+    // 运行时读它决定是否优先从同源 CDN 分片 /community-data/*.json 读取社区提示词
+    communityDataShards: communityDataShardsActive,
   },
 
   // defaultLocale / locales 来自 scripts/i18nLocales.mjs（单一数据源，与分段构建共用）。
@@ -132,10 +130,8 @@ const config = {
             // dateModified，见 scripts/sitemapPromptLastmod.mjs
             const withPrompt = withPromptLastmod(items, fallback);
             const result = withPrompt.map((it) => ({ ...it, lastmod: it.lastmod || fallback }));
-            // 社区提示词 → scripts/sitemapCommunityItems.mjs
-            // 默认 locale：把默认实现产出的 /community-prompt/<id> 按质量过滤；
-            // 其余 locale：注入精选 ≤24 条 ?id=（这些 locale 没有静态路由）
-            return communitySitemapItems(result, fallback, communityStaticActive);
+            // 社区提示词 → scripts/sitemapCommunityItems.mjs（18 个 locale 统一注入精选 ?id=）
+            return communitySitemapItems(result, fallback);
           },
         },
       }),
@@ -143,8 +139,8 @@ const config = {
   ],
   plugins: [
     require.resolve("./plugin-gen-geo"),
-    // 社区提示词详情页的静态路由。为什么用 addRoute 而不是 src/pages 薄壳，见该文件头。
-    [require.resolve("./plugin-community-pages"), { enabled: communityStaticActive }],
+    // 社区提示词同源 CDN 数据分片（仅默认 locale 构建时输出一份到 build/community-data/）。
+    [require.resolve("./plugin-community-pages"), { enabled: communityDataShardsActive }],
     // theme-classic 无条件把 lib/prism-include-languages.js 注册成 client module（见其
     // getClientModules），client module 走 eager 入口，于是那句 `import { Prism } from
     // 'prism-react-renderer'` 把 132 KB 单文件包拽进 main.js，全站每页都下载。

@@ -45,6 +45,31 @@ const SHARD_DIR_LITERAL = JSON.stringify(COMMUNITY_SHARD_DIR);
 const SHARD_MOD_LITERAL = String(COMMUNITY_SHARD_MOD);
 
 /**
+ * Fetch a community prompt from the shared same-origin CDN shard (/community-data/<bucket>.json).
+ * Returns null on miss, non-JSON response (e.g. dev server HTML fallback), or network error.
+ */
+export async function fetchCommunityPromptFromShard(id: number): Promise<CommunityPrompt | null> {
+  if (typeof fetch === "undefined" || !Number.isInteger(id) || id <= 0) {
+    return null;
+  }
+  try {
+    const res = await fetch(`/${COMMUNITY_SHARD_DIR}/${id % COMMUNITY_SHARD_MOD}.json`);
+    const contentType = res.headers.get("content-type") || "";
+    if (!res.ok || !contentType.includes("json")) {
+      return null;
+    }
+    const bucket = (await res.json()) as Record<string, CommunityPrompt> | null;
+    const item = bucket?.[String(id)];
+    if (item && item.id === id && !item._unavailable && item.title && item.description) {
+      return item;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Self-contained ES5-safe <head> boot script for /community-prompt?id=<N>.
  * Reads lscache first, then (when static shards are enabled) fetches the same-origin
  * CDN shard before falling back to the Strapi bulk endpoint, and renders a non-interactive

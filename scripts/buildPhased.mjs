@@ -156,11 +156,8 @@ function assertFileBudget(outDir) {
   const n = countFiles(outDir);
   if (n > HOST_MAX_FILES) {
     throw new Error(
-      `[build] 产物 ${n} 个文件，超过托管层上限 ${HOST_MAX_FILES} —— EdgeOne Pages 会拒绝整个部署
-` +
-        `    （报错只有一句 "File count exceeds project limit"，线上会静默停在上一版）
-` +
-        `    社区提示词静态页每条占 2 个文件，调 scripts/genCommunitySelection.mjs 的 MAX_PAGES 可减。`,
+      `[build] 产物 ${n} 个文件，超过托管层上限 ${HOST_MAX_FILES} —— EdgeOne Pages 会拒绝整个部署\n` +
+        `    （报错只有一句 "File count exceeds project limit"，线上会静默停在上一版）。`,
     );
   }
   if (n > HOST_WARN_FILES) {
@@ -172,65 +169,55 @@ function assertFileBudget(outDir) {
 }
 
 /**
- * 社区静态页的正文有没有真的直出到 HTML。
- *
- * 守的是一条「坏了完全没有信号」的不变量：正文由 plugin-community-pages.js 打包成分片
- * 交给路由，CommunityPromptDetail 再按 URL 里的 id 从分片里挑自己那条（见两处文件头）。
- * 这个挑选一旦失手（分片键变了、URL 形态变了、组件 prop 改名），页面**照常可用** ——
- * 只是退回骨架屏 + 客户端拉取，构建 exit 0、typecheck 通过、肉眼打开也正常，
- * 唯一的损失是搜索引擎和 AI 爬虫拿到的 HTML 里没有正文，而那正是静态化的全部目的。
- *
- * 抽样而非全量：真出问题时是全线失手，抽几条足够；分散取样也能抓到「某一片没打进去」。
+ * 校验同源 CDN 社区数据分片及 <head> 引导脚本是否完整写入 build 根目录。
  */
-export function assertCommunityBodiesInHtml(outDir) {
-  const idsFile = path.resolve("src/data/communityStaticIds.json");
-  if (!fs.existsSync(idsFile)) return; // main / offline 分支没有静态页，跳过
-  const ids = JSON.parse(fs.readFileSync(idsFile, "utf8")).filter((id) => Number.isInteger(id));
-  if (ids.length === 0) return;
+export function assertCommunityDataShards(outDir) {
+  const dataDir = path.resolve("src/data/community");
+  if (!fs.existsSync(dataDir)) return; // main / offline 分支没有语料，跳过
+
+  const shardDir = path.join(outDir, COMMUNITY_SHARD_DIR);
+  if (!fs.existsSync(shardDir)) {
+    throw new Error(`[build] 缺少同源社区数据分片目录 ${COMMUNITY_SHARD_DIR}/，?id= 页将退回纯 API 拉取`);
+  }
+
+  const shardFiles = fs.readdirSync(shardDir).filter((f) => /^\d+\.json$/.test(f));
+  if (shardFiles.length !== COMMUNITY_SHARD_MOD) {
+    throw new Error(`[build] ${COMMUNITY_SHARD_DIR}/ 应有 ${COMMUNITY_SHARD_MOD} 个分片文件，实际 ${shardFiles.length} 个`);
+  }
+
+  const corpusFiles = fs.readdirSync(dataDir).filter((f) => /^\d+\.json$/.test(f)).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+  if (corpusFiles.length === 0) {
+    throw new Error("[build] src/data/community/ 没有任何提示词 JSON");
+  }
 
   const SAMPLE = 20;
-  const step = Math.max(1, Math.floor(ids.length / SAMPLE));
-  const sample = [];
-  for (let i = 0; i < ids.length && sample.length < SAMPLE; i += step) sample.push(ids[i]);
-
-  const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const failures = [];
+  const step = Math.max(1, Math.floor(corpusFiles.length / SAMPLE));
   let checked = 0;
-
-  for (const id of sample) {
-    const htmlPath = path.join(outDir, "community-prompt", String(id), "index.html");
-    const dataPath = path.resolve("src/data/community", `${id}.json`);
-    // 选品表比语料/产物新一步时该页本就不存在，不是回归
-    if (!fs.existsSync(htmlPath) || !fs.existsSync(dataPath)) continue;
+  for (let i = 0; i < corpusFiles.length && checked < SAMPLE; i += step) {
+    const item = JSON.parse(fs.readFileSync(path.join(dataDir, corpusFiles[i]), "utf8"));
+    if (!Number.isInteger(item?.id)) continue;
     checked++;
 
-    const html = fs.readFileSync(htmlPath, "utf8");
-    const { title } = JSON.parse(fs.readFileSync(dataPath, "utf8"));
-    // 标题是 SSR 时唯一整段连续渲染的正文字段（prompt 正文会被占位符渲染切成多个节点）。
-    // React 19 / HTML5 文本节点不转义 >，允许原样或转义形式匹配
-    if (!title || (!html.includes(escapeHtml(title)) && !html.includes(title))) failures.push(id);
-
-    const shardPath = path.join(outDir, COMMUNITY_SHARD_DIR, `${id % COMMUNITY_SHARD_MOD}.json`);
+    const shardPath = path.join(shardDir, `${item.id % COMMUNITY_SHARD_MOD}.json`);
     if (!fs.existsSync(shardPath)) {
-      throw new Error(`[build] 缺少社区数据分片 ${path.relative(outDir, shardPath)}（${id}），?id= 页将退回纯 API 拉取`);
+      throw new Error(`[build] 缺少社区数据分片 ${path.relative(outDir, shardPath)}（${item.id}）`);
     }
     const shardData = JSON.parse(fs.readFileSync(shardPath, "utf8"));
-    if (shardData?.[String(id)]?.title !== title) {
-      throw new Error(`[build] 社区数据分片 ${path.relative(outDir, shardPath)} 缺少或标题不匹配条目 ${id}`);
+    if (shardData?.[String(item.id)]?.title !== item.title) {
+      throw new Error(`[build] 社区数据分片 ${path.relative(outDir, shardPath)} 缺少或标题不匹配条目 ${item.id}`);
     }
   }
 
-  if (checked === 0) {
-    throw new Error(`[build] 社区静态页一个都没产出（抽查 ${sample.length} 条），plugin-community-pages 可能没注册路由`);
+  const shellHtmlPath = path.join(outDir, "community-prompt", "index.html");
+  if (!fs.existsSync(shellHtmlPath)) {
+    throw new Error("[build] 缺少 build/community-prompt/index.html");
   }
-  if (failures.length > 0) {
-    throw new Error(
-      `[build] 社区静态页的正文没进 HTML：${failures.join(", ")}（抽查 ${checked} 条中 ${failures.length} 条）\n` +
-        `    页面还能用，但退回了骨架屏 + 客户端拉取，搜索引擎拿不到正文 —— 静态化白做。\n` +
-        `    多半是分片里挑正文那步失手了，见 src/components/CommunityPromptDetail.tsx 的 STATIC_PATH_ID。`,
-    );
+  const shellHtml = fs.readFileSync(shellHtmlPath, "utf8");
+  if (!shellHtml.includes(`/${COMMUNITY_SHARD_DIR}/`)) {
+    throw new Error(`[build] build/community-prompt/index.html 的引导脚本缺少 /${COMMUNITY_SHARD_DIR}/ 引用`);
   }
-  console.log(`[build] 社区静态页正文直出抽查通过（${checked} 条）`);
+
+  console.log(`[build] 同源社区数据分片抽查通过（${shardFiles.length} 个分片，抽查 ${checked} 条）`);
 }
 
 function main() {
@@ -250,7 +237,7 @@ function main() {
   console.log(`[build] ${locales.length} locales → ${chunks.length} chunk(s) of ≤${chunkSize}`);
   buildChunks(chunks);
   mergeSitemaps();
-  assertCommunityBodiesInHtml("build");
+  assertCommunityDataShards("build");
   assertFileBudget("build");
   console.log(`\n[build] ✓ all ${locales.length} locales built into build/`);
 }
