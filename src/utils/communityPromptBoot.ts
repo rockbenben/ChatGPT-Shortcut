@@ -1,12 +1,16 @@
 import { API_URL } from "@site/src/api/config";
 import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
 
+export type EarlyPromptResult =
+  | { status: "ok"; data: CommunityPrompt; source: "cache" | "api" }
+  | { status: "notFound" }
+  | { status: "error" };
+
 export interface EarlyCommunityPromptHandle {
   id: number;
-  fromCache: boolean;
   consumed?: boolean;
-  data: CommunityPrompt | null;
-  promise: Promise<CommunityPrompt | null>;
+  result: EarlyPromptResult | null;
+  promise: Promise<EarlyPromptResult>;
   dismiss: () => void;
 }
 
@@ -15,27 +19,6 @@ declare global {
     __AISHORT_EARLY_BOOTED__?: boolean;
     __AISHORT_EARLY_PROMPT__?: EarlyCommunityPromptHandle;
   }
-}
-
-/** Give the preview one rendering opportunity before React replaces it. */
-export function waitForEarlyPromptPaint(): Promise<void> {
-  if (!document.getElementById("aishort-early-cp") || document.visibilityState === "hidden") {
-    return Promise.resolve();
-  }
-
-  return new Promise<void>((resolve) => {
-    let frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(finish);
-    });
-    // A backgrounded tab can pause animation frames after the visibility check.
-    const timeout = setTimeout(finish, 100);
-
-    function finish() {
-      cancelAnimationFrame(frame);
-      clearTimeout(timeout);
-      resolve();
-    }
-  });
 }
 
 /**
@@ -83,6 +66,10 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
       if (st && st.parentNode) st.parentNode.removeChild(st);
     }
 
+    function isValidPrompt(item) {
+      return !!(item && item.id === id && !item._unavailable && item.title && item.description);
+    }
+
     function readCached() {
       try {
         var prefix = "lscache-pm_" + id;
@@ -94,32 +81,38 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
           if (!isNaN(expMin) && expMin <= Math.floor(Date.now() / 60000)) return null;
         }
         var obj = JSON.parse(raw);
-        if (obj && obj.id === id && !obj._unavailable && obj.title && obj.description) return obj;
+        if (isValidPrompt(obj)) return obj;
       } catch (e) {}
       return null;
     }
 
-    var cached = readCached();
-    var fromCache = !!cached;
-    var promise = cached
-      ? Promise.resolve(cached)
-      : fetch(${BULK_ENDPOINT}, {
-          method: "POST",
-          priority: "high",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ids: [id] })
-        })
-          .then(function(r) { return r.ok ? r.json() : null; })
-          .then(function(arr) {
+    function fetchFromApi() {
+      return fetch(${BULK_ENDPOINT}, {
+        method: "POST",
+        priority: "high",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: [id] })
+      })
+        .then(function(r) {
+          if (!r.ok) return { status: "error" };
+          return r.json().then(function(arr) {
             var item = Array.isArray(arr) ? arr[0] : null;
-            return item && item.id === id && !item._unavailable && item.title && item.description ? item : null;
-          })
-          .catch(function() { return null; });
+            if (isValidPrompt(item)) return { status: "ok", data: item, source: "api" };
+            return { status: "notFound" };
+          });
+        })
+        .catch(function() {
+          return { status: "error" };
+        });
+    }
+
+    var cached = readCached();
+    var initialResult = cached ? { status: "ok", data: cached, source: "cache" } : null;
+    var promise = initialResult ? Promise.resolve(initialResult) : fetchFromApi();
 
     var handle = {
       id: id,
-      fromCache: fromCache,
-      data: cached,
+      result: initialResult,
       promise: promise,
       dismiss: dismiss
     };
@@ -145,7 +138,7 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
     }
 
     function mount(item) {
-      if (claimed || !document.body) return;
+      if (claimed || root.getAttribute("data-has-hydrated") === "true" || !document.body) return;
       if (document.getElementById("aishort-early-cp")) return;
 
       var style = document.createElement("style");
@@ -220,13 +213,13 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
       document.title = item.title + " | AiShort";
     }
 
-    promise.then(function(item) {
-      handle.data = item;
-      if (!item || claimed) return;
+    promise.then(function(res) {
+      handle.result = res;
+      if (!res || res.status !== "ok" || claimed || root.getAttribute("data-has-hydrated") === "true") return;
       if (document.body) {
-        mount(item);
+        mount(res.data);
       } else {
-        document.addEventListener("DOMContentLoaded", function() { mount(item); }, { once: true });
+        document.addEventListener("DOMContentLoaded", function() { mount(res.data); }, { once: true });
       }
     });
   } catch (e) {}

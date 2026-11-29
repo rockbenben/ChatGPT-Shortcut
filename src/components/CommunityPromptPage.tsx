@@ -160,7 +160,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
   if (error) {
     return (
       <Layout title={translate({ id: "community.fetchError", message: "获取数据失败" })}>
-        <main>
+        <main style={{ minHeight: "100vh" }}>
           <EmptyState
             fullPage
             icon={<WarningOutlined />}
@@ -189,7 +189,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
               有效 ?id= 走下方正常分支，靠 per-id canonical/og 被收录。 */}
           <meta name="robots" content="noindex" />
         </Head>
-        <main>
+        <main style={{ minHeight: "100vh" }}>
           <EmptyState
             fullPage
             icon={<FileSearchOutlined />}
@@ -228,7 +228,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
         <meta name="twitter:title" content={seoTitle} />
         <meta name="twitter:description" content={seoDescription} />
       </Head>
-      <main>
+      <main style={{ minHeight: "100vh" }}>
         <Row justify="center" style={{ marginTop: 16, marginBottom: 24, paddingInline: 12 }}>
           <Col xs={24} sm={22} md={20} lg={18} xl={16} className="full-width-col">
             <SiteBreadcrumb

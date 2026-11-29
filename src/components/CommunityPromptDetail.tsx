@@ -5,7 +5,7 @@ import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
 import { AuthContext } from "@site/src/components/AuthContext";
 import CommunityPromptPage from "@site/src/components/CommunityPromptPage";
 import { setCache, getPromptCacheKey, getPromptTTL } from "@site/src/utils/cache";
-import { dismissEarlyCommunityPrompt, waitForEarlyPromptPaint } from "@site/src/utils/communityPromptBoot";
+import { dismissEarlyCommunityPrompt } from "@site/src/utils/communityPromptBoot";
 import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
 
 /**
@@ -108,18 +108,23 @@ function CommunityPromptDetailInner() {
           const early = typeof window !== "undefined" ? window.__AISHORT_EARLY_PROMPT__ : undefined;
           if (early && early.id === promptId && !early.consumed) {
             early.consumed = true;
-            const earlyData = early.data ?? (await early.promise);
+            const earlyResult = early.result ?? (await early.promise);
             if (cancelled) return;
-            if (earlyData && !earlyData._unavailable) {
-              if (!early.fromCache) {
-                setCache(getPromptCacheKey("commus", promptId), earlyData, getPromptTTL("commus"));
+            if (earlyResult.status === "ok") {
+              if (earlyResult.source === "api") {
+                setCache(getPromptCacheKey("commus", promptId), earlyResult.data, getPromptTTL("commus"));
               }
-              await waitForEarlyPromptPaint();
-              if (cancelled) return;
-              setPrompt(earlyData);
+              setPrompt(earlyResult.data);
               setLoadState({ key: promptKey, status: "ready" });
               return;
             }
+            if (earlyResult.status === "notFound") {
+              setPrompt(null);
+              setLoadState({ key: promptKey, status: "notFound" });
+              return;
+            }
+            setLoadState({ key: promptKey, status: "error", error: new Error("Failed to fetch prompt") });
+            return;
           }
         }
 

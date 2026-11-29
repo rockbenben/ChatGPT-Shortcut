@@ -20,12 +20,12 @@ The repository is maintained across three primary branches with distinct archite
 | :--- | :--- | :--- | :--- |
 | **Role & Deployment** | Production online deployment branch (auto-deploys to GitHub Pages `gh-pages`). | Canonical open-source baseline on GitHub. Clean of ads and tracking. | Standalone offline / self-hosted Docker edition. No remote backend. |
 | **Ad Components** | **Present**: Uses `AdComponent` (`src/components/AdComponent.js`) via `lazyOptional` in HomePage, CommunityPromptPage, PromptPage, and community-prompts. | **Forbidden**: Completely stripped out. Never introduce `AdComponent` or ad scripts into `main`. | **Forbidden**: Completely stripped out. |
-| **Community Prompts Architecture** | **Sharded SSG**: Keeps the full `src/data/community/` corpus and prerenders up to 1,400 `/community-prompt/<id>` routes in 16-prompt shards (`promptShard`, `staticIds`). `communityTraffic.json` gives priority to IDs with search impressions. | **Dynamic CSR**: Loads `/community-prompt?id=<id>` from Strapi. | **Local / Disabled**: Detail pages load local prompts via `loadPrompts()`. The listing shows `<OnlineOnlyNotice>`. |
+| **Community Prompts Architecture** | **Unified `?id=` + Shared CDN Shards**: All 18 locales use `/<locale>/community-prompt?id=<id>` backed by 256 shared same-origin JSON shards (`/community-data/*.json`) built from `src/data/community/`, with background SWR refresh against Strapi. | **Dynamic CSR**: Loads `/community-prompt?id=<id>` from Strapi. | **Local / Disabled**: Detail pages load local prompts via `loadPrompts()`. The listing shows `<OnlineOnlyNotice>`. |
 | **Backend & Auth** | Remote Strapi API with JWT auth and SWR session caching. | Remote Strapi API with JWT auth and SWR session caching. | **No Remote API**: `src/api/auth.ts`, `client.ts`, `comments.ts`, `config.ts` removed. Uses `src/api/localStore.ts` purely in `localStorage`. |
 | **Comments & Polling** | **Present**: `Comments.tsx`, `usePollForAIReply.ts` using Strapi comment endpoints. | **Present**: Identical to `speed`. | **Forbidden / Deleted**: No remote comments or AI comment polling. `Comments.tsx` and `usePollForAIReply.ts` are deleted. |
 | **User Status & Modals** | Dual-state (logged-in dropdown / logged-out button) with login/logout modals & session reset. | Dual-state (identical to `speed`). | **Single Local State**: Direct buttons for collection toggle and prompt creation. No login/logout modals, no remote session reset. |
 | **Tracking / Tags** | GTM (`GTM-MX524GTT`) + Umami tracker script (`tracker.js`) + `static/ads.txt`. | None. Clean open-source baseline. | None. Docker-ready build. |
-| **Build Generators** | Runs all generators including `genCommunityData.mjs`, `genCommunitySelection.mjs`, `genCommunitySnapshot.mjs`. | Runs `genAntdCss.mjs`, `genPromptPages.mjs`, `genCommunitySnapshot.mjs` (skips community corpus fetchers). | Runs `genAntdCss.mjs`, `genPromptPages.mjs` (skips absent snapshot/community scripts). |
+| **Build Generators** | Runs all generators including `genCommunityData.mjs` and `genCommunitySnapshot.mjs`. | Runs `genAntdCss.mjs`, `genPromptPages.mjs`, `genCommunitySnapshot.mjs` (skips community corpus fetchers). | Runs `genAntdCss.mjs`, `genPromptPages.mjs` (skips absent snapshot/community scripts). |
 
 ---
 
@@ -37,11 +37,11 @@ When porting or cherry-picking, refer to this exact file-level difference table:
 | :--- | :--- | :--- | :--- |
 | `src/components/AdComponent.js` | **Exists** and is used. | **Deleted / Forbidden**. | **Deleted / Forbidden**. |
 | `static/ads.txt` | **Exists**. | **Deleted**. | **Deleted**. |
-| `docusaurus.config.js` | Has GTM, Umami `tracker.js`, and `plugin-community-pages.js`. | Clean: No GTM, no Umami, no `plugin-community-pages.js`. | Clean: No GTM, no Umami, no community plugins. Docker-ready. |
+| `docusaurus.config.js` | Has GTM, Umami `tracker.js`, and `plugin-community-shards.js`. | Clean: No GTM, no Umami, no `plugin-community-shards.js`. | Clean: No GTM, no Umami, no community plugins. Docker-ready. |
 | `src/components/Comments.tsx` | **Exists** (remote Strapi comments & voting). | **Exists** (identical to `speed`). | **Deleted**: No comments feature. |
 | `src/hooks/CommentComponent/usePollForAIReply.ts` | **Exists** (polls for AI reply). | **Exists** (identical to `speed`). | **Deleted**. |
-| `src/components/CommunityPromptDetail.tsx` | **Exists with SSG shards**: accepts `promptShard`, `staticIds`, handles static SSR rendering. | **Exists as pure dynamic CSR**: prop-free component (`export default function CommunityPromptDetail() { return <CommunityPromptDetailInner />; }`). | **Deleted**: `src/pages/community-prompt.tsx` renders local prompt data directly. |
-| `src/components/CommunityPromptPage.tsx` | Contains `<AdComponent />`, SSG canonical logic, full `Comments` and `LoginComponent`. | **No `<AdComponent />`**, dynamic CSR canonical, full `Comments` and `LoginComponent`. | **No `<AdComponent />`**, breadcrumbs and notFound link to local `/`, **no `Comments` or `LoginComponent`**. |
+| `src/components/CommunityPromptDetail.tsx` | **Exists as unified `?id=` CSR + shard reader**: prop-free component (`export default function CommunityPromptDetail()`), reads `<head>` boot handle / `/community-data/*.json` shards with background SWR refresh. | **Exists as pure dynamic CSR**: prop-free component (`export default function CommunityPromptDetail()`). | **Deleted**: `src/pages/community-prompt.tsx` renders local prompt data directly. |
+| `src/components/CommunityPromptPage.tsx` | Contains `<AdComponent />`, unified `?id=` canonical logic, full `Comments` and `LoginComponent`. | **No `<AdComponent />`**, dynamic CSR canonical, full `Comments` and `LoginComponent`. | **No `<AdComponent />`**, breadcrumbs and notFound link to local `/`, **no `Comments` or `LoginComponent`**. |
 | `src/pages/community-prompts.tsx` | 16 prompts per page, with search, sorting, and `<AdComponent />`. | 16 prompts per page, with search and sorting. | `<OnlineOnlyNotice>` points users to the online listing. |
 | `src/pages/community-prompt.tsx` | Renders `CommunityPromptDetail` shell. | Renders `CommunityPromptDetail` shell. | Loads local prompt via `loadPrompts()` and renders `CommunityPromptPage`. |
 | `src/components/HomePage.tsx` | Uses `<AdComponent />` via `lazyOptional`. | **No `<AdComponent />`**. | **No `<AdComponent />`**. |
@@ -50,10 +50,10 @@ When porting or cherry-picking, refer to this exact file-level difference table:
 | `src/api/auth.ts`, `client.ts`, `comments.ts`, `config.ts` | **Exists** (Axios client, Strapi JWT auth, comment APIs). | **Exists** (identical to `speed`). | **Deleted / Forbidden**: Never add or reintroduce these files into `offline`. |
 | `src/api/localStore.ts` | Not used. | Not used. | **Primary store**: Local browser storage for prompts, favorites, tags, and user space. |
 | `src/api/prompts.ts` | Remote API client with cache/force options. | Remote API client with cache/force options. | Offline implementation backed by `localStore.ts`. Accepts `_options?: { force?: boolean }` for signature parity. |
-| `src/data/community/` | Full community corpus used as input to static selection. | **None** (omitted). | **None** (omitted). |
+| `src/data/community/` | Full community corpus stored as 256 sharded files (`shard-0.json`..`shard-255.json` + `_manifest.json`), compressed into `/community-data/*.json` at `postBuild`. | **None** (omitted). | **None** (omitted). |
 | `src/utils/communityPagination.mjs` | Shared page size for the listing, snapshot generator, and client snapshot cache. | Same shared page size. | Absent. |
-| `plugin-community-pages.js` | **Exists** (generates static routes). | **None** (omitted). | **None** (omitted). |
-| `scripts/genCommunityData.mjs`, `genCommunitySelection.mjs` | **Exists** (corpus fetch & selection). | **None** (omitted). | **None** (omitted). |
+| `plugin-community-shards.js` | **Exists** (emits `build/community-data/*.json` CDN shards at `postBuild`). | **None** (omitted). | **None** (omitted). |
+| `scripts/genCommunityData.mjs` | **Exists** (incremental corpus fetch). | **None** (omitted). | **None** (omitted). |
 
 ---
 
@@ -63,10 +63,10 @@ When porting or cherry-picking, refer to this exact file-level difference table:
 `speed` is the primary feature source of truth. When porting commits to `main`:
 1. **Strip all Ad components**:
    - Remove `import AdComponent` and all `<AdComponent />` JSX nodes from `CommunityPromptPage.tsx`, `HomePage.tsx`, `PromptPage.tsx`, and `community-prompts.tsx`.
-2. **Preserve Dynamic CSR for Community Detail**:
-   - Never port `src/data/community/`, `communityTraffic.json`, `communityStaticIds.json`, `plugin-community-pages.js`, `genCommunityData.mjs`, or `genCommunitySelection.mjs` to `main`.
-   - In `CommunityPromptDetail.tsx`: keep the component prop-free (`export default function CommunityPromptDetail() { return <CommunityPromptDetailInner />; }`). Discard `promptShard`, `staticIds`, `initialPrompt`, `STATIC_PATH_ID`, and `isRefreshOnly`.
-   - In `CommunityPromptPage.tsx`: canonical must always point to `${siteConfig.url}${localePrefix}/community-prompt?id=${prompt.id}`.
+2. **Preserve Pure API CSR for Community Detail**:
+   - Never port `src/data/community/`, `communityDataShards.mjs`, `plugin-community-shards.js`, or `genCommunityData.mjs` to `main`.
+   - In `CommunityPromptDetail.tsx`: keep the component prop-free (`export default function CommunityPromptDetail()`) and omit `fetchCommunityPromptFromShard` / `useStaticShards`.
+   - In `CommunityPromptPage.tsx`: canonical always points to `${siteConfig.url}${localePrefix}/community-prompt?id=${prompt.id}`.
    - Still keep all pure UX fixes (e.g. separating `error` from `notFound`, `onRetry` button, `getUserAuth()` authoritative check, `promptKey` instance reuse guard).
    - Port listing pagination, `genCommunitySnapshot.mjs`, and `snapshotPrime.ts` together when the page size changes. All three use `COMMUNITY_PAGE_SIZE` so prefetched items and cache keys match the live request.
 3. **Card Data Timestamps (`src/data/cards/`)**:
@@ -246,16 +246,8 @@ It does **not** generate the `prompt/{id}.tsx` shells any more — `scripts/genP
 - `index.tsx` — Homepage with collection/explore views
 - `community-prompts.tsx` — Paginated community prompt listing with voting
 - `community-prompt.tsx` — Single community prompt page:
-  - **On `speed` branch**: Dynamic `?id=` shell for search/direct navigation, plus default locale's
-    `/community-prompt/<id>` static routes generated via `plugin-community-pages.js`. Handed over
-    in shards of 16 (`promptShard`). `scripts/genCommunitySelection.mjs` gives up to 1,400 static pages
-    to distinct IDs with search impressions first, then fills by net upvotes. Refresh the tracked
-    `communityTraffic.json` from the latest 3 months in Google Search Console. Keep detail URLs with
-    impressions greater than zero, normalize `/community-prompt/<id>` and `/community-prompt?id=<id>`
-    (including locale prefixes) to numeric IDs, and deduplicate. Split reports that reach the
-    1,000-row limit. The generator intersects the snapshot with the current corpus before selecting.
-  - **On `main` branch**: Pure dynamic CSR shell (`/community-prompt?id=...`). Does not use shards or
-    static route generation plugin.
+  - **On `speed` branch**: Unified `?id=` shell across all 18 locales, backed by 256 shared same-origin CDN JSON shards (`/community-data/*.json`) generated by `plugin-community-shards.js` `postBuild` from `src/data/community/`. Both `<head>` early boot and SPA navigation read the shared shards first and fall back / SWR-refresh against Strapi.
+  - **On `main` branch**: Pure dynamic CSR shell (`/community-prompt?id=...`) querying Strapi directly without CDN shards.
 - `prompt/{id}.tsx` — one shell per (prompt × locale). **Not in git**: these shells (one per default-locale prompt, plus one per prompt in each i18n locale) are generated by `scripts/genPromptPages.mjs` from `src/data/cards/` on prestart/predev/pretypecheck/prebuild/predeploy, and are gitignored. Don't hand-edit them; change the template in that script. It fails the build if any locale is missing a card JSON or a `prompt_<locale>.json` (both would otherwise silently ship default-locale content under a localized URL), and prunes orphaned shells.
 - `user/auth.tsx`, `user/index.tsx` — User account pages
 - `feedback.tsx` — Feedback/comments page
@@ -278,39 +270,6 @@ It does **not** generate the `prompt/{id}.tsx` shells any more — `scripts/genP
 
 ## CI/CD
 
-**同名的 `main.yml` 在三个分支上职责不同**（同名文件按分支各自生效，改之前先确认当前分支）：
+Primary deployment workflow (`.github/workflows/main.yml`): triggers on push to `speedup/data-retrieval` branch, runs `yarn typecheck` then `yarn build` (memory-safe phased build), deploys to GitHub Pages via `gh-pages` branch. Uses Node 24 with yarn cache. The typecheck step also produces the prompt page shells, so the subsequent build hits the generator's `.genstamp` fast path.
 
-| 分支 | `main.yml` 行为 |
-| :--- | :--- |
-| `main` | 只跑 `yarn typecheck` + `yarn build`（CI 校验），**不部署**。workflow 名 `✅ CI: typecheck & build`。 |
-| `speedup/data-retrieval` | 同上 + `JamesIves/github-pages-deploy-action` 推到 `gh-pages` 分支 —— **生产环境部署走这条**。 |
-| `offline` | 没有 `main.yml`，只有 Docker 相关 workflow。 |
-
-其它 workflow（都在 `main` 分支上）：
-- `docker.yml` —— **推 `v*` tag 即自动构建**（早先是 `release: published`，得去 GitHub 点 Publish release 才触发；推 tag 本身什么都不触发）。一次跑两个 job：**在线镜像**（取 tag 指向的代码）+ **离线镜像**（取 `offline` 分支当前代码，`ref: offline` checkout）——离线镜像和在线镜像不是同一份代码，这是它不能只靠 tag 的原因。两个 job 并行，都推 Docker Hub + GHCR，多架构（amd64 + arm64）。
-  - **Docker 标签取自 `package.json` 的 version，不是 git tag**：构建前先校验 tag 名与 package.json 版本一致，不一致直接中止（否则会静默覆盖已有标签）。
-  - **预发布 tag（带 `-`）整条跳过**：version / major.minor / major / latest 四个标签会被预发布构建一起覆盖，正式版的 latest 就此指向预发布内容。
-  - 离线分支版本落后于 tag 时**只发 warning 不拦**：真拦了会把一次发版卡在另一条分支的进度上。
-  - **tag 触发用的是 tag 指向的那个 commit 上的 workflow 文件**：所以这次改动合进 main 之前打的 tag，走的仍是旧逻辑（推 tag 不触发、要发 Release 才触发）——不会出错，只是行为没变。反过来，`release` 事件用的是默认分支上的文件，两条触发不要同时开，否则同一个版本会构建两遍（多花 15–18 分钟，还会对同一批标签各推一遍）。
-- `docker-offline.yml` —— 仅手动触发、且必须从 `offline` 分支触发（否则红字报错），推同一镜像仓库的 `offline` 标签。**保留作手动补建入口**（自动那条走 `docker.yml` 的第二个 job）。
-- `IndexNow.yml` —— 定时把 18 份 sitemap 提交给 IndexNow。
-- `dependabot-auto-approve.yml` —— 给 dependabot 的 PR 自动 approve。
-
-**`rsync.yml` 是给 fork 用户的,不是死代码**:fork 会把整个 `.github/` 复制过去,`if: github.event.repository.fork` 让它只在 fork 里真跑——在上游仓库自己这里它永远 skipped,那是设计如此。删掉它 = 以后新建的 fork 再也没有自动同步。⚠️ 但 fork 里的定时任务默认是禁用的(GitHub 对公开仓库的 fork 就是这么设的),fork 用户得在 Actions 页点一次「Enable workflow」,或跑 `gh workflow enable rsync.yml`。
-
-**它不能把上游 main 原样推下来**：`GITHUB_TOKEN` 永远不能创建/更新 `.github/workflows/` 下的文件(`workflows` 权限不在 GITHUB_TOKEN 的可授予清单里,仓库 Settings → Actions 里勾 "Read and write permissions" 也没用)。上游只要有提交碰了 workflow 文件,整次 push 就被拒(`refusing to allow a GitHub App to create or update workflow ... without workflows permission`),fork 的 main 卡住不动——**这是平台硬边界,换掉哪个 workflow 文件都没用,整次 push 一起拒**。GitHub 判的是**这次 push 的净差异**,不是逐个 commit(实测:先改 workflow 文件再 revert,净差异为零,推得上去),所以现在的做法是：
-- **默认(只有 GITHUB_TOKEN)**:合并上游,但把 `.github/workflows/` 换回 fork 自己的版本 → 净差异里没有 workflow 文件,推得上去。代价: fork 的 workflow 停在最后一次手动同步的版本。
-- **fork 配了 `FORK_SYNC_TOKEN`**(fine-grained PAT:Contents write + Workflows write):连 workflow 一起同步,行为和以前一样。
-- 想更新 fork 的 workflow:去仓库首页点一次 [Sync fork](GitHub 自己的按钮有 workflow 权限),或在 fork 里配 `FORK_SYNC_TOKEN`。
-
-**已删除**：`dependabot-auto-merge.yml`（条件里的 `'my-dependency'` 是模板占位符，**在所有仓库里都不成立**——上游和 fork 都一样,从未合并过任何 PR；而当时也没有 required checks，把它"修好"等于无人审直接上线。现在 main 有了分支保护，想让 fork 用户自动合并依赖的话应该**修好**而不是留着这个占位符）。**依赖升级的实际做法是手工提交**，dependabot PR 开出来后会关掉、提交同样的改动。
-
-CI 的几条硬约束：
-- **类型检查必须单独跑**：Docusaurus 用 swc 剥离类型，构建期不做类型检查（带 TS 错误 `yarn build` 仍以退出码 0 成功）。
-- **`fetch-depth: 0` 不能省**：`showLastUpdateTime` 依赖 git 历史做 blame。Docker 构建走 `SKIP_GIT_INFO=true`，不需要 git（也因此能把 `.git` 排除出构建上下文）。
-- **main 的合并闸门 = 分支保护 + PR 触发的 CI**：`main.yml` 里有 `pull_request` 触发，仓库对 `main` 开了保护，必需检查是 **`✅ Typecheck & Build`**（就是那个 job 的 `name`）。两条要一起成立才有效：
-  - **改 job 的 `name` 会同时废掉闸门** —— 保护里记的是字符串，改名后 PR 会永远等一个不再出现的检查（GitHub 显示 "Expected — Waiting for status to be reported"）。改名必须同步改保护设置：`gh api -X PUT repos/rockbenben/ChatGPT-Shortcut/branches/main/protection --input <json>`。
-  - **远端保护与 workflow 文件必须同时落地** —— 只开保护、不推 workflow，PR 会全部卡死（检查名对不上 / 压根没触发）。反过来也一样。
-  - 保护是 `strict: true`（要跟 main 同步才能合）、**不强制 review、不强制 admin**（管理员仍可直接 push，依赖升级的手工提交习惯不受影响）。
-- **speed / offline 分支没有分支保护，也没有 PR 触发的 CI**（按维护者的选择没同步）。生产部署走 speed 的 push 触发，闸门是那个 workflow 自己的 typecheck 步骤——typecheck 失败则 job 失败，后面的 deploy 步骤根本不会执行。
-- **Actions 产物配额是账号级共用的**（不是每仓各算），给任何 workflow 加 `upload-artifact` 前先算总量，并一律设 `retention-days: 7`。
+`.github/workflows/azure-static-web-apps-*.yml` is dormant (its trigger branch is prefixed `disabled-`). Action versions are kept current by Dependabot (weekly, `github-actions` ecosystem); note that `uses:` lines inside comments are invisible to it and will not be bumped.
