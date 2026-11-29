@@ -115,5 +115,32 @@ module.exports = function communityPagesPlugin(context, options = {}) {
       }
       console.log(`[community-pages] ${ids.length} routes / ${shards.length} shards @ ${i18n.currentLocale}`);
     },
+
+    async postBuild({ outDir }) {
+      if (!enabled) return;
+      const corpusDir = path.join(siteDir, DATA_DIR);
+      if (!fs.existsSync(corpusDir)) return;
+
+      const { COMMUNITY_SHARD_MOD, COMMUNITY_SHARD_DIR } = await import("./src/utils/communityDataShards.mjs");
+      const buckets = Array.from({ length: COMMUNITY_SHARD_MOD }, () => ({}));
+      let totalItems = 0;
+
+      for (const file of fs.readdirSync(corpusDir)) {
+        if (!/^\d+\.json$/.test(file)) continue;
+        const item = JSON.parse(fs.readFileSync(path.join(corpusDir, file), "utf8"));
+        if (!item || !Number.isInteger(item.id)) continue;
+        buckets[item.id % COMMUNITY_SHARD_MOD][item.id] = item;
+        totalItems++;
+      }
+
+      const shardOutDir = path.join(outDir, COMMUNITY_SHARD_DIR);
+      fs.mkdirSync(shardOutDir, { recursive: true });
+      await Promise.all(
+        buckets.map((bucket, idx) =>
+          fs.promises.writeFile(path.join(shardOutDir, `${idx}.json`), JSON.stringify(bucket), "utf8"),
+        ),
+      );
+      console.log(`[community-pages] wrote ${buckets.length} data shards (${totalItems} prompts) to ${COMMUNITY_SHARD_DIR}/`);
+    },
   };
 };

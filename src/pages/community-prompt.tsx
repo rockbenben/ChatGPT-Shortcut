@@ -1,7 +1,8 @@
 import React from "react";
 import Head from "@docusaurus/Head";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import CommunityPromptDetail from "@site/src/components/CommunityPromptDetail";
-import { COMMUNITY_PROMPT_BOOT_SCRIPT } from "@site/src/utils/communityPromptBoot";
+import { getCommunityPromptBootScript } from "@site/src/utils/communityPromptBoot";
 // 出了静态页的 id 全集（构建期生成；main/offline 上是空表）。只有本壳需要它：
 // 用来决定 canonical 指不指向静态页。约 10KB，只进本路由的 chunk。
 import staticIds from "@site/src/data/communityStaticIds.json";
@@ -24,10 +25,13 @@ import staticIds from "@site/src/data/communityStaticIds.json";
 // 里 CSR 注入的 per-id canonical/og/title 永远不生效 → 所有 ?id= 页被排除收录。
 // 裸路径（无 id / 无效 id）的 noindex 由 CommunityPromptPage 的错误分支客户端注入。
 export default function CommunityPromptDetailPage() {
+  const { siteConfig } = useDocusaurusContext();
+  const useStaticShards = siteConfig.customFields?.communityStaticPages === true;
+
   return (
     <>
       <Head>
-        <script id="aishort-cp-boot">{COMMUNITY_PROMPT_BOOT_SCRIPT}</script>
+        <script id="aishort-cp-boot">{getCommunityPromptBootScript(useStaticShards)}</script>
       </Head>
       <CommunityPromptDetail staticIds={staticIds} />
     </>

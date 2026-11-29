@@ -13,6 +13,7 @@ import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import { defaultLocale, locales } from "./i18nLocales.mjs";
+import { COMMUNITY_SHARD_DIR, COMMUNITY_SHARD_MOD } from "../src/utils/communityDataShards.mjs";
 
 // 直接用 node 跑 bin，不经包管理器：npm/yarn/pnpm 都能构建，也没有 npx→npm 的告警噪音
 const docusaurusBin = createRequire(import.meta.url).resolve("@docusaurus/core/bin/docusaurus.mjs");
@@ -208,6 +209,15 @@ export function assertCommunityBodiesInHtml(outDir) {
     // 标题是 SSR 时唯一整段连续渲染的正文字段（prompt 正文会被占位符渲染切成多个节点）。
     // React 19 / HTML5 文本节点不转义 >，允许原样或转义形式匹配
     if (!title || (!html.includes(escapeHtml(title)) && !html.includes(title))) failures.push(id);
+
+    const shardPath = path.join(outDir, COMMUNITY_SHARD_DIR, `${id % COMMUNITY_SHARD_MOD}.json`);
+    if (!fs.existsSync(shardPath)) {
+      throw new Error(`[build] 缺少社区数据分片 ${path.relative(outDir, shardPath)}（${id}），?id= 页将退回纯 API 拉取`);
+    }
+    const shardData = JSON.parse(fs.readFileSync(shardPath, "utf8"));
+    if (shardData?.[String(id)]?.title !== title) {
+      throw new Error(`[build] 社区数据分片 ${path.relative(outDir, shardPath)} 缺少或标题不匹配条目 ${id}`);
+    }
   }
 
   if (checked === 0) {

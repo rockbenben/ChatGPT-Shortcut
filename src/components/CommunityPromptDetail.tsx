@@ -5,7 +5,7 @@ import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
 import { AuthContext } from "@site/src/components/AuthContext";
 import CommunityPromptPage from "@site/src/components/CommunityPromptPage";
 import { setCache, getPromptCacheKey, getPromptTTL } from "@site/src/utils/cache";
-import { dismissEarlyCommunityPrompt, waitForEarlyPromptPaint } from "@site/src/utils/communityPromptBoot";
+import { dismissEarlyCommunityPrompt } from "@site/src/utils/communityPromptBoot";
 import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
 
 interface CommunityPromptDetailProps {
@@ -144,24 +144,65 @@ function CommunityPromptDetailInner({ initialPrompt, staticIds }: InnerProps) {
     let idleHandle: number | null = null;
     let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
 
+    const refreshInBackground = async () => {
+      try {
+        const { getSingleCommPrompt } = await import("@site/src/api/prompts");
+        const data = await getSingleCommPrompt(promptId);
+        if (cancelled) return;
+        if (data && !data._unavailable) {
+          setPrompt(data);
+          setLoadState({ key: promptKey, status: "ready" });
+        } else if (data?._unavailable) {
+          setPrompt(null);
+          setLoadState({ key: promptKey, status: "notFound" });
+        }
+      } catch {
+        // Background SWR failure should never overwrite a rendered prompt with an error view.
+      }
+    };
+
+    const scheduleIdleRefresh = () => {
+      if (typeof window === "undefined") return;
+      if ("requestIdleCallback" in window) {
+        idleHandle = (window as any).requestIdleCallback(
+          () => {
+            if (!cancelled) void refreshInBackground();
+          },
+          { timeout: 3000 },
+        );
+      } else {
+        fallbackTimer = setTimeout(() => {
+          if (!cancelled) void refreshInBackground();
+        }, 1500);
+      }
+    };
+
     const loadPrompt = async () => {
       try {
         if (!isRefreshOnly && retryNonce === 0) {
           const early = typeof window !== "undefined" ? window.__AISHORT_EARLY_PROMPT__ : undefined;
           if (early && early.id === promptId && !early.consumed) {
             early.consumed = true;
-            const earlyData = early.data ?? (await early.promise);
+            const earlyResult = early.result ?? (await early.promise);
             if (cancelled) return;
-            if (earlyData && !earlyData._unavailable) {
-              if (!early.fromCache) {
-                setCache(getPromptCacheKey("commus", promptId), earlyData, getPromptTTL("commus"));
+            if (earlyResult.status === "ok") {
+              if (earlyResult.source === "api") {
+                setCache(getPromptCacheKey("commus", promptId), earlyResult.data, getPromptTTL("commus"));
               }
-              await waitForEarlyPromptPaint();
-              if (cancelled) return;
-              setPrompt(earlyData);
+              setPrompt(earlyResult.data);
               setLoadState({ key: promptKey, status: "ready" });
+              if (earlyResult.source === "shard") {
+                scheduleIdleRefresh();
+              }
               return;
             }
+            if (earlyResult.status === "notFound") {
+              setPrompt(null);
+              setLoadState({ key: promptKey, status: "notFound" });
+              return;
+            }
+            setLoadState({ key: promptKey, status: "error", error: new Error("Failed to fetch prompt") });
+            return;
           }
         }
 
@@ -190,15 +231,8 @@ function CommunityPromptDetailInner({ initialPrompt, staticIds }: InnerProps) {
       }
     };
 
-    if (isRefreshOnly && typeof window !== "undefined") {
-      const startRefresh = () => {
-        if (!cancelled) void loadPrompt();
-      };
-      if ("requestIdleCallback" in window) {
-        idleHandle = (window as any).requestIdleCallback(startRefresh, { timeout: 3000 });
-      } else {
-        fallbackTimer = setTimeout(startRefresh, 1500);
-      }
+    if (isRefreshOnly) {
+      scheduleIdleRefresh();
     } else {
       void loadPrompt();
     }
