@@ -57,6 +57,7 @@
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
     "@types/react": "^19.3.3",
+    "eld": "2.1.1",
     "typescript": "~6.0.3"
   },
   "resolutions": {

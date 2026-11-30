@@ -5387,6 +5387,11 @@ ee-first@1.1.1:
   resolved "https://registry.npmjs.org/ee-first/-/ee-first-1.1.1.tgz#590c61156b0ae2f4f0255732a158b266bc56b21d"
   integrity sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==
 
+eld@2.1.1:
+  version "2.1.1"
+  resolved "https://registry.npmjs.org/eld/-/eld-2.1.1.tgz#211b15c65e72c7f30d98b1e73e343dd81764cfb1"
+  integrity sha512-+WPgDcsV5rAuZR3BTW3rnnv03YvlP2JoHnFGDMLAp13XrDt7n58TBIL9hTmFs4VBVcozGxG/GC5WQILqRqd1pw==
+
 electron-to-chromium@^1.5.486:
   version "1.5.494"
   resolved "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.494.tgz#395edb7b233beebe025db41cbf7a1194beb28ea3"

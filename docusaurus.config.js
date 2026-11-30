@@ -10,7 +10,6 @@ import { execSync } from "node:child_process";
 import { withPromptLastmod } from "./scripts/sitemapPromptLastmod.mjs";
 // 语言列表单一数据源（与 scripts/buildPhased.mjs 共用，避免 config 与分段构建脱钩）
 import { defaultLocale, locales } from "./scripts/i18nLocales.mjs";
-import { communitySitemapItems } from "./scripts/sitemapCommunityItems.mjs";
 
 // ── 社区提示词同源 CDN 数据分片的总开关（本分支唯一的一处）──
 // true  = 构建期把 src/data/community/ 打包成 256 个 /community-data/*.json 同源分片
@@ -99,7 +98,7 @@ const config = {
 
   presets: [
     [
-      "classic",
+      require.resolve("./scripts/presetClassic.cjs"),
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
@@ -129,9 +128,7 @@ const config = {
             // prompt 详情页的薄壳不入库（现生成），git 时间已无意义 —— 改读 card JSON 的
             // dateModified，见 scripts/sitemapPromptLastmod.mjs
             const withPrompt = withPromptLastmod(items, fallback);
-            const result = withPrompt.map((it) => ({ ...it, lastmod: it.lastmod || fallback }));
-            // 社区提示词 → scripts/sitemapCommunityItems.mjs（18 个 locale 统一注入精选 ?id=）
-            return communitySitemapItems(result, fallback);
+            return withPrompt.map((it) => ({ ...it, lastmod: it.lastmod || fallback }));
           },
         },
       }),

@@ -71,7 +71,7 @@ function readUrlBlocks(xml) {
  * robots.txt 只声明 /sitemap.xml 这一个入口，漏掉一门语言不再有东西兜底，且这种缺失是
  * 静默的（站点照常访问，只是搜索引擎看不到那门语言）——所以缺文件/空文件一律抛错。
  *
- * 规模：18 语言 × 327 条 = 5886 条 / 809KB，约占上限 1/9。到 80% 会警告、越界直接失败，
+ * 社区提示词每个 ID 只归一个语言，合并时与各语言的其他页面一并计算规模。到 80% 会警告、越界直接失败，
  * 届时改用 <sitemapindex> 指向那 18 份分语言 sitemap（文件本来就已生成）。
  *
  * hreflang 不写进 sitemap：HTML <head> 里 Docusaurus 已输出，Google 对两种方式三选一。

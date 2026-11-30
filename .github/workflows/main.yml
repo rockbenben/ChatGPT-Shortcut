@@ -34,6 +34,12 @@ jobs:
       # 生成器在这里首次产出 5022 个薄壳，随后 prebuild 命中 .genstamp 快路径（~0.2s）。
       - name: Typecheck
         run: yarn typecheck
+      - name: Cache community sitemap locales
+        uses: actions/cache@v6
+        with:
+          path: src/data/community/_locale-progress.json
+          key: community-sitemap-locales-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: community-sitemap-locales-v1-
       - name: Build website
         run: yarn build
         env:
