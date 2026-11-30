@@ -71,7 +71,12 @@ export interface CommunityPromptSnapshot {
   updatedAt?: string;
 }
 
+type CommunityPromptChineseFields = Partial<Pick<CommunityPromptSnapshot, "title" | "description" | "remark" | "notes">>;
+
 export interface CommunityPrompt extends CommunityPromptSnapshot {
+  chinese?: (Partial<Record<"zh-Hans" | "zh-Hant", CommunityPromptChineseFields>> & {
+    alternate?: boolean;
+  }) | null;
   // 仅 API/lscache 全字段路径有，snapshot 投影不包含
   tags?: TagType[];
   copyCount?: number;

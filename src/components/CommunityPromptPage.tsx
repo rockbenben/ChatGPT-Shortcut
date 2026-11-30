@@ -5,6 +5,7 @@ import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
 import Translate, { translate } from "@docusaurus/Translate";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import { CHINESE_LOCALES } from "@site/src/utils/communityDataShards.mjs";
 import { CopyButton } from "@site/src/components/CopyButton";
 import { PromptPlaceholderBar } from "@site/src/components/PromptPlaceholderBar";
 import { SiteBreadcrumb } from "@site/src/components/SiteBreadcrumb";
@@ -45,7 +46,7 @@ const Dot = () => <span style={{ opacity: 0.5 }}>·</span>;
 
 function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote }: CommunityPromptPageProps) {
   const { userAuth, getUserAuth } = useContext(AuthContext);
-  const { siteConfig, i18n } = useDocusaurusContext();
+  const { i18n } = useDocusaurusContext();
   const { toggleFavorite } = useFavorite();
   const [loginOpen, setLoginOpen] = useState(false);
 
@@ -65,9 +66,10 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
   const [commentCount, setCommentCount] = useState(0);
 
   // 字符/token 统计 + 占位符交互状态：放在 early return 之前，避免 loading/error 路径跳过 hook
-  const rawPrompt = prompt?.description || "";
-  const charCount = rawPrompt.length;
-  const tokenCount = useMemo(() => estimateTokens(rawPrompt), [rawPrompt]);
+  const localized = prompt?.chinese?.[i18n.currentLocale];
+  const displayPrompt = localized?.description ?? prompt?.description ?? "";
+  const charCount = displayPrompt.length;
+  const tokenCount = useMemo(() => estimateTokens(displayPrompt), [displayPrompt]);
 
   const [placeholderValues, setPlaceholderValues] = useState<Record<string, string>>({});
   const [focusState, setFocusState] = useState<{ key: string | null; nonce: number }>({ key: null, nonce: 0 });
@@ -75,14 +77,14 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
   useEffect(() => {
     setPlaceholderValues({});
     setFocusState({ key: null, nonce: 0 });
-  }, [prompt?.id, rawPrompt]);
+  }, [prompt?.id, displayPrompt]);
 
-  const placeholders = useMemo(() => extractPlaceholders(rawPrompt), [rawPrompt]);
+  const placeholders = useMemo(() => extractPlaceholders(displayPrompt), [displayPrompt]);
   const hasFilledValues = useMemo(
     () => placeholders.some((key) => Boolean(getPlaceholderValue(placeholderValues, key)?.trim())),
     [placeholders, placeholderValues],
   );
-  const filledPrompt = useMemo(() => applyPlaceholders(rawPrompt, placeholderValues), [rawPrompt, placeholderValues]);
+  const filledPrompt = useMemo(() => applyPlaceholders(displayPrompt, placeholderValues), [displayPrompt, placeholderValues]);
 
   const handleSelectPlaceholder = useCallback((key: string) => {
     setFocusState((prev) => ({ key, nonce: prev.nonce + 1 }));
@@ -94,8 +96,8 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
     setPlaceholderValues({});
   }, []);
   const renderedPrompt = useMemo(
-    () => renderPromptWithPlaceholders(rawPrompt, { values: placeholderValues, onSelectPlaceholder: handleSelectPlaceholder }),
-    [rawPrompt, placeholderValues, handleSelectPlaceholder],
+    () => renderPromptWithPlaceholders(displayPrompt, { values: placeholderValues, onSelectPlaceholder: handleSelectPlaceholder }),
+    [displayPrompt, placeholderValues, handleSelectPlaceholder],
   );
 
   const handleToggleFavorite = useCallback(() => {
@@ -218,23 +220,29 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
     );
   }
 
-  const seoTitle = `${prompt.title} - ${translate({ id: "community.seoSuffix", message: "社区提示词" })}`;
-  const seoDescription = prompt.remark || prompt.description?.substring(0, 160) || "";
+  const title = localized?.title ?? prompt.title;
+  const remark = localized?.remark ?? prompt.remark;
+  const notes = localized?.notes ?? prompt.notes;
+  const seoTitle = `${title} - ${translate({ id: "community.seoSuffix", message: "社区提示词" })}`;
+  const seoDescription = remark || displayPrompt.substring(0, 160);
 
-  // Canonical 按 locale 自指：UGC 正文虽不随 locale 翻译，但 UI 框架是翻译的——
-  // 若全部 canonical 合并到根路径，Google 只收录中文界面版，英文搜索用户
-  // 点进来满屏中文导航/按钮。权衡：接受跨 locale 的正文重复（Google 会自行聚类挑选），
-  // 换取各语言用户落地到本地化界面。与 sitemap 的 per-locale 注入保持一致。
-  const localePrefix = i18n.currentLocale === i18n.defaultLocale ? "" : `/${i18n.currentLocale}`;
-  const canonicalUrl = `${siteConfig.url}${localePrefix}/community-prompt?id=${prompt.id}`;
+  const promptUrl = (locale: string) => {
+    const localeConfig = i18n.localeConfigs[locale];
+    return `${localeConfig.url}${localeConfig.baseUrl}community-prompt?id=${prompt.id}`;
+  };
+  const canonicalUrl = promptUrl(i18n.currentLocale);
+  const hasChineseAlternate = prompt.chinese?.alternate && CHINESE_LOCALES.includes(i18n.currentLocale)
+    && promptUrl("zh-Hans") !== promptUrl("zh-Hant");
 
   return (
     <Layout title={seoTitle} description={seoDescription}>
       <Head>
-        {/* CSR-only：Docusaurus 默认对 SPA 路由 /community-prompt 只能发静态 canonical/og;
-            JS 执行后用真实 ?id= 与 prompt 标题覆盖（Googlebot 执行 JS 会读到）。
+        {/* CSR-only：详情数据就绪后，写入真实 ?id= 的 canonical 与简繁对应页。
             twitter: 与 og: 同时提供，因为 X 官方文档说 fallback「类似但不完全相同」 */}
         <link rel="canonical" href={canonicalUrl} />
+        {hasChineseAlternate && CHINESE_LOCALES.map((locale) => (
+          <link key={locale} rel="alternate" hrefLang={locale} href={promptUrl(locale)} />
+        ))}
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={seoTitle} />
         <meta property="og:description" content={seoDescription} />
@@ -261,7 +269,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
                   to: "/community-prompts",
                   title: <Translate id="link.communityPrompts">社区提示词</Translate>,
                 },
-                { title: prompt.title },
+                { title },
               ]}
               style={{ marginBottom: 12 }}
             />
@@ -270,7 +278,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
             <Flex vertical gap={24}>
               {/* HERO: title + meta line（owner · chars · tokens 用 Space split 串起来） */}
               <Flex vertical gap={10}>
-                <h1 className="comp-sheet-title">{prompt.title}</h1>
+                <h1 className="comp-sheet-title">{title}</h1>
                 <Space separator={<Dot />} wrap style={{ fontSize: 11.5, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)" }}>
                   {prompt.owner && (
                     <span>
@@ -287,7 +295,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
               </Flex>
 
               {/* REMARK: sage 左竖线引语 */}
-              {prompt.remark && <blockquote className="comp-sheet-remark">{prompt.remark}</blockquote>}
+              {remark && <blockquote className="comp-sheet-remark">{remark}</blockquote>}
 
               {/* PROMPT BODY: 工作台预览框 + 变量直填 */}
               <Flex vertical gap={14}>
@@ -311,7 +319,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
               </Flex>
 
               {/* AUTHOR'S NOTE */}
-              {prompt.notes && (
+              {notes && (
                 <div
                   style={{
                     padding: "14px 16px",
@@ -323,7 +331,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
                     <Translate id="prompt.authorNote">作者备注</Translate>
                   </Eyebrow>
                   <p style={{ margin: "6px 0 0", fontSize: 14, lineHeight: 1.6, color: "var(--ifm-color-content-secondary)" }}>
-                    {prompt.notes}
+                    {notes}
                   </p>
                 </div>
               )}
@@ -367,7 +375,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
                   </Button>
                 </Space>
 
-                <SharePopoverButton shareUrl={shareUrl} title={`${prompt.title}: ${prompt.remark || ""}`} placement="topRight" />
+                <SharePopoverButton shareUrl={shareUrl} title={`${title}: ${remark || ""}`} placement="topRight" />
               </Flex>
             </Flex>
           </div>

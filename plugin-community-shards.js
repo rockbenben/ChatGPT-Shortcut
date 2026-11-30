@@ -2,7 +2,7 @@
  * 社区提示词同源 CDN 数据分片生成器 —— 仅 speedup/data-retrieval 分支有此文件。
  *
  * 构建期在 `postBuild` 阶段直接读取 `src/data/community/shard-0..255.json`（与分片数 1:1 对齐），
- * 去除格式化缩进后写入默认 locale 根目录下的 `community-data/<bucket>.json`。
+ * 写入 `community-data/<bucket>.json` 原文分片，以及带简繁显示字段的 `community-data/zh-<bucket>.json`。
  *
  * ── 为什么不再生成 `/community-prompt/<id>` 静态 HTML 路由 ──
  *  - 18 种语言共用同一份 UGC 语料；仅给默认 locale 出 1,400 个静态页会让全站 `main.js`
@@ -33,7 +33,8 @@ module.exports = function communityShardsPlugin(context, options = {}) {
       const corpusDir = path.join(siteDir, DATA_DIR);
       if (!fs.existsSync(corpusDir)) return;
 
-      const { COMMUNITY_SHARD_MOD, COMMUNITY_SHARD_DIR } = await import("./src/utils/communityDataShards.mjs");
+      const { COMMUNITY_SHARD_MOD, COMMUNITY_SHARD_DIR, COMMUNITY_CHINESE_SHARD_PREFIX } = await import("./src/utils/communityDataShards.mjs");
+      const { buildCommunityChinese } = await import("./scripts/communityChinese.mjs");
       const shardOutDir = path.join(outDir, COMMUNITY_SHARD_DIR);
       fs.mkdirSync(shardOutDir, { recursive: true });
 
@@ -45,11 +46,16 @@ module.exports = function communityShardsPlugin(context, options = {}) {
             throw new Error(`[community-shards] missing source shard shard-${idx}.json; run node scripts/genCommunityData.mjs --repack`);
           }
           const bucket = JSON.parse(await fs.promises.readFile(srcPath, "utf8"));
-          totalItems += Object.keys(bucket).length;
+          const prompts = Object.values(bucket);
+          totalItems += prompts.length;
           await fs.promises.writeFile(path.join(shardOutDir, `${idx}.json`), JSON.stringify(bucket), "utf8");
+          await Promise.all(prompts.map(async (prompt) => {
+            prompt.chinese = await buildCommunityChinese(prompt);
+          }));
+          await fs.promises.writeFile(path.join(shardOutDir, `${COMMUNITY_CHINESE_SHARD_PREFIX}${idx}.json`), JSON.stringify(bucket), "utf8");
         }),
       );
-      console.log(`[community-shards] wrote ${COMMUNITY_SHARD_MOD} data shards (${totalItems} prompts) to ${COMMUNITY_SHARD_DIR}/`);
+      console.log(`[community-shards] wrote ${COMMUNITY_SHARD_MOD} original and ${COMMUNITY_SHARD_MOD} Chinese display shards (${totalItems} prompts) to ${COMMUNITY_SHARD_DIR}/`);
     },
   };
 };

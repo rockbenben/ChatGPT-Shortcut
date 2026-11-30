@@ -1,5 +1,5 @@
 import { API_URL } from "@site/src/api/config";
-import { COMMUNITY_SHARD_DIR, COMMUNITY_SHARD_MOD } from "@site/src/utils/communityDataShards.mjs";
+import { CHINESE_LOCALES, COMMUNITY_CHINESE_SHARD_PREFIX, COMMUNITY_SHARD_DIR, COMMUNITY_SHARD_MOD } from "@site/src/utils/communityDataShards.mjs";
 import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
 
 export type EarlyPromptResult =
@@ -43,17 +43,20 @@ export function dismissEarlyCommunityPrompt(): void {
 const BULK_ENDPOINT = JSON.stringify(`${API_URL}/userprompts/bulk`);
 const SHARD_DIR_LITERAL = JSON.stringify(COMMUNITY_SHARD_DIR);
 const SHARD_MOD_LITERAL = String(COMMUNITY_SHARD_MOD);
+const CHINESE_SHARD_PREFIX_LITERAL = JSON.stringify(COMMUNITY_CHINESE_SHARD_PREFIX);
+const CHINESE_LOCALES_LITERAL = JSON.stringify(CHINESE_LOCALES);
 
 /**
  * Fetch a community prompt from the shared same-origin CDN shard (/community-data/<bucket>.json).
  * Returns null on miss, non-JSON response (e.g. dev server HTML fallback), or network error.
  */
-export async function fetchCommunityPromptFromShard(id: number): Promise<CommunityPrompt | null> {
+export async function fetchCommunityPromptFromShard(id: number, locale: string): Promise<CommunityPrompt | null> {
   if (typeof fetch === "undefined" || !Number.isInteger(id) || id <= 0) {
     return null;
   }
   try {
-    const res = await fetch(`/${COMMUNITY_SHARD_DIR}/${id % COMMUNITY_SHARD_MOD}.json`);
+    const prefix = CHINESE_LOCALES.includes(locale) ? COMMUNITY_CHINESE_SHARD_PREFIX : "";
+    const res = await fetch(`/${COMMUNITY_SHARD_DIR}/${prefix}${id % COMMUNITY_SHARD_MOD}.json`);
     const contentType = (res.headers.get("content-type") || "").toLowerCase();
     if (!res.ok || !contentType.includes("json")) {
       return null;
@@ -71,8 +74,8 @@ export async function fetchCommunityPromptFromShard(id: number): Promise<Communi
 
 /**
  * Self-contained ES5-safe <head> boot script for /community-prompt?id=<N>.
- * Reads lscache first, then (when static shards are enabled) fetches the same-origin
- * CDN shard before falling back to the Strapi bulk endpoint, and renders a non-interactive
+ * Reads the same-origin CDN shard first when enabled, or lscache when shards are disabled.
+ * Falls back to the Strapi bulk endpoint and renders a non-interactive
  * sibling preview overlay outside #__docusaurus until React hydrates.
  */
 export function getCommunityPromptBootScript(useStaticShards: boolean): string {
@@ -85,6 +88,8 @@ export function getCommunityPromptBootScript(useStaticShards: boolean): string {
     if (!m) return;
     var id = parseInt(m[1], 10);
     if (!(id > 0)) return;
+    var lang = root.getAttribute("lang");
+    var chinesePage = ${CHINESE_LOCALES_LITERAL}.indexOf(lang) !== -1;
 
     var claimed = false;
     function dismiss() {
@@ -136,7 +141,8 @@ export function getCommunityPromptBootScript(useStaticShards: boolean): string {
     }
 
     function fetchFromShard() {
-      var shardUrl = "/" + ${SHARD_DIR_LITERAL} + "/" + (id % ${SHARD_MOD_LITERAL}) + ".json";
+      var prefix = chinesePage ? ${CHINESE_SHARD_PREFIX_LITERAL} : "";
+      var shardUrl = "/" + ${SHARD_DIR_LITERAL} + "/" + prefix + (id % ${SHARD_MOD_LITERAL}) + ".json";
       return fetch(shardUrl, { priority: "high" })
         .then(function(r) {
           var ct = r.headers ? (r.headers.get("content-type") || "").toLowerCase() : "";
@@ -152,7 +158,7 @@ export function getCommunityPromptBootScript(useStaticShards: boolean): string {
         });
     }
 
-    var cached = readCached();
+    var cached = ${useStaticShards ? "null" : "readCached()"};
     var initialResult = cached ? { status: "ok", data: cached, source: "cache" } : null;
     var promise = initialResult
       ? Promise.resolve(initialResult)
@@ -188,6 +194,9 @@ export function getCommunityPromptBootScript(useStaticShards: boolean): string {
     function mount(item) {
       if (claimed || root.getAttribute("data-has-hydrated") === "true" || !document.body) return;
       if (document.getElementById("aishort-early-cp")) return;
+      var localized = item.chinese && item.chinese[lang] || {};
+      var title = localized.title || item.title;
+      var remark = localized.remark || item.remark;
 
       var style = document.createElement("style");
       style.id = "aishort-early-cp-style";
@@ -222,7 +231,7 @@ export function getCommunityPromptBootScript(useStaticShards: boolean): string {
 
       var h1 = document.createElement("h1");
       h1.className = "comp-sheet-title";
-      h1.textContent = item.title;
+      h1.textContent = title;
       hero.appendChild(h1);
 
       var meta = document.createElement("div");
@@ -231,10 +240,10 @@ export function getCommunityPromptBootScript(useStaticShards: boolean): string {
       hero.appendChild(meta);
       outerFlex.appendChild(hero);
 
-      if (item.remark) {
+      if (remark) {
         var bq = document.createElement("blockquote");
         bq.className = "comp-sheet-remark";
-        bq.textContent = item.remark;
+        bq.textContent = remark;
         outerFlex.appendChild(bq);
       }
 
@@ -248,7 +257,7 @@ export function getCommunityPromptBootScript(useStaticShards: boolean): string {
       var codeBox = document.createElement("div");
       codeBox.className = "comp-sheet-code";
       codeBox.style.lineHeight = "1.8";
-      buildCodeBody(codeBox, item.description);
+      buildCodeBody(codeBox, localized.description || item.description);
       bodySec.appendChild(codeBox);
 
       outerFlex.appendChild(bodySec);
@@ -258,7 +267,7 @@ export function getCommunityPromptBootScript(useStaticShards: boolean): string {
       wrap.appendChild(row);
       document.body.appendChild(wrap);
 
-      document.title = item.title + " | AiShort";
+      document.title = title + " | AiShort";
     }
 
     promise.then(function(res) {

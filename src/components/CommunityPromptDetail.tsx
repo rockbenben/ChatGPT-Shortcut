@@ -5,7 +5,7 @@ import { voteLoginRequiredText, voteAlreadyVotedText, voteSuccessText, voteFaile
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
 import { AuthContext } from "@site/src/components/AuthContext";
 import CommunityPromptPage from "@site/src/components/CommunityPromptPage";
-import { setCache, getCache, getPromptCacheKey, getPromptTTL } from "@site/src/utils/cache";
+import { setCache, getPromptCacheKey, getPromptTTL } from "@site/src/utils/cache";
 import { dismissEarlyCommunityPrompt, fetchCommunityPromptFromShard } from "@site/src/utils/communityPromptBoot";
 import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
 
@@ -24,8 +24,9 @@ type LoadState = {
 
 export default function CommunityPromptDetail() {
   const location = useLocation();
-  const { siteConfig } = useDocusaurusContext();
+  const { siteConfig, i18n } = useDocusaurusContext();
   const useStaticShards = siteConfig.customFields?.communityDataShards === true;
+  const locale = i18n.currentLocale;
   const { message: messageApi } = useAppFeedback();
   // 判登录用权威即时值 getUserAuth()，不用渲染期的 userAuth：
   // applyAuth 经 startTransition 发布，state 会滞后一帧。CommunityPromptPage 里的
@@ -67,23 +68,6 @@ export default function CommunityPromptDetail() {
   // 拿它冒充当前这条就是显示别人的提示词。
   const shownPrompt = prompt && String(prompt.id) === promptKey ? prompt : null;
 
-  // 列表页进来时已 prime 过；详情页首次打开仅在空闲期动态导入 snapshotPrime，
-  // 避免把 54KB communitySnapshot.json 塞进首屏关键路由 chunk。
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const prime = () => {
-      import("@site/src/utils/snapshotPrime")
-        .then((m) => m.primeCacheFromSnapshot())
-        .catch(() => {});
-    };
-    if ("requestIdleCallback" in window) {
-      const id = (window as any).requestIdleCallback(prime, { timeout: 3000 });
-      return () => (window as any).cancelIdleCallback(id);
-    }
-    const timer = setTimeout(prime, 1500);
-    return () => clearTimeout(timer);
-  }, []);
-
   // React 提交完正文 / notFound / error 后，在浏览器绘制前同步撤掉 <head> 预渲染层，避免闪烁与 CLS。
   useLayoutEffect(() => {
     if (!loading) {
@@ -105,41 +89,6 @@ export default function CommunityPromptDetail() {
     setLoadState((prev) => (prev.key === promptKey && prev.status === "pending" ? prev : { key: promptKey, status: "pending" }));
 
     let cancelled = false;
-    let idleHandle: number | null = null;
-    let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
-
-    const refreshInBackground = async () => {
-      try {
-        const { getSingleCommPrompt } = await import("@site/src/api/prompts");
-        const data = await getSingleCommPrompt(promptId);
-        if (cancelled) return;
-        if (data && !data._unavailable) {
-          setPrompt(data);
-          setLoadState({ key: promptKey, status: "ready" });
-        } else if (data?._unavailable) {
-          setPrompt(null);
-          setLoadState({ key: promptKey, status: "notFound" });
-        }
-      } catch {
-        // Background SWR failure should never overwrite a rendered prompt with an error view.
-      }
-    };
-
-    const scheduleIdleRefresh = () => {
-      if (typeof window === "undefined") return;
-      if ("requestIdleCallback" in window) {
-        idleHandle = (window as any).requestIdleCallback(
-          () => {
-            if (!cancelled) void refreshInBackground();
-          },
-          { timeout: 3000 },
-        );
-      } else {
-        fallbackTimer = setTimeout(() => {
-          if (!cancelled) void refreshInBackground();
-        }, 1500);
-      }
-    };
 
     const loadPrompt = async () => {
       try {
@@ -155,9 +104,6 @@ export default function CommunityPromptDetail() {
               }
               setPrompt(earlyResult.data);
               setLoadState({ key: promptKey, status: "ready" });
-              if (earlyResult.source === "shard") {
-                scheduleIdleRefresh();
-              }
               return;
             }
             if (earlyResult.status === "notFound") {
@@ -168,31 +114,22 @@ export default function CommunityPromptDetail() {
             setLoadState({ key: promptKey, status: "error", error: new Error("Failed to fetch prompt") });
             return;
           }
+        }
 
-          // SPA 站内跳转路径：先读 lscache，再试同源 CDN 分片并后台 SWR 校验，最后才直连 API。
-          const cached = getCache(getPromptCacheKey("commus", promptId)) as CommunityPrompt | null;
-          if (cached && !cached._unavailable && cached.title && cached.description) {
-            setPrompt(cached);
+        // 站内跳转和手动重试优先读同源分片，命中即可渲染。
+        if (useStaticShards) {
+          const shardData = await fetchCommunityPromptFromShard(promptId, locale);
+          if (cancelled) return;
+          if (shardData) {
+            setPrompt(shardData);
             setLoadState({ key: promptKey, status: "ready" });
             return;
           }
-
-          if (useStaticShards) {
-            const shardData = await fetchCommunityPromptFromShard(promptId);
-            if (cancelled) return;
-            if (shardData) {
-              setPrompt(shardData);
-              setLoadState({ key: promptKey, status: "ready" });
-              scheduleIdleRefresh();
-              return;
-            }
-          }
         }
 
-        // getSingleCommPrompt 内部走 lscache（已被 snapshotPrime 或上次列表流 prime/写入），
-        // 多数场景命中 cache，无网络往返
+        // 分片未命中时向 API 取当前原文。
         const { getSingleCommPrompt } = await import("@site/src/api/prompts");
-        const data = await getSingleCommPrompt(promptId);
+        const data = await getSingleCommPrompt(promptId, { force: useStaticShards });
         if (cancelled) return;
         if (data && !data._unavailable) {
           setPrompt(data);
@@ -213,14 +150,8 @@ export default function CommunityPromptDetail() {
 
     return () => {
       cancelled = true;
-      if (idleHandle !== null && typeof window !== "undefined" && "cancelIdleCallback" in window) {
-        (window as any).cancelIdleCallback(idleHandle);
-      }
-      if (fallbackTimer !== null) {
-        clearTimeout(fallbackTimer);
-      }
     };
-  }, [promptId, promptKey, retryNonce, useStaticShards]);
+  }, [promptId, promptKey, retryNonce, useStaticShards, locale]);
 
   // 投票：optimistic UI + 后端真实计数回填 + 失败回滚
   const sessionVotedIdsRef = useRef<Set<string>>(new Set());
@@ -239,8 +170,7 @@ export default function CommunityPromptDetail() {
       }
       sessionVotedIdsRef.current.add(voteKey);
 
-      // 用 updater form 写 setPrompt：await 后再读闭包里的 prompt 可能已是旧值
-      // （详情页 getSingleCommPrompt SWR 刷新会替换 state）
+      // 用 updater form 写 setPrompt，避免异步投票覆盖其他操作的更新。
       // 回滚基线取 shownPrompt：state 里可能还留着上一条的内容，拿它回滚会写回别人的票数。
       const originalPrompt = shownPrompt;
       setPrompt((prev) =>

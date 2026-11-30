@@ -74,14 +74,14 @@ export async function getPrompts(type: "cards" | "commus" | "userprompts", ids: 
 // safeType 只可能是 "commus" / "userprompts" —— cards 在 getPrompts 里已短路到 fetchCardsByIds。
 // 两者的缓存键都与语言无关（`${prefix}${id}`），故一律不传 lang：曾经这里按语言传过 key，
 // 导致 needsCacheExtension 恒为 true、每次页面加载都白打一发 check-updates。
-async function fetchPromptsInner(safeType: string, normalizedIds: number[]) {
+async function fetchPromptsInner(safeType: string, normalizedIds: number[], force = false) {
   const cachedPrompts = new Map();
   const idsToFetch: number[] = [];
 
   // Check cache for each id
   normalizedIds.forEach((id) => {
     const cacheKey = getPromptCacheKey(safeType, id);
-    const cachedData = getCache(cacheKey);
+    const cachedData = force ? null : getCache(cacheKey);
 
     if (cachedData) {
       cachedPrompts.set(id, cachedData);
@@ -490,10 +490,14 @@ export async function updateCopyCount(cardId: number) {
  * Get a single community prompt by ID
  * Used for community prompt detail page
  */
-export async function getSingleCommPrompt(id: number) {
+export async function getSingleCommPrompt(id: number, options?: { force?: boolean }) {
   if (!id || !Number.isInteger(id) || id <= 0) {
     return null;
   }
-  // getPrompts 已过滤非法 id 并返回 []，取首项即可
+  if (options?.force) {
+    const prompts = await dedupe(`getSingleCommPrompt_force_${id}`, () => fetchPromptsInner("commus", [id], true));
+    return prompts[0] ?? null;
+  }
+
   return (await getPrompts("commus", [id]))[0] ?? null;
 }

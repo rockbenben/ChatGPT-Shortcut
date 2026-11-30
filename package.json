@@ -58,6 +58,7 @@
     "@docusaurus/types": "3.10.2",
     "@types/react": "^19.3.3",
     "eld": "2.1.1",
+    "opencc-js": "1.4.2",
     "typescript": "~6.0.3"
   },
   "resolutions": {

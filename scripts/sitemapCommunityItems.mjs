@@ -8,6 +8,7 @@ import fs from "node:fs";
 import { randomUUID } from "node:crypto";
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import { COMMUNITY_SHARD_MOD } from "../src/utils/communityDataShards.mjs";
+import { buildCommunityChinese } from "./communityChinese.mjs";
 import { defaultLocale, locales } from "./i18nLocales.mjs";
 
 const LIST_PATH = "/community-prompts";
@@ -15,6 +16,19 @@ const SHARD_DIR = new URL("../src/data/community/", import.meta.url);
 const LOCALE_SEED = new URL("_locales.json", SHARD_DIR);
 const LOCALE_PROGRESS = new URL("_locale-progress.json", SHARD_DIR);
 let corpusEntriesByLocale;
+let corpusChineseAlternates;
+
+async function chineseAlternates(entries) {
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
+  const alternates = [];
+  for (let bucket = 0; bucket < COMMUNITY_SHARD_MOD; bucket += 1) {
+    const prompts = JSON.parse(await readFile(new URL(`shard-${bucket}.json`, SHARD_DIR), "utf8"));
+    for (const [id, prompt] of Object.entries(prompts)) {
+      if (byId.has(id) && (await buildCommunityChinese(prompt))?.alternate) alternates.push(byId.get(id));
+    }
+  }
+  return alternates;
+}
 
 function languageSample(text) {
   return (text || "")
@@ -116,7 +130,13 @@ export async function communitySitemapItems(items, fallbackLastmod, { locale, us
   // 前缀 = origin + baseUrl + 可选的 /<locale>。不解析 pathname，baseUrl 不是 "/" 时也成立。
   const prefix = listUrl.slice(0, -LIST_PATH.length);
   if (useShards) corpusEntriesByLocale ??= loadCorpusEntriesByLocale();
-  const entries = useShards ? (await corpusEntriesByLocale).get(locale) : loadSnapshotEntries();
+  const corpus = useShards ? await corpusEntriesByLocale : null;
+  let entries = corpus ? corpus.get(locale) : loadSnapshotEntries();
+  // 线上 Search Console 验证简繁正文后，再在部署配置中加入繁中 URL。
+  if (corpus && locale === "zh-Hant" && process.env.COMMUNITY_ZH_ALTERNATES === "1") {
+    corpusChineseAlternates ??= chineseAlternates(corpus.get(defaultLocale));
+    entries = entries.concat(await corpusChineseAlternates);
+  }
 
   return [
     ...items,
