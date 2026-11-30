@@ -2,7 +2,7 @@
  * 社区提示词同源 CDN 数据分片生成器 —— 仅 speedup/data-retrieval 分支有此文件。
  *
  * 构建期在 `postBuild` 阶段直接读取 `src/data/community/shard-0..255.json`（与分片数 1:1 对齐），
- * 写入 `community-data/<bucket>.json` 原文分片，以及带简繁显示字段的 `community-data/zh-<bucket>.json`。
+ * 写入 `community-data/<bucket>.json` 原文分片，以及按语言拆分的 `community-data/zh-Hans-<bucket>.json` 和 `zh-Hant-<bucket>.json`。
  *
  * ── 为什么不再生成 `/community-prompt/<id>` 静态 HTML 路由 ──
  *  - 18 种语言共用同一份 UGC 语料；仅给默认 locale 出 1,400 个静态页会让全站 `main.js`
@@ -33,7 +33,7 @@ module.exports = function communityShardsPlugin(context, options = {}) {
       const corpusDir = path.join(siteDir, DATA_DIR);
       if (!fs.existsSync(corpusDir)) return;
 
-      const { COMMUNITY_SHARD_MOD, COMMUNITY_SHARD_DIR, COMMUNITY_CHINESE_SHARD_PREFIX } = await import("./src/utils/communityDataShards.mjs");
+      const { CHINESE_LOCALES, COMMUNITY_SHARD_MOD, COMMUNITY_SHARD_DIR } = await import("./src/utils/communityDataShards.mjs");
       const { buildCommunityChinese } = await import("./scripts/communityChinese.mjs");
       const shardOutDir = path.join(outDir, COMMUNITY_SHARD_DIR);
       fs.mkdirSync(shardOutDir, { recursive: true });
@@ -46,16 +46,30 @@ module.exports = function communityShardsPlugin(context, options = {}) {
             throw new Error(`[community-shards] missing source shard shard-${idx}.json; run node scripts/genCommunityData.mjs --repack`);
           }
           const bucket = JSON.parse(await fs.promises.readFile(srcPath, "utf8"));
-          const prompts = Object.values(bucket);
-          totalItems += prompts.length;
+          const entries = Object.entries(bucket);
+          totalItems += entries.length;
           await fs.promises.writeFile(path.join(shardOutDir, `${idx}.json`), JSON.stringify(bucket), "utf8");
-          await Promise.all(prompts.map(async (prompt) => {
-            prompt.chinese = await buildCommunityChinese(prompt);
+
+          const localizedBuckets = Object.fromEntries(CHINESE_LOCALES.map((locale) => [locale, {}]));
+          await Promise.all(entries.map(async ([id, prompt]) => {
+            const zh = await buildCommunityChinese(prompt);
+            for (const locale of CHINESE_LOCALES) {
+              localizedBuckets[locale][id] = {
+                ...prompt,
+                ...(zh?.[locale] || {}),
+                ...(zh?.alternate ? { chinese: { alternate: true } } : {}),
+              };
+            }
           }));
-          await fs.promises.writeFile(path.join(shardOutDir, `${COMMUNITY_CHINESE_SHARD_PREFIX}${idx}.json`), JSON.stringify(bucket), "utf8");
+
+          await Promise.all(
+            CHINESE_LOCALES.map((locale) =>
+              fs.promises.writeFile(path.join(shardOutDir, `${locale}-${idx}.json`), JSON.stringify(localizedBuckets[locale]), "utf8"),
+            ),
+          );
         }),
       );
-      console.log(`[community-shards] wrote ${COMMUNITY_SHARD_MOD} original and ${COMMUNITY_SHARD_MOD} Chinese display shards (${totalItems} prompts) to ${COMMUNITY_SHARD_DIR}/`);
+      console.log(`[community-shards] wrote ${COMMUNITY_SHARD_MOD} original and ${CHINESE_LOCALES.length}×${COMMUNITY_SHARD_MOD} Chinese display shards (${totalItems} prompts) to ${COMMUNITY_SHARD_DIR}/`);
     },
   };
 };

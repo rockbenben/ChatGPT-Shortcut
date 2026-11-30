@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
+import { useAdsArmed } from "@site/src/utils/deferredAds";
 
 const AD_CLIENT = "ca-pub-7585955822109216";
 const AD_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`;
@@ -54,6 +55,7 @@ function ensureAdScript() {
  */
 const AdComponent = ({ type = "default", className = "", style = {}, onEmpty }) => {
   const isTransverse = type === "transverse";
+  const adsArmed = useAdsArmed();
   const [shouldLoad, setShouldLoad] = useState(false);
   const [empty, setEmpty] = useState(() => adScriptStatus === "failed");
   const containerRef = useRef(null);
@@ -68,7 +70,7 @@ const AdComponent = ({ type = "default", className = "", style = {}, onEmpty }) 
   }, [empty]);
 
   useEffect(() => {
-    if (empty) return;
+    if (empty || !adsArmed) return;
     if (typeof IntersectionObserver === "undefined") {
       setShouldLoad(true);
       return;
@@ -91,7 +93,7 @@ const AdComponent = ({ type = "default", className = "", style = {}, onEmpty }) 
     return () => {
       observer.disconnect();
     };
-  }, [empty]);
+  }, [empty, adsArmed]);
 
   useEffect(() => {
     if (!shouldLoad || empty) return;

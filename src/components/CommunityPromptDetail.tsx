@@ -68,14 +68,14 @@ export default function CommunityPromptDetail() {
   // 拿它冒充当前这条就是显示别人的提示词。
   const shownPrompt = prompt && String(prompt.id) === promptKey ? prompt : null;
 
-  // React 提交完正文 / notFound / error 后，在浏览器绘制前同步撤掉 <head> 预渲染层，避免闪烁与 CLS。
+  // React 提交完正文 / notFound / error 后，在浏览器绘制前同步隐藏/撤掉 <head> 预渲染层，避免闪烁与 CLS。
   useLayoutEffect(() => {
     if (!loading) {
-      dismissEarlyCommunityPrompt();
+      dismissEarlyCommunityPrompt(state.status !== "ready");
     }
-  }, [loading]);
+  }, [loading, state.status]);
 
-  useEffect(() => () => dismissEarlyCommunityPrompt(), []);
+  useEffect(() => () => dismissEarlyCommunityPrompt(true), []);
 
   useEffect(() => {
     if (!promptId) {

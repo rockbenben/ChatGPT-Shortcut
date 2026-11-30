@@ -13,7 +13,7 @@ import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import { defaultLocale, locales } from "./i18nLocales.mjs";
-import { COMMUNITY_CHINESE_SHARD_PREFIX, COMMUNITY_SHARD_DIR, COMMUNITY_SHARD_MOD } from "../src/utils/communityDataShards.mjs";
+import { CHINESE_LOCALES, COMMUNITY_SHARD_DIR, COMMUNITY_SHARD_MOD } from "../src/utils/communityDataShards.mjs";
 
 // 直接用 node 跑 bin，不经包管理器：npm/yarn/pnpm 都能构建，也没有 npx→npm 的告警噪音
 const docusaurusBin = createRequire(import.meta.url).resolve("@docusaurus/core/bin/docusaurus.mjs");
@@ -190,9 +190,11 @@ export function assertCommunityDataShards(outDir) {
     throw new Error(`[build] ${COMMUNITY_SHARD_DIR}/ 应有 ${COMMUNITY_SHARD_MOD} 个分片文件，实际 ${shardFiles.length} 个`);
   }
   for (let idx = 0; idx < COMMUNITY_SHARD_MOD; idx += 1) {
-    const file = `${COMMUNITY_CHINESE_SHARD_PREFIX}${idx}.json`;
-    if (!fs.existsSync(path.join(shardDir, file))) {
-      throw new Error(`[build] ${COMMUNITY_SHARD_DIR}/ 缺少简繁显示分片 ${file}`);
+    for (const locale of CHINESE_LOCALES) {
+      const file = `${locale}-${idx}.json`;
+      if (!fs.existsSync(path.join(shardDir, file))) {
+        throw new Error(`[build] ${COMMUNITY_SHARD_DIR}/ 缺少简繁显示分片 ${file}`);
+      }
     }
   }
 
@@ -214,9 +216,15 @@ export function assertCommunityDataShards(outDir) {
     if (shardData?.[id]?.title !== item?.title) {
       throw new Error(`[build] 社区数据分片 ${path.relative(outDir, outPath)} 缺少或标题不匹配条目 ${id}`);
     }
-    const chineseShard = JSON.parse(fs.readFileSync(path.join(shardDir, `${COMMUNITY_CHINESE_SHARD_PREFIX}${idx}.json`), "utf8"));
-    if (chineseShard[id]?.description !== item.description || chineseShard[id]?.chinese === undefined) {
-      throw new Error(`[build] 简繁显示分片缺少原文或显示字段（${id}）`);
+    for (const locale of CHINESE_LOCALES) {
+      const chineseShard = JSON.parse(fs.readFileSync(path.join(shardDir, `${locale}-${idx}.json`), "utf8"));
+      const localizedItem = chineseShard[id];
+      if (!localizedItem?.title || !localizedItem?.description) {
+        throw new Error(`[build] 简繁显示分片 ${locale}-${idx}.json 缺少标题或正文（${id}）`);
+      }
+      if (localizedItem?.chinese?.["zh-Hans"] !== undefined || localizedItem?.chinese?.["zh-Hant"] !== undefined) {
+        throw new Error(`[build] 简繁显示分片 ${locale}-${idx}.json 不应内嵌重复的双语字段（${id}）`);
+      }
     }
     checked++;
   }

@@ -33,15 +33,31 @@ export const DeferredComments: React.FC<DeferredCommentsProps> = ({ pageId, type
 
     let idleId: number | undefined;
     let timerId: ReturnType<typeof setTimeout> | undefined;
-    if ("requestIdleCallback" in window) {
-      idleId = (window as any).requestIdleCallback(arm, { timeout: 1200 });
+
+    const scheduleIdle = () => {
+      if (done) return;
+      if ("requestIdleCallback" in window) {
+        idleId = (window as any).requestIdleCallback(arm, { timeout: 1200 });
+      } else {
+        arm();
+      }
+    };
+
+    const onLoad = () => {
+      if (done) return;
+      timerId = setTimeout(scheduleIdle, 800);
+    };
+
+    if (document.readyState === "complete") {
+      onLoad();
     } else {
-      timerId = setTimeout(arm, 900);
+      window.addEventListener("load", onLoad, { once: true });
     }
 
     return () => {
       done = true;
       events.forEach((ev) => window.removeEventListener(ev, arm));
+      window.removeEventListener("load", onLoad);
       if (idleId !== undefined && "cancelIdleCallback" in window) {
         (window as any).cancelIdleCallback(idleId);
       }
@@ -77,11 +93,11 @@ export const DeferredComments: React.FC<DeferredCommentsProps> = ({ pageId, type
     // 留出评论编辑器、间距和空态的高度，避免快速滚到底时页脚被推走。
     <div ref={hostRef} style={{ minHeight: 380 }}>
       {visible ? (
-        <Suspense fallback={<Skeleton active paragraph={{ rows: 4 }} />}>
+        <Suspense fallback={<Skeleton paragraph={{ rows: 4 }} />}>
           <Comments pageId={pageId} type={type} onCountChange={onCountChange} loadingSkeletonRows={1} />
         </Suspense>
       ) : (
-        <Skeleton active paragraph={{ rows: 4 }} />
+        <Skeleton paragraph={{ rows: 4 }} />
       )}
     </div>
   );

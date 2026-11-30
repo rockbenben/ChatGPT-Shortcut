@@ -140,25 +140,25 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
             <div className="comp-sheet-card" aria-busy="true">
               <Flex vertical gap={24}>
                 <Flex vertical gap={10}>
-                  <Skeleton.Input active size="large" style={{ width: "min(80%, 360px)", height: 30 }} />
-                  <Skeleton.Input active size="small" style={{ width: 240, height: 14 }} />
+                  <Skeleton.Input size="large" style={{ width: "min(80%, 360px)", height: 30 }} />
+                  <Skeleton.Input size="small" style={{ width: 240, height: 14 }} />
                 </Flex>
-                <Skeleton active title={false} paragraph={{ rows: 1, width: ["72%"] }} />
+                <Skeleton title={false} paragraph={{ rows: 1, width: ["72%"] }} />
                 <Flex vertical gap={14}>
                   <Flex justify="space-between" align="center" wrap gap={12}>
-                    <Skeleton.Input active size="small" style={{ width: 80, height: 14 }} />
-                    <Skeleton.Button active size="large" style={{ width: 140 }} />
+                    <Skeleton.Input size="small" style={{ width: 80, height: 14 }} />
+                    <Skeleton.Button size="large" style={{ width: 140 }} />
                   </Flex>
                   <div className="comp-sheet-code">
-                    <Skeleton active title={false} paragraph={{ rows: 6, width: ["100%", "94%", "100%", "86%", "100%", "68%"] }} />
+                    <Skeleton title={false} paragraph={{ rows: 6, width: ["100%", "94%", "100%", "86%", "100%", "68%"] }} />
                   </div>
                 </Flex>
                 <Flex justify="space-between" align="center" wrap gap={8}>
                   <Space size="small">
-                    <Skeleton.Button active style={{ width: 120, height: 36 }} />
-                    <Skeleton.Button active style={{ width: 90, height: 36 }} />
+                    <Skeleton.Button style={{ width: 120, height: 36 }} />
+                    <Skeleton.Button style={{ width: 90, height: 36 }} />
                   </Space>
-                  <Skeleton.Button active style={{ width: 90, height: 36 }} />
+                  <Skeleton.Button style={{ width: 90, height: 36 }} />
                 </Flex>
               </Flex>
             </div>
