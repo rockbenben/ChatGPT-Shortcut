@@ -128,10 +128,10 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
             <div className="comp-sheet-card" aria-busy="true">
               <Flex vertical gap={24}>
                 <Flex vertical gap={10}>
-                  <Skeleton.Input active size="small" style={{ width: 140 }} />
-                  <Skeleton.Input active size="large" style={{ width: "60%" }} />
+                  <Skeleton.Input size="small" style={{ width: 140 }} />
+                  <Skeleton.Input size="large" style={{ width: "60%" }} />
                 </Flex>
-                <Skeleton active paragraph={{ rows: 6 }} />
+                <Skeleton paragraph={{ rows: 6 }} />
               </Flex>
             </div>
           </Col>
