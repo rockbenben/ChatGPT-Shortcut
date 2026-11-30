@@ -137,14 +137,14 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
               <Flex vertical gap={20}>
                 {/* 骨架屏：顶栏 meta + 标题 + 占位正文，各高度与真实元素一致 */}
                 <Flex justify="space-between" align="center">
-                  <Skeleton.Input active size="small" style={{ width: 120 }} />
-                  <Skeleton.Input active size="small" style={{ width: 80 }} />
+                  <Skeleton.Input size="small" style={{ width: 120 }} />
+                  <Skeleton.Input size="small" style={{ width: 80 }} />
                 </Flex>
-                <Skeleton.Input active style={{ width: "60%", height: 32 }} />
-                <Skeleton active paragraph={{ rows: 6 }} />
+                <Skeleton.Input style={{ width: "60%", height: 32 }} />
+                <Skeleton paragraph={{ rows: 6 }} />
                 <Flex justify="space-between" align="center" style={{ paddingTop: 8 }}>
-                  <Skeleton.Button active size="small" style={{ width: 140 }} />
-                  <Skeleton.Button active size="small" style={{ width: 64 }} />
+                  <Skeleton.Button size="small" style={{ width: 140 }} />
+                  <Skeleton.Button size="small" style={{ width: 64 }} />
                 </Flex>
               </Flex>
             </div>

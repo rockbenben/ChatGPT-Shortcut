@@ -15,21 +15,21 @@ export const CommentSkeleton: React.FC<CommentSkeletonProps> = ({ count = 3 }) =
       {Array.from({ length: count }).map((_, index) => (
         <Flex key={index} gap={12} style={{ padding: "8px 0" }}>
           {/* Avatar */}
-          <Skeleton.Avatar active size={40} shape="circle" />
+          <Skeleton.Avatar size={40} shape="circle" />
 
           {/* Content */}
           <Flex vertical style={{ flex: 1 }} gap={4}>
             {/* Author & Time row */}
             <Flex justify="space-between" align="center">
-              <Skeleton.Input active size="small" style={{ width: 100, height: 18 }} />
-              <Skeleton.Input active size="small" style={{ width: 70, height: 14 }} />
+              <Skeleton.Input size="small" style={{ width: 100, height: 18 }} />
+              <Skeleton.Input size="small" style={{ width: 70, height: 14 }} />
             </Flex>
 
             {/* Comment content */}
-            <Skeleton active title={false} paragraph={{ rows: 2, width: ["100%", "60%"] }} />
+            <Skeleton title={false} paragraph={{ rows: 2, width: ["100%", "60%"] }} />
 
             {/* Action button */}
-            <Skeleton.Button active size="small" style={{ width: 50, height: 22 }} />
+            <Skeleton.Button size="small" style={{ width: 50, height: 22 }} />
           </Flex>
         </Flex>
       ))}

@@ -11,7 +11,7 @@ export interface EarlyCommunityPromptHandle {
   consumed?: boolean;
   result: EarlyPromptResult | null;
   promise: Promise<EarlyPromptResult>;
-  dismiss: () => void;
+  dismiss: (immediate?: boolean) => void;
 }
 
 declare global {
@@ -22,18 +22,25 @@ declare global {
 }
 
 /**
- * Remove the pre-hydration early prompt preview overlay and its style tag.
- * Always cleans up by DOM ID as a fallback in case the handle was already cleared.
+ * Remove or tuck behind the pre-hydration early prompt preview overlay and its style tag.
+ * Always cleans up by DOM ID as a fallback when immediate is true or the handle is absent.
  */
-export function dismissEarlyCommunityPrompt(): void {
+export function dismissEarlyCommunityPrompt(immediate = false): void {
   if (typeof window === "undefined") return;
+  let hadHandle = false;
   try {
-    window.__AISHORT_EARLY_PROMPT__?.dismiss?.();
-    window.__AISHORT_EARLY_PROMPT__ = undefined;
+    const handle = window.__AISHORT_EARLY_PROMPT__;
+    if (handle?.dismiss) {
+      hadHandle = true;
+      handle.dismiss(immediate);
+    }
+    if (immediate) {
+      window.__AISHORT_EARLY_PROMPT__ = undefined;
+    }
   } catch {
     // ignore
   }
-  if (typeof document !== "undefined") {
+  if ((immediate || !hadHandle) && typeof document !== "undefined") {
     document.getElementById("aishort-early-cp")?.remove();
     document.getElementById("aishort-early-cp-style")?.remove();
   }
@@ -58,12 +65,41 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
     if (!(id > 0)) return;
 
     var claimed = false;
-    function dismiss() {
-      claimed = true;
+    var bodyObserver = null;
+    var removeTimer = null;
+    function removeEarlyNodes() {
+      if (removeTimer) {
+        clearTimeout(removeTimer);
+        removeTimer = null;
+      }
       var el = document.getElementById("aishort-early-cp");
       if (el && el.parentNode) el.parentNode.removeChild(el);
       var st = document.getElementById("aishort-early-cp-style");
       if (st && st.parentNode) st.parentNode.removeChild(st);
+      if (window.__AISHORT_EARLY_PROMPT__ === handle) {
+        window.__AISHORT_EARLY_PROMPT__ = undefined;
+      }
+    }
+    function dismiss(immediate) {
+      claimed = true;
+      if (bodyObserver) {
+        bodyObserver.disconnect();
+        bodyObserver = null;
+      }
+      if (immediate || !document.getElementById("aishort-early-cp")) {
+        removeEarlyNodes();
+        return;
+      }
+      var st = document.getElementById("aishort-early-cp-style");
+      if (!st) {
+        st = document.createElement("style");
+        st.id = "aishort-early-cp-style";
+        (document.head || root).appendChild(st);
+      }
+      st.textContent = "#aishort-early-cp{position:absolute;top:var(--ifm-navbar-height,60px);left:0;right:0;max-height:calc(100vh - var(--ifm-navbar-height,60px));overflow:hidden;z-index:-1;pointer-events:none}#__docusaurus{position:relative;z-index:0;background:var(--ifm-background-color)}";
+      if (!removeTimer) {
+        removeTimer = setTimeout(removeEarlyNodes, 800);
+      }
     }
 
     function isValidPrompt(item) {
@@ -213,14 +249,35 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
       document.title = item.title + " | AiShort";
     }
 
+    function whenBodyReady(cb) {
+      if (document.body) {
+        cb();
+        return;
+      }
+      var fired = false;
+      function finish() {
+        if (fired || !document.body) return;
+        fired = true;
+        if (bodyObserver) {
+          bodyObserver.disconnect();
+          bodyObserver = null;
+        }
+        document.removeEventListener("DOMContentLoaded", finish);
+        cb();
+      }
+      if (typeof MutationObserver !== "undefined") {
+        bodyObserver = new MutationObserver(finish);
+        bodyObserver.observe(root, { childList: true });
+      }
+      document.addEventListener("DOMContentLoaded", finish, { once: true });
+    }
+
     promise.then(function(res) {
       handle.result = res;
       if (!res || res.status !== "ok" || claimed || root.getAttribute("data-has-hydrated") === "true") return;
-      if (document.body) {
+      whenBodyReady(function() {
         mount(res.data);
-      } else {
-        document.addEventListener("DOMContentLoaded", function() { mount(res.data); }, { once: true });
-      }
+      });
     });
   } catch (e) {}
 })();`;
