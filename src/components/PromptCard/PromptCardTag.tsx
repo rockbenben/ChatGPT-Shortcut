@@ -4,6 +4,7 @@ import { useHistory, useLocation } from "@docusaurus/router";
 import { Tags, TagList, type TagType } from "@site/src/data/tags";
 import { toggleListItem } from "@site/src/utils/jsUtils";
 import { prepareUserState } from "@site/src/components/SearchBar/index";
+import styles from "./styles.module.css";
 
 interface PromptCardTagProps {
   tags: TagType[];
@@ -40,12 +41,12 @@ const ClickableTagList = ({ tags, muted, maxVisible }: { tags: TagType[]; muted:
   const location = useLocation();
   const history = useHistory();
   const tagObjectsSorted = useMemo(() => sortTags(tags), [tags]);
+  const selectedTags = useMemo(() => readSearchTags(location.search), [location.search]);
 
   const handleTagClick = useCallback(
     (e: React.MouseEvent, tag: TagType) => {
       e.stopPropagation();
-      const currentTags = readSearchTags(location.search);
-      const newTags = toggleListItem(currentTags, tag);
+      const newTags = toggleListItem(selectedTags, tag);
       const newSearch = replaceSearchTags(location.search, newTags);
       history.push({
         ...location,
@@ -53,16 +54,16 @@ const ClickableTagList = ({ tags, muted, maxVisible }: { tags: TagType[]; muted:
         state: prepareUserState(),
       });
     },
-    [location, history],
+    [location, history, selectedTags],
   );
 
-  return <TagLayout tags={tagObjectsSorted} muted={muted} maxVisible={maxVisible} onClick={(e, tag) => handleTagClick(e, tag)} cursor="pointer" />;
+  return <TagLayout tags={tagObjectsSorted} muted={muted} maxVisible={maxVisible} onClick={handleTagClick} selectedTags={selectedTags} />;
 };
 
 /** Renders static tag list (clicks pass through to parent) */
 const StaticTagList = ({ tags, muted, maxVisible }: { tags: TagType[]; muted: boolean; maxVisible?: number }) => {
   const tagObjectsSorted = useMemo(() => sortTags(tags), [tags]);
-  return <TagLayout tags={tagObjectsSorted} muted={muted} maxVisible={maxVisible} cursor="default" />;
+  return <TagLayout tags={tagObjectsSorted} muted={muted} maxVisible={maxVisible} />;
 };
 
 /** Shared layout for rendering soft rounded tag badges */
@@ -71,13 +72,13 @@ const TagLayout = ({
   muted,
   maxVisible,
   onClick,
-  cursor,
+  selectedTags,
 }: {
   tags: Array<{ tag: TagType; label: string; description: string }>;
   muted: boolean;
   maxVisible?: number;
   onClick?: (e: React.MouseEvent, tag: TagType) => void;
-  cursor: string;
+  selectedTags?: TagType[];
 }) => {
   const visibleTags = maxVisible !== undefined && tags.length > maxVisible ? tags.slice(0, maxVisible) : tags;
   const hiddenTags = maxVisible !== undefined && tags.length > maxVisible ? tags.slice(maxVisible) : [];
@@ -85,23 +86,14 @@ const TagLayout = ({
   return (
     <Space size={[6, 6]} wrap>
       {visibleTags.map((tagObject) => (
-        <Tooltip key={tagObject.tag} title={tagObject.description} id={`showcase_card_tag_${tagObject.tag}`}>
-          <AntTag
-            onClick={onClick ? (e) => onClick(e, tagObject.tag) : undefined}
-            style={{
-              marginRight: 0,
-              color: muted ? "var(--site-color-text-tertiary)" : "var(--ifm-color-content-secondary)",
-              backgroundColor: "var(--site-color-preview-bg)",
-              border: "none",
-              borderRadius: 6,
-              padding: "1px 8px",
-              fontSize: 11,
-              lineHeight: "20px",
-              letterSpacing: "0.01em",
-              cursor,
-            }}>
-            {tagObject.label}
-          </AntTag>
+        <Tooltip key={tagObject.tag} title={tagObject.description}>
+          {onClick ? (
+            <button type="button" className={styles.cardTag} data-muted={muted} aria-pressed={selectedTags?.includes(tagObject.tag)} onClick={(e) => onClick(e, tagObject.tag)}>
+              {tagObject.label}
+            </button>
+          ) : (
+            <span className={styles.cardTag} data-muted={muted}>{tagObject.label}</span>
+          )}
         </Tooltip>
       ))}
       {hiddenTags.length > 0 && (
