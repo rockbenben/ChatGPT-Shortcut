@@ -206,6 +206,37 @@
   min-width: 0;
 }
 
+.cardTag {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  color: var(--ifm-color-content-secondary);
+  background: var(--site-color-preview-bg);
+}
+
+.cardTag[data-muted="true"] {
+  color: var(--site-color-text-tertiary);
+}
+
+button.cardTag {
+  cursor: pointer;
+}
+
+.cardTag[aria-pressed="true"] {
+  color: var(--site-color-tag-selected-text);
+  background: var(--site-color-tag-selected-bg);
+}
+
+.cardTag:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
 /* Tabular mono for numbers */
 .showcaseCard :global(.ant-statistic-content) {
   font-family: var(--site-font-mono);
@@ -244,13 +275,17 @@
   }
 
   .cardFooter {
-    padding: 4px 8px;
+    padding: 1px 8px;
     min-height: 44px;
   }
 
   .cardFooter :global(.ant-btn) {
-    min-width: 38px;
-    height: 38px;
+    min-width: 44px;
+    height: 44px;
     font-size: 15px;
+  }
+
+  button.cardTag {
+    min-height: 32px;
   }
 }

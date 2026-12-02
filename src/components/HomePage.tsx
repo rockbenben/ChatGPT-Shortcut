@@ -74,19 +74,8 @@ const { Title, Paragraph } = Typography;
 // ==================== 页面头部组件 ====================
 const ShowcaseHeader = () => (
   <section className={clsx("text--center", styles.heroSection)}>
+    <h1 className={styles.heroTitle}>AI Short</h1>
     <div className="hideOnSmallScreen">
-      <Title
-        level={1}
-        style={{
-          fontSize: 32,
-          fontWeight: 600,
-          letterSpacing: "-0.03em",
-          lineHeight: 1.15,
-          marginBottom: 6,
-          color: "var(--ifm-color-content)",
-        }}>
-        AI Short
-      </Title>
       <p style={{ fontSize: 16, maxWidth: 560, margin: "0 auto 4px", lineHeight: 1.5, color: "var(--ifm-color-content-secondary)" }}>{SLOGAN}</p>
       <div
         aria-label="Supported AI tools"
@@ -163,7 +152,7 @@ const ShowcaseFilters: React.FC = React.memo(() => {
     <section className={clsx("container", styles.filterSection)}>
       <div className={styles.filterBar}>
         <div className={clsx(styles.filterRow, showAllTags && styles.filterRowExpanded)}>
-          <div className={clsx(styles.checkboxList, showAllTags && styles.checkboxListExpanded)}>
+          <div id="showcase-categories" className={clsx(styles.checkboxList, showAllTags && styles.checkboxListExpanded)}>
             <div className={styles.checkboxListItem}>
               <button
                 type="button"
@@ -192,6 +181,8 @@ const ShowcaseFilters: React.FC = React.memo(() => {
                 type="text"
                 size="small"
                 onClick={toggleAllTags}
+                aria-controls="showcase-categories"
+                aria-expanded={showAllTags}
                 icon={showAllTags ? <UpOutlined /> : <DownOutlined />}
                 className={styles.moreTagsBtn}>
                 {showAllTags ? (
@@ -239,8 +230,6 @@ interface HomeData {
   defaultOtherData: HomepageCard[];
 }
 
-const cardOrder = new Map(ALL_IDS.map((id, index) => [id, index]));
-
 interface ShowcaseCardsProps extends HomeData {
   onOpenModal: (data: any) => void;
 }
@@ -276,13 +265,19 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
   const signedInFavoriteIds: number[] | undefined = userAuth?.data?.favorites?.loves;
   const showcaseFavoriteIds = signedInFavoriteIds ?? DEFAULT_FAVORITE_IDS;
   const favoriteIdSet = useMemo(() => new Set(signedInFavoriteIds), [signedInFavoriteIds]);
+  // 静态首屏卡先显示，续载卡再按 ALL_IDS 排列，避免续载把已显示的卡片挤到下一列或下一行。
+  const cardOrder = useMemo(() => {
+    const initialIds = [...defaultFavorData, ...defaultOtherData].map((card) => card.id);
+    const orderedIds = new Set([...initialIds, ...ALL_IDS]);
+    return new Map(Array.from(orderedIds, (id, index) => [id, index]));
+  }, [defaultFavorData, defaultOtherData]);
   const { favoritePrompts, otherPrompts } = useMemo(() => {
     const favoritePrompts = showcaseFavoriteIds.map((id) => loadedCards.get(id)).filter((card) => card !== undefined);
     const favoriteIds = new Set(showcaseFavoriteIds);
     const otherPrompts = [...loadedCards.values()].filter((card) => !favoriteIds.has(card.id));
-    otherPrompts.sort((a, b) => (cardOrder.get(a.id) ?? ALL_IDS.length) - (cardOrder.get(b.id) ?? ALL_IDS.length));
+    otherPrompts.sort((a, b) => (cardOrder.get(a.id) ?? cardOrder.size) - (cardOrder.get(b.id) ?? cardOrder.size));
     return { favoritePrompts, otherPrompts };
-  }, [loadedCards, showcaseFavoriteIds]);
+  }, [loadedCards, showcaseFavoriteIds, cardOrder]);
 
   const [hasMoreData, setHasMoreData] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
