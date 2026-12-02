@@ -2,6 +2,7 @@ import React, { useContext, useState, useEffect, useCallback, useRef, startTrans
 
 import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import useIsBrowser from "@docusaurus/useIsBrowser";
 import { useHistory, useLocation } from "@docusaurus/router";
 import { translate } from "@docusaurus/Translate";
 
@@ -281,11 +282,13 @@ export function useFilteredPrompts(searchMode: "default" | "myfavor" | "myprompt
 export function useClearFilters() {
   const location = useLocation();
   const history = useHistory();
+  const isBrowser = useIsBrowser();
 
   const activeFilterCount = React.useMemo(() => {
+    if (!isBrowser) return 0;
     const params = new URLSearchParams(location.search);
     return params.getAll("tags").length + (params.get(SearchNameQueryKey) ? 1 : 0);
-  }, [location.search]);
+  }, [isBrowser, location.search]);
 
   const clearFilters = useCallback(() => {
     const params = new URLSearchParams(location.search);
