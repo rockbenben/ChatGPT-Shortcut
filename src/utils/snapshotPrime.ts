@@ -50,7 +50,7 @@ export type CommunitySortField = "id" | "upvoteDifference";
 // Strapi /userprompts 表记录的两层形状，按数据来源严格分层：
 //
 //   CommunityPromptSnapshot —— 构建期 snapshot.byId 实际只有这 10 个字段
-//   （scripts/genCommunitySnapshot.mjs 的 PROMPT_DATA_FIELDS 投影 + 剔除 null/undefined）
+//   （scripts/communityPromptData.mjs 的 PROMPT_DATA_FIELDS 投影 + 剔除 null/undefined）
 //
 //   CommunityPrompt extends ——— API /userprompts/bulk 响应的全字段（含 tags/
 //   website/copyCount/share/createdAt），以及 getPrompts 在 prompt 不可用时打的

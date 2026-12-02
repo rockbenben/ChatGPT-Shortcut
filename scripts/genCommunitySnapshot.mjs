@@ -9,12 +9,13 @@
  *   - snapshotPrime.ts 从中拼出 lscache：cl_..._desc_noTerm（列表层）+ pc_commus_<id>
  *     （详情层），让用户点卡片进 detail 页时直接 cache 命中，无网络往返
  *
- * 失败时降级：保留旧 snapshot；不存在则写空 stub。永远不让 build 中断。
+ * 刷新失败时保留旧快照，本地缺文件时写空 stub。要求真实快照的部署直接中止。
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { COMMUNITY_PAGE_SIZE } from "../src/utils/communityPagination.mjs";
+import { hasPromptContent, projectPromptData } from "./communityPromptData.mjs";
 
 const API_URL = process.env.SNAPSHOT_API_URL || "https://api.newzone.top/api";
 const FETCH_TIMEOUT_MS = 20_000;
@@ -22,22 +23,6 @@ const FETCH_TIMEOUT_MS = 20_000;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 const SNAPSHOT_PATH = path.join(PROJECT_ROOT, "src/data/communitySnapshot.json");
-
-// 与 src/utils/snapshotPrime.ts 的 CommunityPromptSnapshot interface 对齐
-// 只保留 UI 实际消费的字段 + updatedAt（来自 /userprompts/bulk 真实响应，
-// runtime prime 时让 pc_commus_<id> 能被列表流的 updatedAt 对比自动校验）
-const PROMPT_DATA_FIELDS = [
-  "id",
-  "title",
-  "description",
-  "remark",
-  "notes",
-  "owner",
-  "upvotes",
-  "downvotes",
-  "upvoteDifference",
-  "updatedAt",
-];
 
 const EMPTY_SNAPSHOT = {
   generatedAt: null,
@@ -68,12 +53,22 @@ async function fetchListIds(sortField) {
     `&pagination[page]=1&pagination[pageSize]=${COMMUNITY_PAGE_SIZE}` +
     `&sort=${sortField}:desc`;
   const { data, headers } = await fetchJson(url);
-  const items = Array.isArray(data?.data) ? data.data : [];
+  const items = data?.data;
+  const total = data?.meta?.pagination?.total;
+  if (!Array.isArray(items) || !Number.isSafeInteger(total) || total < 0) {
+    throw new Error(`Invalid ${sortField} snapshot page`);
+  }
+  const ids = items.map((item) => item?.id);
+  if (
+    ids.length !== Math.min(COMMUNITY_PAGE_SIZE, total) ||
+    new Set(ids).size !== ids.length ||
+    !ids.every((id) => Number.isSafeInteger(id) && id > 0)
+  ) {
+    throw new Error(`Incomplete ${sortField} snapshot page (total=${total})`);
+  }
   return {
-    ids: items
-      .map((item) => item.id)
-      .filter((id) => Number.isInteger(id) && id > 0),
-    total: data?.meta?.pagination?.total ?? items.length,
+    ids,
+    total,
     // ETag 透传到 snapshot；runtime prime 时配合 If-None-Match 让首次 SWR 走 304 无 body
     etag: headers.get("etag") ?? null,
   };
@@ -87,18 +82,6 @@ async function fetchBulk(ids) {
     body: JSON.stringify({ ids }),
   });
   return Array.isArray(data) ? data : [];
-}
-
-// 投影到 PromptData 形状；剔除 null/undefined（让 ?: 可选字段保持「不存在」语义）
-function projectPromptData(item) {
-  const out = {};
-  for (const field of PROMPT_DATA_FIELDS) {
-    const value = item[field];
-    if (value !== null && value !== undefined) {
-      out[field] = value;
-    }
-  }
-  return out;
 }
 
 function writeJson(filePath, data) {
@@ -143,23 +126,26 @@ async function main() {
     console.log(`[snapshot] Fetching ${allIds.length} prompt details...`);
     const detailsRaw = await fetchBulk(allIds);
 
+    const details = new Map(detailsRaw.map((item) => [item?.id, item]));
     const byId = {};
-    detailsRaw.forEach((item) => {
-      if (item && Number.isInteger(item.id)) {
-        byId[item.id] = projectPromptData(item);
+    for (const id of allIds) {
+      const item = projectPromptData(details.get(id));
+      if (!hasPromptContent(item)) {
+        throw new Error(`Missing snapshot content for prompt ${id}`);
       }
-    });
+      byId[id] = item;
+    }
 
     // byNewest/byUpvoted 只存 ID，items 由消费方按需从 byId 拼出
     const snapshot = {
       generatedAt: new Date().toISOString(),
       byNewest: {
-        ids: newest.ids.filter((id) => byId[id]),
+        ids: newest.ids,
         total: newest.total,
         etag: newest.etag,
       },
       byUpvoted: {
-        ids: upvoted.ids.filter((id) => byId[id]),
+        ids: upvoted.ids,
         total: upvoted.total,
         etag: upvoted.etag,
       },
