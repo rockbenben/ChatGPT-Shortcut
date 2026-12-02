@@ -25,6 +25,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { COMMUNITY_SHARD_MOD } from "../src/utils/communityDataShards.mjs";
+import { hasPromptContent, projectPromptData } from "./communityPromptData.mjs";
 
 const API_URL = process.env.SNAPSHOT_API_URL || "https://api.newzone.top/api";
 const LIST_PAGE_SIZE = 100; // 后端硬上限，传更大也只回 100
@@ -40,10 +41,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 const DATA_DIR = path.join(PROJECT_ROOT, "src/data/community");
 const MANIFEST_PATH = path.join(DATA_DIR, "_manifest.json");
-
-// 与 src/utils/snapshotPrime.ts 的 CommunityPromptSnapshot 对齐；
-// 与 genCommunitySnapshot.mjs 共用同一份字段表，两者产出的对象形状必须可互换
-const PROMPT_DATA_FIELDS = ["id", "title", "description", "remark", "notes", "owner", "upvotes", "downvotes", "upvoteDifference", "updatedAt"];
 
 async function fetchJson(url, init = {}) {
   const controller = new AbortController();
@@ -80,8 +77,10 @@ const listUrl = (page) => `${API_URL}/userprompts?pagination%5BwithCount%5D=true
  */
 async function fetchManifestFromApi() {
   const first = await fetchJson(listUrl(1));
-  const pageCount = first?.meta?.pagination?.pageCount ?? 1;
-  const total = first?.meta?.pagination?.total ?? 0;
+  const { pageCount, total } = first?.meta?.pagination ?? {};
+  if (!Number.isSafeInteger(pageCount) || pageCount < 0 || !Number.isSafeInteger(total) || total < 0) {
+    throw new Error("Invalid pagination in community manifest");
+  }
 
   const rest = await mapLimit(
     Array.from({ length: Math.max(0, pageCount - 1) }, (_, i) => i + 2),
@@ -91,10 +90,15 @@ async function fetchManifestFromApi() {
 
   const items = new Map();
   for (const payload of [first, ...rest]) {
-    for (const row of payload?.data ?? []) {
-      if (Number.isInteger(row?.id) && row.id > 0) items.set(row.id, row.updatedAt ?? "");
+    if (!Array.isArray(payload?.data) || payload.meta?.pagination?.total !== total) {
+      throw new Error("Incomplete or changing community manifest");
+    }
+    for (const row of payload.data) {
+      if (Number.isSafeInteger(row?.id) && row.id > 0) items.set(row.id, row.updatedAt ?? "");
     }
   }
+  // 漏页或跨页重复都可能只少一条，80% 的防误删阈值抓不到。
+  if (items.size !== total) throw new Error(`Community manifest contains ${items.size} distinct IDs, expected ${total}`);
   return { items, total, pageCount };
 }
 
@@ -106,21 +110,6 @@ async function fetchBulk(ids) {
   });
   // /userprompts/bulk 回的是裸数组（与 genCommunitySnapshot.mjs 同）
   return Array.isArray(data) ? data : (data?.data ?? []);
-}
-
-// UGC 里混着 C0/C1 控制字符（历史投稿从各种编辑器粘贴而来）。它们在 HTML 文本里
-// 是非法的：SSG 期 html-minifier 会对每一处报 "Control character in input stream"，
-// 浏览器解析行为也各不相同。保留 \t \n \r，其余一律剔除。
-const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g;
-
-function projectPromptData(item) {
-  const out = {};
-  for (const field of PROMPT_DATA_FIELDS) {
-    const value = item[field];
-    if (value === null || value === undefined) continue;
-    out[field] = typeof value === "string" ? value.replace(CONTROL_CHARS, "") : value;
-  }
-  return out;
 }
 
 function shardFilePath(bucket) {
@@ -147,10 +136,9 @@ function readCorpusFromDisk() {
       try {
         const obj = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), "utf8"));
         if (obj && typeof obj === "object") {
-          for (const item of Object.values(obj)) {
-            if (Number.isInteger(item?.id) && item.id > 0) {
-              corpus.set(item.id, projectPromptData(item));
-            }
+          for (const value of Object.values(obj)) {
+            const item = projectPromptData(value);
+            if (item) corpus.set(item.id, item);
           }
         }
       } catch {
@@ -159,10 +147,8 @@ function readCorpusFromDisk() {
     } else if (/^\d+\.json$/.test(file)) {
       legacyFiles.push(file);
       try {
-        const item = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), "utf8"));
-        if (Number.isInteger(item?.id) && item.id > 0) {
-          corpus.set(item.id, projectPromptData(item));
-        }
+        const item = projectPromptData(JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), "utf8")));
+        if (item) corpus.set(item.id, item);
       } catch {
         // ignore damaged legacy file
       }
@@ -263,6 +249,11 @@ async function main() {
   const local = readManifest();
   const localItems = { ...local.items };
   const { corpus, shardFiles, legacyFiles } = readCorpusFromDisk();
+  // 上次写入可能停在分片落盘与清单更新之间。用实际正文恢复版本和待清理的 ID。
+  for (const [id, item] of corpus) {
+    localItems[id] = item.updatedAt ?? localItems[id] ?? "";
+  }
+  const prevCount = Object.keys(localItems).length;
   const needsFullRepack =
     local.shardMod !== COMMUNITY_SHARD_MOD || shardFiles.length !== COMMUNITY_SHARD_MOD || legacyFiles.length > 0;
 
@@ -271,7 +262,7 @@ async function main() {
     console.log("[community-data] Fetching id/updatedAt manifest...");
     remote = await fetchManifestFromApi();
   } catch (err) {
-    console.warn(`[community-data] manifest fetch failed: ${err?.message || err}; keeping ${Object.keys(localItems).length} existing entries`);
+    console.warn(`[community-data] manifest fetch failed: ${err?.message || err}; keeping ${prevCount} existing entries`);
     if (needsFullRepack && corpus.size > 0) {
       repackAll(corpus, localItems, legacyFiles, shardFiles);
     } else if (!fs.existsSync(MANIFEST_PATH)) {
@@ -280,14 +271,14 @@ async function main() {
     return;
   }
 
-  console.log(`[community-data] remote=${remote.items.size} (total=${remote.total}, pages=${remote.pageCount}), local=${Object.keys(localItems).length}`);
+  console.log(`[community-data] remote=${remote.items.size} (total=${remote.total}, pages=${remote.pageCount}), local=${prevCount}`);
 
   const dirtyBuckets = new Set();
 
   // 正文缺失也要重拉：manifest 说有、分片里却没有（被手工删过 / 上次写盘中断）
   const stale = [];
   for (const [id, updatedAt] of remote.items) {
-    if (localItems[id] !== updatedAt || !corpus.has(id)) stale.push(id);
+    if (localItems[id] !== updatedAt || !hasPromptContent(corpus.get(id))) stale.push(id);
   }
 
   if (stale.length) {
@@ -297,25 +288,25 @@ async function main() {
 
     let failed = 0;
     await mapLimit(chunks, BULK_CONCURRENCY, async (ids) => {
+      const pending = new Set(ids);
       try {
-        for (const item of await fetchBulk(ids)) {
-          if (!Number.isInteger(item?.id)) continue;
-          const projected = projectPromptData(item);
-          corpus.set(item.id, projected);
+        for (const value of await fetchBulk(ids)) {
+          const item = projectPromptData(value);
+          if (!hasPromptContent(item) || !pending.delete(item.id)) continue;
+          corpus.set(item.id, item);
           localItems[item.id] = item.updatedAt ?? remote.items.get(item.id) ?? "";
           dirtyBuckets.add(item.id % COMMUNITY_SHARD_MOD);
         }
       } catch (err) {
         // 单块失败不影响其他块：这些 id 的 manifest 不更新，下次构建自然重试
-        failed += ids.length;
         console.warn(`[community-data] bulk chunk failed (${ids.length} ids): ${err?.message || err}`);
       }
+      failed += pending.size;
     });
     if (failed) console.warn(`[community-data] ${failed} ids left stale, will retry next run`);
   }
 
   // 删除远端已消失（删除/转私有）的条目。清单异常缩水时跳过，避免一次误删几千条。
-  const prevCount = Object.keys(local.items).length;
   const gone = Object.keys(localItems)
     .map(Number)
     .filter((id) => !remote.items.has(id));

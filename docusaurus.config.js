@@ -136,7 +136,7 @@ const config = {
   ],
   plugins: [
     require.resolve("./plugin-gen-geo"),
-    // 社区提示词同源 CDN 数据分片（仅默认 locale 构建时输出一份到 build/community-data/）。
+    // 社区提示词同源 CDN 数据分片（构建站点根时输出一份到 build/community-data/）。
     [require.resolve("./plugin-community-shards"), { enabled: communityDataShardsActive }],
     // theme-classic 无条件把 lib/prism-include-languages.js 注册成 client module（见其
     // getClientModules），client module 走 eager 入口，于是那句 `import { Prism } from

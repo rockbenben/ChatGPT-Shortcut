@@ -9,7 +9,7 @@
  *    额外背负 ~234 KB（~22 KB gzip）的路由表与 chunk 登记（首页、文档页全都要付），
  *    同时使这 1,400 页自动产出 23,800 条指向 404 的非默认语言 `hreflang`。
  *  - 统一使用 `/<locale>/community-prompt?id=<N>` 后：
- *    1) 18 种语言共享同一份 `community-data/*.json`（只在默认 locale 构建时写一次，不占 17 倍文件数）；
+ *    1) 18 种语言共享同一份 `community-data/*.json`（只在站点根写一次）；
  *    2) 0 字节进入 `main.js`；
  *    3) 冷加载由 `<head>` 引导脚本从同源 EdgeOne CDN 拉取分片，SPA 跳转复用同一分片，
  *       彻底规避 `api.newzone.top` 跨境超时对移动端 LCP 的拖累。
@@ -22,8 +22,8 @@ const DATA_DIR = "src/data/community";
 module.exports = function communityShardsPlugin(context, options = {}) {
   const { siteDir, i18n } = context;
   // enabled: 总开关，见 docusaurus.config.js 顶部的 COMMUNITY_DATA_SHARDS。
-  // 只在默认 locale 构建时写一次根产物，避免重复写入 18 次。
-  const enabled = options.enabled !== false && i18n.currentLocale === i18n.defaultLocale;
+  // 单独构建 --locale zh-Hant 等非默认语言时，该语言也部署在站点根。
+  const enabled = options.enabled !== false && context.baseUrl === i18n.localeConfigs[i18n.defaultLocale].baseUrl;
 
   return {
     name: "community-data-shards",
