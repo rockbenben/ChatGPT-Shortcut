@@ -26,6 +26,15 @@
   pointer-events: none;
 }
 
+.heroTitle {
+  margin: 0 0 6px;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ifm-color-content);
+}
+
 /* Filter Container */
 .filterSection {
   padding-top: 8px;
@@ -48,6 +57,15 @@
 @media (max-width: 767px) {
   .heroSection {
     padding: 6px 0 10px;
+  }
+  /* 手机导航栏已有站名，首页标题仍供读屏按标题导航。 */
+  .heroTitle {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .heroActions {
     padding-inline: 16px;
