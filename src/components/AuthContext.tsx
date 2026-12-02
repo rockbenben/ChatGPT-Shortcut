@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect, useMemo, useCallback, useRef, startTransition } from "react";
+import useIsBrowser from "@docusaurus/useIsBrowser";
 import { persistAuthToken } from "@site/src/api/token";
 import { clearMySpaceCache, clearUserSessionCaches } from "@site/src/api/sessionCache";
 import { AUTH_EXPIRED_EVENT } from "@site/src/api/config";
@@ -89,6 +90,7 @@ function readValidToken(): string | null {
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const isBrowser = useIsBrowser();
   // Stale-While-Revalidate: 用缓存的 userAuth 初始化，避免刷新时闪烁
   // 一次性计算：每次 re-render 都跑 getCache + readValidToken（含 atob + JSON.parse）是浪费
   const initialAuthRef = React.useRef<{ initial: any; hadCachedAuth: boolean } | null>(null);
@@ -428,16 +430,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo(
     () => ({
-      userAuth,
+      // 水合首帧沿用静态页的匿名界面，水合后再显示本地会话。
+      userAuth: isBrowser ? userAuth : null,
       // 不再对外暴露 setUserAuth：全部合法写入（登出/mutation/跨标签采纳）已有
       // clearAuth / syncMySpaceState / applyAuth 三条受控通道，裸 setter 只会留 footgun。
       clearAuth,
       getUserAuth,
       refreshUserAuth: fetchUser,
       syncMySpaceState,
-      authLoading,
+      authLoading: isBrowser && authLoading,
     }),
-    [userAuth, clearAuth, getUserAuth, fetchUser, syncMySpaceState, authLoading],
+    [isBrowser, userAuth, clearAuth, getUserAuth, fetchUser, syncMySpaceState, authLoading],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

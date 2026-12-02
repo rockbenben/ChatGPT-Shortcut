@@ -13,6 +13,7 @@ import clsx from "clsx";
 import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
 import { useHistory, useLocation } from "@docusaurus/router";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import useIsBrowser from "@docusaurus/useIsBrowser";
 import Translate, { translate } from "@docusaurus/Translate";
 import { voteLoginRequiredText, voteAlreadyVotedText, voteSuccessText, voteFailedText } from "@site/src/utils/voteMessages";
 import Layout from "@theme/Layout";
@@ -107,6 +108,7 @@ const ShowcaseFilters: React.FC = React.memo(() => {
   const [showAllTags, setShowAllTags] = useState(false);
   const location = useLocation();
   const history = useHistory();
+  const isBrowser = useIsBrowser();
 
   const toggleAllTags = useCallback(() => {
     setShowAllTags((prev) => !prev);
@@ -119,9 +121,10 @@ const ShowcaseFilters: React.FC = React.memo(() => {
   const modifiedTagSet = useMemo(() => new Set<string>(modifiedTagList), [modifiedTagList]);
 
   const selectedTags = useMemo(() => {
+    if (!isBrowser) return [];
     const params = new URLSearchParams(location.search);
     return params.getAll("tags").filter((tag) => modifiedTagSet.has(tag)) as TagType[];
-  }, [location.search, modifiedTagSet]);
+  }, [isBrowser, location.search, modifiedTagSet]);
 
   const visibleTags = useMemo(() => {
     if (showAllTags) return modifiedTagList;
