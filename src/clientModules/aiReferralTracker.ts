@@ -23,12 +23,19 @@ if (ExecutionEnvironment.canUseDOM) {
       ];
       for (const [pattern, source] of sources) {
         if (pattern.test(ref)) {
+          const { pathname, search } = location;
+          const isCommunityPrompt = /^\/(?:[a-z]{2,3}(?:-[a-zA-Z]{2,8})?\/)?community-prompt\/?$/.test(pathname);
+          // 只允许社区详情的数字 ID，避免把登录凭据等查询参数写进分析事件。
+          const idParam = isCommunityPrompt ? new URLSearchParams(search).get("id") : null;
+          const promptId = idParam && !/\D/.test(idParam) ? Number(idParam) : 0;
+          const landingPage = Number.isSafeInteger(promptId) && promptId > 0 ? `${pathname}?id=${promptId}` : pathname;
+
           (window as any).dataLayer = (window as any).dataLayer || [];
           (window as any).dataLayer.push({
             event: "ai_referral",
             ai_source: source,
             ai_referer_host: new URL(document.referrer).hostname,
-            landing_page: location.pathname + location.search,
+            landing_page: landingPage,
           });
           sessionStorage.setItem("__ai_referral_tracked", source);
           break;
