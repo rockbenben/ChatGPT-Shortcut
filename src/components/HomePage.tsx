@@ -31,6 +31,7 @@ import UserStatus from "@site/src/components/user/UserStatus";
 import type { MySpaceStats } from "@site/src/components/user/myspace/types";
 import SearchBar, { useFilteredPrompts, useClearFilters, prepareUserState } from "@site/src/components/SearchBar";
 import { NoResults } from "@site/src/components/SearchBar/NoResults";
+import { useHorizontalScrollStrip } from "@site/src/hooks/useHorizontalScrollStrip";
 
 import styles from "@site/src/pages/styles.module.css";
 import { getWeight } from "@site/src/utils/formatters";
@@ -135,6 +136,8 @@ const ShowcaseFilters: React.FC = React.memo(() => {
   }, [showAllTags, modifiedTagList, modifiedTagSet, selectedTags]);
 
   const extraCount = modifiedTagList.length - visibleTags.length;
+  const checkboxListRef = useRef<HTMLDivElement | null>(null);
+  const { scrollState, updateScrollState } = useHorizontalScrollStrip(checkboxListRef, showAllTags, [visibleTags]);
 
   const handleSelectAllTags = useCallback(() => {
     const params = new URLSearchParams(location.search);
@@ -154,8 +157,18 @@ const ShowcaseFilters: React.FC = React.memo(() => {
   return (
     <section className={clsx("container", styles.filterSection)}>
       <div className={styles.filterBar}>
-        <div className={clsx(styles.filterRow, showAllTags && styles.filterRowExpanded)}>
-          <div id="showcase-categories" className={clsx(styles.checkboxList, showAllTags && styles.checkboxListExpanded)}>
+        <div className={clsx(styles.filterRow, showAllTags && styles.filterRowExpanded, !showAllTags && scrollState.hasOverflow && styles.filterRowOverflow)}>
+          <div
+            id="showcase-categories"
+            ref={checkboxListRef}
+            onScroll={updateScrollState}
+            className={clsx(
+              styles.checkboxList,
+              showAllTags && styles.checkboxListExpanded,
+              !showAllTags && scrollState.fadeStart && !scrollState.fadeEnd && styles.checkboxListFadeStart,
+              !showAllTags && !scrollState.fadeStart && scrollState.fadeEnd && styles.checkboxListFadeEnd,
+              !showAllTags && scrollState.fadeStart && scrollState.fadeEnd && styles.checkboxListFadeBoth,
+            )}>
             <div className={styles.checkboxListItem}>
               <button
                 type="button"

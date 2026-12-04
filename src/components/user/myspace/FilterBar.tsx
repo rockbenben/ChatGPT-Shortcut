@@ -6,6 +6,7 @@ import { AppstoreOutlined, EditOutlined, HeartOutlined, TagOutlined, SearchOutli
 import searchStyles from "@site/src/components/SearchBar/styles.module.css";
 import { SearchShortcutHint } from "@site/src/components/SearchBar/SearchShortcutHint";
 import { InputClearIcon } from "@site/src/components/InputClearIcon";
+import { scrollChildIntoHorizontalView, useHorizontalScrollStrip } from "@site/src/hooks/useHorizontalScrollStrip";
 import { resolveTagDotColor } from "./tagColors";
 import styles from "./FilterBar.module.css";
 import type { CustomTag, FilterType } from "./types";
@@ -24,28 +25,7 @@ const FilterBar: React.FC<{
   const inputRef = React.useRef<any>(null);
   const tagListRef = React.useRef<HTMLDivElement | null>(null);
   const [tagsExpanded, setTagsExpanded] = useState(false);
-  const [scrollState, setScrollState] = useState({ hasOverflow: false, fadeStart: false, fadeEnd: false });
-
-  const updateScrollState = useCallback(() => {
-    const el = tagListRef.current;
-    const next =
-      !el || tagsExpanded || el.clientWidth === 0
-        ? { hasOverflow: false, fadeStart: false, fadeEnd: false }
-        : (() => {
-            const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
-            const hasOverflow = maxScroll > 2;
-            const offset = Math.abs(el.scrollLeft);
-            return {
-              hasOverflow,
-              fadeStart: hasOverflow && offset > 2,
-              fadeEnd: hasOverflow && maxScroll - offset > 2,
-            };
-          })();
-
-    setScrollState((prev) =>
-      prev.hasOverflow === next.hasOverflow && prev.fadeStart === next.fadeStart && prev.fadeEnd === next.fadeEnd ? prev : next,
-    );
-  }, [tagsExpanded]);
+  const { scrollState, updateScrollState } = useHorizontalScrollStrip(tagListRef, tagsExpanded, [customTags]);
 
   useEffect(() => {
     if (customTags.length === 0) {
@@ -54,46 +34,13 @@ const FilterBar: React.FC<{
   }, [customTags.length]);
 
   useEffect(() => {
-    updateScrollState();
-    const el = tagListRef.current;
-    const observer = typeof ResizeObserver !== "undefined" && el ? new ResizeObserver(updateScrollState) : null;
-    if (el && observer) {
-      observer.observe(el);
-    }
-    window.addEventListener("resize", updateScrollState);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", updateScrollState);
-    };
-  }, [customTags, tagsExpanded, updateScrollState]);
-
-  // 扩展侧边栏等桌面窄屏下没有触摸横滑，将纵向滚轮转成横向滚动；滚到头尾时放行页面纵滚
-  useEffect(() => {
-    const el = tagListRef.current;
-    if (!el || tagsExpanded) return;
-
-    const onWheel = (e: WheelEvent) => {
-      if (el.scrollWidth <= el.clientWidth + 2) return;
-      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || e.deltaY === 0) return;
-
-      const dir = getComputedStyle(el).direction === "rtl" ? -1 : 1;
-      const prev = el.scrollLeft;
-      el.scrollLeft += e.deltaY * dir;
-      if (el.scrollLeft !== prev) {
-        e.preventDefault();
-      }
-    };
-
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [customTags.length, tagsExpanded]);
-
-  useEffect(() => {
     if (tagsExpanded || selectedTags.length === 0) return;
     const el = tagListRef.current;
     const activeEl = el?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    activeEl?.scrollIntoView({ block: "nearest", inline: "nearest" });
-    updateScrollState();
+    if (el && activeEl) {
+      scrollChildIntoHorizontalView(el, activeEl);
+      updateScrollState();
+    }
   }, [selectedTags, tagsExpanded, updateScrollState]);
 
   // 同步外部searchQuery变化到本地inputValue

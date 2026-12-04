@@ -43,7 +43,11 @@ const SpaceItemRow = React.memo<SpaceItemRowProps>(
     handleConvertToPrivate,
     onOpenModal,
   }) => {
-    const hasAnyTag = (item.customTags?.length || 0) > 0;
+    const hasAnyTag = useMemo(() => {
+      if (!item.customTags?.length || customTags.length === 0) return false;
+      const validIds = new Set(customTags.map((t) => t.id));
+      return item.customTags.some((id: string) => validIds.has(id));
+    }, [item.customTags, customTags]);
 
     const tagMenuItems = useMemo(
       () => [
