@@ -4,9 +4,7 @@ import { Button, Space, Modal, Input, Flex, Popover } from "antd";
 import { PlusOutlined, DeleteOutlined, TagOutlined } from "@ant-design/icons";
 import { EmptyState } from "@site/src/components/EmptyState";
 import type { CustomTag } from "./types";
-
-// Ant Design 预设颜色（支持深浅模式）
-const PRESET_COLORS = ["magenta", "red", "volcano", "orange", "gold", "lime", "green", "cyan", "blue", "geekblue", "purple"];
+import { PRESET_TAG_COLORS, resolveTagDotColor } from "./tagColors";
 
 const TagManagerModal: React.FC<{
   open: boolean;
@@ -16,7 +14,7 @@ const TagManagerModal: React.FC<{
 }> = ({ open, onClose, tags, onSave }) => {
   const [localTags, setLocalTags] = useState<CustomTag[]>(tags);
   const [newTagName, setNewTagName] = useState("");
-  const [newTagColor, setNewTagColor] = useState(PRESET_COLORS[4]);
+  const [newTagColor, setNewTagColor] = useState<string>(PRESET_TAG_COLORS[4]);
   const colorLabel = translate({ id: "myspace.tagManager.color", message: "标签颜色" });
 
   useEffect(() => {
@@ -34,8 +32,8 @@ const TagManagerModal: React.FC<{
     };
     setLocalTags([...localTags, newTag]);
     setNewTagName("");
-    const currentIndex = PRESET_COLORS.indexOf(newTagColor);
-    setNewTagColor(PRESET_COLORS[(currentIndex + 1) % PRESET_COLORS.length]);
+    const currentIndex = PRESET_TAG_COLORS.indexOf(newTagColor as (typeof PRESET_TAG_COLORS)[number]);
+    setNewTagColor(PRESET_TAG_COLORS[(currentIndex + 1) % PRESET_TAG_COLORS.length]);
   };
 
   const handleDeleteTag = (tagId: string) => {
@@ -63,9 +61,9 @@ const TagManagerModal: React.FC<{
         width: size,
         height: size,
         borderRadius: "50%",
-        background: `var(--ant-${color}-6)`,
+        background: resolveTagDotColor(color),
         border: active ? "2px solid var(--ifm-color-content)" : "1px solid var(--site-color-hairline)",
-        boxShadow: active ? "0 0 0 2px var(--ant-color-bg-elevated, #272d33)" : undefined,
+        boxShadow: active ? "0 0 0 2px var(--site-color-card-background)" : undefined,
         flexShrink: 0,
       }}
     />
@@ -82,7 +80,7 @@ const TagManagerModal: React.FC<{
         placement="bottomLeft"
         content={
           <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 8, padding: 2 }}>
-            {PRESET_COLORS.map((color) => (
+            {PRESET_TAG_COLORS.map((color) => (
               <button
                 key={color}
                 type="button"
