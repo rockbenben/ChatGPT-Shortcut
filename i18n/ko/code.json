@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "로그인하면 계정을 볼 수 있습니다"
   },
-  "account.signInRequiredHint": {
-    "message": "홈으로 돌아갑니다. 아래 버튼을 눌러도 됩니다."
-  },
   "action.add": {
     "message": "추가"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "상세 보기"
+  },
+  "aria.breadcrumb": {
+    "message": "탐색 경로"
   },
   "auth.callback.backHome": {
     "message": "홈으로 돌아가 로그인"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "백업을 위해 JSON 파일로 내보내기"
-  },
-  "description.importPrompts.short": {
-    "message": "JSON 파일에서 프롬프트와 즐겨찾기 가져오기"
   },
   "faq.heading": {
     "message": "자주 묻는 질문"
@@ -1152,9 +1149,6 @@
     "message": "{count} 항목",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "탐색 경로"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "홈 페이지",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "보안 설정"
   },
-  "title.userInfo": {
-    "message": "사용자 정보"
-  },
   "unavailable.unshared": {
     "message": "작성자가 공유를 중단했습니다"
   },
   "unavailable.unsharedNoCache": {
     "message": "작성자가 공유를 중단했으며 로컬 캐시가 없습니다"
   },
+  "userPage.export.empty": {
+    "message": "내보낼 프롬프트나 즐겨찾기가 없습니다"
+  },
+  "userPage.export.summary": {
+    "message": "프롬프트 {prompts}개와 즐겨찾기 {favorites}개를 JSON으로 내보낼 수 있습니다"
+  },
+  "userPage.import.dropHint": {
+    "message": "놓아서 JSON 파일 가져오기"
+  },
+  "userPage.import.hint": {
+    "message": "JSON 파일을 선택하거나 여기에 끌어다 놓아 새 항목과 즐겨찾기를 병합하세요"
+  },
+  "userPage.level.currentBadge": {
+    "message": "현재"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "공유"
+  "userPage.level.needMore": {
+    "message": "{count}개 더 공개하면 달성"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "{count}개 더 공개하면 '{next}'"
   },
-  "userPage.level.toNext": {
-    "message": "{next}까지"
+  "userPage.level.ruleSummary": {
+    "message": "공개로 공유한 프롬프트 수에 따라 등급이 자동으로 올라갑니다"
+  },
+  "userPage.level.sharedCount": {
+    "message": "{count}개의 프롬프트를 공개 공유함"
+  },
+  "userPage.level.unlocked": {
+    "message": "달성됨"
+  },
+  "userPage.level.viewTiers": {
+    "message": "전체 등급 보기"
+  },
+  "userPage.provider.google": {
+    "message": "Google 계정"
+  },
+  "userPage.provider.local": {
+    "message": "이메일 계정"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "계정을 안전하게 보호하려면 비밀번호를 주기적으로 변경하세요"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "Google 계정으로 로그인됨"
+  },
+  "userPage.security.providerLocal": {
+    "message": "이메일과 비밀번호로 로그인됨"
+  },
+  "userPage.security.session": {
+    "message": "현재 세션"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "이 기기에서 로그아웃합니다"
+  },
+  "userPage.security.signInMethod": {
+    "message": "로그인 방식"
+  },
+  "userPage.signInPrompt": {
+    "message": "로그인하여 프로필, 프롬프트 백업 및 계정 보안을 관리하세요"
+  },
+  "userPage.stats.shared": {
+    "message": "공개됨"
   },
   "validation.agreement.required": {
     "message": "사용하기 전에 서비스 이용약관 및 개인정보처리방침에 동의해 주세요"

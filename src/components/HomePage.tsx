@@ -12,6 +12,7 @@ import { ViewModeContext, useViewMode, type ViewMode } from "@site/src/contexts/
 import clsx from "clsx";
 import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
 import { useHistory, useLocation } from "@docusaurus/router";
+import Link from "@docusaurus/Link";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import useIsBrowser from "@docusaurus/useIsBrowser";
 import Translate, { translate } from "@docusaurus/Translate";
@@ -795,20 +796,26 @@ const PageHeader: React.FC<MySpaceStats & {
             + SVG geometric icon + mono "L04" 编号 + level name。
             放弃原 gradient 满色填充（loud），改为 calm editorial 系统统一语言 */}
         {userAuth && (
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              padding: "4px 10px",
-              borderRadius: 12,
-              // accentColor 现在是 var(--site-level-N)，不能再用 `${hex}14` 拼透明度
-              background: `color-mix(in srgb, ${levelInfo.accentColor} 8%, transparent)`,
-              border: `1px solid color-mix(in srgb, ${levelInfo.accentColor} 25%, transparent)`,
-              // LevelIcon 内部把颜色写在 SVG 的 stroke/fill 属性上，presentation attribute 不解析
-              // var()，所以这里给父级设 color，图标走默认的 currentColor 继承下去
-              color: levelInfo.accentColor,
-            }}>
+          <Link
+            to="/user"
+            className={styles.levelBadgeLink}
+            title={translate({ id: "link.myAccount", message: "我的账户" })}
+            style={
+              {
+                "--level-accent": levelInfo.accentColor,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "4px 10px",
+                borderRadius: 12,
+                // accentColor 现在是 var(--site-level-N)，不能再用 `${hex}14` 拼透明度
+                background: `color-mix(in srgb, ${levelInfo.accentColor} 8%, transparent)`,
+                border: `1px solid color-mix(in srgb, ${levelInfo.accentColor} 25%, transparent)`,
+                // LevelIcon 内部把颜色写在 SVG 的 stroke/fill 属性上，presentation attribute 不解析
+                // var()，所以这里给父级设 color，图标走默认的 currentColor 继承下去
+                color: levelInfo.accentColor,
+              } as React.CSSProperties
+            }>
             <LevelIcon level={levelInfo.level} size={13} strokeWidth={1.5} />
             <span
               style={{
@@ -830,7 +837,7 @@ const PageHeader: React.FC<MySpaceStats & {
               }}>
               <LevelName level={levelInfo.level} />
             </span>
-          </div>
+          </Link>
         )}
       </Flex>
 

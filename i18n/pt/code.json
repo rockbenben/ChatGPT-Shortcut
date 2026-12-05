@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "Entre para ver sua conta"
   },
-  "account.signInRequiredHint": {
-    "message": "Levando você para a página inicial — ou use o botão abaixo."
-  },
   "action.add": {
     "message": "Adicionar"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "Ver Detalhes"
+  },
+  "aria.breadcrumb": {
+    "message": "Trilha de navegação"
   },
   "auth.callback.backHome": {
     "message": "Voltar ao início para entrar"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "Exportar como arquivo JSON para backup"
-  },
-  "description.importPrompts.short": {
-    "message": "Importar prompts e favoritos do arquivo JSON"
   },
   "faq.heading": {
     "message": "Perguntas frequentes"
@@ -1152,9 +1149,6 @@
     "message": "1 item|{count} itens",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "Trilha de navegação"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "Página inicial",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "Configurações de segurança"
   },
-  "title.userInfo": {
-    "message": "Informações do usuário"
-  },
   "unavailable.unshared": {
     "message": "O autor parou de compartilhar"
   },
   "unavailable.unsharedNoCache": {
     "message": "O autor parou de compartilhar e não há cache local disponível"
   },
+  "userPage.export.empty": {
+    "message": "Nenhum prompt ou favorito para exportar ainda"
+  },
+  "userPage.export.summary": {
+    "message": "{prompts} prompts e {favorites} favoritos prontos para exportar em JSON"
+  },
+  "userPage.import.dropHint": {
+    "message": "Solte para importar o arquivo JSON"
+  },
+  "userPage.import.hint": {
+    "message": "Importe de um arquivo JSON ou solte-o aqui para mesclar novos itens e favoritos"
+  },
+  "userPage.level.currentBadge": {
+    "message": "Atual"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "compartilhados"
+  "userPage.level.needMore": {
+    "message": "Compartilhe mais {count} para desbloquear"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "Compartilhe mais {count} para {next}"
   },
-  "userPage.level.toNext": {
-    "message": "até {next}"
+  "userPage.level.ruleSummary": {
+    "message": "Os níveis são desbloqueados automaticamente conforme você compartilha prompts"
+  },
+  "userPage.level.sharedCount": {
+    "message": "{count} prompts compartilhados publicamente"
+  },
+  "userPage.level.unlocked": {
+    "message": "Desbloqueado"
+  },
+  "userPage.level.viewTiers": {
+    "message": "Ver todos os níveis"
+  },
+  "userPage.provider.google": {
+    "message": "Conta Google"
+  },
+  "userPage.provider.local": {
+    "message": "Conta de e-mail"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "Atualize sua senha regularmente para manter sua conta segura"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "Conectado com Google"
+  },
+  "userPage.security.providerLocal": {
+    "message": "Conectado com e-mail e senha"
+  },
+  "userPage.security.session": {
+    "message": "Sessão atual"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "Sair da sua conta neste dispositivo"
+  },
+  "userPage.security.signInMethod": {
+    "message": "Método de login"
+  },
+  "userPage.signInPrompt": {
+    "message": "Entre para gerenciar seu perfil, backups de prompts e segurança da conta"
+  },
+  "userPage.stats.shared": {
+    "message": "Compartilhados"
   },
   "validation.agreement.required": {
     "message": "Você deve concordar com os termos de serviço e a política de privacidade antes de usar"

@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "Melden Sie sich an, um Ihr Konto zu sehen"
   },
-  "account.signInRequiredHint": {
-    "message": "Sie werden zur Startseite geleitet – oder nutzen Sie den Button unten."
-  },
   "action.add": {
     "message": "Hinzufügen"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "Details anzeigen"
+  },
+  "aria.breadcrumb": {
+    "message": "Breadcrumbs"
   },
   "auth.callback.backHome": {
     "message": "Zur Startseite und anmelden"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "Als JSON-Datei für ein Backup exportieren"
-  },
-  "description.importPrompts.short": {
-    "message": "Prompts und Favoriten aus einer JSON-Datei importieren"
   },
   "faq.heading": {
     "message": "FAQ"
@@ -1152,9 +1149,6 @@
     "message": "1 Eintrag|{count} Einträge",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "Breadcrumbs"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "Startseite",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "Sicherheitseinstellungen"
   },
-  "title.userInfo": {
-    "message": "Benutzerinfo"
-  },
   "unavailable.unshared": {
     "message": "Der Autor hat die Freigabe aufgehoben"
   },
   "unavailable.unsharedNoCache": {
     "message": "Der Autor hat die Freigabe aufgehoben, und es ist kein lokaler Cache verfügbar"
   },
+  "userPage.export.empty": {
+    "message": "Noch keine Prompts oder Favoriten zum Exportieren"
+  },
+  "userPage.export.summary": {
+    "message": "{prompts} Prompts und {favorites} Favoriten bereit für den JSON-Export"
+  },
+  "userPage.import.dropHint": {
+    "message": "Loslassen, um die JSON-Datei zu importieren"
+  },
+  "userPage.import.hint": {
+    "message": "JSON-Datei auswählen oder hier ablegen, um neue Inhalte und Favoriten zusammenzuführen"
+  },
+  "userPage.level.currentBadge": {
+    "message": "Aktuell"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "geteilt"
+  "userPage.level.needMore": {
+    "message": "Noch {count} teilen zum Freischalten"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "Noch {count} teilen für {next}"
   },
-  "userPage.level.toNext": {
-    "message": "bis {next}"
+  "userPage.level.ruleSummary": {
+    "message": "Stufen steigen automatisch mit der Anzahl öffentlich geteilter Prompts"
+  },
+  "userPage.level.sharedCount": {
+    "message": "{count} Prompts öffentlich geteilt"
+  },
+  "userPage.level.unlocked": {
+    "message": "Freigeschaltet"
+  },
+  "userPage.level.viewTiers": {
+    "message": "Alle Stufen anzeigen"
+  },
+  "userPage.provider.google": {
+    "message": "Google-Konto"
+  },
+  "userPage.provider.local": {
+    "message": "E-Mail-Konto"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "Aktualisieren Sie Ihr Passwort regelmäßig, um Ihr Konto zu schützen"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "Mit Google-Konto angemeldet"
+  },
+  "userPage.security.providerLocal": {
+    "message": "Mit E-Mail und Passwort angemeldet"
+  },
+  "userPage.security.session": {
+    "message": "Aktuelle Sitzung"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "Auf diesem Gerät vom Konto abmelden"
+  },
+  "userPage.security.signInMethod": {
+    "message": "Anmeldemethode"
+  },
+  "userPage.signInPrompt": {
+    "message": "Melden Sie sich an, um Profil, Prompt-Backups und Kontosicherheit zu verwalten"
+  },
+  "userPage.stats.shared": {
+    "message": "Geteilt"
   },
   "validation.agreement.required": {
     "message": "Sie müssen den Nutzungsbedingungen und der Datenschutzrichtlinie vor der Nutzung zustimmen"

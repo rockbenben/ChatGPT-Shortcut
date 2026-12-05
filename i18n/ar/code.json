@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "سجّل الدخول لعرض حسابك"
   },
-  "account.signInRequiredHint": {
-    "message": "جارٍ إعادتك إلى الصفحة الرئيسية، أو استخدم الزر أدناه."
-  },
   "action.add": {
     "message": "إضافة"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "عرض التفاصيل"
+  },
+  "aria.breadcrumb": {
+    "message": "مسار التنقل"
   },
   "auth.callback.backHome": {
     "message": "العودة إلى الصفحة الرئيسية لتسجيل الدخول"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "تصدير كملف JSON للنسخ الاحتياطي"
-  },
-  "description.importPrompts.short": {
-    "message": "استيراد الموجهات والمفضلة من ملف JSON"
   },
   "faq.heading": {
     "message": "الأسئلة الشائعة"
@@ -1152,9 +1149,6 @@
     "message": "{count} عناصر",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "مسار التنقل"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "الصفحة الرئيسية",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "إعدادات الأمان"
   },
-  "title.userInfo": {
-    "message": "معلومات المستخدم"
-  },
   "unavailable.unshared": {
     "message": "توقف المؤلف عن المشاركة"
   },
   "unavailable.unsharedNoCache": {
     "message": "توقف المؤلف عن المشاركة ولا تتوفر ذاكرة تخزين مؤقت محلية"
   },
+  "userPage.export.empty": {
+    "message": "لا توجد موجهات أو مفضلات للتصدير بعد"
+  },
+  "userPage.export.summary": {
+    "message": "{prompts} موجهًا و {favorites} مفضلة جاهزة للتصدير بصيغة JSON"
+  },
+  "userPage.import.dropHint": {
+    "message": "أفلت الملف لاستيراد JSON"
+  },
+  "userPage.import.hint": {
+    "message": "استورد ملف JSON أو اسحبه وأفلته هنا لدمج العناصر الجديدة والمفضلات"
+  },
+  "userPage.level.currentBadge": {
+    "message": "الحالي"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "مشاركة"
+  "userPage.level.needMore": {
+    "message": "انشر {count} إضافية لفتح المستوى"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "انشر {count} إضافية للوصول إلى {next}"
   },
-  "userPage.level.toNext": {
-    "message": "حتى {next}"
+  "userPage.level.ruleSummary": {
+    "message": "تترقى المستويات تلقائيًا حسب عدد الموجهات المنشورة للعامة"
+  },
+  "userPage.level.sharedCount": {
+    "message": "تمت مشاركة {count} موجهًا بشكل عام"
+  },
+  "userPage.level.unlocked": {
+    "message": "مفتوح"
+  },
+  "userPage.level.viewTiers": {
+    "message": "عرض جميع المستويات"
+  },
+  "userPage.provider.google": {
+    "message": "حساب Google"
+  },
+  "userPage.provider.local": {
+    "message": "حساب البريد الإلكتروني"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "حدّث كلمة المرور بانتظام للحفاظ على أمان حسابك"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "تم تسجيل الدخول بحساب Google"
+  },
+  "userPage.security.providerLocal": {
+    "message": "تم تسجيل الدخول بالبريد الإلكتروني وكلمة المرور"
+  },
+  "userPage.security.session": {
+    "message": "الجلسة الحالية"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "تسجيل الخروج من حسابك على هذا الجهاز"
+  },
+  "userPage.security.signInMethod": {
+    "message": "طريقة تسجيل الدخول"
+  },
+  "userPage.signInPrompt": {
+    "message": "سجّل الدخول لإدارة ملفك الشخصي والنسخ الاحتياطي للموجهات وأمان الحساب"
+  },
+  "userPage.stats.shared": {
+    "message": "منشورة"
   },
   "validation.agreement.required": {
     "message": "يجب عليك الموافقة على شروط الخدمة وسياسة الخصوصية قبل الاستخدام"

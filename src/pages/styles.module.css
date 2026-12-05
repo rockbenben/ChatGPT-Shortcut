@@ -332,3 +332,21 @@
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 220px;
 }
+
+.levelBadgeLink {
+  text-decoration: none;
+  transition:
+    border-color 0.15s var(--site-motion-emphasized),
+    background-color 0.15s var(--site-motion-emphasized);
+}
+
+.levelBadgeLink:hover {
+  text-decoration: none;
+  border-color: color-mix(in srgb, var(--level-accent) 48%, transparent) !important;
+  background: color-mix(in srgb, var(--level-accent) 14%, transparent) !important;
+}
+
+.levelBadgeLink:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}

@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "अपना अकाउंट देखने के लिए साइन इन करें"
   },
-  "account.signInRequiredHint": {
-    "message": "आपको होम पेज पर ले जाया जा रहा है — या नीचे दिए बटन का उपयोग करें।"
-  },
   "action.add": {
     "message": "जोड़ें"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "विवरण देखें"
+  },
+  "aria.breadcrumb": {
+    "message": "ब्रेडक्रंब्स"
   },
   "auth.callback.backHome": {
     "message": "साइन इन के लिए होम पेज पर लौटें"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "बैकअप के लिए JSON फ़ाइल के रूप में निर्यात करें"
-  },
-  "description.importPrompts.short": {
-    "message": "JSON फ़ाइल से प्रॉम्प्ट और पसंदीदा आयात करें"
   },
   "faq.heading": {
     "message": "अक्सर पूछे जाने वाले प्रश्न"
@@ -1152,9 +1149,6 @@
     "message": "1 आइटम|{count} आइटम",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "ब्रेडक्रंब्स"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "मुख्य पृष्ठ",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "सुरक्षा सेटिंग्स"
   },
-  "title.userInfo": {
-    "message": "उपयोगकर्ता जानकारी"
-  },
   "unavailable.unshared": {
     "message": "लेखक ने साझा करना बंद कर दिया है"
   },
   "unavailable.unsharedNoCache": {
     "message": "लेखक ने साझा करना बंद कर दिया है और कोई स्थानीय कैश उपलब्ध नहीं है"
   },
+  "userPage.export.empty": {
+    "message": "निर्यात करने के लिए अभी कोई प्रॉम्प्ट या पसंदीदा नहीं है"
+  },
+  "userPage.export.summary": {
+    "message": "{prompts} प्रॉम्प्ट और {favorites} पसंदीदा JSON के रूप में निर्यात के लिए तैयार हैं"
+  },
+  "userPage.import.dropHint": {
+    "message": "JSON फ़ाइल आयात करने के लिए छोड़ें"
+  },
+  "userPage.import.hint": {
+    "message": "नई सामग्री और पसंदीदा मर्ज करने के लिए JSON फ़ाइल चुनें या यहाँ ड्रॉप करें"
+  },
+  "userPage.level.currentBadge": {
+    "message": "वर्तमान"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "साझा"
+  "userPage.level.needMore": {
+    "message": "अनलॉक करने के लिए {count} और साझा करें"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "{next} के लिए {count} और साझा करें"
   },
-  "userPage.level.toNext": {
-    "message": "{next} तक"
+  "userPage.level.ruleSummary": {
+    "message": "सार्वजनिक रूप से साझा किए गए प्रॉम्प्ट की संख्या के अनुसार स्तर अपने आप बढ़ते हैं"
+  },
+  "userPage.level.sharedCount": {
+    "message": "{count} प्रॉम्प्ट सार्वजनिक रूप से साझा किए गए"
+  },
+  "userPage.level.unlocked": {
+    "message": "अनलॉक"
+  },
+  "userPage.level.viewTiers": {
+    "message": "सभी स्तर देखें"
+  },
+  "userPage.provider.google": {
+    "message": "Google खाता"
+  },
+  "userPage.provider.local": {
+    "message": "ईमेल खाता"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "अपने खाते को सुरक्षित रखने के लिए समय-समय पर पासवर्ड बदलें"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "Google खाते से साइन इन किया गया"
+  },
+  "userPage.security.providerLocal": {
+    "message": "ईमेल और पासवर्ड से साइन इन किया गया"
+  },
+  "userPage.security.session": {
+    "message": "वर्तमान सत्र"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "इस डिवाइस से अपने खाते से साइन आउट करें"
+  },
+  "userPage.security.signInMethod": {
+    "message": "साइन-इन विधि"
+  },
+  "userPage.signInPrompt": {
+    "message": "अपनी प्रोफ़ाइल, प्रॉम्प्ट बैकअप और खाता सुरक्षा प्रबंधित करने के लिए साइन इन करें"
+  },
+  "userPage.stats.shared": {
+    "message": "साझा किए गए"
   },
   "validation.agreement.required": {
     "message": "कृपया आगे बढ़ने से पहले सेवा की शर्तों और गोपनीयता नीति से सहमत हों"

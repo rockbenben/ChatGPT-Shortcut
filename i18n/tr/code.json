@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "Hesabınızı görmek için giriş yapın"
   },
-  "account.signInRequiredHint": {
-    "message": "Sizi ana sayfaya götürüyoruz; aşağıdaki düğmeyi de kullanabilirsiniz."
-  },
   "action.add": {
     "message": "Ekle"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "Ayrıntıları Görüntüle"
+  },
+  "aria.breadcrumb": {
+    "message": "İçerik yolu"
   },
   "auth.callback.backHome": {
     "message": "Giriş için ana sayfaya dön"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "Yedekleme için JSON dosyası olarak dışa aktar"
-  },
-  "description.importPrompts.short": {
-    "message": "JSON dosyasından prompt ve favorileri içe aktar"
   },
   "faq.heading": {
     "message": "Sıkça Sorulan Sorular"
@@ -1152,9 +1149,6 @@
     "message": "1 öğe|{count} öğe",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "İçerik yolu"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "Ana sayfa",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "Güvenlik Ayarları"
   },
-  "title.userInfo": {
-    "message": "Kullanıcı Bilgileri"
-  },
   "unavailable.unshared": {
     "message": "Orijinal yazar paylaşımı iptal etti"
   },
   "unavailable.unsharedNoCache": {
     "message": "Orijinal yazar paylaşımı iptal etti ve yerel önbellek yok"
   },
+  "userPage.export.empty": {
+    "message": "Henüz dışa aktarılacak istem veya favori yok"
+  },
+  "userPage.export.summary": {
+    "message": "{prompts} istem ve {favorites} favori JSON olarak dışa aktarılmaya hazır"
+  },
+  "userPage.import.dropHint": {
+    "message": "JSON dosyasını içe aktarmak için bırakın"
+  },
+  "userPage.import.hint": {
+    "message": "Yeni içerikleri ve favorileri birleştirmek için JSON dosyası seçin veya buraya bırakın"
+  },
+  "userPage.level.currentBadge": {
+    "message": "Mevcut"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "shared"
+  "userPage.level.needMore": {
+    "message": "Açmak için {count} tane daha paylaşın"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "{next} için {count} tane daha paylaşın"
   },
-  "userPage.level.toNext": {
-    "message": "{next} puana kadar"
+  "userPage.level.ruleSummary": {
+    "message": "Seviyeler herkese açık paylaştığınız istem sayısına göre otomatik açılır"
+  },
+  "userPage.level.sharedCount": {
+    "message": "{count} istem herkese açık paylaşıldı"
+  },
+  "userPage.level.unlocked": {
+    "message": "Açıldı"
+  },
+  "userPage.level.viewTiers": {
+    "message": "Tüm seviyeleri gör"
+  },
+  "userPage.provider.google": {
+    "message": "Google hesabı"
+  },
+  "userPage.provider.local": {
+    "message": "E-posta hesabı"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "Hesabınızı güvende tutmak için şifrenizi düzenli olarak güncelleyin"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "Google hesabı ile giriş yapıldı"
+  },
+  "userPage.security.providerLocal": {
+    "message": "E-posta ve şifre ile giriş yapıldı"
+  },
+  "userPage.security.session": {
+    "message": "Geçerli oturum"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "Bu cihazdaki oturumunuzu kapatın"
+  },
+  "userPage.security.signInMethod": {
+    "message": "Giriş yöntemi"
+  },
+  "userPage.signInPrompt": {
+    "message": "Profilinizi, istem yedeklerinizi ve hesap güvenliğinizi yönetmek için giriş yapın"
+  },
+  "userPage.stats.shared": {
+    "message": "Paylaşılan"
   },
   "validation.agreement.required": {
     "message": "Kullanmadan önce Hizmet Şartları ve Gizlilik Politikasını kabul etmelisiniz"

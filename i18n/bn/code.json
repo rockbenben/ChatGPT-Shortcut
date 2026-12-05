@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "আপনার অ্যাকাউন্ট দেখতে সাইন ইন করুন"
   },
-  "account.signInRequiredHint": {
-    "message": "আপনাকে হোম পেজে নিয়ে যাওয়া হচ্ছে — অথবা নিচের বোতামটি ব্যবহার করুন।"
-  },
   "action.add": {
     "message": "যোগ করুন"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "বিস্তারিত দেখুন"
+  },
+  "aria.breadcrumb": {
+    "message": "ব্রেডক্রাম্বস"
   },
   "auth.callback.backHome": {
     "message": "সাইন ইন করতে হোম পেজে ফিরুন"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "ব্যাকআপের জন্য JSON ফাইল হিসেবে রপ্তানি করুন"
-  },
-  "description.importPrompts.short": {
-    "message": "JSON ফাইল থেকে প্রম্পট এবং প্রিয় আমদানি করুন"
   },
   "faq.heading": {
     "message": "সাধারণ প্রশ্ন"
@@ -1152,9 +1149,6 @@
     "message": "১টি আইটেম|{count}টি আইটেম",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "ব্রেডক্রাম্বস"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "হোম পৃষ্ঠা",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "নিরাপত্তা সেটিংস"
   },
-  "title.userInfo": {
-    "message": "ব্যবহারকারীর তথ্য"
-  },
   "unavailable.unshared": {
     "message": "লেখক শেয়ার করা বন্ধ করেছেন"
   },
   "unavailable.unsharedNoCache": {
     "message": "লেখক শেয়ার করা বন্ধ করেছেন এবং কোনো স্থানীয় ক্যাশে নেই"
   },
+  "userPage.export.empty": {
+    "message": "এক্সপোর্ট করার মতো কোনো প্রম্পট বা পছন্দের আইটেম নেই"
+  },
+  "userPage.export.summary": {
+    "message": "{prompts}টি প্রম্পট এবং {favorites}টি পছন্দের তালিকা JSON হিসেবে এক্সপোর্টের জন্য প্রস্তুত"
+  },
+  "userPage.import.dropHint": {
+    "message": "JSON ফাইল ইম্পোর্ট করতে ছেড়ে দিন"
+  },
+  "userPage.import.hint": {
+    "message": "নতুন প্রম্পট ও পছন্দ একসাথে যুক্ত করতে JSON ফাইল নির্বাচন করুন বা এখানে ড্রপ করুন"
+  },
+  "userPage.level.currentBadge": {
+    "message": "বর্তমান"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "shared"
+  "userPage.level.needMore": {
+    "message": "আনলক করতে আরও {count}টি শেয়ার করুন"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "{next} পেতে আরও {count}টি শেয়ার করুন"
   },
-  "userPage.level.toNext": {
-    "message": "{next} পর্যন্ত"
+  "userPage.level.ruleSummary": {
+    "message": "প্রকাশ্যে শেয়ার করা প্রম্পটের সংখ্যার ভিত্তিতে স্তর স্বয়ংক্রিয়ভাবে বাড়ে"
+  },
+  "userPage.level.sharedCount": {
+    "message": "{count}টি প্রম্পট প্রকাশ্যে শেয়ার করা হয়েছে"
+  },
+  "userPage.level.unlocked": {
+    "message": "আনলক করা হয়েছে"
+  },
+  "userPage.level.viewTiers": {
+    "message": "সব স্তর দেখুন"
+  },
+  "userPage.provider.google": {
+    "message": "Google অ্যাকাউন্ট"
+  },
+  "userPage.provider.local": {
+    "message": "ইমেইল অ্যাকাউন্ট"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "অ্যাকাউন্ট সুরক্ষিত রাখতে নিয়মিত পাসওয়ার্ড পরিবর্তন করুন"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "Google অ্যাকাউন্ট দিয়ে সাইন ইন করা হয়েছে"
+  },
+  "userPage.security.providerLocal": {
+    "message": "ইমেইল ও পাসওয়ার্ড দিয়ে সাইন ইন করা হয়েছে"
+  },
+  "userPage.security.session": {
+    "message": "বর্তমান সেশন"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "এই ডিভাইস থেকে আপনার অ্যাকাউন্ট সাইন আউট করুন"
+  },
+  "userPage.security.signInMethod": {
+    "message": "সাইন-ইন পদ্ধতি"
+  },
+  "userPage.signInPrompt": {
+    "message": "আপনার প্রোফাইল, প্রম্পট ব্যাকআপ এবং অ্যাকাউন্ট নিরাপত্তা পরিচালনা করতে সাইন ইন করুন"
+  },
+  "userPage.stats.shared": {
+    "message": "শেয়ারকৃত"
   },
   "validation.agreement.required": {
     "message": "ব্যবহারের আগে আপনাকে অবশ্যই পরিষেবার শর্তাবলী এবং গোপনীয়তা নীতিতে সম্মত হতে হবে"

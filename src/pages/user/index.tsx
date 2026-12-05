@@ -1,52 +1,94 @@
-import React, { useContext, useEffect, useState, useCallback } from "react";
+import React, { useContext, useEffect, useState, useCallback, Suspense } from "react";
+import clsx from "clsx";
 import Translate, { translate } from "@docusaurus/Translate";
-
+import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
+import Link from "@docusaurus/Link";
 import Layout from "@theme/Layout";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
-import { Card, Input, Button, Spin, Space, Row, Col, Typography, Avatar, Flex, Tooltip } from "antd";
+import { Input, Button, Space, Flex, Tooltip, Skeleton } from "antd";
 import { SiteBreadcrumb } from "@site/src/components/SiteBreadcrumb";
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
-import { HomeOutlined, EditOutlined, SaveOutlined, MailOutlined, UserOutlined, CloseOutlined, LoginOutlined } from "@ant-design/icons";
+import {
+  HomeOutlined,
+  EditOutlined,
+  SaveOutlined,
+  MailOutlined,
+  UserOutlined,
+  CloseOutlined,
+  LoginOutlined,
+  GoogleOutlined,
+  RightOutlined,
+} from "@ant-design/icons";
 import { EmptyState } from "@site/src/components/EmptyState";
 import { ActionLink } from "@site/src/components/ActionLink";
-
 import { AuthContext } from "@site/src/components/AuthContext";
-import { getUserAllInfo } from "@site/src/api/user";
-import { updateUsername, clearUserProfileCache, clearMySpaceCache } from "@site/src/api";
+import { getLevelInfo } from "@site/src/components/LevelSystem";
+import {
+  getAuthToken,
+  persistAuthToken,
+  getUserAllInfo,
+  updateUsername,
+  clearUserProfileCache,
+  clearMySpaceCache,
+} from "@site/src/api";
 import LevelSpecCard from "@site/src/components/user/account/LevelSpecCard";
 import SecurityCard from "@site/src/components/user/account/SecurityCard";
 import DataManagementCard from "@site/src/components/user/account/DataManagementCard";
 import { useImportExport } from "@site/src/components/user/account/useImportExport";
+import { lazyWithRetry } from "@site/src/utils/lazyRetry";
+import styles from "@site/src/components/user/account/UserAccount.module.css";
 
-const { Title, Text } = Typography;
+const LoginModal = lazyWithRetry(() => import("@site/src/components/user/LoginModal").then((m) => ({ default: m.LoginModal })));
+
+type FetchState = "loading" | "ready" | "unauthenticated" | "error";
 
 const UserProfile = () => {
-  const { userAuth, getUserAuth, refreshUserAuth } = useContext(AuthContext); // 用于获取 userprompts share 信息
+  const { userAuth, getUserAuth, refreshUserAuth, clearAuth } = useContext(AuthContext);
   const { message } = useAppFeedback();
   const { i18n } = useDocusaurusContext();
   const currentLanguage = i18n.currentLocale;
 
   const [userInfo, setUserInfo] = useState<any>(null);
-  const [userLoading, setUserLoading] = useState(true);
+  const [fetchState, setFetchState] = useState<FetchState>("loading");
   const [loading, setLoading] = useState(false);
   const [editUsername, setEditUsername] = useState(false);
   const [newUsername, setNewUsername] = useState("");
+  const [loginOpen, setLoginOpen] = useState(false);
 
-  const { fileInputRef, importing, handleExportPrompts, handleImportPrompts } = useImportExport({ userAuth, getUserAuth, currentLanguage, refreshUserAuth });
+  const { fileInputRef, importing, handleExportPrompts, handleImportPrompts, handleImportFile } = useImportExport({
+    userAuth,
+    getUserAuth,
+    currentLanguage,
+    refreshUserAuth,
+  });
 
-  // Fetch user info from /me endpoint
+  // Fetch user info from /me endpoint, distinguishing unauthenticated vs transient error
   const fetchUserInfo = useCallback(async () => {
-    setUserLoading(true);
+    if (!getAuthToken()) {
+      setUserInfo(null);
+      setFetchState("unauthenticated");
+      return;
+    }
+
+    setFetchState("loading");
     try {
       const data = await getUserAllInfo();
-      if (data) {
+      if (data?.data) {
         setUserInfo(data.data);
         setNewUsername(data.data.username);
+        setFetchState("ready");
+      } else {
+        setUserInfo(null);
+        setFetchState("unauthenticated");
       }
     } catch (error) {
       console.error("Failed to fetch user info:", error);
-    } finally {
-      setUserLoading(false);
+      if (!getAuthToken()) {
+        setUserInfo(null);
+        setFetchState("unauthenticated");
+      } else {
+        setFetchState("error");
+      }
     }
   }, []);
 
@@ -54,28 +96,26 @@ const UserProfile = () => {
     fetchUserInfo();
   }, [fetchUserInfo]);
 
-  useEffect(() => {
-    if (!userLoading && !userInfo) {
-      const timer = setTimeout(() => {
-        const localePrefix = i18n.currentLocale === i18n.defaultLocale ? "" : `/${i18n.currentLocale}`;
-        window.location.href = `${localePrefix}/`;
-      }, 2000);
-      return () => clearTimeout(timer);
-    }
-  }, [userLoading, userInfo, i18n.currentLocale, i18n.defaultLocale]);
-
   const handleClearCache = useCallback(async () => {
     try {
-      // 清除所有用户相关缓存
-      clearUserProfileCache(); // USER_PROFILE 缓存
-      clearMySpaceCache(); // MYSPACE 缓存
-      await fetchUserInfo();
+      clearUserProfileCache();
+      clearMySpaceCache();
+      await Promise.all([fetchUserInfo(), refreshUserAuth(true)]);
       message.success(<Translate id="message.cache.cleared">缓存已清除，数据已刷新</Translate>);
     } catch (error) {
       console.error("Clear cache error:", error);
       message.error(<Translate id="message.cache.clearError">清除缓存失败，请稍后重试</Translate>);
     }
-  }, [fetchUserInfo, message]);
+  }, [fetchUserInfo, refreshUserAuth, message]);
+
+  const handleLogout = useCallback(() => {
+    if (ExecutionEnvironment.canUseDOM) {
+      persistAuthToken(null);
+    }
+    clearAuth();
+    const localePrefix = i18n.currentLocale === i18n.defaultLocale ? "" : `/${i18n.currentLocale}`;
+    window.location.href = `${localePrefix}/`;
+  }, [clearAuth, i18n.currentLocale, i18n.defaultLocale]);
 
   const handleEditUsernameClick = () => {
     setNewUsername(userInfo?.username || "");
@@ -83,20 +123,21 @@ const UserProfile = () => {
   };
 
   const submitNewUsername = async () => {
-    if (!newUsername.trim()) {
-      // 不能复用 validation.username.required：那条是登录框的「请输入用户名或注册邮箱」
+    const trimmed = newUsername.trim();
+    if (!trimmed) {
       message.error(translate({ id: "validation.username.empty", message: "用户名不能为空" }));
       return;
     }
 
-    if (newUsername === userInfo?.username) {
+    if (trimmed === userInfo?.username) {
       setEditUsername(false);
       return;
     }
 
     setLoading(true);
     try {
-      await updateUsername(newUsername);
+      await updateUsername(trimmed);
+      clearUserProfileCache();
       await fetchUserInfo();
       message.success(translate({ id: "message.username.updated", message: "用户名已更新" }));
       setEditUsername(false);
@@ -109,17 +150,35 @@ const UserProfile = () => {
     }
   };
 
-  if (userLoading) {
+  if (fetchState === "loading") {
     return (
       <Layout title={translate({ id: "link.myAccount", message: "我的账户" })}>
-        <main aria-busy="true" style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "60vh" }}>
-          <Spin size="large" />
+        <main className={styles.pageMain} aria-busy="true">
+          <div className={clsx("container", styles.pageContainer)}>
+            <div className={styles.sheetCard}>
+              <div className={styles.skeletonCardBody}>
+                <Skeleton active avatar={{ size: 56, shape: "square" }} title={{ width: "36%" }} paragraph={{ rows: 2 }} />
+              </div>
+            </div>
+            <div className={styles.cardsGrid}>
+              <div className={styles.sheetCard}>
+                <div className={styles.skeletonCardBody}>
+                  <Skeleton active title={{ width: "36%" }} paragraph={{ rows: 3 }} />
+                </div>
+              </div>
+              <div className={styles.sheetCard}>
+                <div className={styles.skeletonCardBody}>
+                  <Skeleton active title={{ width: "36%" }} paragraph={{ rows: 3 }} />
+                </div>
+              </div>
+            </div>
+          </div>
         </main>
       </Layout>
     );
   }
 
-  if (!userInfo) {
+  if (fetchState === "unauthenticated") {
     return (
       <Layout title={translate({ id: "link.myAccount", message: "我的账户" })}>
         <main>
@@ -127,11 +186,40 @@ const UserProfile = () => {
             fullPage
             icon={<UserOutlined />}
             title={<Translate id="account.signInRequired">登录后查看账户</Translate>}
-            description={<Translate id="account.signInRequiredHint">正在带你回首页，也可以直接点下面的按钮</Translate>}
+            description={<Translate id="userPage.signInPrompt">登录以管理你的个人资料、备份提示词和账户安全</Translate>}
             action={
-              <ActionLink to="/" variant="primary" icon={<LoginOutlined />}>
-                <Translate id="auth.callback.backHome">返回首页登录</Translate>
-              </ActionLink>
+              <Flex gap={12} justify="center" wrap>
+                <Button type="primary" icon={<LoginOutlined />} onClick={() => setLoginOpen(true)}>
+                  <Translate id="button.login">登录</Translate>
+                </Button>
+                <ActionLink to="/" variant="secondary">
+                  <Translate id="link.home">首页</Translate>
+                </ActionLink>
+              </Flex>
+            }
+          />
+          {loginOpen && (
+            <Suspense fallback={null}>
+              <LoginModal open={loginOpen} onCancel={() => setLoginOpen(false)} />
+            </Suspense>
+          )}
+        </main>
+      </Layout>
+    );
+  }
+
+  if (fetchState === "error" || !userInfo) {
+    return (
+      <Layout title={translate({ id: "link.myAccount", message: "我的账户" })}>
+        <main>
+          <EmptyState
+            fullPage
+            icon={<UserOutlined />}
+            title={<Translate id="message.loadFailed">加载数据失败，请稍后重试</Translate>}
+            action={
+              <Button type="primary" onClick={fetchUserInfo}>
+                <Translate id="action.retry">重试</Translate>
+              </Button>
             }
           />
         </main>
@@ -139,141 +227,172 @@ const UserProfile = () => {
     );
   }
 
-  const sharedCount = userAuth?.data?.userprompts?.filter((p) => p.share).length || 0;
+  const promptCount = userAuth?.data?.userprompts?.length ?? 0;
+  const sharedCount = userAuth?.data?.userprompts?.filter((p: any) => p.share).length ?? 0;
+  const favoriteCount = userAuth?.data?.items?.filter((item: any) => item.type === "favorite").length ?? 0;
+  const tagCount = userAuth?.data?.customTags?.length ?? 0;
+  const canExport = !!userAuth?.data?.items?.some((item: any) => item.type === "prompt" || item.type === "favorite");
+
+  const levelInfo = getLevelInfo(sharedCount);
+  const avatarInitial = Array.from(String(userInfo.username || "").trim())[0]?.toUpperCase() || "?";
 
   return (
     <Layout title={translate({ id: "link.myAccount", message: "我的账户" })}>
-      <main
-        style={{
-          minHeight: "calc(100vh - 60px)",
-          padding: "16px 0 24px",
-        }}>
-        {/* paddingInline 必须等于下面那个 Row 的 gutter 的一半：antd 的 gutter 是「负 margin +
-            子 Col 正 padding」实现的，父级没有这 12px 去抵消时，内层 Row 会左右各溢出 12px。
-            窄屏下两列都塌成 xs=24 占满，右边那 12px 直接变成整页横向滚动（实测 383px 宽下
-            scrollWidth-clientWidth = 12）。与 PromptPage 是同一处结构、同一个修法。
-            外层容器只有 padding:"24px 0"（纵向），指望不上。 */}
-        <Row justify="center" style={{ paddingInline: 12 }}>
-          <Col xs={24} sm={22} md={20} lg={16} xl={14} className="full-width-col">
-            <Space orientation="vertical" size="large" style={{ width: "100%" }}>
-              {/* Breadcrumb Navigation — plain, no Card wrapper */}
-              <SiteBreadcrumb
-                items={[
-                  {
-                    to: "/",
-                    title: (
-                      <>
-                        <HomeOutlined />
-                        <span>
-                          <Translate id="link.home">首页</Translate>
-                        </span>
-                      </>
-                    ),
-                  },
-                  {
-                    // 与导航菜单项、Layout title 同名：三处指的都是这一个页面。
-                    // 之前面包屑单独用 link.userCenter「用户中心 / User center」，
-                    // 菜单点进来却写「我的账户」——18 个语言都这么分叉，不是英文独有问题。
-                    // 那个 id 已从本分支各 code.json 移除（每个分支自带一份，互不影响）。
-                    title: <Translate id="link.myAccount">我的账户</Translate>,
-                  },
-                ]}
-              />
+      <main className={styles.pageMain}>
+        <div className={clsx("container", styles.pageContainer)}>
+          <SiteBreadcrumb
+            items={[
+              {
+                to: "/",
+                title: (
+                  <>
+                    <HomeOutlined />
+                    <span>
+                      <Translate id="link.home">首页</Translate>
+                    </span>
+                  </>
+                ),
+              },
+              {
+                title: <Translate id="link.myAccount">我的账户</Translate>,
+              },
+            ]}
+          />
 
-              <Row gutter={[24, 24]}>
-                {/* Left Column: Profile Info */}
-                <Col xs={24} md={10}>
-                  <Card
-                    style={{
-                      height: "100%",
-                      borderRadius: 12,
-                      borderColor: "var(--site-color-hairline)",
-                      boxShadow: "var(--site-shadow-xs)",
-                    }}
-                    title={
-                      <Space>
-                        <UserOutlined />
-                        <Translate id="title.userInfo">用户信息</Translate>
-                      </Space>
-                    }>
-                    <Flex vertical>
-                      {/* Identity row — 紧凑横排，avatar 不再带等级渐变环（等级移到下方 spec card） */}
-                      <Flex align="center" gap={16} style={{ marginBottom: 24 }}>
-                        <Avatar
-                          size={56}
-                          icon={<UserOutlined />}
-                          style={{
-                            backgroundColor: "var(--ifm-background-surface-color)",
-                            color: "var(--ifm-color-content-secondary)",
-                            border: "1px solid var(--site-color-hairline)",
-                            flexShrink: 0,
-                          }}
+          {/* Account Hero Sheet */}
+          <section className={styles.sheetCard}>
+            <div className={styles.heroTop}>
+              <div className={styles.identityBlock}>
+                <div
+                  aria-hidden="true"
+                  className={styles.monogramAvatar}
+                  style={{
+                    color: levelInfo.accentColor,
+                    background: `color-mix(in srgb, ${levelInfo.accentColor} 10%, transparent)`,
+                    border: `1px solid color-mix(in srgb, ${levelInfo.accentColor} 28%, transparent)`,
+                  }}>
+                  {avatarInitial}
+                </div>
+                <div className={styles.identityText}>
+                  {editUsername ? (
+                    <Space.Compact style={{ width: "100%", maxWidth: 300 }}>
+                      <Input
+                        value={newUsername}
+                        onChange={(e) => setNewUsername(e.target.value)}
+                        onPressEnter={submitNewUsername}
+                        onKeyDown={(e) => {
+                          if (e.key === "Escape") {
+                            setEditUsername(false);
+                          }
+                        }}
+                        autoFocus
+                      />
+                      <Button
+                        type="primary"
+                        icon={<SaveOutlined />}
+                        onClick={submitNewUsername}
+                        loading={loading}
+                        aria-label={translate({ id: "action.save", message: "保存" })}
+                      />
+                      <Button
+                        icon={<CloseOutlined />}
+                        onClick={() => setEditUsername(false)}
+                        aria-label={translate({ id: "action.cancel", message: "取消" })}
+                      />
+                    </Space.Compact>
+                  ) : (
+                    <div className={styles.usernameRow}>
+                      <h1 className={styles.usernameHeading}>{userInfo.username}</h1>
+                      <Tooltip title={translate({ id: "action.edit", message: "编辑" })}>
+                        <Button
+                          type="text"
+                          icon={<EditOutlined />}
+                          onClick={handleEditUsernameClick}
+                          size="small"
+                          aria-label={translate({ id: "action.edit", message: "编辑" })}
+                          style={{ color: "var(--site-color-text-tertiary)", flexShrink: 0 }}
                         />
-                        <Flex vertical style={{ flex: 1, minWidth: 0 }}>
-                          {editUsername ? (
-                            <Space.Compact style={{ width: "100%" }}>
-                              <Input value={newUsername} onChange={(e) => setNewUsername(e.target.value)} onPressEnter={submitNewUsername} autoFocus />
-                              <Button type="primary" icon={<SaveOutlined />} onClick={submitNewUsername} loading={loading} aria-label={translate({ id: "action.save", message: "保存" })} />
-                              <Button icon={<CloseOutlined />} onClick={() => setEditUsername(false)} aria-label={translate({ id: "action.cancel", message: "取消" })} />
-                            </Space.Compact>
-                          ) : (
-                            <Flex align="center" gap={4}>
-                              <Title
-                                level={4}
-                                style={{
-                                  margin: 0,
-                                  fontSize: 18,
-                                  fontWeight: 600,
-                                  letterSpacing: "-0.01em",
-                                  lineHeight: 1.2,
-                                  minWidth: 0,
-                                  overflow: "hidden",
-                                  textOverflow: "ellipsis",
-                                  whiteSpace: "nowrap",
-                                }}>
-                                {userInfo.username}
-                              </Title>
-                              <Tooltip title={translate({ id: "action.edit", message: "编辑" })}>
-                                <Button
-                                  type="text"
-                                  icon={<EditOutlined />}
-                                  onClick={handleEditUsernameClick}
-                                  size="small"
-                                  aria-label={translate({ id: "action.edit", message: "编辑" })}
-                                  style={{ color: "var(--site-color-text-tertiary)", flexShrink: 0 }}
-                                />
-                              </Tooltip>
-                            </Flex>
-                          )}
-                          <Text style={{ fontSize: 12, color: "var(--site-color-text-tertiary)", marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                            <MailOutlined style={{ marginInlineEnd: 4 }} />
-                            {userInfo.email}
-                          </Text>
-                        </Flex>
-                      </Flex>
+                      </Tooltip>
+                    </div>
+                  )}
+                  <div className={styles.identityMeta}>
+                    <span className={styles.emailText}>
+                      <MailOutlined aria-hidden style={{ flexShrink: 0 }} />
+                      <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{userInfo.email}</span>
+                    </span>
+                    <span className={styles.providerPill}>
+                      {userInfo.provider === "google" ? (
+                        <>
+                          <GoogleOutlined aria-hidden />
+                          <Translate id="userPage.provider.google">Google 账号</Translate>
+                        </>
+                      ) : (
+                        <>
+                          <MailOutlined aria-hidden />
+                          <Translate id="userPage.provider.local">邮箱账号</Translate>
+                        </>
+                      )}
+                    </span>
+                  </div>
+                </div>
+              </div>
 
-                      <LevelSpecCard sharedCount={sharedCount} />
-                    </Flex>
-                  </Card>
-                </Col>
+              <LevelSpecCard sharedCount={sharedCount} />
+            </div>
 
-                {/* Right Column: Security Settings */}
-                <Col xs={24} md={14}>
-                  <SecurityCard userInfo={userInfo} />
-                </Col>
-              </Row>
+            <div className={styles.statsStrip}>
+              <div className={styles.statsList}>
+                <div className={styles.statItem}>
+                  <span className={styles.statLabel}>
+                    <Translate id="myCollection.stats.prompts">我的提示词</Translate>
+                  </span>
+                  <span className={styles.statValue}>{promptCount}</span>
+                </div>
+                <div className={styles.statItem}>
+                  <span className={styles.statLabel}>
+                    <Translate id="userPage.stats.shared">已公开</Translate>
+                  </span>
+                  <span className={styles.statValue}>{sharedCount}</span>
+                </div>
+                <div className={styles.statItem}>
+                  <span className={styles.statLabel}>
+                    <Translate id="myCollection.stats.favorites">收藏</Translate>
+                  </span>
+                  <span className={styles.statValue}>{favoriteCount}</span>
+                </div>
+                <div className={styles.statItem}>
+                  <span className={styles.statLabel}>
+                    <Translate id="myCollection.stats.tags">自定义标签</Translate>
+                  </span>
+                  <span className={styles.statValue}>{tagCount}</span>
+                </div>
+              </div>
 
-              {/* Data Management Section */}
-              <DataManagementCard
-                canExport={!!userAuth?.data?.items?.some((item) => item.type === "prompt" || item.type === "favorite")}
-                importing={importing}
-                onExport={handleExportPrompts}
-                onImportClick={() => fileInputRef.current?.click()}
-                onClearCache={handleClearCache}
-              />
-            </Space>
-          </Col>
-        </Row>
+              <Link to="/?view=collection" className={styles.collectionLink}>
+                <span>
+                  <Translate id="nav.myCollection">我的收藏</Translate>
+                </span>
+                <RightOutlined aria-hidden className={styles.rtlFlip} style={{ fontSize: 11 }} />
+              </Link>
+            </div>
+          </section>
+
+          {/* Data Management & Security Settings (two-column balanced grid) */}
+          <div className={styles.cardsGrid}>
+            <DataManagementCard
+              canExport={canExport}
+              promptCount={promptCount}
+              favoriteCount={favoriteCount}
+              importing={importing}
+              onExport={handleExportPrompts}
+              onImportClick={() => fileInputRef.current?.click()}
+              onImportFile={handleImportFile}
+              onClearCache={handleClearCache}
+            />
+
+            <SecurityCard userInfo={userInfo} onLogout={handleLogout} />
+          </div>
+        </div>
       </main>
       <input type="file" ref={fileInputRef} accept=".json" style={{ display: "none" }} onChange={handleImportPrompts} />
     </Layout>

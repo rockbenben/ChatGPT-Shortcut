@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "Đăng nhập để xem tài khoản"
   },
-  "account.signInRequiredHint": {
-    "message": "Đang đưa bạn về trang chủ, hoặc dùng nút bên dưới."
-  },
   "action.add": {
     "message": "Thêm"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "Xem chi tiết"
+  },
+  "aria.breadcrumb": {
+    "message": "Đường dẫn"
   },
   "auth.callback.backHome": {
     "message": "Về trang chủ để đăng nhập"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "Xuất dưới dạng tệp JSON để sao lưu"
-  },
-  "description.importPrompts.short": {
-    "message": "Nhập prompt và yêu thích từ tệp JSON"
   },
   "faq.heading": {
     "message": "Câu hỏi thường gặp"
@@ -1152,9 +1149,6 @@
     "message": "1 mục|{count} mục",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "Đường dẫn"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "Trang chủ",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "Cài đặt bảo mật"
   },
-  "title.userInfo": {
-    "message": "Thông tin người dùng"
-  },
   "unavailable.unshared": {
     "message": "Tác giả đã ngừng chia sẻ"
   },
   "unavailable.unsharedNoCache": {
     "message": "Tác giả đã ngừng chia sẻ và không có cache cục bộ"
   },
+  "userPage.export.empty": {
+    "message": "Chưa có prompt hoặc mục yêu thích nào để xuất"
+  },
+  "userPage.export.summary": {
+    "message": "{prompts} prompt và {favorites} mục yêu thích sẵn sàng xuất sang JSON"
+  },
+  "userPage.import.dropHint": {
+    "message": "Thả để nhập tệp JSON"
+  },
+  "userPage.import.hint": {
+    "message": "Chọn tệp JSON hoặc kéo thả vào đây để gộp nội dung mới và mục yêu thích"
+  },
+  "userPage.level.currentBadge": {
+    "message": "Hiện tại"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "đã chia sẻ"
+  "userPage.level.needMore": {
+    "message": "Chia sẻ thêm {count} để mở khóa"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "Chia sẻ thêm {count} để đạt {next}"
   },
-  "userPage.level.toNext": {
-    "message": "đến {next}"
+  "userPage.level.ruleSummary": {
+    "message": "Cấp bậc tự động tăng theo số lượng prompt bạn chia sẻ công khai"
+  },
+  "userPage.level.sharedCount": {
+    "message": "Đã chia sẻ công khai {count} prompt"
+  },
+  "userPage.level.unlocked": {
+    "message": "Đã mở khóa"
+  },
+  "userPage.level.viewTiers": {
+    "message": "Xem tất cả cấp bậc"
+  },
+  "userPage.provider.google": {
+    "message": "Tài khoản Google"
+  },
+  "userPage.provider.local": {
+    "message": "Tài khoản email"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "Thay đổi mật khẩu định kỳ để bảo vệ tài khoản của bạn"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "Đã đăng nhập bằng Google"
+  },
+  "userPage.security.providerLocal": {
+    "message": "Đã đăng nhập bằng email và mật khẩu"
+  },
+  "userPage.security.session": {
+    "message": "Phiên hiện tại"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "Đăng xuất khỏi tài khoản trên thiết bị này"
+  },
+  "userPage.security.signInMethod": {
+    "message": "Phương thức đăng nhập"
+  },
+  "userPage.signInPrompt": {
+    "message": "Đăng nhập để quản lý hồ sơ, sao lưu prompt và bảo mật tài khoản"
+  },
+  "userPage.stats.shared": {
+    "message": "Đã chia sẻ"
   },
   "validation.agreement.required": {
     "message": "Bạn phải đồng ý với Điều khoản Dịch vụ và Chính sách Bảo mật trước khi sử dụng"

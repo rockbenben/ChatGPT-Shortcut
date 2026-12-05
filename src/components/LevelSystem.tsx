@@ -40,7 +40,7 @@ export interface LevelInfo {
  * 名称不放进本表：LevelName 必须把 <Translate id> 写成字面量，
  * Docusaurus 的 write-translations 才扫得到，动态 id 会让这 10 条文案从 code.json 掉队。
  */
-const LEVELS = [
+export const LEVELS = [
   { threshold: 0 },
   { threshold: 1 },
   { threshold: 3 },
@@ -51,7 +51,7 @@ const LEVELS = [
   { threshold: 100 },
   { threshold: 160 },
   { threshold: 260 },
-];
+] as const;
 
 /** 最高等级编号。别再手抄：LevelSpecCard 曾写死 " / 05"，过了 L5 就显示 "06 / 05"。 */
 export const MAX_LEVEL = LEVELS.length - 1;
