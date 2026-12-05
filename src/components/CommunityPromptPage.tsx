@@ -1,6 +1,6 @@
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
 import React, { useContext, useCallback, useMemo, useState, useEffect } from "react";
-import { Space, Flex, Row, Col, Button, Skeleton } from "antd";
+import { Space, Flex, Button, Skeleton } from "antd";
 import { HeartOutlined, HeartFilled, UserOutlined, UpOutlined, DownOutlined, HomeOutlined, FileSearchOutlined, WarningOutlined } from "@ant-design/icons";
 import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
@@ -121,21 +121,21 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
   if (loading) {
     return (
       <Layout title={translate({ id: "community.loading", message: "加载中…" })}>
-        <main>
-          <Row justify="center" style={{ marginTop: 16, marginBottom: 24, paddingInline: 12 }}>
-          <Col xs={24} sm={22} md={20} lg={18} xl={16} className="full-width-col">
-            <div style={{ height: 22, marginBottom: 12 }} aria-hidden="true" />
-            <div className="comp-sheet-card" aria-busy="true">
-              <Flex vertical gap={24}>
-                <Flex vertical gap={10}>
-                  <Skeleton.Input size="small" style={{ width: 140 }} />
-                  <Skeleton.Input size="large" style={{ width: "60%" }} />
+        <main className="community-prompt-main">
+          <div className="container">
+            <div className="community-prompt-content">
+              <div style={{ height: 22, marginBottom: 12 }} aria-hidden="true" />
+              <div className="comp-sheet-card" aria-busy="true">
+                <Flex vertical gap={24}>
+                  <Flex vertical gap={10}>
+                    <Skeleton.Input size="small" style={{ width: 140 }} />
+                    <Skeleton.Input size="large" style={{ width: "60%" }} />
+                  </Flex>
+                  <Skeleton paragraph={{ rows: 6 }} />
                 </Flex>
-                <Skeleton paragraph={{ rows: 6 }} />
-              </Flex>
+              </div>
             </div>
-          </Col>
-        </Row>
+          </div>
         </main>
       </Layout>
     );
@@ -211,9 +211,9 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
         <meta name="twitter:title" content={seoTitle} />
         <meta name="twitter:description" content={seoDescription} />
       </Head>
-      <main>
-        <Row justify="center" style={{ marginTop: 16, marginBottom: 24, paddingInline: 12 }}>
-          <Col xs={24} sm={22} md={20} lg={18} xl={16} className="full-width-col">
+      <main className="community-prompt-main">
+        <div className="container">
+          <div className="community-prompt-content">
             <SiteBreadcrumb
               items={[
                 {
@@ -359,8 +359,8 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
             </Flex>
           </div>
 
-          </Col>
-        </Row>
+          </div>
+        </div>
       </main>
     </Layout>
   );

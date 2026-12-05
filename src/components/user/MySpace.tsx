@@ -1,9 +1,9 @@
-import React, { useContext, useState, useCallback, useMemo, useRef } from "react";
+import React, { useContext, useState, useEffect, useCallback, useMemo, useRef } from "react";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Translate from "@docusaurus/Translate";
 import { Button, Row, Col } from "antd";
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
-import { SearchOutlined, EditOutlined, AppstoreOutlined, HeartOutlined, WarningOutlined } from "@ant-design/icons";
+import { SearchOutlined, EditOutlined, AppstoreOutlined, HeartOutlined, WarningOutlined, TagOutlined, CloseOutlined } from "@ant-design/icons";
 import { EmptyState } from "@site/src/components/EmptyState";
 import PromptCard from "@site/src/components/PromptCard";
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, DragEndEvent } from "@dnd-kit/core";
@@ -54,6 +54,15 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
 
   // 数据加载 + 模块级缓存（跨挂载即时显示）
   const { spaceItems, setSpaceItems, customTags, setCustomTags, dataProcessing, syncSpaceCache, fetchFailed, retry } = useSpaceItems({ userAuth, currentLanguage, onDataLoaded, messageApi });
+
+  // 删掉正在筛选的标签时同步清理 selectedTags，避免列表锁死在空筛选态
+  useEffect(() => {
+    const validIds = new Set(customTags.map((t) => t.id));
+    setSelectedTags((prev) => {
+      const next = prev.filter((id) => validIds.has(id));
+      return next.length === prev.length ? prev : next;
+    });
+  }, [customTags]);
 
   // 标签分配编辑会话（dropdown 关闭即提交）
   const { openTagDropdownItemId, setOpenTagDropdownItemId, dropdownEditRef, saveTagAssignment, handleToggleTag, spaceItemsRef } = useTagAssignment({
@@ -226,8 +235,8 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
     [editingPrompt, updateUserPrompt],
   );
 
-  // 保存标签管理
-  const handleManageTagsSave = async (tags: CustomTag[]) => {
+  // 保存标签管理（返回是否成功，供 TagManagerModal 决定是否关闭弹窗）
+  const handleManageTagsSave = async (tags: CustomTag[]): Promise<boolean> => {
     try {
       await saveTagAssignment();
       // 管理定义时保留最新权威分配，避免旧视图覆盖另一标签页的修改。
@@ -256,9 +265,11 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
 
       setTagManagerOpen(false);
       messageApi.success(<Translate id="message.tagsUpdated">标签已更新</Translate>);
+      return true;
     } catch (error) {
       console.error("Failed to update tags:", error);
       messageApi.error(<Translate id="message.tagsUpdateFailed">标签更新失败，请稍后重试</Translate>);
+      return false;
     }
   };
 
@@ -394,6 +405,18 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
                   <Col xs={24}>
                     {searchQuery.trim() ? (
                       <EmptyState icon={<SearchOutlined />} title={<Translate id="showcase.usersList.noResult">未找到相关结果，试试其他关键词</Translate>} />
+                    ) : selectedTags.length > 0 ? (
+                      <EmptyState
+                        icon={<TagOutlined />}
+                        title={<Translate id="noResults.title">没有找到匹配的提示词</Translate>}
+                        action={
+                          <Button icon={<CloseOutlined />} onClick={() => setSelectedTags([])}>
+                            <Translate id="action.clearFilters" values={{ count: selectedTags.length }}>
+                              {"清除筛选 ({count})"}
+                            </Translate>
+                          </Button>
+                        }
+                      />
                     ) : filter === "prompt" ? (
                       <EmptyState icon={<EditOutlined />} title={<Translate id="message.noPrompts">暂无提示词，去创建一个吧</Translate>} />
                     ) : filter === "all" ? (

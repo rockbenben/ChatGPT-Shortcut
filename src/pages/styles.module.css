@@ -167,16 +167,39 @@
     gap: 8px;
     overflow-x: auto;
     padding-block: 2px;
-    padding-inline-end: 20px;
+    padding-inline-end: 4px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
   }
 
-  :global(html[dir="rtl"]) .checkboxList:not(.checkboxListExpanded) {
-    mask-image: linear-gradient(to left, #000 calc(100% - 24px), transparent);
-    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 24px), transparent);
+  .checkboxListFadeEnd {
+    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  }
+
+  .checkboxListFadeStart {
+    mask-image: linear-gradient(to right, transparent, #000 16px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px);
+  }
+
+  .checkboxListFadeBoth {
+    mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+  }
+
+  :global(html[dir="rtl"]) .checkboxListFadeEnd {
+    mask-image: linear-gradient(to left, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 20px), transparent);
+  }
+
+  :global(html[dir="rtl"]) .checkboxListFadeStart {
+    mask-image: linear-gradient(to left, transparent, #000 16px);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 16px);
+  }
+
+  :global(html[dir="rtl"]) .checkboxListFadeBoth {
+    mask-image: linear-gradient(to left, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 16px, #000 calc(100% - 20px), transparent);
   }
 
   .checkboxList:not(.checkboxListExpanded)::-webkit-scrollbar {
@@ -185,6 +208,11 @@
 
   .filterRowExpanded {
     flex-wrap: wrap;
+  }
+
+  .filterRowOverflow:not(.filterRowExpanded) .moreTagsWrap {
+    padding-inline-start: 4px;
+    border-inline-start: 1px solid var(--site-color-hairline);
   }
 
   .moreTagsBtn {
@@ -303,4 +331,22 @@
 .cardDeferred {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 220px;
+}
+
+.levelBadgeLink {
+  text-decoration: none;
+  transition:
+    border-color 0.15s var(--site-motion-emphasized),
+    background-color 0.15s var(--site-motion-emphasized);
+}
+
+.levelBadgeLink:hover {
+  text-decoration: none;
+  border-color: color-mix(in srgb, var(--level-accent) 48%, transparent) !important;
+  background: color-mix(in srgb, var(--level-accent) 14%, transparent) !important;
+}
+
+.levelBadgeLink:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
 }
