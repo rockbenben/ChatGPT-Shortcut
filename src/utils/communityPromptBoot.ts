@@ -191,12 +191,9 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
       var container = document.createElement("div");
       container.className = "container";
 
-      var content = document.createElement("div");
-      content.className = "community-prompt-content";
-
       var bcSpacer = document.createElement("div");
       bcSpacer.style.cssText = "height:22px;margin-bottom:12px";
-      content.appendChild(bcSpacer);
+      container.appendChild(bcSpacer);
 
       var card = document.createElement("div");
       card.className = "comp-sheet-card";
@@ -240,8 +237,7 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
 
       outerFlex.appendChild(bodySec);
       card.appendChild(outerFlex);
-      content.appendChild(card);
-      container.appendChild(content);
+      container.appendChild(card);
       wrap.appendChild(container);
       document.body.appendChild(wrap);
 

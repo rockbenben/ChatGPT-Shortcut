@@ -1208,11 +1208,6 @@ html[data-auth-state="in"] .mobile-hero-slogan {
   padding-block: 16px 24px;
 }
 
-.community-prompt-content {
-  max-inline-size: 960px;
-  margin-inline: auto;
-}
-
 .comp-sheet-card {
   border: 1px solid var(--site-color-hairline);
   border-radius: 12px;
