@@ -1204,6 +1204,10 @@ html[data-auth-state="in"] .mobile-hero-slogan {
   user-select: none;
 }
 
+.community-prompt-main {
+  padding-block: 16px 24px;
+}
+
 .comp-sheet-card {
   border: 1px solid var(--site-color-hairline);
   border-radius: 12px;

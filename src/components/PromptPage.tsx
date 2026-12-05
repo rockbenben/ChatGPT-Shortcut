@@ -250,19 +250,13 @@ function PromptPage({ prompt, currentLanguage }) {
         <link rel="alternate" hrefLang="x-default" href={`${siteConfig.url}/prompt/${prompt.id}`} />
         <script type="application/ld+json">{articleSchemaJson}</script>
       </Head>
-      {/* 外层 Row：保持原有的居中 + 最大宽度约束（xl 约 66% container 宽度）。
-          paddingInline 必须等于内层 gutter 的一半：antd 的 Row gutter 是「负 margin +
-          子 Col 正 padding」实现的，父级没有这 12px 抵消时 Row 会左右各溢出 12px。
-          窄屏 Col 全部 xs=24 占满，右侧那 12px 直接变成整页横向滚动（360/375/390 实测都中招，
-          414 以上才因别的约束躲开）——每个 prompt 页都受影响，且 CLS 报 0、构建全绿。 */}
-      {/* 唯一没有 <main> 的页面模板 —— 首页/社区列表/反馈/我的账户都有。缺 main 时
-          landmark 导航里没有主内容区，跳转链接也只能落到 Docusaurus 的兜底 div 上。
-          外层 Row 自带 marginTop/marginBottom，所以不套其他页那个 margin-vert--md。 */}
-      <main>
-        <Row justify="center" style={{ marginTop: 16, marginBottom: 24, paddingInline: 12 }}>
-          <Col xs={24} sm={22} md={22} lg={20} xl={18} className="full-width-col">
-            {/* 内层 Row：在约束后的宽度内做 75/25 三栏分布 */}
-            <Row gutter={[24, 24]}>
+      {/* 使用 Docusaurus 标准 .container（1140px / 1320px at >=1440px）与首页/列表/账户页对齐；
+          .container 自带 padding-inline（16px）大于内层 Row gutter（24px）的一半（12px），
+          窄屏下不会因负 margin 触发横向滚动。 */}
+      <main style={{ paddingTop: 16, paddingBottom: 24 }}>
+        <div className="container">
+          {/* 内层 Row：在 .container 约束宽度内做 75/25 分栏 */}
+          <Row gutter={[24, 24]}>
               {/* 主内容列（75%） */}
               <Col xs={24} sm={24} md={24} lg={18} xl={18} className="full-width-col">
                 <SiteBreadcrumb
@@ -443,8 +437,7 @@ function PromptPage({ prompt, currentLanguage }) {
                 </Flex>
               </Col>
             </Row>
-          </Col>
-        </Row>
+        </div>
       </main>
     </Layout>
   );
