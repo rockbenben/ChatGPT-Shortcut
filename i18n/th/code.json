@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "เข้าสู่ระบบเพื่อดูบัญชีของคุณ"
   },
-  "account.signInRequiredHint": {
-    "message": "กำลังพากลับไปหน้าแรก หรือกดปุ่มด้านล่างก็ได้"
-  },
   "action.add": {
     "message": "เพิ่ม"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "ดูรายละเอียด"
+  },
+  "aria.breadcrumb": {
+    "message": "เส้นทาง"
   },
   "auth.callback.backHome": {
     "message": "กลับหน้าแรกเพื่อเข้าสู่ระบบ"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "ส่งออกเป็นไฟล์ JSON สำหรับสำรองข้อมูล"
-  },
-  "description.importPrompts.short": {
-    "message": "นำเข้าพรอมต์และรายการโปรดจากไฟล์ JSON"
   },
   "faq.heading": {
     "message": "คำถามที่พบบ่อย"
@@ -1152,9 +1149,6 @@
     "message": "1 รายการ|{count} รายการ",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "เส้นทาง"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "หน้าแรก",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "การตั้งค่าความปลอดภัย"
   },
-  "title.userInfo": {
-    "message": "ข้อมูลผู้ใช้"
-  },
   "unavailable.unshared": {
     "message": "ผู้เขียนต้นฉบับได้ยกเลิกการแชร์"
   },
   "unavailable.unsharedNoCache": {
     "message": "ผู้เขียนต้นฉบับได้ยกเลิกการแชร์และไม่มีแคชในเครื่อง"
   },
+  "userPage.export.empty": {
+    "message": "ยังไม่มีพรอมต์หรือรายการโปรดสำหรับส่งออก"
+  },
+  "userPage.export.summary": {
+    "message": "มี {prompts} พรอมต์และ {favorites} รายการโปรดพร้อมส่งออกเป็น JSON"
+  },
+  "userPage.import.dropHint": {
+    "message": "ปล่อยเพื่อนำเข้าไฟล์ JSON"
+  },
+  "userPage.import.hint": {
+    "message": "เลือกไฟล์ JSON หรือลากมาวางที่นี่เพื่อรวมรายการใหม่และรายการโปรด"
+  },
+  "userPage.level.currentBadge": {
+    "message": "ปัจจุบัน"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "shared"
+  "userPage.level.needMore": {
+    "message": "แชร์อีก {count} รายการเพื่อปลดล็อก"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "แชร์อีก {count} รายการเพื่อเลื่อนเป็น {next}"
   },
-  "userPage.level.toNext": {
-    "message": "ถึง {next}"
+  "userPage.level.ruleSummary": {
+    "message": "ระดับจะเลื่อนขึ้นอัตโนมัติตามจำนวนพรอมต์ที่คุณแชร์เป็นสาธารณะ"
+  },
+  "userPage.level.sharedCount": {
+    "message": "แชร์พรอมต์สาธารณะแล้ว {count} รายการ"
+  },
+  "userPage.level.unlocked": {
+    "message": "ปลดล็อกแล้ว"
+  },
+  "userPage.level.viewTiers": {
+    "message": "ดูระดับทั้งหมด"
+  },
+  "userPage.provider.google": {
+    "message": "บัญชี Google"
+  },
+  "userPage.provider.local": {
+    "message": "บัญชีอีเมล"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "อัปเดตรหัสผ่านเป็นประจำเพื่อความปลอดภัยของบัญชี"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "เข้าสู่ระบบด้วยบัญชี Google"
+  },
+  "userPage.security.providerLocal": {
+    "message": "เข้าสู่ระบบด้วยอีเมลและรหัสผ่าน"
+  },
+  "userPage.security.session": {
+    "message": "เซสชันปัจจุบัน"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "ออกจากระบบบัญชีของคุณบนอุปกรณ์นี้"
+  },
+  "userPage.security.signInMethod": {
+    "message": "วิธีการเข้าสู่ระบบ"
+  },
+  "userPage.signInPrompt": {
+    "message": "เข้าสู่ระบบเพื่อจัดการโปรไฟล์ การสำรองข้อมูลพรอมต์ และความปลอดภัยของบัญชี"
+  },
+  "userPage.stats.shared": {
+    "message": "เผยแพร่แล้ว"
   },
   "validation.agreement.required": {
     "message": "คุณต้องยอมรับข้อกำหนดการให้บริการและนโยบายความเป็นส่วนตัวก่อนใช้งาน"

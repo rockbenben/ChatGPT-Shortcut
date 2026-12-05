@@ -1,9 +1,10 @@
 import React, { useMemo } from "react";
 import Translate, { translate } from "@docusaurus/Translate";
-import { Tag, Button, Flex, Tooltip, Dropdown, Col } from "antd";
+import { Button, Flex, Tooltip, Dropdown, Col } from "antd";
 import { TagOutlined } from "@ant-design/icons";
 import SortableCard from "./SortableCard";
 import { getWeight } from "@site/src/utils/formatters";
+import { resolveTagDotColor } from "./tagColors";
 import type { CustomTag } from "./types";
 
 // 每个 item 一个 row 组件，让 React.memo 形成边界：
@@ -42,7 +43,11 @@ const SpaceItemRow = React.memo<SpaceItemRowProps>(
     handleConvertToPrivate,
     onOpenModal,
   }) => {
-    const hasAnyTag = (item.customTags?.length || 0) > 0;
+    const hasAnyTag = useMemo(() => {
+      if (!item.customTags?.length || customTags.length === 0) return false;
+      const validIds = new Set(customTags.map((t) => t.id));
+      return item.customTags.some((id: string) => validIds.has(id));
+    }, [item.customTags, customTags]);
 
     const tagMenuItems = useMemo(
       () => [
@@ -51,10 +56,31 @@ const SpaceItemRow = React.memo<SpaceItemRowProps>(
           return {
             key: tag.id,
             label: (
-              <Flex align="center" justify="space-between" gap="small" style={{ minWidth: 160 }}>
-                <Tag color={tag.color} style={{ margin: 0, opacity: isAssigned ? 1 : 0.55 }}>
-                  {tag.name}
-                </Tag>
+              <Flex align="center" justify="space-between" gap={12} style={{ minWidth: 168, maxWidth: 240 }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 8, minWidth: 0, flex: 1 }}>
+                  <span
+                    aria-hidden
+                    style={{
+                      width: 8,
+                      height: 8,
+                      borderRadius: "50%",
+                      background: resolveTagDotColor(tag.color),
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span
+                    title={tag.name}
+                    style={{
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                      fontSize: 13,
+                      fontWeight: isAssigned ? 600 : 400,
+                      color: isAssigned ? "var(--ifm-color-content)" : "var(--ifm-color-content-secondary)",
+                    }}>
+                    {tag.name}
+                  </span>
+                </span>
                 <span
                   aria-hidden
                   style={{
@@ -64,6 +90,7 @@ const SpaceItemRow = React.memo<SpaceItemRowProps>(
                     minWidth: 16,
                     textAlign: "right",
                     lineHeight: 1,
+                    flexShrink: 0,
                   }}>
                   ✓
                 </span>

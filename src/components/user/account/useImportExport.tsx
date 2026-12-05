@@ -111,14 +111,13 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
     }
   }, [userAuth, message, currentLanguage]);
 
-  // 导入提示词处理
-  const handleImportPrompts = useCallback(
-    async (event: React.ChangeEvent<HTMLInputElement>) => {
-      const file = event.target.files?.[0];
-      if (!file) return;
-
-      // 重置 input 以允许重复选择同一文件
-      event.target.value = "";
+  // 导入单个 JSON 文件处理（文件选择与拖放共用）
+  const handleImportFile = useCallback(
+    async (file: File) => {
+      if (!file.name.toLowerCase().endsWith(".json") && file.type && file.type !== "application/json") {
+        message.error(<Translate id="message.import.parseError">JSON 解析失败，请检查文件格式</Translate>);
+        return;
+      }
 
       try {
         const content = await file.text();
@@ -304,5 +303,17 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
     [getUserAuth, message, refreshUserAuth],
   );
 
-  return { fileInputRef, importing, handleExportPrompts, handleImportPrompts };
+  // 文件选择器变更回调
+  const handleImportPrompts = useCallback(
+    async (event: React.ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      // 重置 input 以允许重复选择同一文件
+      event.target.value = "";
+      await handleImportFile(file);
+    },
+    [handleImportFile],
+  );
+
+  return { fileInputRef, importing, handleExportPrompts, handleImportPrompts, handleImportFile };
 }

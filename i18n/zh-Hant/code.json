@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "登入後查看帳戶"
   },
-  "account.signInRequiredHint": {
-    "message": "正在帶你回首頁，也可以直接點下面的按鈕"
-  },
   "action.add": {
     "message": "新增"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "查看詳情"
+  },
+  "aria.breadcrumb": {
+    "message": "頁面路徑"
   },
   "auth.callback.backHome": {
     "message": "返回首頁登入"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "匯出為 JSON 檔案，方便備份"
-  },
-  "description.importPrompts.short": {
-    "message": "從 JSON 檔案匯入提示詞和收藏"
   },
   "faq.heading": {
     "message": "常見問題"
@@ -1152,9 +1149,6 @@
     "message": "{count} 個項目",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "頁面路徑"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "主頁面",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "安全設定"
   },
-  "title.userInfo": {
-    "message": "使用者資訊"
-  },
   "unavailable.unshared": {
     "message": "原作者已取消分享"
   },
   "unavailable.unsharedNoCache": {
     "message": "原作者已取消分享且無本地快取"
   },
+  "userPage.export.empty": {
+    "message": "暫無可匯出的提示詞或收藏"
+  },
+  "userPage.export.summary": {
+    "message": "包含 {prompts} 條提示詞和 {favorites} 條收藏，匯出為 JSON 備份"
+  },
+  "userPage.import.dropHint": {
+    "message": "放開滑鼠即可匯入 JSON 檔案"
+  },
+  "userPage.import.hint": {
+    "message": "從 JSON 檔案匯入或拖放至此，自動合併新增內容與收藏"
+  },
+  "userPage.level.currentBadge": {
+    "message": "目前"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "shared"
+  "userPage.level.needMore": {
+    "message": "再公開 {count} 條解鎖"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "再公開 {count} 條升「{next}」"
   },
-  "userPage.level.toNext": {
-    "message": "距「{next}」"
+  "userPage.level.ruleSummary": {
+    "message": "根據已公開分享的提示詞數量自動升級"
+  },
+  "userPage.level.sharedCount": {
+    "message": "已公開分享 {count} 條提示詞"
+  },
+  "userPage.level.unlocked": {
+    "message": "已解鎖"
+  },
+  "userPage.level.viewTiers": {
+    "message": "查看全部等級"
+  },
+  "userPage.provider.google": {
+    "message": "Google 帳號"
+  },
+  "userPage.provider.local": {
+    "message": "電子郵件帳號"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "定期更換密碼以保護帳戶安全"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "使用 Google 帳號登入"
+  },
+  "userPage.security.providerLocal": {
+    "message": "使用電子郵件與密碼登入"
+  },
+  "userPage.security.session": {
+    "message": "目前工作階段"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "登出此裝置上的登入狀態"
+  },
+  "userPage.security.signInMethod": {
+    "message": "登入方式"
+  },
+  "userPage.signInPrompt": {
+    "message": "登入以管理你的個人資料、備份提示詞與帳戶安全"
+  },
+  "userPage.stats.shared": {
+    "message": "已公開"
   },
   "validation.agreement.required": {
     "message": "使用前須同意服務條款和隱私權政策"

@@ -7,8 +7,13 @@
 }
 
 .tagRow,
-.tagList {
+.tagList,
+.tagActions {
   display: contents;
+}
+
+.expandTagsBtn {
+  display: none;
 }
 
 .segLabel {
@@ -35,6 +40,7 @@
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  gap: 7px;
   flex-shrink: 0;
   white-space: nowrap;
   margin: 0;
@@ -75,9 +81,15 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  margin-inline-end: 7px;
   display: inline-block;
   flex-shrink: 0;
+}
+
+.tagLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
 }
 
 .filterBar .manageTagsBtn {
@@ -159,6 +171,10 @@
     min-width: 0;
   }
 
+  .tagRowExpanded {
+    flex-wrap: wrap;
+  }
+
   .tagRowEmpty {
     justify-content: flex-start;
   }
@@ -172,24 +188,88 @@
     gap: 6px;
     overflow-x: auto;
     padding-block: 2px;
-    padding-inline-end: 18px;
+    padding-inline-end: 4px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+  }
+
+  .tagListFadeEnd {
     mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
   }
 
-  :global(html[dir="rtl"]) .tagList {
+  .tagListFadeStart {
+    mask-image: linear-gradient(to right, transparent, #000 16px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px);
+  }
+
+  .tagListFadeBoth {
+    mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+  }
+
+  :global(html[dir="rtl"]) .tagListFadeEnd {
     mask-image: linear-gradient(to left, #000 calc(100% - 20px), transparent);
     -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 20px), transparent);
+  }
+
+  :global(html[dir="rtl"]) .tagListFadeStart {
+    mask-image: linear-gradient(to left, transparent, #000 16px);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 16px);
+  }
+
+  :global(html[dir="rtl"]) .tagListFadeBoth {
+    mask-image: linear-gradient(to left, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 16px, #000 calc(100% - 20px), transparent);
   }
 
   .tagList::-webkit-scrollbar {
     display: none;
   }
 
+  .tagListExpanded {
+    display: contents;
+  }
+
+  .tagActions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .tagRowOverflow:not(.tagRowExpanded) .tagActions {
+    padding-inline-start: 6px;
+    border-inline-start: 1px solid var(--site-color-hairline);
+  }
+
   .tagPill {
-    padding: 5px 12px;
+    padding: 5px 11px;
+  }
+
+  .tagLabel {
+    max-width: 132px;
+  }
+
+  .filterBar .expandTagsBtn {
+    display: inline-flex;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    padding-inline: 0;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--ifm-color-content-secondary);
+    border: 1px solid var(--site-color-hairline);
+    background: var(--ifm-background-surface-color);
+    flex-shrink: 0;
+  }
+
+  .filterBar .expandTagsBtn:hover,
+  .filterBar .expandTagsBtnActive {
+    color: var(--site-color-tag-selected-text);
+    border-color: var(--site-color-tag-selected-border);
+    background: var(--site-color-tag-selected-bg);
   }
 
   .filterBar .manageTagsBtn {

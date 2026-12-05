@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "ログインするとアカウントを表示できます"
   },
-  "account.signInRequiredHint": {
-    "message": "ホームに戻ります。下のボタンからも移動できます。"
-  },
   "action.add": {
     "message": "追加"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "詳細を見る"
+  },
+  "aria.breadcrumb": {
+    "message": "パンくずリストのナビゲーション"
   },
   "auth.callback.backHome": {
     "message": "ホームに戻ってログイン"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "バックアップ用にJSONファイルとしてエクスポート"
-  },
-  "description.importPrompts.short": {
-    "message": "JSONファイルからプロンプトとお気に入りをインポート"
   },
   "faq.heading": {
     "message": "よくある質問"
@@ -1152,9 +1149,6 @@
     "message": "{count}項目",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "パンくずリストのナビゲーション"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "ホームページ",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "セキュリティ設定"
   },
-  "title.userInfo": {
-    "message": "ユーザー情報"
-  },
   "unavailable.unshared": {
     "message": "著者が共有を停止しました"
   },
   "unavailable.unsharedNoCache": {
     "message": "著者が共有を停止し、ローカルキャッシュもありません"
   },
+  "userPage.export.empty": {
+    "message": "エクスポートできるプロンプトやお気に入りがありません"
+  },
+  "userPage.export.summary": {
+    "message": "{prompts} 件のプロンプトと {favorites} 件のお気に入りを JSON で書き出せます"
+  },
+  "userPage.import.dropHint": {
+    "message": "ドロップして JSON ファイルをインポート"
+  },
+  "userPage.import.hint": {
+    "message": "JSON ファイルを選択またはここにドロップして、新しい内容とお気に入りを統合します"
+  },
+  "userPage.level.currentBadge": {
+    "message": "現在"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "共有済み"
+  "userPage.level.needMore": {
+    "message": "あと {count} 件公開で解除"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "あと {count} 件公開で「{next}」"
   },
-  "userPage.level.toNext": {
-    "message": "「{next}」まで"
+  "userPage.level.ruleSummary": {
+    "message": "公開共有したプロンプト数に応じて自動的にレベルアップします"
+  },
+  "userPage.level.sharedCount": {
+    "message": "{count} 件のプロンプトを公開中"
+  },
+  "userPage.level.unlocked": {
+    "message": "解除済み"
+  },
+  "userPage.level.viewTiers": {
+    "message": "すべてのランクを見る"
+  },
+  "userPage.provider.google": {
+    "message": "Google アカウント"
+  },
+  "userPage.provider.local": {
+    "message": "メールアカウント"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "アカウント保護のため定期的にパスワードを更新してください"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "Google アカウントでログイン中"
+  },
+  "userPage.security.providerLocal": {
+    "message": "メールアドレスとパスワードでログイン中"
+  },
+  "userPage.security.session": {
+    "message": "現在のセッション"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "この端末からログアウトします"
+  },
+  "userPage.security.signInMethod": {
+    "message": "ログイン方法"
+  },
+  "userPage.signInPrompt": {
+    "message": "ログインしてプロフィール、プロンプトのバックアップ、セキュリティを管理しましょう"
+  },
+  "userPage.stats.shared": {
+    "message": "公開済み"
   },
   "validation.agreement.required": {
     "message": "利用規約とプライバシーポリシーに同意してください"

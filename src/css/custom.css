@@ -90,6 +90,19 @@
 
   /* 中性标记（卡片 tag tick、分类圆点）——彩虹色收敛后的默认态，选中才点亮 accent */
   --site-color-neutral-marker: rgba(0, 0, 0, 0.2);
+  /* MySpace 自定义标签色板（脱离 antd scope，明暗独立校准） */
+  --site-tag-default: var(--site-color-neutral-marker);
+  --site-tag-magenta: #d6287e;
+  --site-tag-red: #dc2626;
+  --site-tag-volcano: #e04f16;
+  --site-tag-orange: #d97706;
+  --site-tag-gold: #ca8a04;
+  --site-tag-lime: #65a30d;
+  --site-tag-green: #16a34a;
+  --site-tag-cyan: #0891b2;
+  --site-tag-blue: #2563eb;
+  --site-tag-geekblue: #4f46e5;
+  --site-tag-purple: #9333ea;
   --site-color-favorite-background: transparent;
   --site-color-checkbox-checked-bg: hsl(163deg 38% 73% / 25%);
   --docusaurus-highlighted-code-line-bg: rgb(0 0 0 / 10%);
@@ -137,6 +150,18 @@ html[data-theme="dark"] {
      —— neutral-marker 的 rgba(0,0,0,.2) 在深色底上等于隐形 */
   --site-color-card-border: var(--ifm-color-emphasis-200);
   --site-color-neutral-marker: rgba(255, 255, 255, 0.22);
+  --site-tag-default: var(--site-color-neutral-marker);
+  --site-tag-magenta: #e0529c;
+  --site-tag-red: #f87171;
+  --site-tag-volcano: #f37345;
+  --site-tag-orange: #f59e0b;
+  --site-tag-gold: #eab308;
+  --site-tag-lime: #a3e635;
+  --site-tag-green: #4ade80;
+  --site-tag-cyan: #22d3ee;
+  --site-tag-blue: #60a5fa;
+  --site-tag-geekblue: #818cf8;
+  --site-tag-purple: #c084fc;
 
   /* 等级色暗色值（原始那套粉彩，为暗底设计） */
   --site-level-0: #94a3a8;
@@ -1177,6 +1202,15 @@ html[data-auth-state="in"] .mobile-hero-slogan {
   margin-inline: 8px;
   color: var(--site-color-text-tertiary);
   user-select: none;
+}
+
+.community-prompt-main {
+  padding-block: 16px 24px;
+}
+
+.community-prompt-content {
+  max-inline-size: 960px;
+  margin-inline: auto;
 }
 
 .comp-sheet-card {

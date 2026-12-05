@@ -1,5 +1,5 @@
 import React, { Suspense, useContext, useCallback, useMemo, useState, useEffect } from "react";
-import { Space, Flex, Row, Col, Button, Skeleton } from "antd";
+import { Space, Flex, Button, Skeleton } from "antd";
 import { HeartOutlined, HeartFilled, UserOutlined, UpOutlined, DownOutlined, HomeOutlined, FileSearchOutlined, WarningOutlined } from "@ant-design/icons";
 import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
@@ -130,26 +130,26 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
   if (loading) {
     return (
       <Layout title={translate({ id: "community.loading", message: "加载中…" })}>
-        <main style={{ minHeight: "100vh" }}>
-          <Row justify="center" style={{ marginTop: 16, marginBottom: 24, paddingInline: 12 }}>
-          <Col xs={24} sm={22} md={20} lg={18} xl={16} className="full-width-col">
-            <div className="comp-sheet-card">
-              <Flex vertical gap={20}>
-                {/* 骨架屏：顶栏 meta + 标题 + 占位正文，各高度与真实元素一致 */}
-                <Flex justify="space-between" align="center">
-                  <Skeleton.Input size="small" style={{ width: 120 }} />
-                  <Skeleton.Input size="small" style={{ width: 80 }} />
+        <main className="community-prompt-main" style={{ minHeight: "100vh" }}>
+          <div className="container">
+            <div className="community-prompt-content">
+              <div className="comp-sheet-card">
+                <Flex vertical gap={20}>
+                  {/* 骨架屏：顶栏 meta + 标题 + 占位正文，各高度与真实元素一致 */}
+                  <Flex justify="space-between" align="center">
+                    <Skeleton.Input size="small" style={{ width: 120 }} />
+                    <Skeleton.Input size="small" style={{ width: 80 }} />
+                  </Flex>
+                  <Skeleton.Input style={{ width: "60%", height: 32 }} />
+                  <Skeleton paragraph={{ rows: 6 }} />
+                  <Flex justify="space-between" align="center" style={{ paddingTop: 8 }}>
+                    <Skeleton.Button size="small" style={{ width: 140 }} />
+                    <Skeleton.Button size="small" style={{ width: 64 }} />
+                  </Flex>
                 </Flex>
-                <Skeleton.Input style={{ width: "60%", height: 32 }} />
-                <Skeleton paragraph={{ rows: 6 }} />
-                <Flex justify="space-between" align="center" style={{ paddingTop: 8 }}>
-                  <Skeleton.Button size="small" style={{ width: 140 }} />
-                  <Skeleton.Button size="small" style={{ width: 64 }} />
-                </Flex>
-              </Flex>
+              </div>
             </div>
-          </Col>
-        </Row>
+          </div>
         </main>
       </Layout>
     );
@@ -228,9 +228,9 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
         <meta name="twitter:title" content={seoTitle} />
         <meta name="twitter:description" content={seoDescription} />
       </Head>
-      <main style={{ minHeight: "100vh" }}>
-        <Row justify="center" style={{ marginTop: 16, marginBottom: 24, paddingInline: 12 }}>
-          <Col xs={24} sm={22} md={20} lg={18} xl={16} className="full-width-col">
+      <main className="community-prompt-main" style={{ minHeight: "100vh" }}>
+        <div className="container">
+          <div className="community-prompt-content">
             <SiteBreadcrumb
               items={[
                 {
@@ -378,8 +378,8 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
             </Eyebrow>
             <DeferredComments pageId={prompt.id} type="userprompt" onCountChange={setCommentCount} />
           </Flex>
-        </Col>
-      </Row>
+          </div>
+        </div>
       </main>
       {loginOpen && (
         <Suspense fallback={null}>

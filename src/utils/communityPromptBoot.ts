@@ -184,20 +184,19 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
 
       var wrap = document.createElement("div");
       wrap.id = "aishort-early-cp";
-      wrap.className = "aishort";
+      wrap.className = "aishort community-prompt-main";
       wrap.setAttribute("aria-hidden", "true");
       wrap.setAttribute("inert", "");
 
-      var row = document.createElement("div");
-      row.className = "ant-row ant-row-center";
-      row.style.cssText = "margin-top:16px;margin-bottom:24px;padding-inline:12px";
+      var container = document.createElement("div");
+      container.className = "container";
 
-      var col = document.createElement("div");
-      col.className = "ant-col ant-col-xs-24 ant-col-sm-22 ant-col-md-20 ant-col-lg-18 ant-col-xl-16 full-width-col";
+      var content = document.createElement("div");
+      content.className = "community-prompt-content";
 
       var bcSpacer = document.createElement("div");
       bcSpacer.style.cssText = "height:22px;margin-bottom:12px";
-      col.appendChild(bcSpacer);
+      content.appendChild(bcSpacer);
 
       var card = document.createElement("div");
       card.className = "comp-sheet-card";
@@ -241,9 +240,9 @@ export const COMMUNITY_PROMPT_BOOT_SCRIPT = `(function(){
 
       outerFlex.appendChild(bodySec);
       card.appendChild(outerFlex);
-      col.appendChild(card);
-      row.appendChild(col);
-      wrap.appendChild(row);
+      content.appendChild(card);
+      container.appendChild(content);
+      wrap.appendChild(container);
       document.body.appendChild(wrap);
 
       document.title = item.title + " | AiShort";

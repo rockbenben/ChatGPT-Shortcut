@@ -2,9 +2,6 @@
   "account.signInRequired": {
     "message": "Masuk untuk melihat akun Anda"
   },
-  "account.signInRequiredHint": {
-    "message": "Anda sedang diarahkan ke beranda — atau gunakan tombol di bawah."
-  },
   "action.add": {
     "message": "Tambah"
   },
@@ -94,6 +91,9 @@
   },
   "action.viewDetails": {
     "message": "Lihat Detail"
+  },
+  "aria.breadcrumb": {
+    "message": "Jejak navigasi"
   },
   "auth.callback.backHome": {
     "message": "Kembali ke beranda untuk masuk"
@@ -217,9 +217,6 @@
   },
   "description.exportPrompts.short": {
     "message": "Ekspor sebagai file JSON untuk cadangan"
-  },
-  "description.importPrompts.short": {
-    "message": "Impor Prompt dan favorit dari file JSON"
   },
   "faq.heading": {
     "message": "FAQ"
@@ -1152,9 +1149,6 @@
     "message": "1 item|{count} item",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "Jejak navigasi"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "Beranda",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1280,26 +1274,77 @@
   "title.security": {
     "message": "Pengaturan Keamanan"
   },
-  "title.userInfo": {
-    "message": "Info Pengguna"
-  },
   "unavailable.unshared": {
     "message": "Penulis asli telah membatalkan berbagi"
   },
   "unavailable.unsharedNoCache": {
     "message": "Penulis asli telah membatalkan berbagi dan tidak ada cache lokal"
   },
+  "userPage.export.empty": {
+    "message": "Belum ada prompt atau favorit untuk diekspor"
+  },
+  "userPage.export.summary": {
+    "message": "{prompts} prompt dan {favorites} favorit siap diekspor sebagai JSON"
+  },
+  "userPage.import.dropHint": {
+    "message": "Lepaskan untuk mengimpor file JSON"
+  },
+  "userPage.import.hint": {
+    "message": "Impor dari file JSON atau seret ke sini untuk menggabungkan item baru dan favorit"
+  },
+  "userPage.level.currentBadge": {
+    "message": "Saat ini"
+  },
   "userPage.level.maxReached": {
     "message": "MAX REACHED"
   },
-  "userPage.level.sharedSuffix": {
-    "message": "dibagikan"
+  "userPage.level.needMore": {
+    "message": "Bagikan {count} lagi untuk membuka"
   },
-  "userPage.level.specLabel": {
-    "message": "LEVEL"
+  "userPage.level.remainingHint": {
+    "message": "Bagikan {count} lagi untuk {next}"
   },
-  "userPage.level.toNext": {
-    "message": "menuju {next}"
+  "userPage.level.ruleSummary": {
+    "message": "Level naik otomatis sesuai jumlah prompt yang Anda bagikan ke publik"
+  },
+  "userPage.level.sharedCount": {
+    "message": "{count} prompt dibagikan ke publik"
+  },
+  "userPage.level.unlocked": {
+    "message": "Terbuka"
+  },
+  "userPage.level.viewTiers": {
+    "message": "Lihat semua level"
+  },
+  "userPage.provider.google": {
+    "message": "Akun Google"
+  },
+  "userPage.provider.local": {
+    "message": "Akun email"
+  },
+  "userPage.security.passwordDesc": {
+    "message": "Perbarui kata sandi Anda secara berkala untuk menjaga keamanan akun"
+  },
+  "userPage.security.providerGoogle": {
+    "message": "Masuk dengan akun Google"
+  },
+  "userPage.security.providerLocal": {
+    "message": "Masuk dengan email dan kata sandi"
+  },
+  "userPage.security.session": {
+    "message": "Sesi saat ini"
+  },
+  "userPage.security.sessionDesc": {
+    "message": "Keluar dari akun Anda di perangkat ini"
+  },
+  "userPage.security.signInMethod": {
+    "message": "Metode masuk"
+  },
+  "userPage.signInPrompt": {
+    "message": "Masuk untuk mengelola profil, cadangan prompt, dan keamanan akun Anda"
+  },
+  "userPage.stats.shared": {
+    "message": "Dibagikan"
   },
   "validation.agreement.required": {
     "message": "Anda harus menyetujui Ketentuan Layanan dan Kebijakan Privasi sebelum melanjutkan"
