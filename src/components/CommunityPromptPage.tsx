@@ -123,17 +123,15 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
       <Layout title={translate({ id: "community.loading", message: "加载中…" })}>
         <main className="community-prompt-main">
           <div className="container">
-            <div className="community-prompt-content">
-              <div style={{ height: 22, marginBottom: 12 }} aria-hidden="true" />
-              <div className="comp-sheet-card" aria-busy="true">
-                <Flex vertical gap={24}>
-                  <Flex vertical gap={10}>
-                    <Skeleton.Input size="small" style={{ width: 140 }} />
-                    <Skeleton.Input size="large" style={{ width: "60%" }} />
-                  </Flex>
-                  <Skeleton paragraph={{ rows: 6 }} />
+            <div style={{ height: 22, marginBottom: 12 }} aria-hidden="true" />
+            <div className="comp-sheet-card" aria-busy="true">
+              <Flex vertical gap={24}>
+                <Flex vertical gap={10}>
+                  <Skeleton.Input size="small" style={{ width: 140 }} />
+                  <Skeleton.Input size="large" style={{ width: "60%" }} />
                 </Flex>
-              </div>
+                <Skeleton paragraph={{ rows: 6 }} />
+              </Flex>
             </div>
           </div>
         </main>
@@ -213,29 +211,28 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
       </Head>
       <main className="community-prompt-main">
         <div className="container">
-          <div className="community-prompt-content">
-            <SiteBreadcrumb
-              items={[
-                {
-                  to: "/",
-                  title: (
-                    <>
-                      <HomeOutlined />
-                      <span>
-                        <Translate id="link.home">首页</Translate>
-                      </span>
-                    </>
-                  ),
-                },
-                {
-                  href: onlineCommunityUrl,
-                  external: true,
-                  title: <Translate id="link.communityPrompts">社区提示词</Translate>,
-                },
-                { title: prompt.title },
-              ]}
-              style={{ marginBottom: 12 }}
-            />
+          <SiteBreadcrumb
+            items={[
+              {
+                to: "/",
+                title: (
+                  <>
+                    <HomeOutlined />
+                    <span>
+                      <Translate id="link.home">首页</Translate>
+                    </span>
+                  </>
+                ),
+              },
+              {
+                href: onlineCommunityUrl,
+                external: true,
+                title: <Translate id="link.communityPrompts">社区提示词</Translate>,
+              },
+              { title: prompt.title },
+            ]}
+            style={{ marginBottom: 12 }}
+          />
 
           <div className="comp-sheet-card">
             <Flex vertical gap={24}>
@@ -359,7 +356,6 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
             </Flex>
           </div>
 
-          </div>
         </div>
       </main>
     </Layout>
