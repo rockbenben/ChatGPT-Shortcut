@@ -3,7 +3,7 @@ name: 🐳 Build and Push Docker Image
 on:
   push:
     # 推 v* tag 即构建（之前是 release: published——要去 GitHub 点 Publish release 才触发）。
-    # 版本号取 tag，与 package.json 对不上会在构建前中止。
+    # 在线镜像版本号取 Git tag。
     # 非 v* 的 tag（如 backup-before-split）不匹配，不会触发。
     tags:
       - "v*"
@@ -69,27 +69,12 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 📦 Read package.json version
+        if: github.ref_type == 'branch'
         id: pkg
         run: |
           VERSION=$(node -p "require('./package.json').version")
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
           echo "Read version: ${VERSION}"
-
-      - name: 🔍 Verify tag matches package.json version
-        # Docker 标签取自 package.json，不是 git tag。两者不一致时，metadata-action 会拿
-        # package.json 的版本号去覆盖一个**已经存在**的同名标签 —— 那个标签原本指向
-        # 上一个版本的镜像，覆盖后没有任何提示，pull 下来的是另一个版本的构建。
-        # 这里把它挡在构建之前。手动触发时没有 tag 可比，跳过校验。
-        run: |
-          PKG_VERSION=$(node -p "require('./package.json').version")
-          if [ "${{ github.event_name }}" = "push" ]; then
-            TAG="${GITHUB_REF_NAME#v}"
-            if [ "$TAG" != "$PKG_VERSION" ]; then
-              echo "::error::tag ($GITHUB_REF_NAME) 与 package.json 版本 ($PKG_VERSION) 不一致 —— Docker 标签会覆盖已有镜像，已中止。"
-              exit 1
-            fi
-          fi
-          echo "版本校验通过：$PKG_VERSION (tag=$GITHUB_REF_NAME)"
 
       - name: 🏷️ Extract metadata (tags, labels) for Docker
         id: meta
@@ -98,13 +83,11 @@ jobs:
           images: |
             ${{ vars.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}
             ghcr.io/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
-          # value= 让 semver tag 取 package.json 版本号而非 git tag，
-          # 这样手动触发（workflow_dispatch，无 tag）也能得到版本号 + latest
+          # 从分支手动触发时才用 package.json。value 为空时，metadata-action 读取 Git tag。
           tags: |
             type=semver,pattern={{version}},value=${{ steps.pkg.outputs.version }}
             type=semver,pattern={{major}}.{{minor}},value=${{ steps.pkg.outputs.version }}
             type=semver,pattern={{major}},value=${{ steps.pkg.outputs.version }}
-            type=raw,value=latest
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
