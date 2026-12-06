@@ -8,6 +8,10 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: '已有的正式 Git tag（如 v4.5.4）。仅补发在线镜像，并更新 latest 等标签。'
+        type: string
 
 permissions:
   contents: read
@@ -16,7 +20,7 @@ permissions:
 # 同一 ref 只允许一个镜像构建在跑：多架构构建本身要 15–18 分钟，
 # 两个并行的 buildx 会互相抢 gha 缓存，还会对同一批标签各推一遍。
 concurrency:
-  group: docker-${{ github.ref }}
+  group: docker-${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.ref }}
   cancel-in-progress: false
 
 env:
@@ -44,9 +48,21 @@ jobs:
     # 多架构构建实测 15–18 分钟，留足余量；默认 360 分钟会让卡死的 buildx 白占一天。
     timeout-minutes: 60
     steps:
+      - name: Validate release tag
+        if: inputs.release_tag
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}$ ]]; then
+            echo "::error::Release tag must use the vMAJOR.MINOR.PATCH format."
+            exit 1
+          fi
+
       - name: 🚚 Check out the repo
+        id: source
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || '' }}
           fetch-depth: 0 # showLastUpdateTime 需要完整 git 历史读取文档最后更新时间
 
       - name: Set up QEMU
@@ -69,7 +85,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 📦 Read package.json version
-        if: github.ref_type == 'branch'
+        if: github.ref_type == 'branch' && !inputs.release_tag
         id: pkg
         run: |
           VERSION=$(node -p "require('./package.json').version")
@@ -83,11 +99,14 @@ jobs:
           images: |
             ${{ vars.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}
             ghcr.io/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
-          # 从分支手动触发时才用 package.json。value 为空时，metadata-action 读取 Git tag。
+          # 补发时用指定的 tag。从分支手动触发且未指定 tag 时用 package.json。
+          # value 为空时，metadata-action 读取触发 workflow 的 Git tag。
           tags: |
-            type=semver,pattern={{version}},value=${{ steps.pkg.outputs.version }}
-            type=semver,pattern={{major}}.{{minor}},value=${{ steps.pkg.outputs.version }}
-            type=semver,pattern={{major}},value=${{ steps.pkg.outputs.version }}
+            type=semver,pattern={{version}},value=${{ inputs.release_tag || steps.pkg.outputs.version }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ inputs.release_tag || steps.pkg.outputs.version }}
+            type=semver,pattern={{major}},value=${{ inputs.release_tag || steps.pkg.outputs.version }}
+          labels: |
+            org.opencontainers.image.revision=${{ steps.source.outputs.commit }}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
@@ -104,7 +123,7 @@ jobs:
     # 离线镜像跟在线镜像一起出：同一个 tag 触发，构建的是 **offline 分支的代码**
     # （那份没有远程 API 的离线版），而不是 tag 指向的那份 main 代码。
     # 两者 Dockerfile 完全一致，差别只在代码与快照脚本。
-    if: ${{ github.repository_owner == 'rockbenben' && (github.event_name != 'push' || !contains(github.ref_name, '-')) }}
+    if: ${{ !inputs.release_tag && github.repository_owner == 'rockbenben' && (github.event_name != 'push' || !contains(github.ref_name, '-')) }}
     name: Push offline Docker image
     runs-on: ubuntu-latest
     timeout-minutes: 60
