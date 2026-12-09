@@ -1,29 +1,49 @@
 ---
-sidebar_label: Mantener tu Fork Actualizado
-title: Actualización Sincronizada de AI Short | Fork que sigue automáticamente al repositorio original
-description: Haz que tu fork de AI Short siga automáticamente las actualizaciones del repositorio original — resuelve el problema de que el despliegue en Vercel no detecta actualizaciones y activa la sincronización automática con GitHub Actions.
+sidebar_label: Activar la sincronización de actualizaciones
+title: Sincronización de AI Short | Haz que tu fork siga al proyecto original
+description: Haz que tu fork de AI Short siga las actualizaciones del proyecto original. Resuelve el problema de que Vercel no avise de las novedades con Sync fork de GitHub o con una fusión manual.
 ---
 
-# Mantener tu Fork Actualizado
+# Activar la sincronización de actualizaciones
 
-Un despliegue con un clic en Vercel puede seguir mostrando un aviso de "actualización disponible" — porque Vercel crea un nuevo proyecto en lugar de un fork, por lo que no puede detectar actualizaciones del repositorio original. Para solucionarlo:
+Al desplegar con un clic en Vercel, Vercel **crea un repositorio nuevo** en lugar de hacer fork, por lo que no detecta las actualizaciones del proyecto original y el sitio se queda en una versión antigua. La solución es hacer fork primero e importar después ese fork en Vercel:
 
-1. Elimina el repositorio original
-2. Usa el botón **Fork** en la esquina superior derecha de la página para forkear este proyecto
-3. En la [página de nuevo proyecto de Vercel](https://vercel.com/new), vuelve a importar el repositorio forkeado en Import Git Repository y despliega
+1. En la página del proyecto en GitHub, pulsa el botón **Fork** de la esquina superior derecha
+2. Abre la [página de nuevo proyecto de Vercel](https://vercel.com/new), selecciona el repositorio que acabas de forkear en Import Git Repository y despliega
+3. A partir de ahí, cada vez que sincronices el proyecto original, Vercel reconstruirá automáticamente
 
-## Activar Actualización Automática
+## Sincronizar el código del proyecto original
 
-> Si encuentras un error de Upstream Sync, ¡ejecuta Sync Fork manualmente una vez!
+### Opción 1: sincronizar desde la página de GitHub (recomendado)
 
-Tras forkear, habilita manualmente los Workflows en la página Actions y ejecuta la acción Upstream Sync una vez. Una vez habilitada, el proyecto se sincroniza automáticamente cada día:
+1. Abre la página del repositorio de tu fork
+2. Encima de la rama, pulsa **Sync fork**
+3. Pulsa **Update branch**
 
-![Actualización Automática](https://img.newzone.top/2023-05-19-11-57-59.png?imageMogr2/format/webp)
+Tras la sincronización, Vercel lanzará automáticamente un despliegue. Es una función nativa de GitHub y no hace falta configurar Actions.
 
-![Habilitar Actualización Automática](https://img.newzone.top/2023-05-19-11-59-26.png?imageMogr2/format/webp)
+### Opción 2: fusión manual en local
 
-## Actualización Manual
+```bash
+# añadir el repositorio original (solo una vez)
+git remote add upstream https://github.com/rockbenben/ChatGPT-Shortcut.git
 
-¿Quieres actualizar inmediatamente a mano? Consulta la [documentación de sincronización de forks de GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork).
+# obtener las actualizaciones del proyecto original
+git fetch upstream
 
-También puedes darle una estrella (star) / seguir (watch) a este proyecto para recibir notificaciones de nuevas funciones.
+# fusionar en tu rama (elige main o speedup/data-retrieval según tu rama de despliegue)
+git checkout main
+git merge upstream/main
+
+# subir a tu fork
+git push origin main
+```
+
+También puedes consultar la [documentación de GitHub sobre cómo sincronizar un fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork).
+
+## Notas
+
+- **Elección de rama**: `main` es la base del código abierto (sin anuncios ni estadísticas), `speedup/data-retrieval` es la rama de despliegue online y la versión offline usa `offline`. Sincroniza la rama que corresponda a tu forma de despliegue.
+- **Concentra tus personalizaciones**: si cambias el título del sitio, los prompts o la configuración, al sincronizar el proyecto original pueden aparecer conflictos. Guarda tus cambios personalizados en commits separados y, ante un conflicto, quédate con tus propios cambios.
+- **No sincronices `gh-pages`**: es la rama de artefactos de despliegue y la actualiza Actions automáticamente.
+- Dale Star / Watch al proyecto para enterarte a tiempo de las nuevas funciones.

@@ -1,88 +1,92 @@
 ---
 sidebar_label: Çevrimdışı Sürüm (Kurumsal İntranet)
-title: AI Short Çevrimdışı Dağıtım | Kurumsal İntranet, Dış Sunucu Gerekmez
-description: AI Short çevrimdışı sürümü, internet erişimi olmayan veya KVKK uyumluluğu nedeniyle verilerini yurt içinde tutması gereken şirketler ve kamu kurumları için tasarlanmıştır. Arka uç sunucusu, hesap kaydı gerektirmez; tüm veriler tarayıcıda yerel olarak saklanır.
+title: AI Short Çevrimdışı Dağıtım | Dış Sunucu Gerektirmeyen Kurumsal İntranet
+description: AI Short çevrimdışı sürümü, dış ağa erişemeyen şirketler ve ekipler için tasarlanmıştır. Arka uç sunucusu ve hesap kaydı gerekmez; veriler tarayıcıda saklanır ve dağıtımdan sonra hemen çalışır.
 ---
 
 # Çevrimdışı Dağıtım Sürümü
 
-> **Hedef okuyucu**: Dağıtımdan sorumlu IT yöneticileri veya teknik sorumlular. Son kullanıcıların bu belgeyi okumasına gerek yoktur; yöneticinin paylaştığı intranet adresini açmaları yeterlidir.
+> **Hedef kitle**: dağıtımdan sorumlu BT yöneticileri veya teknik liderler. Sıradan kullanıcılar için yöneticinin dağıttığı intranet adresine erişmek yeterlidir; bu belgeyi okumaları gerekmez.
 
-**Kullanım senaryoları**: Şirket içi ağlar, kamu kurumu ağları, KVKK uyumluluğu kapsamında verilerin yurt içinde tutulması gereken ortamlar, finans sektörü (BDDK regülasyonları kapsamındaki bankalar ve aracı kurumlar), sağlık kuruluşları, savunma sanayii, üniversite kampüs ağları ve **internete çıkışın kısıtlı ya da yasak olduğu** diğer tüm ortamlar.
+**Kullanım senaryoları**: kurumsal intranet, kamu ağı, gizli ortamlar, kampüs ağı gibi **dış ağa erişilemeyen veya erişimin uygun olmadığı** ortamlar.
 
-Arka uç yok, kayıt gerekmez—tüm veriler tarayıcıda yerel olarak saklanır. Dağıtımdan sonra intranet ekibiniz yalnızca tarayıcı açarak kullanmaya başlar.
+Arka uç yok, kayıt yok — tüm veriler tarayıcıda saklanır. Dağıtımdan sonra intranet ekibi tarayıcıyı açıp kullanmaya başlayabilir.
 
-## Ekibin Kullanım Şekli
+## Ekip Kullanım Şekli
 
-Çevrimdışı sürüm tamamen statik bir web sitesidir. Intranet sunucusuna dağıtıldıktan sonra ekip üyeleri tarayıcılarıyla intranet adresine erişerek kullanabilir:
+Çevrimdışı sürüm tamamen statik bir sitedir. İntranet sunucusuna dağıtıldıktan sonra üyeler tarayıcıdan intranet adresine erişir:
 
-1. **Yönetici** çevrimdışı sürümü intranet sunucusuna dağıtır (örn. `http://192.168.1.100:3000`)
-2. **Ekip üyeleri** bu adresi tarayıcıyla açar; promptlara göz atabilir, arayabilir ve kopyalayabilir
-3. Her kişinin **koleksiyonu ve özel promptları kendi tarayıcısında** saklanır; birbirlerini etkilemez
-4. Hesap kaydı gerekmez, herhangi bir yazılım kurulumu gerekmez; aç ve kullan
+1. **Yönetici** çevrimdışı sürümü intranet sunucusuna dağıtır (örneğin `http://192.168.1.100:3000`)
+2. **Ekip üyeleri** bu adresi tarayıcıda açar; promptlara göz atabilir, arayabilir ve kopyalayabilir
+3. **Herkesin favorileri ve özel promptları kendi tarayıcısında** saklanır, birbirini etkilemez
+4. Hesap kaydı gerekmez, yazılım kurmak gerekmez; açın ve kullanın
 
-![Çevrimdışı sürüm veri mimarisi: tek bir intranet sunucusu, herkesle paylaşılan salt okunur bir prompt kütüphanesini barındırır; her kullanıcının koleksiyonu, promptları, sıralaması ve etiketleri kendi tarayıcısının localStorage'ında bağımsız olarak saklanır—hesap gerektirmez](/img/docs/offline-architecture.svg)
+![Çevrimdışı sürüm veri mimarisi: intranetteki bir sunucu herkese açık salt okunur prompt kütüphanesini barındırır; her kullanıcının favorileri, promptları, sıralaması ve etiketleri kendi tarayıcısındaki localStorage'da bağımsız olarak saklanır, hesap gerekmez](/img/docs/offline-architecture.svg)
 
 :::tip[İpucu]
 
-Prompt kütüphanesi (seçilmiş promptlar), derleme aşamasında paketlenen statik bir veridir; tüm kullanıcılar aynı içeriği görür. Her kullanıcının koleksiyonu, özel promptları, sıralaması ve etiketleri kendi tarayıcısının localStorage'ında saklanır ve birbirinden bağımsızdır.
+Prompt kütüphanesi (seçilmiş promptlar) derleme sırasında paketlenen statik verilerdir; tüm kullanıcılar aynı içeriği görür. Her kullanıcının favorileri, özel promptları, sıralaması ve etiketleri kendi tarayıcısının localStorage'ında bağımsız olarak saklanır.
 
 :::
 
-## Çevrimiçi Sürümle Farkları
+## Çevrimiçi Sürümden Farkları
 
-| Özellik | Çevrimiçi Sürüm | Çevrimdışı Sürüm |
-| ---- | ------ | ------ |
-| Prompt göz atma/arama/filtreleme | ✅ | ✅ |
-| Prompt kopyalama | ✅ | ✅ |
-| Koleksiyon yönetimi | Sunucu depolaması | Tarayıcı yerel depolaması |
-| Özel promptlar | Sunucu depolaması | Tarayıcı yerel depolaması |
-| Koleksiyonum (sürükle-bırak sıralama, etiketler) | ✅ | ✅ |
-| Çoklu dil desteği (18 dil) | ✅ | ✅ |
-| Veri içe/dışa aktarma | ✅ | ✅ (formatlar birbirine uyumlu) |
-| Prompt detay sayfası | ✅ | ✅ (statik veri, yorum yok) |
-| Kullanıcı kaydı/girişi | ✅ | ❌ (hesap gerektirmez) |
-| Topluluk prompt listesi/oylama | ✅ | ❌ |
-| Yorum ve geri bildirim | ✅ | ❌ |
+| Özellik                                                       | Çevrimiçi sürüm       | Çevrimdışı sürüm                                  |
+| ------------------------------------------------------------- | --------------------- | ------------------------------------------------- |
+| Promptlara göz atma/arama/filtreleme                          | ✅                    | ✅                                                |
+| Prompt kopyalama / değişken doldurma                          | ✅                    | ✅                                                |
+| Favori yönetimi                                               | Sunucuda saklanır     | Tarayıcıda yerel olarak saklanır                  |
+| Özel promptlar                                                | Sunucuda saklanır     | Tarayıcıda yerel olarak saklanır                  |
+| Koleksiyonum (sürükle-bırak sıralama, 11 renkli etiket)       | ✅                    | ✅                                                |
+| "Hesabım" sayfası (yerel ad/seviye/veri yönetimi)             | ✅                    | ✅ (şifresiz, girişsiz)                           |
+| Seviye sistemi (L00–L09)                                      | ✅                    | ✅                                                |
+| Çok dilli destek (18 dil)                                     | ✅                    | ✅                                                |
+| Veri içe/dışa aktarma                                         | ✅                    | ✅ (formatlar uyumlu)                             |
+| Prompt detay sayfası                                          | ✅                    | ✅ (statik veri, yorum yok)                       |
+| Kullanıcı kaydı/girişi                                        | ✅                    | ❌ (hesap gerekmez)                               |
+| Topluluk prompt listesi/oylama                                | ✅                    | ❌ (liste sayfası yalnızca çevrimiçi olduğunu belirtir) |
+| Yorumlar, tartışmalar, AI yanıtları                           | ✅                    | ❌                                                |
 
 ## Veri Depolama
 
-Her kullanıcının verisi **kendi tarayıcısının** localStorage'ında saklanır, sunucuyla ilgisi yoktur:
+Her kullanıcının verileri **kendi tarayıcısının** localStorage'ında saklanır ve sunucuyla ilgisi yoktur:
 
-| Veri | Depolama Anahtarı | Açıklama |
-| ---- | ------ | ---- |
-| Koleksiyon listesi | `local_favorites` | Koleksiyona eklenen prompt ID dizisi |
-| Özel promptlar | `local_user_prompts` | Kullanıcının oluşturduğu prompt verileri |
-| Sıralama düzeni | `local_myspace_order` | Koleksiyonum'daki kart sıralaması |
-| Özel etiketler | `local_custom_tags` | Etiket tanımları ve atamaları |
+| Veri                | Depolama anahtarı     | Açıklama                                     |
+| ------------------- | --------------------- | -------------------------------------------- |
+| Favori listesi      | `local_favorites`       | favori promptların ID dizisi                 |
+| Özel promptlar      | `local_user_prompts`    | kullanıcının oluşturduğu prompt verileri     |
+| Sıralama            | `local_myspace_order`   | koleksiyonumdaki kart sırası                 |
+| Özel etiketler      | `local_custom_tags`     | etiket tanımları ve atama ilişkileri         |
+| Yerel ad            | `local_display_name`    | hesap sayfasında gösterilen kullanıcı adı    |
 
 :::caution[Dikkat]
 
-- Tarayıcı yerel deposunun kapasitesi yaklaşık 5MB ile sınırlıdır; günlük kullanım için yeterlidir.
-- Tarayıcı verilerini temizlemek kişisel verilerin kaybolmasına yol açar—düzenli olarak "Hesabım → Veri Yönetimi → Dışa Aktar" yoluyla yedek almanız önerilir.
-- Bilgisayar veya tarayıcı değişikliğinde verileri yeniden içe aktarmanız gerekir.
+- Tarayıcı yerel depolamasının kapasitesi yaklaşık 5 MB'tır; günlük kullanım için yeterlidir.
+- Tarayıcı verilerini temizlemek kişisel verileri kaybettirir — düzenli olarak "Hesabım → Veri Yönetimi → Verileri Dışa Aktar" ile yedek almanızı öneririz.
+- Bilgisayar veya tarayıcı değiştirdiğinizde verileri yeniden içe aktarmanız gerekir.
+- **Çevrimdışı sürümde "Önbelleği Temizle" bu tarayıcıdaki tüm verileri kalıcı olarak siler** (favoriler, promptlar, etiketler, sıralama, ad); geri alınamaz. Çevrimiçi sürümdeki "Önbelleği Temizle" yalnızca yeniden senkronize eder, anlamı farklıdır. İşlemden önce yedek alın.
 
 :::
 
 ## Dağıtım
 
-Çevrimdışı sürüm `offline` dalına dayalıdır. Yönetici dağıtımı bir kez tamamladıktan sonra ekip üyelerinin herhangi bir işlem yapmasına gerek kalmaz.
+Çevrimdışı sürüm `offline` dalına dayanır. Yönetici bir kez dağıttıktan sonra ekip üyelerinin herhangi bir işlem yapması gerekmez.
 
-### Docker ile Dağıtım (Önerilen)
+### Docker ile Dağıtım (önerilen)
 
-En basit dağıtım yöntemidir; tek bir komutla intranet sunucusunda çalıştırabilirsiniz:
+En basit dağıtım yöntemi; tek komutla intranet sunucusunda çalıştırın:
 
 ```bash
-# Önceden derlenmiş çevrimdışı sürüm imajını kullanın
+# hazır çevrimdışı sürüm imajı
 docker run -d -p 3000:3000 --name aishort-offline ghcr.io/rockbenben/chatgpt-shortcut:offline
 
-# Veya Docker Hub üzerinden
+# veya Docker Hub
 docker run -d -p 3000:3000 --name aishort-offline rockben/chatgpt-shortcut:offline
 ```
 
-Dağıtımdan sonra ekip üyeleri `http://<sunucu-IP>:3000` adresine erişerek kullanabilir.
+Dağıtımdan sonra ekip üyeleri `http://<sunucu IP>:3000` adresini açabilir.
 
-`docker-compose` kullanımı:
+`docker-compose` ile:
 
 ```yml
 services:
@@ -94,29 +98,29 @@ services:
     restart: unless-stopped
 ```
 
-### Kaynak Kodundan Derleme
+### Kaynak Koddan Derleme
 
-Prompt içeriğini özelleştirmek veya yapılandırmayı değiştirmek istiyorsanız:
+Prompt içeriğini özelleştirmek veya yapılandırmayı değiştirmek isterseniz:
 
 ```bash
-# Çevrimdışı sürüm dalını klonlayın
+# çevrimdışı sürüm dalını klonla
 git clone -b offline https://github.com/rockbenben/ChatGPT-Shortcut.git
 cd ChatGPT-Shortcut
 
-# Bağımlılıkları yükleyin
+# bağımlılıkları yükle
 yarn
 
-# Yerel geliştirme
+# yerel geliştirme
 yarn start
 
-# Tek dilli sürüm derleyin (Türkçe)
-yarn build --locale tr
+# tek dil sürümünü derle (Çince)
+yarn build --locale zh-Hans
 
-# Tüm dilleri derleyin
+# tüm dilleri derle
 yarn build
 ```
 
-Derleme çıktısı `build/` dizinindedir ve herhangi bir statik dosya sunucusuna (Nginx, Apache, Caddy vb.) dağıtılabilir.
+Derleme çıktısı `build/` klasöründedir; herhangi bir statik dosya sunucusuna (Nginx, Apache, Caddy vb.) dağıtılabilir. Çevrimdışı dalda topluluk çekme adımı yoktur, derleme için dış ağ gerekmez.
 
 ### Nginx Yapılandırma Örneği
 
@@ -133,75 +137,75 @@ server {
 }
 ```
 
-### Platform Dağıtımı
+### Platformlara Dağıtım
 
-Vercel, Cloudflare Pages gibi platformlarda dağıtım yaparken `offline` dalını seçmeniz yeterlidir; diğer adımlar çevrimiçi sürümle aynıdır, ayrıntılar için [Proje Dağıtımı](../deploy) belgesine bakın.
+Vercel, Cloudflare Pages gibi platformlarda dağıtırken `offline` dalını seçmeniz yeterlidir; diğer adımlar çevrimiçi sürümle aynıdır — ayrıntılar için [Proje Dağıtımı](../deploy).
 
-## Veri İçe/Dışa Aktarma
+## "Hesabım" Sayfası
+
+Çevrimdışı sürümde hesap sistemi yoktur, ancak yerel verileri ve yedekleri yönetmek için "Hesabım" sayfası korunmuştur:
+
+- **Yerel bilgiler**: ad gösterilir (düzenleme simgesine tıklanarak değiştirilebilir); şifre, giriş ve çıkış yoktur, e-posta alanı boştur
+- **Seviye kartı**: seviye, yerel olarak **herkese açık paylaşılan** prompt sayısına göre hesaplanır; kurallar çevrimiçi sürümle aynıdır
+- **Veri yönetimi**: yerel verileri dışa aktarma, içe aktarma ve temizleme
+
+## Veri İçe ve Dışa Aktarma
 
 ### Dışa Aktarma
 
-"Hesabım → Veri Yönetimi → Dışa Aktar" bölümüne girip kişisel koleksiyonunuzu ve özel promptlarınızı JSON dosyası olarak dışa aktarın.
+"Hesabım → Veri Yönetimi → Verileri Dışa Aktar" bölümüne giderek kişisel favorileri ve özel promptları JSON dosyası olarak dışa aktarın. Dosya promptları, favorileri, sıralamayı, özel etiketleri ve etiket aidiyetini içerir.
 
 ### İçe Aktarma
 
-Aşağıdaki formatlardaki JSON dosyalarının içe aktarılması desteklenir:
+Aşağıdaki biçimlerdeki JSON dosyaları içe aktarılabilir:
 
-- **Çevrimdışı sürümden dışa aktarılan dosyalar**: Koleksiyon, promptlar, sıralama ve etiketler tam olarak geri yüklenir
-- **Çevrimiçi sürümden dışa aktarılan dosyalar**: Otomatik uyumluluk işlemi uygulanır
-  - Kullanıcı promptları → Yerele birleştirilir (başlığa göre tekrarlar elenir)
-  - Seçilmiş koleksiyon (card) → Yerel koleksiyona birleştirilir
-  - Topluluk koleksiyonu (community) → Otomatik olarak yerel özel promptlara dönüştürülür
-  - MySpace sıralaması → Yerele geri yüklenir
-  - Özel etiketler → Eklenerek birleştirilir (mevcutların üzerine yazılmaz)
+- **Bu cihazdan alınan yedek**: promptlar ID'ye göre yerinde geri yüklenir (değiştirilmiş içerik de geri getirilebilir); favoriler, sıralama, etiket tanımları ve etiket aidiyeti eksiksiz geri yüklenir
+- **Diğer kaynaklardan dosyalar** (çevrimiçi sürüm dışa aktarımı, eski çevrimdışı sürüm dışa aktarımı, başkalarının paylaştığı dosyalar dahil):
+  - kullanıcı promptları → başlığa göre yinelenenler ayıklanarak birleştirilir; aynı adlı öğeler mevcut içeriğin üzerine yazmaz
+  - seçilmiş favoriler (card) → yerel favorilerle birleştirilir
+  - topluluk favorileri (community) → otomatik olarak yerel özel promptlara dönüştürülür ve özel kalır
+  - MySpace sıralaması → yerelde geri yüklenir
+  - özel etiketler → eklenerek birleştirilir (mevcutların üzerine yazılmaz)
 
 ### Çevrimiçi Sürümden Geçiş
 
-1. Çevrimiçi sürümün (aishort.top) "Hesabım" sayfasından verileri dışa aktarın
-2. Çevrimdışı sürümün "Hesabım → Veri Yönetimi → İçe Aktar" bölümünde bu JSON dosyasını içe aktarın
-3. Topluluk koleksiyonu otomatik olarak yerel promptlara dönüştürülür; seçilmiş koleksiyon normal şekilde senkronize edilir
+1. Çevrimiçi sürümde (aishort.top) "Hesabım" sayfasından verileri dışa aktarın
+2. Çevrimdışı sürümde "Hesabım → Veri Yönetimi" bölümünden bu JSON dosyasını içe aktarın
+3. Topluluk favorileri otomatik olarak yerel promptlara dönüşür, seçilmiş favoriler normal şekilde senkronize edilir
 
-## Sıkça Sorulan Sorular
+## Sık Sorulan Sorular
 
 ### Dağıtımdan sonra ekip nasıl kullanır?
 
-Yönetici intranet sunucusuna dağıttıktan sonra erişim adresini (örn. `http://192.168.1.100:3000`) ekip üyelerine iletmesi yeterlidir. Her kişi tarayıcıyla açar; kurulum gerektirmez, kayıt gerektirmez.
+Yönetici intranet sunucusuna dağıttıktan sonra erişim adresini (örneğin `http://192.168.1.100:3000`) ekip üyelerine bildirir. Herkes tarayıcısında açar; kurulum ve kayıt gerekmez.
 
-### Kullanıcıların verileri birbirini etkiler mi?
+### Herkesin verileri birbirini etkiler mi?
 
-Hayır. Her kullanıcının koleksiyonu ve özel promptları kendi tarayıcısının localStorage'ında saklanır ve tamamen bağımsızdır. Sunucuda yalnızca paylaşılan prompt kütüphanesi (salt okunur) bulunur.
+Hayır. Herkesin favorileri ve özel promptları kendi tarayıcısının localStorage'ında tamamen bağımsız saklanır. Sunucuda yalnızca ortak prompt kütüphanesi (salt okunur) bulunur.
 
 ### Veriler kaybolur mu?
 
-Aşağıdaki işlemler kişisel verilerin kaybolmasına yol açar:
+Aşağıdaki işlemler kişisel veri kaybına yol açar:
 
-- Tarayıcı verilerini/önbelleğini temizlemek
-- Gizli/InPrivate modunda gezinmek
-- Bilgisayar veya tarayıcı değiştirmek
+- tarayıcı verilerini/önbelleğini temizlemek
+- gizli/incognito modda gezinmek
+- bilgisayarı veya tarayıcıyı değiştirmek
+- "Hesabım → Veri Yönetimi" bölümünde "Tüm Önbelleği Temizle"ye tıklamak (çevrimdışı sürümde tüm yerel verileri doğrudan siler)
 
-Önemli verilerin düzenli olarak "Hesabım → Veri Yönetimi → Dışa Aktar" yoluyla JSON dosyası olarak yedeklenmesi önerilir.
+Önemli verileri düzenli olarak "Hesabım → Veri Yönetimi → Verileri Dışa Aktar" ile JSON dosyası olarak yedeklemenizi öneririz.
 
-### Özel promptlar ekipler arasında paylaşılabilir mi?
+### Ekipte özel promptlar paylaşılabilir mi?
 
-Evet. Bir kişi JSON dosyasını dışa aktardıktan sonra diğer üyeler "Hesabım → Veri Yönetimi → İçe Aktar" bölümünden içe aktarabilir; tekrarlar otomatik olarak elenir.
+Evet. Bir kişi JSON dosyasını dışa aktardıktan sonra diğer üyeler "Hesabım → Veri Yönetimi → Verileri İçe Aktar" ile içe aktarır; başlığa göre yinelenenler otomatik ayıklanır; başkalarının dosyalarını içe aktarmak sizin aynı adlı öğelerinizin üzerine yazmaz.
 
 ### Prompt kütüphanesi nasıl güncellenir?
 
-Prompt kütüphanesi, derleme aşamasında paketlenen statik bir veridir. Güncelleme yöntemi:
+Prompt kütüphanesi derleme sırasında paketlenen statik verilerdir. Güncelleme yöntemi:
 
 1. Yönetici en güncel `offline` dalı kodunu çeker
 2. Yeniden derleyip dağıtır (veya en güncel Docker imajını çeker)
-3. Ekip üyeleri tarayıcıyı yenileyerek yeni içeriği görebilir (kişisel veriler etkilenmez)
+3. Ekip üyeleri tarayıcıyı yenileyerek yeni içeriği görür (kişisel veriler etkilenmez)
 
 ### Çevrimdışı sürümün veri formatı çevrimiçi sürümle uyumlu mu?
 
-Uyumludur. Dışa aktarılan JSON formatı aynıdır; iki sürüm arasında karşılıklı içe aktarılabilir. Prompt ID'leri farklıdır (çevrimiçi sürüm sunucu ID'si, çevrimdışı sürüm zaman damgalı ID kullanır) ancak içe aktarma başlığa göre tekrarları eler, çakışma olmaz.
-
-### KVKK uyumluluğu açısından çevrimdışı sürüm ne avantaj sağlar?
-
-Çevrimdışı sürüm, KVKK (Kişisel Verilerin Korunması Kanunu) kapsamında veri yerelliği ve veri minimizasyonu ilkelerine doğal olarak uyumlu bir mimariye sahiptir:
-
-- **Veri yurt dışına çıkmaz**: Tüm kişisel veriler (koleksiyon, özel promptlar, etiketler) yalnızca kullanıcının kendi cihazında, kurumunuzun intranet sınırları içinde kalır
-- **Açık rıza ve hesap gerekmez**: Hesap kaydı bulunmadığından kişisel veri toplama yükümlülüğü en aza iner
-- **Veri sorumlusu kurum içindedir**: Sunucu sizin kontrolünüzde olduğundan VERBİS bildirimi ve veri işleme envanteri yönetimi kolaylaşır
-- **Finans sektörü için BDDK uyumu**: BDDK'nın bulut bilişim ve dış hizmet alımı düzenlemeleri kapsamındaki bankalar ve aracı kurumlar, üçüncü taraf sunucu bağımlılığı olmadan AI Short'u kendi veri merkezlerinde çalıştırabilir
+Uyumlu. Dışa aktarılan JSON iki sürüm arasında karşılıklı içe aktarılabilir. Prompt ID'leri farklıdır (çevrimiçi sürüm sunucu ID'sini, çevrimdışı sürüm zaman damgası ID'sini kullanır); bu yüzden içe aktarmada başlığa göre yinelenenler ayıklanır ve çakışma olmaz; çevrimdışı sürümün kendi yedeği ID'ye göre olduğu gibi geri yüklenir.

@@ -1,70 +1,87 @@
 ---
-sidebar_label: Hướng dẫn Giao diện
-title: Hướng dẫn Giao diện AI Short | Lọc Thẻ & Tìm kiếm Thông minh
-description: Làm chủ giao diện AI Short! Nhanh chóng tìm prompt bằng bộ lọc thẻ và tìm kiếm từ khóa, hiểu chi tiết thẻ và thao tác thu thập.
+sidebar_label: Hướng dẫn giao diện
+title: Hướng dẫn giao diện AI Short | Lọc theo thẻ và tìm kiếm thông minh
+description: "Làm chủ giao diện AI Short: bố cục trang chủ, lọc theo thẻ, tìm kiếm từ khóa, chi tiết thẻ và cách điền biến số để tìm đúng prompt bạn cần."
 ---
 
-# Hướng dẫn Giao diện
+# Hướng dẫn giao diện
 
-Trang chủ AiShort gồm bốn phần — **tiêu đề và nút điều hướng** ở trên cùng, **bộ lọc thẻ** bên dưới, **thanh tìm kiếm**, và **thẻ prompt** chiếm phần còn lại. Mục này hướng dẫn cách phối hợp chúng để tìm đúng prompt bạn cần.
+Trang chủ AiShort được chia thành bốn khối từ trên xuống dưới: **khu thương hiệu**, **thanh lọc danh mục**, **ô tìm kiếm** và **danh sách thẻ prompt**. Sau khi đăng nhập còn có thêm nút chuyển chế độ xem, nút tạo prompt và menu tài khoản. Trang này hướng dẫn cách dùng chúng để nhanh chóng tìm thấy nội dung mong muốn.
 
 ![](/img/docs/interface-home.png)
 
-## Nút Điều hướng Phía trên
+## Khu thương hiệu
 
-Các nút bên dưới tiêu đề trang thay đổi tùy trạng thái đăng nhập:
+Phía trên trang là tên thương hiệu, một câu khẩu hiệu và các mô hình được hỗ trợ (ChatGPT, DeepSeek, Claude, Gemini…); bên dưới là các nút truy cập:
 
-- **Chưa đăng nhập**: "**Đăng nhập miễn phí**" + "**Khám phá cộng đồng**"
-- **Đã đăng nhập**: nút chuyển chế độ xem ("**Khám phá**" ⇄ "**Bộ sưu tập của tôi**"), "**Tạo prompt**", và menu cài đặt bên phải ("Tài khoản của tôi", "Đăng xuất")
+- **Chưa đăng nhập**: "Prompt Cộng đồng" + "Đăng nhập"
+- **Đã đăng nhập**: chuyển chế độ xem ("Khám phá" ⇄ "Bộ sưu tập của tôi"), "Tạo prompt", và menu cài đặt bên phải ("Tài khoản của tôi", "Đăng xuất")
 
-> 💡 Bạn có thể duyệt, tìm kiếm và sao chép mọi prompt tuyển chọn mà không cần đăng nhập. Đăng nhập chỉ để thêm tính năng thu thập, tạo prompt và đồng bộ đa thiết bị.
+> 💡 Bạn có thể duyệt, tìm kiếm và sao chép toàn bộ prompt tuyển chọn mà không cần đăng nhập. Đăng nhập chỉ để dùng tính năng yêu thích, tạo prompt, đồng bộ và chia sẻ.
 
-## Lọc theo Thẻ
+## Lọc theo danh mục
 
-Lọc prompt theo lĩnh vực và chức năng. Bộ chuyển đổi **OR / AND** ở góc trên bên phải quyết định cách kết hợp nhiều thẻ:
+Lọc prompt theo lĩnh vực và chức năng. Mặc định hiển thị 8 danh mục dùng nhiều nhất, các danh mục còn lại được gom trong "**Thêm (17)**": mở ra để thấy toàn bộ 25 thẻ.
 
-- **OR** (mặc định): Hiển thị prompt khớp với bất kỳ thẻ nào đã chọn
-- **AND**: Chỉ hiển thị prompt khớp với tất cả các thẻ đã chọn
+- Nhấp "**Tất cả**" để xóa bộ lọc thẻ
+- Sau khi chọn thẻ, bên trái xuất hiện "**Xóa bộ lọc (n)**" để xóa thẻ và từ khóa chỉ với một cú nhấp
+- Khi chọn **từ 2 thẻ trở lên**, góc trên bên phải xuất hiện nút chuyển **OR / AND**:
+  - **OR** (mặc định): hiển thị prompt khớp với bất kỳ thẻ nào
+  - **AND**: chỉ hiển thị prompt khớp với tất cả các thẻ
 
-Sau khi chọn thẻ, nút "**Xóa bộ lọc**" xuất hiện để xóa tất cả chỉ với một cú nhấp. Trên di động, thẻ bị thu gọn theo mặc định — nhấp "**Hiện Thẻ**" để mở rộng.
+Trên di động, hàng thẻ có thể vuốt ngang; khi mở rộng, "Thêm (17)" sẽ xuống dòng.
 
 ![](/img/docs/interface-filter.png)
 
-## Tìm kiếm Từ khóa
+## Tìm kiếm từ khóa
 
-Tìm kiếm trên tiêu đề, mô tả, nội dung và ghi chú của prompt.
+Tìm kiếm hỗ trợ tiêu đề, mô tả, nội dung và ghi chú của prompt.
 
-- Trên máy tính, nhấn **`Ctrl + K`** (`⌘ + K` trên macOS) để đặt con trỏ vào ô tìm kiếm; nhấn `Esc` để thoát
-- Tìm kiếm ở trang chủ bao gồm **prompt tuyển chọn**. Khi đã chọn thẻ, phạm vi tìm kiếm giới hạn trong các thẻ đó
-- Sau khi đăng nhập, tìm kiếm mở rộng thêm **bộ sưu tập** và **prompt tùy chỉnh** của bạn
-- Nếu từ khóa ngắn không ra kết quả trên trang chủ, AiShort tự động tìm kiếm trong trang [Prompt Cộng đồng](./community) luôn
+- Trên máy tính nhấn **`Ctrl + K`** (trên macOS là `⌘ + K`) để đặt con trỏ vào ô tìm kiếm, `Esc` để thoát
+- Phạm vi tìm kiếm ở trang chủ là **prompt tuyển chọn**; sau khi đăng nhập còn tìm trong **mục yêu thích** và **prompt tùy chỉnh** của bạn
+- Khi đã chọn thẻ, phạm vi tìm kiếm giới hạn trong các thẻ đó
+- Kết quả tìm kiếm/lọc được sắp xếp theo **độ phổ biến khi sao chép**
+- Nếu trang chủ không tìm thấy kết quả, AiShort tự động tìm thêm trong [Prompt Cộng đồng](./community); kết quả cộng đồng được ghi rõ nguồn
 
 ![](/img/docs/interface-search.png)
 
-## Thẻ Prompt
+> "Tìm kiếm thất bại" (lỗi mạng hoặc dịch vụ) và "không có kết quả phù hợp" là hai trạng thái khác nhau: khi thất bại bạn sẽ thấy "Không thể tải dữ liệu" và nút "Thử lại", không bị giả vờ là không tìm thấy.
 
-Prompt tuyển chọn được sắp xếp theo tổng số lần sao chép, giúp nội dung được dùng nhiều nhất hiển thị đầu tiên.
+## Thẻ prompt
 
-### Thông tin Trên Thẻ
+Prompt tuyển chọn mặc định được sắp xếp theo thứ tự biên tập đề xuất; sau khi tìm kiếm, lọc sẽ sắp xếp theo độ phổ biến khi sao chép.
 
-Mỗi thẻ hiển thị tiêu đề, mô tả, xem trước nội dung và thẻ tag của prompt. Biểu tượng ngọn lửa và con số ở góc trên bên phải là tổng số lần đã được sao chép.
+### Thông tin trên thẻ
 
-### Xem Chi tiết
+Mỗi thẻ hiển thị tiêu đề, mô tả, thẻ và liên kết nguồn. Biểu tượng ngọn lửa kèm con số ở góc trên bên phải là tổng số lần sao chép; prompt cộng đồng còn hiển thị tác giả và số lượt thích/không thích.
 
-Nhấp vào thẻ để mở popup chi tiết — đọc toàn bộ nội dung và ghi chú, rồi sao chép chỉ với một cú nhấp.
+### Xem chi tiết
+
+- Nhấp vào bất kỳ vị trí nào trên thẻ để mở **cửa sổ chi tiết**: xem toàn bộ nội dung, bản dịch, ghi chú, điền biến số và sao chép trực tiếp
+- Nhấp tiêu đề thẻ để vào **trang chi tiết**: ngoài nội dung còn có gợi ý liên quan, câu hỏi thường gặp, nút chia sẻ và khu thảo luận
 
 ![](/img/docs/prompt-card.webp)
 
-### Sao chép Prompt
+### Sao chép prompt
 
-Nhấp nút "**Sao chép**" trên thẻ hoặc trong popup chi tiết, rồi dán vào bất kỳ công cụ AI nào (trang hội thoại, công cụ lập trình, gọi API, v.v.).
+Nhấp nút "**Sao chép**" ở cuối thẻ hoặc trong trang chi tiết. Với prompt có `[placeholder]`, trong trang chi tiết bạn có thể điền "Điền biến số" trước rồi mới sao chép "nội dung đã điền".
 
-### Thu thập Prompt
+### Lưu prompt vào yêu thích
 
-Sau khi đăng nhập, nút trái tim xuất hiện trên mỗi thẻ — nhấp để thêm prompt vào [Bộ sưu tập của tôi](./my-collection).
+Sau khi đăng nhập, trên mỗi thẻ sẽ có nút hình trái tim: nhấp để thêm prompt vào [Bộ sưu tập của tôi](./my-collection).
 
-## Tài liệu Liên quan
+## Tải danh sách
 
-- [Bắt đầu](./getting-started) - Phương pháp sử dụng cơ bản
-- [Bộ sưu tập của tôi](./my-collection) - Bộ sưu tập, thẻ và sắp xếp
+Danh sách prompt tuyển chọn **tự động tải thêm khi cuộn xuống cuối**, không cần chuyển trang thủ công. Khi tải thất bại, cuối danh sách hiển thị "Không thể tải dữ liệu" và nút "Thử lại".
+
+Nút chia sẻ nổi ở góc dưới bên phải cho phép chia sẻ AiShort với bạn bè: chia sẻ hệ thống, sao chép liên kết và X, Telegram, LinkedIn, WhatsApp, Facebook, Reddit, Weibo.
+
+## Chế độ xem Bộ sưu tập của tôi
+
+Sau khi đăng nhập, chuyển sang "**Bộ sưu tập của tôi**": bố cục khác với thư viện prompt. Phía trên là thống kê và huy hiệu cấp độ, bên dưới là bộ lọc loại, thẻ tùy chỉnh và ô tìm kiếm. Chi tiết xem tại [Bộ sưu tập của tôi](./my-collection).
+
+## Tài liệu liên quan
+
+- [Bắt đầu](./getting-started) - Cách sử dụng cơ bản
+- [Bộ sưu tập của tôi](./my-collection) - Yêu thích, thẻ và sắp xếp
 - [Prompt Cộng đồng](./community) - Khám phá và chia sẻ

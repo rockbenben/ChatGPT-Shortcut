@@ -54,7 +54,8 @@ Indonesia |
 
 1. Kunjungi [aishort.top](https://www.aishort.top/ind/)
 2. Cari atau telusuri prompt yang Anda butuhkan
-3. Klik "Copy" dan tempel ke alat AI apa pun — halaman chat seperti ChatGPT, alat coding seperti Cursor, panggilan API Anda sendiri, dll.
+3. Buka prompt lalu isi `[placeholder]` lewat **Isi variabel** (bilah ini hanya muncul jika prompt punya variabel)
+4. Klik "Salin" (atau "Salin yang terisi") dan tempel ke alat AI apa pun — halaman chat seperti ChatGPT, alat coding seperti Cursor, panggilan API Anda sendiri, dll.
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
@@ -70,25 +71,25 @@ Tanpa pendaftaran. Tanpa biaya. Tanpa instalasi. Buka dan gunakan.
 
 ### Fitur Utama
 
-🚀 **Salin sekali klik** — Ketuk kartu dan prompt langsung masuk clipboard, tinggal tempel di kotak chat mana pun.
+🚀 **Salin sekali klik** — Ketuk kartu dan prompt langsung masuk clipboard, tinggal tempel di kotak chat mana pun. Prompt dengan `[placeholder]` bisa diisi variabelnya di halaman detail lalu disalin sebagai teks yang sudah jadi.
 
-🔍 **Pencarian Tag + Kata Kunci** — Filter berdasarkan 26 tag skenario, atau tekan `Ctrl / ⌘ + K` untuk mencari.
+🔍 **Pencarian Tag + Kata Kunci** — Filter berdasarkan 25 tag skenario, atau tekan `Ctrl / ⌘ + K` untuk mencari. Jika beranda tidak menemukan hasil, pencarian otomatis berlanjut ke pustaka komunitas.
 
 🌍 **18 Bahasa** — Terjemahan UI dan prompt lengkap, dengan balasan dalam bahasa asli Anda.
 
 ### Fitur Lanjutan (Setelah Login)
 
-📂 **Koleksi Saya** — Pengurutan drag-and-drop, klasifikasi tag khusus.
+📂 **Koleksi Saya** — Pengurutan drag-and-drop dan tag kustom dengan 11 warna prasetel.
 
 ✏️ **Prompt Kustom** — Buat, edit, dan kelola prompt Anda sendiri.
 
-🗳️ **Komunitas** — Bagikan prompt ke komunitas, beri suara, dan diskusi di kolom komentar.
+🗳️ **Komunitas** — Bagikan prompt ke komunitas, beri suara, dan diskusi di kolom komentar (mendukung emoji & GIF).
 
-📤 **Ekspor Data** — Ekspor semua prompt sebagai JSON dengan satu klik.
+📤 **Impor / Ekspor** — Cadangkan dan pulihkan prompt, favorit, tag, serta urutan sebagai JSON.
 
 🔐 **Berbagai Metode Login** — Kata sandi, Google, atau tautan email tanpa kata sandi.
 
-🏆 **Level** — Dapatkan level (L0–L9) saat Anda berbagi prompt bersama komunitas.
+🏆 **Level** — Dapatkan level (L0–L9) saat Anda berbagi prompt bersama komunitas; progresnya tampil di beranda dan halaman akun.
 
 ## 📸 Tangkapan Layar
 
@@ -102,11 +103,11 @@ Tanpa pendaftaran. Tanpa biaya. Tanpa instalasi. Buka dan gunakan.
     <td align="center"><strong>Ekstensi Browser</strong> — sidebar di ChatGPT, Gemini, Claude…</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="Kartu Prompt" /></td>
+    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="Detail Prompt" /></td>
     <td width="50%"><img src="../static/img/docs/community-page.png" alt="Komunitas" /></td>
   </tr>
   <tr>
-    <td align="center"><strong>Kartu Prompt</strong> — pratinjau & salin satu klik</td>
+    <td align="center"><strong>Detail Prompt</strong> — isi variabel & salin sekali klik</td>
     <td align="center"><strong>Komunitas</strong> — temukan & beri suara</td>
   </tr>
 </table>
@@ -120,12 +121,13 @@ Panduan lengkap tersedia di [aishort.top](https://www.aishort.top/ind/docs/):
 - [Koleksi Saya](https://www.aishort.top/ind/docs/guides/my-collection) — kumpulkan, beri tag, atur dengan seret
 - [Prompt Kustom](https://www.aishort.top/ind/docs/guides/user-prompts) — buat, edit, impor/ekspor
 - [Prompt Komunitas](https://www.aishort.top/ind/docs/guides/community) — temukan, beri suara, diskusi
-- [Akun](https://www.aishort.top/ind/docs/guides/account) — metode login & manajemen data
+- [Akun](https://www.aishort.top/ind/docs/guides/account) — metode login, level & manajemen data
+- [Pertanyaan Umum](https://www.aishort.top/ind/docs/guides/faq) — 14 jawaban seputar penggunaan, privasi, lisensi, dan level
 - [Deployment](https://www.aishort.top/ind/docs/deploy) — hosting instance Anda sendiri
 
 ## 🧩 Ekstensi Browser
 
-Akses prompt AiShort kapan saja dengan ekstensi browser kami. Mendukung Chrome, Edge, dan Firefox — buka sidebar dengan `Alt + Shift + S`.
+Akses prompt AiShort kapan saja dengan ekstensi browser kami. Mendukung Chrome, Edge, dan Firefox, dengan tiga mode tampilan: sidebar, popup, dan jendela terpisah — buka dengan `Alt + Shift + S`. Pustaka prompt dikemas secara lokal di dalam ekstensi; ekstensi hanya menyimpan preferensi Anda dan tidak membaca atau mengubah halaman yang Anda kunjungi.
 
 - **Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge**: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)

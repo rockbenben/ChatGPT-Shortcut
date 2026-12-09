@@ -54,7 +54,8 @@
 
 1. Visit [aishort.top](https://www.aishort.top/en/)
 2. Search or browse for the prompt you need
-3. Click "Copy" and paste into any AI tool — ChatGPT-style chat pages, coding tools like Cursor, your own API calls, etc.
+3. Open a prompt and fill in any `[placeholders]` with **Fill placeholders** (only shown when the prompt has variables)
+4. Click "Copy" (or "Copy filled prompt") and paste into any AI tool — ChatGPT-style chat pages, coding tools like Cursor, your own API calls, etc.
 
 ![AiShort Interface](static/img/docs/interface-home.png)
 
@@ -70,25 +71,25 @@ No signup. No paywall. No install. Open and use.
 
 ### Core Features
 
-🚀 **One-click copy** — Tap a card and the prompt is on your clipboard, ready to paste into any chat box.
+🚀 **One-click copy** — Tap a card and the prompt is on your clipboard, ready to paste into any chat box. Prompts with `[placeholders]` can be filled right in the detail view and copied as finished text.
 
-🔍 **Tag + keyword search** — Filter by 26 scenario tags, or hit `Ctrl / ⌘ + K` to search.
+🔍 **Tag + keyword search** — Filter by 25 scenario tags, or hit `Ctrl / ⌘ + K` to search. When the homepage finds nothing, it automatically searches the community library.
 
 🌍 **18 Languages** — Full UI and prompt translation, with replies in your native language.
 
 ### Advanced Features (After Login)
 
-📂 **My Collection** — Drag-and-drop sorting, custom tag classification.
+📂 **My Collection** — Drag-and-drop sorting and 11-color custom tags.
 
 ✏️ **Custom Prompts** — Create, edit, and manage your own prompts.
 
-🗳️ **Community** — Share prompts to the community, vote, and discuss in comments.
+🗳️ **Community** — Share prompts, vote, and discuss in comments (emoji & GIF supported).
 
-📤 **Data Export** — One-click export of all prompts as JSON.
+📤 **Import / Export** — Back up and restore prompts, favorites, tags, and ordering as JSON.
 
 🔐 **Multiple Login Methods** — Password, Google, or passwordless email link.
 
-🏆 **Levels** — Earn levels (L0–L9) as you share prompts with the community.
+🏆 **Levels** — Earn levels (L0–L9) as you share prompts with the community; progress shows on the homepage and account page.
 
 ## 📸 Screenshots
 
@@ -102,11 +103,11 @@ No signup. No paywall. No install. Open and use.
     <td align="center"><strong>Browser Extension</strong> — sidebar in ChatGPT, Gemini, Claude…</td>
   </tr>
   <tr>
-    <td width="50%"><img src="static/img/docs/prompt-card.webp" alt="Prompt Card" /></td>
+    <td width="50%"><img src="static/img/docs/prompt-card.webp" alt="Prompt detail" /></td>
     <td width="50%"><img src="static/img/docs/community-page.png" alt="Community" /></td>
   </tr>
   <tr>
-    <td align="center"><strong>Prompt Card</strong> — preview & one-click copy</td>
+    <td align="center"><strong>Prompt detail</strong> — fill variables & one-click copy</td>
     <td align="center"><strong>Community</strong> — discover & vote</td>
   </tr>
 </table>
@@ -120,12 +121,13 @@ Full guides on [aishort.top](https://www.aishort.top/en/docs/):
 - [My Collection](https://www.aishort.top/en/docs/guides/my-collection) — collect, tag, drag-to-organize
 - [Custom Prompts](https://www.aishort.top/en/docs/guides/user-prompts) — create, edit, import/export
 - [Community Prompts](https://www.aishort.top/en/docs/guides/community) — discover, vote, discuss
-- [Account](https://www.aishort.top/en/docs/guides/account) — login methods & data management
+- [Account](https://www.aishort.top/en/docs/guides/account) — login methods, levels & data management
+- [FAQ](https://www.aishort.top/en/docs/guides/faq) — 14 answers on usage, privacy, licensing, and levels
 - [Deployment](https://www.aishort.top/en/docs/deploy) — self-host your own instance
 
 ## 🧩 Browser Extension
 
-Access AiShort prompts anywhere with our browser extension. Supports Chrome, Edge, and Firefox — open the sidebar with `Alt + Shift + S`.
+Access AiShort prompts anywhere with our browser extension. Supports Chrome, Edge, and Firefox, with sidebar, popup, and standalone-window modes — open it with `Alt + Shift + S`. The prompt library is bundled locally; the extension only stores your preferences and never reads or modifies the pages you visit.
 
 - **Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge**: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)

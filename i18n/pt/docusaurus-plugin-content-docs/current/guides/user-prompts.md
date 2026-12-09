@@ -1,87 +1,105 @@
 ---
-sidebar_label: Prompts Personalizados
-title: Prompts Personalizados AI Short | Criar, Editar e Compartilhar
-description: Crie prompts de IA exclusivos, salve em sua conta para acesso a qualquer momento. Compartilhe na comunidade ou mantenha privado, com backup de dados em um clique.
+sidebar_label: Prompts personalizados
+title: Prompts personalizados do AI Short | Criar, editar e compartilhar
+description: Crie seus próprios prompts de IA e guarde-os na sua conta para usar quando quiser. Compartilhe na comunidade ou mantenha tudo privado e exporte um backup em JSON.
 ---
 
-# Prompts Personalizados
+# Prompts personalizados
 
-Após o login, você pode criar seus próprios prompts e salvá-los na conta para acesso rápido posterior. Os prompts personalizados aparecem na visualização "Minha Coleção".
+Com a conta conectada, você pode criar seus próprios prompts e guardá-los na conta para ter sempre à mão. Os prompts personalizados aparecem na visualização «Minha coleção».
 
-## Criar Prompt
+## Criar um prompt
 
-1. Após o login, clique no botão "**Criar prompt**" no topo da página
-2. Preencha o diálogo "Criar Prompt":
-   - **Nome do prompt** (obrigatório): um nome para o prompt
-   - **Conteúdo do prompt** (obrigatório): o corpo do prompt; texto entre colchetes `[...]` é destacado como marcador de posição na exibição
-   - **Uso** (opcional): uma descrição breve do que o prompt faz
-   - **Observações** (opcional): origem, versões em outros idiomas ou notas complementares
-3. O interruptor de compartilhamento na parte inferior vem ativado — desative-o para manter o prompt privado
-4. Clique em "Criar Prompt" para enviar
+1. Com a conta conectada, clique no botão «**Criar prompt**» no topo da página
+2. Preencha o formulário da janela «Criar prompt»:
+   - **Nome do prompt** (obrigatório): dê um nome ao prompt
+   - **Conteúdo do prompt** (obrigatório): o texto do prompt; colchetes `[...]` são reconhecidos como variáveis
+   - **Uso** (opcional): descreva brevemente para que serve o prompt, no máximo 100 caracteres
+   - **Observações** (opcional): origem, versões em outros idiomas ou explicações complementares, no máximo 2000 caracteres
+3. Abaixo do campo de conteúdo são exibidos em tempo real as **tags de variáveis**, a contagem de caracteres e uma estimativa de tokens; se o conteúdo for muito longo, o sistema sugere encurtar ou dividir
+4. O interruptor de compartilhamento na parte inferior vem ativado por padrão; se desativar, o prompt fica visível só para você
+5. Clique em «Criar prompt» para enviar
 
-![Janela de Criar Prompt](/img/docs/user-prompts-create.png)
+![Janela Criar prompt](/img/docs/user-prompts-create.png)
 
-> 💡 **Exemplo** — um prompt "Gerador de Atualização de Standup":
-> - **Nome do prompt**: Gerador de Atualização de Standup
-> - **Conteúdo do prompt**: Você é um assistente de comunicação conciso. Transforme as notas a seguir em uma atualização diária de standup com três seções — Ontem, Hoje, Bloqueios. Mantenha cada tópico curto e focado em resultados: [minhas anotações brutas]
-> - **Uso**: Converte anotações desorganizadas em uma atualização de standup limpa
-> - **Observações**: Execute antes do standup matinal
+> 💡 **Exemplo**: um prompt «Assistente de relatórios semanais»:
+> - **Nome do prompt**: Assistente de relatórios semanais
+> - **Conteúdo do prompt**: Você é um assistente de redação profissional. Com base no conteúdo abaixo, redija o relatório semanal desta semana, com estrutura clara e destaque para o que é mais importante: [tarefas concluídas nesta semana]
+> - **Uso**: transforma uma lista de tarefas em um relatório semanal estruturado
+> - **Observações**: uso às segundas-feiras de manhã
 
-## Editar Prompt
+## Editar um prompt
 
-Na visualização Minha Coleção, clique no botão de edição (lápis) em um cartão de prompt que você criou para abrir o diálogo "Editar Prompt". Você pode:
+Na visualização Minha coleção, clique no botão de edição (lápis) do cartão do prompt que você criou para abrir a janela «Editar prompt», onde é possível:
 
-- Modificar nome, conteúdo, uso e observações
-- Alternar o status de compartilhamento (público / privado)
-- Clicar em "Salvar" para atualizar
+- Alterar nome, conteúdo, uso e observações
+- Mudar o estado de compartilhamento (público/privado)
+- Clicar em «Salvar» para atualizar
 
-![Interface de Edição de Prompt](/img/docs/user-prompts-edit.png)
+Se o prompt já está compartilhado publicamente, as alterações também são atualizadas na comunidade.
 
-## Excluir Prompt
+![Interface de edição de prompts](/img/docs/user-prompts-edit.png)
 
-Em "Minha coleção", clique no botão excluir (lixeira) no card do seu prompt e confirme. A exclusão não pode ser desfeita — prossiga com cuidado.
+## Excluir um prompt
 
-## Compartilhar na Comunidade
+Na visualização Minha coleção, clique no botão de excluir (lixeira) do cartão do prompt que você criou e confirme. A exclusão não pode ser desfeita, então tome cuidado.
+
+## Compartilhar com a comunidade
 
 Ao criar ou editar, o interruptor de compartilhamento na parte inferior controla a visibilidade:
 
-- **Ativado (padrão)**: o prompt aparece na página de [Prompts da Comunidade](./community), onde outros usuários podem vê-lo e coletá-lo
-- **Desativado**: privado — visível apenas para você
+- **Ativado (padrão)**: o prompt aparece na página de [prompts da comunidade](./community); outras pessoas podem vê-lo, votar e favoritar
+- **Desativado**: prompt privado, visível só para você; um ícone de cadeado aparece ao lado do título do cartão
 
-O status de compartilhamento pode ser alterado a qualquer momento.
+O estado de compartilhamento pode ser alternado quando quiser. Prompts públicos acumulam votos positivos e contam para o seu [nível](./account#meu-nível).
 
-## Exportar Prompts
+## Variáveis dentro do prompt
 
-1. Vá para "Minha Conta" e localize a seção "Gerenciamento de Dados → Exportar prompts"
-2. Clique no botão "Exportar Dados"
-3. O sistema gera um arquivo JSON e baixa automaticamente
+No conteúdo do prompt, coloque entre colchetes as partes que o usuário precisa completar, por exemplo `[tema]` e `[público-alvo]`:
 
-O conteúdo exportado inclui:
+- Ao criar ou editar, elas aparecem como «tags de variáveis» abaixo do campo
+- A página de detalhes as transforma em campos «Preencher variáveis»; depois de preencher, é possível copiar o resultado final
+- Prefira nomes de variável curtos e claros, para que o usuário entenda
 
-- Nome, conteúdo, uso e observações dos prompts
-- Status de compartilhamento
-- Seus favoritos, a ordenação dos favoritos e as tags personalizadas
+## Exportar backup
 
-Recomenda-se exportar regularmente para evitar perda de dados.
+1. Entre em «Minha Conta» → «Gerenciamento de Dados»
+2. Clique no botão «**Exportar Dados**»
+3. O sistema gera o arquivo JSON e o baixa automaticamente
 
-## Importar Prompts
+A exportação inclui:
 
-Importe prompts e coleções de um arquivo JSON:
+- Nome, conteúdo, uso, observações e estado de compartilhamento dos prompts
+- Seus favoritos (favoritos de prompts selecionados + favoritos da comunidade)
+- A ordenação dos favoritos e as tags personalizadas (salvas como campos de backup)
 
-1. Vá para "Minha Conta" e localize a seção "Gerenciamento de Dados → Importar prompts"
-2. Clique no botão "Importar dados"
-3. Selecione um arquivo JSON
-4. O sistema mescla os dados automaticamente (correspondência por ID: prompts com o mesmo ID que os seus são atualizados, ou ignorados se o conteúdo for idêntico; os sem ID ou com ID de outra conta entram como novos registros, estes últimos forçados a privado)
+Recomendamos exportar um backup periodicamente para evitar perder dados.
 
-### Colaboração em Equipe
+## Importar prompts
+
+Importe prompts e favoritos a partir de um arquivo JSON:
+
+1. Entre em «Minha Conta» → «Gerenciamento de Dados»
+2. Clique em «Importar dados» para escolher o arquivo, ou arraste o arquivo JSON direto para essa linha
+3. O sistema combina os dados automaticamente:
+   - **Mesmo ID** de um prompt existente: se o conteúdo mudou, é atualizado; se for idêntico, é ignorado
+   - **Sem ID**: é importado como prompt novo (com o estado de compartilhamento do arquivo; se não houver, público)
+   - **ID de outra pessoa**: é importado como prompt novo e forçado a privado
+   - Favoritos: apenas adiciona; não sobrescreve os existentes
+4. Ao concluir, os dados são atualizados automaticamente
+
+> A importação da versão online restaura apenas prompts e favoritos; os campos de ordenação e tags personalizadas do arquivo exportado servem somente como backup e não sobrescrevem sua ordenação nem seu conjunto de tags atual.
+
+### Trabalho em equipe
 
 Fluxo recomendado para compartilhar prompts dentro de uma equipe:
 
-1. **Filtrar e compartilhar**: após exportar, remova manualmente sua lista de coleção ou filtre os prompts que deseja compartilhar e envie o arquivo aos membros da equipe para importação
-2. **Proteção de privacidade**: prompts importados de outros usuários (IDs que não pertencem à conta atual) são automaticamente marcados como **privados**, para que os dados de cada membro permaneçam separados
+1. **Filtrar e compartilhar**: depois de exportar, apague manualmente os favoritos que não quiser compartilhar ou mantenha só os prompts a compartilhar e envie o arquivo aos membros da equipe
+2. **Importar**: cada membro importa em «Minha Conta → Gerenciamento de Dados»; prompts com ID de outra pessoa são convertidos automaticamente em privados e os dados de cada membro não se misturam
+3. **Privacidade**: importar não publica nada; quando for necessário publicar, cada membro ativa o interruptor de compartilhamento por conta própria
 
-## Documentação Relacionada
+## Documentação relacionada
 
-- [Minha Coleção](./my-collection) - Gerenciamento de coleção e tags
-- [Prompts da Comunidade](./community) - Compartilhamento e votação
-- [Gerenciamento de Conta](./account) - Login e configurações
+- [Minha coleção](./my-collection) - Favoritos e gerenciamento de tags
+- [Prompts da comunidade](./community) - Compartilhar e votar
+- [Gerenciamento de conta](./account) - Login, nível e gerenciamento de dados

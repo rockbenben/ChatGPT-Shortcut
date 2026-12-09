@@ -54,7 +54,8 @@
 
 1. [aishort.top](https://www.aishort.top/ko/) 방문
 2. 필요한 프롬프트 검색 또는 탐색
-3. "복사"를 클릭하고 어떤 AI 도구에든 붙여넣기 — ChatGPT 같은 채팅 페이지, Cursor 같은 코딩 도구, 나만의 API 호출 등
+3. 프롬프트를 열고 `[플레이스홀더]`가 있으면 **"변수 채우기"**로 채우기 (변수가 있는 프롬프트에만 표시)
+4. "복사"(또는 "채운 내용 복사")를 클릭하고 어떤 AI 도구에든 붙여넣기 — ChatGPT 같은 채팅 페이지, Cursor 같은 코딩 도구, 나만의 API 호출 등
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
@@ -70,25 +71,25 @@
 
 ### 핵심 기능
 
-🚀 **원클릭 복사** — 카드를 누르면 프롬프트가 클립보드에 담기고, 어떤 채팅창에든 바로 붙여넣기.
+🚀 **원클릭 복사** — 카드를 누르면 프롬프트가 클립보드에 담기고, 어떤 채팅창에든 바로 붙여넣기. `[플레이스홀더]`가 있는 프롬프트는 상세 화면에서 변수를 채운 뒤 완성된 텍스트로 복사할 수 있습니다.
 
-🔍 **태그 + 키워드 검색** — 26개 시나리오 태그로 필터링하거나 `Ctrl / ⌘ + K`로 바로 검색.
+🔍 **태그 + 키워드 검색** — 25개 시나리오 태그로 필터링하거나 `Ctrl / ⌘ + K`로 바로 검색. 홈페이지에서 결과를 찾지 못하면 커뮤니티 라이브러리에서 자동으로 검색합니다.
 
 🌍 **18개 언어 지원** — UI와 프롬프트 번역 완비, 모국어 답변 지정 가능.
 
 ### 고급 기능 (로그인 필요)
 
-📂 **내 컬렉션** — 드래그 앤 드롭 정렬, 사용자 정의 태그 분류.
+📂 **내 컬렉션** — 드래그 앤 드롭 정렬, 11색 사용자 정의 태그 분류.
 
 ✏️ **사용자 정의 프롬프트** — 나만의 프롬프트 생성, 편집, 관리.
 
-🗳️ **커뮤니티** — 프롬프트를 공유하고, 투표하고, 댓글로 토론하기.
+🗳️ **커뮤니티** — 프롬프트를 공유하고, 투표하고, 댓글로 토론하기(이모지 및 GIF 지원).
 
-📤 **데이터 내보내기** — 모든 프롬프트를 JSON으로 원클릭 내보내기.
+📤 **가져오기 / 내보내기** — 프롬프트, 즐겨찾기, 태그, 정렬 순서를 JSON으로 백업하고 복원.
 
 🔐 **다양한 로그인 방식** — 비밀번호, Google, 비밀번호 없는 이메일 링크.
 
-🏆 **레벨** — 커뮤니티에 프롬프트를 공유하면서 레벨(L0–L9)을 획득하세요.
+🏆 **레벨** — 커뮤니티에 프롬프트를 공유하면서 레벨(L0–L9)을 획득하세요. 진행 상황은 홈페이지와 계정 페이지에 표시됩니다.
 
 ## 📸 스크린샷
 
@@ -102,11 +103,11 @@
     <td align="center"><strong>브라우저 확장</strong> — ChatGPT, Gemini, Claude… 사이드바</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="프롬프트 카드" /></td>
+    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="프롬프트 상세" /></td>
     <td width="50%"><img src="../static/img/docs/community-page.png" alt="커뮤니티" /></td>
   </tr>
   <tr>
-    <td align="center"><strong>프롬프트 카드</strong> — 미리보기 + 원클릭 복사</td>
+    <td align="center"><strong>프롬프트 상세</strong> — 변수 채우기 + 원클릭 복사</td>
     <td align="center"><strong>커뮤니티</strong> — 발견 + 투표</td>
   </tr>
 </table>
@@ -120,12 +121,13 @@
 - [내 컬렉션](https://www.aishort.top/ko/docs/guides/my-collection) — 수집, 태그, 드래그로 정리
 - [사용자 정의 프롬프트](https://www.aishort.top/ko/docs/guides/user-prompts) — 생성, 편집, 가져오기/내보내기
 - [커뮤니티 프롬프트](https://www.aishort.top/ko/docs/guides/community) — 발견, 투표, 토론
-- [계정](https://www.aishort.top/ko/docs/guides/account) — 로그인 방법 및 데이터 관리
+- [계정](https://www.aishort.top/ko/docs/guides/account) — 로그인 방법, 레벨 및 데이터 관리
+- [자주 묻는 질문](https://www.aishort.top/ko/docs/guides/faq) — 사용법, 개인정보, 라이선스, 레벨에 관한 14가지 답변
 - [배포](https://www.aishort.top/ko/docs/deploy) — 나만의 인스턴스 셀프 호스팅
 
 ## 🧩 브라우저 확장 프로그램
 
-어디서든 AiShort 프롬프트에 접근. Chrome, Edge, Firefox 지원 — `Alt + Shift + S`로 사이드바 열기.
+어디서든 AiShort 프롬프트에 접근할 수 있는 브라우저 확장 프로그램입니다. Chrome, Edge, Firefox를 지원하며 사이드바·팝업·독립 창 세 가지 표시 모드를 제공합니다 — `Alt + Shift + S`로 열 수 있습니다. 프롬프트 라이브러리는 확장 프로그램에 로컬로 포함되어 있고, 확장 프로그램은 환경설정만 저장하며 방문하는 웹 페이지를 읽거나 수정하지 않습니다.
 
 - **Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge**: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)

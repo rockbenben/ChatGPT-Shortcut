@@ -1,30 +1,30 @@
 ---
-sidebar_label: Bereitstellung
-title: AI Short Bereitstellung - Vercel & Docker
-description: Einfache Bereitstellung Ihrer Prompt-Bibliothek. Anleitungen für Vercel, Docker und automatische Updates.
+sidebar_label: Projektbereitstellung
+title: AI Short Bereitstellungsleitfaden | Vercel/Docker-Konfiguration in einem Klick
+description: Stellen Sie das AI Short-Prompt-Projekt schnell bereit! Vercel, Cloudflare, Docker und weitere Varianten, einschließlich benutzerdefinierter Konfiguration und automatischer Updates.
 ---
 
 # Projektbereitstellung
 
-> **Für wen ist das gedacht**: Entwickler, die AiShort selbst hosten oder anpassen möchten. Normale Nutzer können einfach [aishort.top](https://www.aishort.top) verwenden — dieser Abschnitt ist für Sie nicht relevant.
+> **Zielgruppe**: Entwickler, die AiShort selbst hosten oder anpassen möchten. Normale Nutzer können einfach [aishort.top](https://www.aishort.top) verwenden — dieses Dokument ist für sie nicht nötig.
 
-## Bereitstellungsmodell wählen
+## Bereitstellungsvariante wählen
 
-Wählen Sie das Modell, das Ihren Anforderungen entspricht:
+Wählen Sie zunächst je nach Bedarf eine Bereitstellungsvariante:
 
-| Modell                            | Backend                                          | Hinweise                                                                                                                                                                                          |
-| --------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Standard** (Standard)           | Nutzt das offizielle gemeinsame Backend          | Nach dem Forken können Sie Sitename, Beschreibung, Prompts usw. anpassen (siehe [Konfiguration](./deploy/configuration)); Login, Favoriten, Community und Synchronisierung funktionieren sofort |
-| **Offline-Edition**               | Kein Backend, Daten lokal im Browser gespeichert | Für abgeschirmte Unternehmens- oder Behördennetzwerke; kein Konto erforderlich                                                                                                                    |
-| **Vollständig selbst gehostetes Backend** | Eigenes unabhängiges Backend              | Wenn Sie ein unabhängiges Kontosystem, vollständige Datenkontrolle und eine private Community benötigen                                                                                           |
+| Variante                                   | Backend                             | Beschreibung                                                                                                                                                                                                                |
+| ------------------------------------------ | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Standardbereitstellung** (Standard)      | Nutzt das offizielle gemeinsam genutzte Backend | Nach dem Fork lassen sich Website-Name, Beschreibung, Prompts usw. anpassen (siehe [Konfiguration und Anpassung](./deploy/configuration)); Anmeldung, Favoriten, Community und Synchronisierung sind sofort einsatzbereit |
+| **Offline-Variante**                       | Kein Backend, Daten lokal im Browser | Unternehmens-Intranets, Behördennetzwerke und andere Umgebungen ohne Internet, ohne Konto                                                                                                                                   |
+| **Vollständiges Self-Hosting mit Backend** | Eigenes Backend                     | Für ein eigenes Kontosystem, volle Datenkontrolle und eine private Community                                                                                                                                                 |
 
-Die ersten beiden werden in diesem Leitfaden behandelt. Für das dritte Modell ist der Backend-Dienst nicht Open Source — bitte [schreiben Sie dem Entwickler eine E-Mail](mailto:qingwhat@gmail.com) mit einer kurzen Beschreibung Ihres Anwendungsfalls und der erwarteten Größenordnung, um einen Bereitstellungsplan und Unterstützung zu erhalten.
+Die ersten beiden Varianten folgen diesem Dokument. Für die dritte ist der Backend-Dienst nicht open source: [Kontaktieren Sie den Entwickler per E-Mail](mailto:qingwhat@gmail.com) mit einer kurzen Beschreibung Ihres Einsatzzwecks und Umfangs — Sie erhalten dann eine Bereitstellungslösung und Support.
 
 ## Bereitstellungsdokumentation
 
-Aufgeteilt nach Bereitstellungsablauf in die folgenden Abschnitte — lesen Sie nach Bedarf:
+Der Bereitstellungsablauf ist in mehrere Seiten gegliedert, die Sie je nach Bedarf lesen:
 
-- **[Standard-Bereitstellung](./deploy/standard)** — Nutzt das offizielle gemeinsame Backend, unterstützt lokalen Build, Vercel, Cloudflare Pages und Docker.
-- **[Offline-Bereitstellung](./deploy/offline)** — Offline-Lösung für abgeschirmte Unternehmens- oder Behördennetzwerke, ohne Backend und ohne Konto.
-- **[Konfiguration und Anpassung](./deploy/configuration)** — Ändern von Site-Titel, Beschreibung und Prompts sowie Anbindung eines benutzerdefinierten Backends.
-- **[Fork synchron halten](./deploy/sync-updates)** — Lassen Sie Ihren Fork automatisch dem Upstream folgen, um nicht zurückzufallen.
+- **[Standardbereitstellung](./deploy/standard)** —— Nutzt das offizielle gemeinsam genutzte Backend; vier Möglichkeiten: lokaler Build, Vercel, Cloudflare Pages und Docker.
+- **[Offline-Variante](./deploy/offline)** —— Offline-Lösung für Unternehmens-Intranets, Behördennetzwerke und Umgebungen ohne Internetzugang, ohne Backend und Konto.
+- **[Konfiguration und Anpassung](./deploy/configuration)** —— Titel und Beschreibung der Website, Prompts ändern sowie ein eigenes Backend anbinden.
+- **[Automatische Updates aktivieren](./deploy/sync-updates)** —— Den Fork automatisch dem Upstream folgen lassen, um nicht ins Hintertreffen zu geraten.

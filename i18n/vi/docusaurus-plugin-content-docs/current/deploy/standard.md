@@ -1,59 +1,65 @@
 ---
-sidebar_label: Triển khai Tiêu chuẩn
-title: Triển khai Tiêu chuẩn AI Short | Build cục bộ, Vercel, Cloudflare, Docker
-description: Hướng dẫn triển khai tiêu chuẩn AI Short, dùng lại backend chính thức dùng chung, hỗ trợ build cục bộ, triển khai một lần nhấp lên Vercel, Cloudflare Pages và Docker, hoạt động ngay lập tức.
+sidebar_label: Triển khai tiêu chuẩn
+title: Triển khai tiêu chuẩn AI Short | Build cục bộ, Vercel, Cloudflare, Docker
+description: Hướng dẫn triển khai tiêu chuẩn AI Short, dùng chung backend chính thức, hỗ trợ build cục bộ, triển khai một cú nhấp trên Vercel, Cloudflare Pages và Docker, dùng được ngay.
 ---
 
-# Triển khai Tiêu chuẩn
+# Triển khai tiêu chuẩn
 
-Dùng lại backend chính thức dùng chung và hoạt động ngay lập tức. Fork dự án trước, sau đó triển khai bằng một trong các phương thức dưới đây.
+Dùng chung backend chính thức, dùng được ngay. Trước tiên hãy fork dự án, sau đó chọn một cách triển khai.
 
-**Yêu cầu**: [Node.js 20.0](https://nodejs.org/) trở lên, trên macOS, Windows (bao gồm WSL) hoặc Linux.
+**Yêu cầu môi trường**: [Node.js 20.0](https://nodejs.org/) trở lên, hỗ trợ macOS, Windows (bao gồm WSL) và Linux. Khi build còn cần truy cập mạng (để lấy ảnh chụp nhanh prompt cộng đồng; nếu không lấy được sẽ dùng ảnh chụp cục bộ, không ảnh hưởng đến việc build thành công).
 
-![Sơ đồ triển khai tiêu chuẩn: sau khi fork, triển khai qua build cục bộ, Vercel, Cloudflare Pages hoặc Docker — tất cả đều dùng lại backend chính thức dùng chung (đăng nhập, bộ sưu tập, cộng đồng, bình luận, đồng bộ đa thiết bị)](/img/docs/standard-deploy-topology.svg)
+![Sơ đồ triển khai tiêu chuẩn: sau khi fork dự án, triển khai bằng build cục bộ, Vercel, Cloudflare Pages hoặc Docker, dùng ngay backend chính thức dùng chung (đăng nhập, yêu thích, cộng đồng, bình luận, đồng bộ giữa thiết bị)](/img/docs/standard-deploy-topology.svg)
 
-## Build Cục bộ
+## Build cục bộ
 
 ```shell
-# cài đặt dependencies
+# cài đặt phụ thuộc
 yarn
 
 # phát triển cục bộ
 yarn start
 
-# build: build toàn bộ 18 ngôn ngữ theo từng khối (chạy một lượt sẽ hết bộ nhớ); kết quả ở build/ — chỉ một ngôn ngữ xem --locale bên dưới
+# build: build toàn bộ 18 ngôn ngữ theo từng khối (build một lần sẽ hết bộ nhớ), sản phẩm trong thư mục build; chỉ cần một ngôn ngữ xem --locale bên dưới
 yarn build
 ```
 
-> **Chỉ build một số ngôn ngữ cụ thể**: dùng `yarn build --locale <locale>` (ví dụ: `zh-Hans`, `en`, `ja`… xem danh sách locale đầy đủ trong `scripts/i18nLocales.mjs`).
+> **Chỉ build một số ngôn ngữ**: dùng `yarn build --locale <locale>` (ví dụ `zh-Hans`, `en`, `ja`… danh sách locale đầy đủ xem trong `scripts/i18nLocales.mjs`).
 >
-> ⚠ Chỉ liệt kê **một locale không phải mặc định** sẽ biến ngôn ngữ đó thành gốc của site (kết quả nằm thẳng trong `build/`, URL không có tiền tố `/en/`). Muốn xuất nhiều ngôn ngữ cùng lúc, hãy liệt kê mọi locale trong **cùng một** lệnh, đặt mặc định lên trước: `yarn build --locale zh-Hans --locale en` (→ `build/` làm gốc tiếng Trung cộng `build/en/`). Đủ 18 ngôn ngữ thì dùng thẳng `yarn build` (tách tự động + gộp sitemap).
+> ⚠ Khi chỉ định **một locale không phải mặc định**, ngôn ngữ đó sẽ thành gốc của trang (sản phẩm nằm trực tiếp trong `build/`, URL không có tiền tố `/en/`). Muốn tạo nhiều ngôn ngữ cùng lúc, hãy liệt kê tất cả locale trong **cùng một** lệnh, ngôn ngữ mặc định đứng trước: `yarn build --locale zh-Hans --locale en` (→ `build/` gốc tiếng Trung + `build/en/`). Với toàn bộ 18 ngôn ngữ, dùng trực tiếp `yarn build` (tự động chia khối + gộp sitemap).
 
-## Triển khai Vercel
+Sau khi build xong, `build/` là sản phẩm có thể triển khai lên bất kỳ máy chủ tĩnh nào; tại máy cục bộ có thể chạy `yarn serve` để xem trước.
 
-Nhấp nút bên dưới để triển khai một lần lên Vercel:
+> Hook pre trước khi build tự động chạy `scripts/generate.mjs`: tạo kiểu tĩnh cho antd, vỏ của hơn 5000 trang chi tiết prompt, ảnh chụp nhanh cộng đồng… Lần build đầu chậm hơn là bình thường.
+
+## Triển khai trên Vercel
+
+Nhấp nút bên dưới để triển khai lên Vercel chỉ với một cú nhấp:
 
 [![Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frockbenben%2FChatGPT-Shortcut%2Ftree%2Fmain)
 
-> **Lưu ý**: Gói miễn phí của Vercel có thể thất bại do giới hạn bộ nhớ. Hãy triển khai một ngôn ngữ duy nhất — vào **Settings → Build & Deployment → Build Command** của dự án, nhấp **Override** và đặt lệnh cho một ngôn ngữ (`yarn build --locale zh-Hans` cho tiếng Trung, `yarn build --locale pt` cho tiếng Bồ Đào Nha, v.v.).
+> **Lưu ý**: bản miễn phí của Vercel có thể báo lỗi do thiếu bộ nhớ. Hãy chuyển sang triển khai một ngôn ngữ — vào **Settings → Build & Deployment → Build Command** của dự án, nhấp **Override** và đổi thành lệnh cho một ngôn ngữ (tiếng Trung `yarn build --locale zh-Hans`, tiếng Bồ Đào Nha `yarn build --locale pt`, các ngôn ngữ khác tương tự).
+>
+> Nếu muốn sau này theo dõi cập nhật upstream chỉ với một cú nhấp, hãy dùng Fork thay vì tạo kho mới, chi tiết xem [Bật cập nhật đồng bộ](./sync-updates).
 
-## Triển khai Cloudflare Pages
+## Triển khai trên Cloudflare Pages
 
-Trước tiên 👉 [Fork dự án này](https://github.com/rockbenben/ChatGPT-Shortcut/fork), sau đó triển khai:
+Trước tiên 👉 [fork dự án](https://github.com/rockbenben/ChatGPT-Shortcut/fork), sau đó làm theo các bước:
 
-1. Mở [trang tạo Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages) rồi chọn **Connect to Git**. Nếu bạn vào nhầm Create a Worker, lối vào Pages là liên kết **Get started** ở dưới cùng
-2. Kết nối repository bạn vừa fork
+1. Mở [trang tạo Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages), chọn **Connect to Git**. Nếu bị đưa đến trang Create a Worker, lối vào Pages nằm ở mục **Get started** phía dưới
+2. Liên kết kho vừa fork
 3. Cấu hình build:
-   - **Build command**: `yarn build --locale zh-Hans` (thay locale bằng ngôn ngữ bạn muốn triển khai, ví dụ: `yarn build --locale pt` cho tiếng Bồ Đào Nha)
+   - **Build command**: `yarn build --locale zh-Hans` (đổi locale theo ngôn ngữ cần triển khai, tiếng Bồ Đào Nha dùng `yarn build --locale pt`)
    - **Output directory**: `build`
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
-4. Nhấp **Deploy** và chờ Cloudflare Pages hoàn tất build
+4. Nhấp **Triển khai** và chờ Cloudflare Pages build xong
 
-> **`YARN_VERSION` là bắt buộc**: hệ thống build v3 của Cloudflare mặc định dùng Yarn 4.9.1 và không còn suy ra phiên bản từ `yarn.lock` như v2 nữa. Kho này dùng lockfile v1 của Yarn Classic, nên nếu không ghim thì Yarn 4 sẽ tiếp quản. Node không cần đặt: v3 mặc định 22.16.0, đã cao hơn mức 20 mà dự án yêu cầu.
+> **Không thể bỏ qua `YARN_VERSION`**: hệ thống build v3 của Cloudflare mặc định dùng Yarn 4.9.1 và không còn suy ra phiên bản từ `yarn.lock` như v2. Kho này dùng lockfile của Yarn Classic v1, nếu không khóa phiên bản sẽ bị Yarn 4 tiếp quản. Không cần đặt Node — v3 mặc định dùng 22.16.0, đã vượt yêu cầu 20 trở lên của dự án.
 
-Mỗi lần push sau đó sẽ tự động kích hoạt quá trình build và deploy.
+Từ đó, mỗi lần đẩy mã mới sẽ tự động kích hoạt build và triển khai.
 
-## Triển khai Docker
+## Triển khai bằng Docker
 
 Triển khai bằng một dòng lệnh:
 
@@ -76,3 +82,16 @@ services:
       - "3000:3000"
     restart: unless-stopped
 ```
+
+Image được build và đẩy lên khi GitHub phát hành phiên bản, hỗ trợ cả amd64 và arm64; `latest` cập nhật theo bản chính thức. Bạn cũng có thể build trực tiếp trong thư mục gốc của kho này:
+
+```bash
+docker build -t chatgpt-shortcut .
+docker run -d -p 3000:3000 --name chatgpt-shortcut chatgpt-shortcut
+```
+
+## Tài liệu liên quan
+
+- [Cấu hình và tùy chỉnh](./configuration) - Sửa tiêu đề, prompt và backend của trang
+- [Phiên bản triển khai ngoại tuyến](./offline) - Giải pháp ngoại tuyến cho môi trường không có Internet
+- [Bật cập nhật đồng bộ](./sync-updates) - Giúp bản fork theo kịp upstream

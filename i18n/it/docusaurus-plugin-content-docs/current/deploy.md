@@ -1,30 +1,30 @@
 ---
-sidebar_label: Distribuzione
-title: Guida alla Distribuzione AI Short - Vercel, Docker e Cloudflare
-description: Distribuisci AI Short facilmente - Supporta Vercel, Docker e Cloudflare. Include guide per configurazione personalizzata e aggiornamenti automatici.
+sidebar_label: Deploy del progetto
+title: Guida al deploy di AI Short | Vercel e Docker in configurazione
+description: Metti online il progetto AI Short in pochi passi! Supporta Vercel, Cloudflare e Docker, con configurazione personalizzata e aggiornamento automatico.
 ---
 
-# Distribuzione del Progetto
+# Deploy del progetto
 
-> **A chi è rivolto**: sviluppatori che vogliono ospitare o personalizzare AiShort. Gli utenti normali possono semplicemente usare [aishort.top](https://www.aishort.top) — non è necessario leggere questa guida.
+> **A chi è rivolto**: a chi vuole distribuire o personalizzare AiShort. Gli utenti normali possono usare direttamente [aishort.top](https://www.aishort.top), senza leggere questa pagina.
 
-## Scegli un Modello di Distribuzione
+## Scegliere la forma di deploy
 
-Scegli il modello più adatto alle tue esigenze:
+Prima scegli una forma di deploy in base alle tue esigenze:
 
-| Modello                          | Backend                                          | Note                                                                                                                                                                                                       |
-| -------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Standard** (predefinito)       | Riutilizza il backend condiviso ufficiale        | Dopo il fork puoi personalizzare il nome del sito, la descrizione, i prompt, ecc. (vedi [Configurazione](./deploy/configuration)); login, preferiti, community e sincronizzazione funzionano subito |
-| **Edizione Offline**             | Nessun backend, dati memorizzati localmente nel browser | Reti aziendali o governative isolate; non è richiesto alcun account                                                                                                                                        |
-| **Backend completamente self-hosted** | Proprio backend indipendente              | Quando hai bisogno di un sistema di account indipendente, piena proprietà dei dati e una community privata                                                                                                  |
+| Forma                                | Backend                        | Descrizione                                                                                                                                         |
+| ------------------------------------ | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Deploy standard** (predefinito)    | Riutilizza il backend ufficiale condiviso | Dopo il fork puoi personalizzare nome, descrizione e prompt del sito (vedi [Configurazione e personalizzazione](./deploy/configuration)); accesso, preferiti, community e sincronizzazione sono pronti all'uso |
+| **Versione con deploy offline**      | Nessun backend, dati nel browser | Per reti aziendali interne, reti governative e ambienti senza Internet; nessun account richiesto                                                    |
+| **Self-hosting completo con backend** | Backend indipendente           | Serve un sistema di account autonomo, controllo completo dei dati, community privata                                                                |
 
-I primi due sono trattati in questa guida. Per il terzo, poiché il servizio backend non è open source, [scrivi al developer](mailto:qingwhat@gmail.com) con una breve descrizione del tuo caso d'uso e della scala per ricevere un piano di distribuzione e supporto.
+Le prime due forme si gestiscono seguendo questa pagina. Per la terza, dato che il servizio backend non è open source, [scrivi all'autore via email](mailto:qingwhat@gmail.com) spiegando brevemente il tuo scenario d'uso e la scala: riceverai una soluzione di deploy e supporto.
 
-## Documentazione di Distribuzione
+## Documentazione di deploy
 
-Suddivisa nelle seguenti sezioni in base al flusso di distribuzione, consultabili secondo necessità:
+La documentazione è divisa nelle seguenti pagine in base al flusso di deploy; consulta quelle che ti servono:
 
-- **[Distribuzione Standard](./deploy/standard)** — Riutilizza il backend condiviso ufficiale, con supporto per build locale, Vercel, Cloudflare Pages e Docker.
-- **[Deploy Offline](./deploy/offline)** — Soluzione offline per ambienti isolati come intranet aziendali o reti governative, senza backend né account.
-- **[Configurazione e Personalizzazione](./deploy/configuration)** — Modifica il titolo del sito, la descrizione, i prompt e collega un backend personalizzato.
-- **[Mantenere il Fork Sincronizzato](./deploy/sync-updates)** — Fai seguire al tuo fork gli aggiornamenti upstream automaticamente, evitando di restare indietro.
+- **[Deploy standard](./deploy/standard)** —— riutilizza il backend ufficiale condiviso e supporta quattro modalità: build locale, Vercel, Cloudflare Pages e Docker.
+- **[Versione con deploy offline](./deploy/offline)** —— soluzione offline per reti aziendali interne, reti governative e ambienti senza Internet, senza backend né account.
+- **[Configurazione e personalizzazione](./deploy/configuration)** —— modifica titolo, descrizione e prompt del sito, e collega un backend personalizzato.
+- **[Attivare gli aggiornamenti sincronizzati](./deploy/sync-updates)** —— mantieni il fork aggiornato rispetto all'upstream, senza restare indietro con le funzionalità.

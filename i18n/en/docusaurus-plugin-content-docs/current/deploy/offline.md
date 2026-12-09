@@ -1,86 +1,90 @@
 ---
-sidebar_label: Offline Deployment
-title: AI Short Offline Deployment | Self-Hosted for Corporate Intranets
-description: The AI Short offline edition is built for enterprises and teams that can't reach the public internet. No backend server, no account required, data stays in the browser — deploy once and your team is ready to go.
+sidebar_label: Offline Edition (Intranet)
+title: AI Short Offline Deployment | Corporate Intranets, No External Server
+description: The AI Short offline edition is built for enterprises and teams cut off from the public internet. No backend server, no account, data stored in the browser — ready to use out of the box.
 ---
 
 # Offline Deployment
 
-> **Audience**: IT administrators or technical leads responsible for deployment. End users just open the internal URL the admin provides — they don't need to read this page.
+> **Audience**: the IT administrator or technical lead responsible for deployment. Regular users just visit the intranet URL the admin deployed — they don't need this page.
 
-**When to use it**: corporate intranets, government networks, air-gapped or classified environments, regulated industries (HIPAA, SOC 2, FedRAMP, financial), campus networks, and any other setting where **public internet access is unavailable or restricted**.
+**When to use it**: corporate intranets, government networks, classified environments, campus networks, and any environment where **the public internet is unavailable or inconvenient**.
 
-No backend, no sign-up — all data lives in the browser. Once deployed, internal team members just open a browser and start using it.
+No backend, no registration — all data is stored in the browser. Once deployed, the intranet team opens a browser and starts using it.
 
-## How Your Team Uses It
+## How your team uses it
 
-The offline edition is a pure static site. Deploy it to an internal server, and team members access it from their browsers over the internal network:
+The offline edition is a pure static site. After it is deployed to an intranet server, members open the intranet address in their browser:
 
-1. **The admin** deploys the offline edition to an internal server (e.g. `http://192.168.1.100:3000`)
-2. **Team members** open that address in a browser to browse, search, and copy prompts
-3. Each person's **collections and custom prompts live in their own browser** — fully isolated from each other
-4. No accounts, no software to install, just open and use
+1. **The admin** deploys the offline edition to an intranet server (e.g. `http://192.168.1.100:3000`)
+2. **Team members** open that address in a browser and can browse, search, and copy prompts
+3. Each person's **favorites and self-created prompts are stored in their own browser** and don't affect anyone else
+4. No account registration, no software to install — open and use
 
-![Offline edition data architecture: one intranet server hosts a shared, read-only prompt library; each user's favorites, prompts, order and tags live in their own browser localStorage — independent, no account](/img/docs/offline-architecture.svg)
+![Offline edition data architecture: one intranet server hosts a shared, read-only prompt library; each user's favorites, prompts, ordering, and tags live in their own browser's localStorage, independent of each other and needing no account](/img/docs/offline-architecture.svg)
 
-:::tip
+:::tip[Tip]
 
-The prompt library (curated prompts) is static data bundled at build time, so every user sees the same content. Each user's collections, custom prompts, ordering, and tags are kept in their own browser's localStorage, completely independent.
+The prompt library (curated prompts) is static data bundled at build time, so every user sees the same content. Each user's favorites, self-created prompts, ordering, and tags are kept in their own browser's localStorage, fully independent.
 
 :::
 
-## Differences vs. the Online Edition
+## Differences from the online edition
 
-| Feature | Online Edition | Offline Edition |
-| ------- | -------------- | --------------- |
-| Browse / search / filter prompts | Yes | Yes |
-| Copy prompts | Yes | Yes |
-| Collection management | Server-side storage | Browser local storage |
-| Custom prompts | Server-side storage | Browser local storage |
-| My Collection (drag sorting, tags) | Yes | Yes |
-| Multi-language support (18 languages) | Yes | Yes |
-| Data import / export | Yes | Yes (formats interchangeable) |
-| Prompt detail pages | Yes | Yes (static data, no comments) |
-| User registration / login | Yes | No (no accounts) |
-| Community prompts list / voting | Yes | No |
-| Comments and feedback | Yes | No |
+| Feature | Online edition | Offline edition |
+| ---- | ------ | ------ |
+| Browsing / searching / filtering prompts | ✅ | ✅ |
+| Copying prompts / filling variables | ✅ | ✅ |
+| Favorites management | Server storage | Browser local storage |
+| Custom prompts | Server storage | Browser local storage |
+| My collection (drag sorting, 11-color tags) | ✅ | ✅ |
+| My account page (local nickname/level/data management) | ✅ | ✅ (no password, no sign-in) |
+| Level system (L00–L09) | ✅ | ✅ |
+| Multi-language support (18 languages) | ✅ | ✅ |
+| Data import / export | ✅ | ✅ (formats interchangeable) |
+| Prompt detail pages | ✅ | ✅ (static data, no comments) |
+| User registration / sign-in | ✅ | ❌ (no account needed) |
+| Community prompt list / voting | ✅ | ❌ (the list page says it is online-only) |
+| Comments, discussion, AI replies | ✅ | ❌ |
 
-## Data Storage
+## Data storage
 
-Each user's data is saved in **their own browser's** localStorage, independent of any server:
+Each user's data is kept in **their own browser's** localStorage, independent of the server:
 
-| Data | Storage Key | Description |
-| ---- | ----------- | ----------- |
-| Collection list | `local_favorites` | Array of collected prompt IDs |
-| Custom prompts | `local_user_prompts` | User-created prompt data |
-| Display order | `local_myspace_order` | Card order within My Collection |
+| Data | Storage key | Description |
+| ---- | ------ | ---- |
+| Favorites list | `local_favorites` | Array of favorited prompt IDs |
+| Self-created prompts | `local_user_prompts` | Prompt data created by the user |
+| Card ordering | `local_myspace_order` | Card order in My collection |
 | Custom tags | `local_custom_tags` | Tag definitions and assignments |
+| Local nickname | `local_display_name` | Username shown on the My account page |
 
-:::caution
+:::caution[Caution]
 
-- Browser local storage caps out around 5 MB, which is plenty for typical use.
-- Clearing browser data will wipe a user's personal data — encourage regular backups via "My account → Data management → Export data".
-- Switching computers or browsers requires re-importing the data.
+- Browser local storage tops out at about 5 MB, which is enough for everyday use.
+- Clearing browser data will lose personal data — back up regularly through "My account → Data management → Export data".
+- Changing computers or browsers means importing the data again.
+- **Offline-edition "Clear cache" permanently deletes all data in this browser** (favorites, prompts, tags, ordering, nickname) with no way to recover it. It does not mean the same thing as the online edition's "Clear cache", which merely re-syncs. Export a backup before using it.
 
 :::
 
 ## Deployment
 
-The offline edition lives on the `offline` branch. After a one-time deployment by the admin, team members can use it with no further action.
+The offline edition is based on the `offline` branch. Once an administrator has deployed it, team members need to do nothing to use it.
 
-### Docker Deployment (Recommended)
+### Docker deployment (recommended)
 
-The simplest option — a single command brings it up on any internal server:
+The simplest option — one command runs it on an intranet server:
 
 ```bash
-# Use the prebuilt offline image
+# use the prebuilt offline image
 docker run -d -p 3000:3000 --name aishort-offline ghcr.io/rockbenben/chatgpt-shortcut:offline
 
-# Or pull from Docker Hub
+# or pull from Docker Hub
 docker run -d -p 3000:3000 --name aishort-offline rockben/chatgpt-shortcut:offline
 ```
 
-Once deployed, team members access it at `http://<server-ip>:3000`.
+After deployment, team members access `http://<server-ip>:3000`.
 
 Using `docker-compose`:
 
@@ -94,31 +98,31 @@ services:
     restart: unless-stopped
 ```
 
-### Build from Source
+### Building from source
 
-If you need to customize prompt content or change configuration:
+If you need to customize prompt content or change the configuration:
 
 ```bash
-# Clone the offline branch
+# clone the offline branch
 git clone -b offline https://github.com/rockbenben/ChatGPT-Shortcut.git
 cd ChatGPT-Shortcut
 
-# Install dependencies
+# install dependencies
 yarn
 
-# Local development
+# local development
 yarn start
 
-# Build a single-language version (English)
-yarn build --locale en
+# build a single-language version (Chinese)
+yarn build --locale zh-Hans
 
-# Build all languages
+# build all languages
 yarn build
 ```
 
-Build output goes to the `build/` directory and can be served by any static file server (Nginx, Apache, Caddy, etc.).
+The build output lands in the `build/` directory and can be served by any static file server (Nginx, Apache, Caddy, etc.). The offline branch has no community-fetching step, so the build needs no internet access.
 
-### Sample Nginx Configuration
+### Sample Nginx configuration
 
 ```nginx
 server {
@@ -133,57 +137,66 @@ server {
 }
 ```
 
-### Platform Deployment
+### Platform deployment
 
-When deploying to Vercel, Cloudflare Pages, or similar platforms, just select the `offline` branch — every other step matches the online edition. See [Project Deployment](../deploy) for details.
+When deploying to Vercel, Cloudflare Pages, or similar platforms, simply select the `offline` branch; all other steps are the same as the online edition. See [Project Deployment](../deploy) for details.
 
-## Data Import & Export
+## My account page
+
+The offline edition has no account system, but it keeps the "My account" page for managing your local profile and backups:
+
+- **Local profile**: shows the nickname (click edit to change it); there is no password, sign-in, or sign-out, and the email field is empty
+- **Level card**: calculates your level from the number of locally **shared** prompts, using the same rules as the online edition
+- **Data management**: export, import, and clear local data
+
+## Data import and export
 
 ### Export
 
-Go to "My account → Data management → Export data" to save your collections and custom prompts as a JSON file.
+Go to "My account → Data management → Export data" to export your favorites and self-created prompts as a JSON file. The exported file contains prompts, favorites, ordering, custom tags, and tag assignments.
 
 ### Import
 
 The following JSON formats are supported:
 
-- **Files exported from the offline edition**: fully restores collections, prompts, ordering, and tags
-- **Files exported from the online edition**: automatically converted for compatibility
-  - User prompts → merged locally (deduped by title)
-  - Curated collections (card) → merged into local collections
-  - Community collections (community) → automatically converted to local custom prompts
+- **Backups exported from this machine**: restores prompts in place by ID (even edited content can be restored) and fully restores favorites, ordering, tag definitions, and tag assignments
+- **Files from other sources** (including online-edition exports, older offline exports, and files shared by others):
+  - User prompts → merged with duplicate removal by title; same-title entries never overwrite existing local content
+  - Curated favorites (card) → merged into local favorites
+  - Community favorites (community) → automatically converted into local custom prompts and kept private
   - MySpace ordering → restored locally
-  - Custom tags → appended (existing tags are not overwritten)
+  - Custom tags → appended and merged (existing ones are not overwritten)
 
-### Migrating from the Online Edition
+### Migrating from the online edition
 
-1. Export your data from the "My account" page on the online edition (aishort.top)
-2. Import that JSON file from "My account → Data management" on the offline edition
-3. Community collections are converted to local prompts automatically; curated collections sync as expected
+1. Export your data from the "My account" page of the online edition (aishort.top)
+2. Import that JSON file in "My account → Data management" of the offline edition
+3. Community favorites are converted into local prompts automatically, and curated favorites sync as usual
 
 ## FAQ
 
 ### How does the team use it after deployment?
 
-Once the admin has deployed it to an internal server, share the access URL (e.g. `http://192.168.1.100:3000`) with the team. Everyone opens it in a browser — no installs, no accounts.
+Once the admin has deployed it to an intranet server, just share the access address (e.g. `http://192.168.1.100:3000`) with the team. Everyone opens it in a browser — no installation, no registration.
 
-### Will users' data interfere with each other?
+### Will each person's data affect the others?
 
-No. Each person's collections and custom prompts live in their own browser's localStorage, completely isolated. The server only holds the shared prompt library (read-only).
+No. Each person's favorites and self-created prompts live in their own browser's localStorage, completely independent. The server only holds the shared prompt library (read-only).
 
-### Can data be lost?
+### Will data be lost?
 
-The following actions will erase a user's personal data:
+The following actions cause personal data loss:
 
-- Clearing browser data or cache
-- Using private / incognito browsing
-- Switching to a different computer or browser
+- Clearing browser data / cache
+- Browsing in private / incognito mode
+- Changing computers or browsers
+- Clicking "Clear all cache" in "My account → Data management" (the offline edition deletes all local data outright)
 
-Recommend backing up important data regularly to a JSON file via "My account → Data management → Export data".
+We recommend backing up important data regularly as a JSON file via "My account → Data management → Export data".
 
-### Can custom prompts be shared across the team?
+### Can self-created prompts be shared across the team?
 
-Yes. One person exports a JSON file, and others import it from "My account → Data management → Import data" — duplicates are handled automatically.
+Yes. After one person exports a JSON file, other members import it via "My account → Data management → Import data"; duplicates are removed automatically by title, and importing someone else's file never overwrites your existing entries with the same title.
 
 ### How do I update the prompt library?
 
@@ -191,8 +204,8 @@ The prompt library is static data bundled at build time. To update it:
 
 1. The admin pulls the latest code from the `offline` branch
 2. Rebuild and redeploy (or pull the latest Docker image)
-3. Team members just refresh the browser to see the new content — personal data is untouched
+3. Team members refresh the browser to see the new content (personal data is unaffected)
 
 ### Is the offline edition's data format compatible with the online edition?
 
-Yes. The exported JSON format is the same and can be imported in either direction. The prompt IDs differ (the online edition uses server-side IDs while the offline edition uses timestamp IDs), but imports dedupe by title, so there's no conflict.
+Yes. Exported JSON can be imported in both directions. Prompt IDs differ (the online edition uses server IDs, the offline edition uses timestamp IDs), but imports remove duplicates by title, so there is no conflict; the offline edition's own backups are restored exactly by ID.

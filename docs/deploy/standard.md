@@ -8,7 +8,7 @@ description: AI Short 标准部署教程，复用官方共享后端，支持本�
 
 复用官方共享后端，开箱即用。先 fork 本项目，再选一种方式部署。
 
-**环境要求**：[Node.js 20.0](https://nodejs.org/) 或更高版本，支持 macOS、Windows（含 WSL）和 Linux。
+**环境要求**：[Node.js 20.0](https://nodejs.org/) 或更高版本，支持 macOS、Windows（含 WSL）和 Linux。构建时还需要能访问网络（用于抓取社区提示词快照；抓不到时沿用本地快照，不影响构建成功）。
 
 ![标准部署拓扑：fork 项目后，用本地构建、Vercel、Cloudflare Pages 或 Docker 任选一种方式部署，开箱即用地复用官方共享后端（登录、收藏、社区、评论、跨设备同步）](/img/docs/zh/standard-deploy-topology.svg)
 
@@ -29,6 +29,10 @@ yarn build
 >
 > ⚠ 只列**一个非默认** locale 时，该语言就是站点根（产物直接落 `build/`、URL 不带 `/en/` 前缀）。要一次产出多门语言，把 locale 全部列在**同一条**命令里、默认语言在前：`yarn build --locale zh-Hans --locale en`（→ `build/` 中文根 + `build/en/`）。全部 18 种语言直接用 `yarn build`（自动分块 + 合并 sitemap）。
 
+构建完成后 `build/` 是可部署到任意静态服务器的产物；本地可运行 `yarn serve` 预览。
+
+> 构建前的 pre 钩子会自动运行 `scripts/generate.mjs`：生成 antd 静态样式、5000+ 个提示词详情页外壳、社区快照等。首次构建较慢属于正常现象。
+
 ## Vercel 部署
 
 点下方按钮一键部署到 Vercel：
@@ -36,6 +40,8 @@ yarn build
 [![Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frockbenben%2FChatGPT-Shortcut%2Ftree%2Fmain)
 
 > **注意**：Vercel 免费版可能因内存不足报错。改单语言部署即可——进入项目 **Settings → Build & Deployment → Build Command**，点 **Override**，改成单语言命令（中文 `yarn build --locale zh-Hans`，葡萄牙语 `yarn build --locale pt`，其他类推）。
+>
+> 如果希望后续能一键跟随上游更新，请用 Fork 而不是新建仓库，详见[开启同步更新](./sync-updates)。
 
 ## Cloudflare Pages 部署
 
@@ -76,3 +82,16 @@ services:
       - "3000:3000"
     restart: unless-stopped
 ```
+
+镜像在 GitHub 发版时构建并推送，同时支持 amd64 和 arm64；`latest` 随正式版更新。也可以在本仓库根目录直接构建：
+
+```bash
+docker build -t chatgpt-shortcut .
+docker run -d -p 3000:3000 --name chatgpt-shortcut chatgpt-shortcut
+```
+
+## 相关文档
+
+- [配置与自定义](./configuration) - 修改站点标题、提示词和后端
+- [离线部署版](./offline) - 无外网环境的离线方案
+- [开启同步更新](./sync-updates) - 让 fork 跟随上游

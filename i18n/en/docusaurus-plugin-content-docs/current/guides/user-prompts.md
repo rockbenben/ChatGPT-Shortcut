@@ -1,87 +1,105 @@
 ---
 sidebar_label: Custom Prompts
 title: AI Short Custom Prompts | Create, Edit & Share
-description: Create your own AI prompts and save them to your account for instant access. Share to the community or keep private, and export backups in one click.
+description: Create your own AI prompts and save them to your account for instant access. Share them to the community or keep them private, and export a backup in one click.
 ---
 
 # Custom Prompts
 
-After logging in, you can create your own prompts and save them to your account for quick access later. Custom prompts appear in the "My collection" view.
+Once signed in, you can create your own prompts and save them to your account for whenever you need them. Custom prompts appear in the "My collection" view.
 
-## Create Prompt
+## Creating a prompt
 
-1. After logging in, click the "**Create prompt**" button at the top of the page
-2. Fill in the "Create prompt" dialog:
-   - **Prompt Name** (required): A name for the prompt
-   - **Prompt content** (required): The body of the prompt; text in square brackets `[...]` is highlighted as a placeholder when displayed
-   - **Usage** (optional): A short description of what the prompt does
-   - **Notes** (optional): Source, other-language versions, or supplementary notes
-3. The share switch at the bottom is on by default — turn it off to keep the prompt private
-4. Click "Create prompt" to submit
+1. Once signed in, click the "**Create prompt**" button at the top of the page
+2. Fill in the form in the "Create prompt" dialog:
+   - **Prompt name** (required): give your prompt a name
+   - **Prompt content** (required): the body of the prompt — text in square brackets [...] is recognized as a variable
+   - **Usage** (optional): briefly describe what the prompt does, up to 100 characters
+   - **Notes** (optional): source, other language versions, or supplementary notes, up to 2,000 characters
+3. Below the content box you will see live **placeholder tags**, the character count, and a token estimate; very long content prompts a hint to trim or split it
+4. The share switch at the bottom is on by default — turn it off to keep the prompt private
+5. Click "**Create prompt**" to submit
 
-![Create Prompt Dialog](/img/docs/user-prompts-create.png)
+![Create prompt dialog](/img/docs/user-prompts-create.png)
 
-> 💡 **Example** — a "Standup Update Generator" prompt:
-> - **Prompt Name**: Standup Update Generator
-> - **Prompt content**: You are a concise communication assistant. Turn the following notes into a daily standup update with three sections — Yesterday, Today, Blockers. Keep each bullet short and outcome-focused: [my raw notes]
-> - **Usage**: Converts messy notes into a clean standup update
-> - **Notes**: Run before the morning standup
+> 💡 **Example** — a "Weekly report writing assistant" prompt:
+> - **Prompt name**: Weekly report writing assistant
+> - **Prompt content**: You are a workplace writing assistant. Turn the following notes into this week's work report, keeping it well organized and highlighting the key points: [what I finished this week]
+> - **Usage**: Turns a running list of tasks into a structured weekly report
+> - **Notes**: Used once every Monday morning
 
-## Edit Prompt
+## Editing a prompt
 
-In the My Collection view, click the edit (pencil) button on a prompt card you created to open the "Edit prompt" dialog. You can:
+In the My collection view, click the edit (pencil) button on a prompt card you created to open the "Edit prompt" dialog, where you can:
 
-- Modify name, content, usage, and notes
-- Toggle sharing status (public / private)
-- Click "Save" to update
+- Change the name, content, usage, and notes
+- Toggle the sharing status (public / private)
+- Click "**Save**" to update
 
-![Edit Prompt Interface](/img/docs/user-prompts-edit.png)
+If the prompt is already shared publicly, your changes also update the community copy.
 
-## Delete Prompt
+![Edit prompt view](/img/docs/user-prompts-edit.png)
 
-In the My Collection view, click the delete (trash) button on your prompt card and confirm. Deletion cannot be undone — proceed with care.
+## Deleting a prompt
 
-## Share to Community
+In the My collection view, click the delete (trash) button on a prompt card you created and confirm. Deletion cannot be undone, so proceed with care.
+
+## Sharing to the community
 
 When creating or editing, the share switch at the bottom controls visibility:
 
-- **On (default)**: The prompt appears on the [Community Prompts](./community) page, where other users can see and collect it
-- **Off**: Private — visible only to you
+- **On (default)**: the prompt appears on the [Community prompts](./community) page, where other users can see it, vote on it, and favorite it
+- **Off**: a private prompt, visible only to you; a lock icon appears next to the card title
 
-Sharing status can be toggled at any time.
+Sharing status can be switched at any time. Public prompts accumulate likes, which count toward your [level](./account#my-level).
 
-## Export Prompts
+## Variables inside prompts
 
-1. Go to "My account" and find the "Data management → Export prompts" section
-2. Click the "Export data" button
+Wrap the parts users need to fill in with square brackets, for example [topic] or [target audience]:
+
+- They are listed below the input as "placeholder tags" when creating or editing
+- The detail page turns them into **Fill placeholders** inputs, and you can copy the finished prompt once filled in
+- Keep variable names short and self-explanatory so users understand them
+
+## Exporting a backup
+
+1. Go to "My account" → "Data management"
+2. Click the "**Export data**" button
 3. The system generates a JSON file and downloads it automatically
 
-Exported content includes:
+The export includes:
 
-- Prompt name, content, usage, and notes
-- Sharing status
-- Your collections, collection order, and custom tags
+- Prompt names, content, usage, notes, and sharing status
+- Your favorites (curated favorites + community favorites)
+- Favorite ordering and custom tags (saved as backup fields)
 
 Regular exports are recommended to prevent data loss.
 
-## Import Prompts
+## Importing prompts
 
-Import prompts and collections from a JSON file:
+Import prompts and favorites from a JSON file:
 
-1. Go to "My account" and find the "Data management → Import prompts" section
-2. Click the "Import data" button
-3. Select a JSON file
-4. The system merges the data automatically (matched by ID: prompts sharing an ID with yours are updated, or skipped when identical; those with no ID or an ID from another account are imported as new entries, the latter forced to private)
+1. Go to "My account" → "Data management"
+2. Click the "**Import data**" button to pick a file, or drag a JSON file onto that row
+3. The system merges the data automatically:
+   - **Same ID as an existing prompt**: updated if the content changed, skipped if it is identical
+   - **No ID**: imported as a new prompt (sharing status follows the file; public by default)
+   - **ID belongs to someone else**: imported as a new prompt and forced private
+   - Favorites: additions only — existing favorites are never overwritten
+4. Data refreshes automatically when the import finishes
 
-### Team Collaboration
+> The online edition's import only restores prompts and favorites; the ordering and custom tag fields in the exported file are kept for backup only and never overwrite your current ordering or tag system.
+
+### Team collaboration
 
 Recommended workflow for sharing prompts within a team:
 
-1. **Filter and share**: After exporting, manually remove your collection list or filter down to the prompts you want to share, then send the file to team members to import
-2. **Privacy protection**: Imported prompts owned by others (IDs not belonging to the current account) are automatically set to **private**, so each member's data stays separate
+1. **Filter and share**: after exporting, manually delete the favorites you don't need, or keep only the prompts you want to share, then send the file to your team members
+2. **Import**: members import it from "My account → Data management"; prompts with someone else's ID automatically become private, so each member's data stays separate
+3. **Privacy**: importing never makes anything public; when something needs to be public, each member turns the share switch on themselves
 
 ## Related Documentation
 
-- [My Collection](./my-collection) - Collection and tag management
-- [Community Prompts](./community) - Share and vote
-- [Account Management](./account) - Login and settings
+- [My collection](./my-collection) - Favorites and tag management
+- [Community prompts](./community) - Share and vote
+- [Account](./account) - Sign-in, levels, and data management

@@ -1,51 +1,59 @@
 ---
 sidebar_label: Erste Schritte
 title: AI Short Erste Schritte | Prompts in ChatGPT/DeepSeek kopieren
-description: In 30 Sekunden starten! Kopieren Sie Prompts in ChatGPT, Gemini, DeepSeek und andere KI-Modelle, um sofort Gesprächsqualität und Produktivität zu steigern.
+description: In 30 Sekunden starten! Kopieren Sie Prompts in ChatGPT, Gemini, DeepSeek und andere KI-Modelle, füllen Sie die Platzhalter aus und verbessern Sie sofort die Qualität Ihrer Gespräche und Ihre Produktivität.
 ---
 
 # Erste Schritte
 
-Gute Prompts bestimmen die Qualität der KI-Ausgabe. AiShort bietet eine große Auswahl an kuratierten Prompts — einfach kopieren und einfügen.
+Gute Prompts bestimmen die Qualität der KI-Ausgabe. AiShort bietet eine große Auswahl kuratierter Prompts — einfach kopieren und einfügen.
 
-> 📋 **Was Sie brauchen**: Einen Browser und ein beliebiges zugängliches KI-Tool — eine Chat-Seite (ChatGPT, Gemini, Claude usw.), ein Programmier-Tool (Cursor o. Ä.), einen API-Zugang oder eine andere KI-Anwendung. Die Web-Version von AiShort erfordert keine Registrierung.
+> 📋 **Was Sie brauchen**: einen Browser und ein funktionierendes KI-Tool (eine Chat-Seite wie ChatGPT oder Claude, ein Programmier-Tool wie Cursor oder Ihre eigenen API-Aufrufe — ganz nach Wahl). Die Web-Version von AiShort erfordert keine Registrierung.
 
 ## Grundlegende Nutzung
 
-1. Suchen oder durchsuchen Sie interessante Prompts auf der Startseite
-2. Klicken Sie bei einem passenden Prompt auf "Kopieren" (oder öffnen Sie zuerst die Karte für den vollständigen Inhalt)
-3. Fügen Sie den Prompt in ein beliebiges KI-Tool ein — Chat-Seiten wie ChatGPT, Gemini oder Claude, Programmier-Tools wie Cursor, API-Aufrufe oder andere KI-Anwendungen
-4. Ersetzen Sie die **Platzhalter** im Prompt (wie `[Inhalt]`, `[Thema]`) durch Ihre konkreten Anforderungen und senden Sie ihn an die KI
+1. Suchen oder durchstöbern Sie auf der Startseite Prompts, die Sie interessieren
+2. Klicken Sie auf eine Karte, um die Vorschau zu öffnen (oder auf den Titel für die Detailseite) und den vollständigen Inhalt zu lesen
+3. Enthält der Prompt `[Platzhalter]` in eckigen Klammern, tragen Sie Ihre Angaben in die Leiste „Platzhalter ausfüllen" ein
+4. Klicken Sie auf „Kopieren" und fügen Sie den Inhalt in ein beliebiges KI-Tool ein — Chat-Seiten wie ChatGPT, Programmier-Tools wie Cursor, API-Aufrufe usw.
 
 ![](/img/docs/how-to-use-aishort.webp)
 
-> 💡 **Tipp**: Die meisten Prompts markieren mit eckigen Klammern `[...]` die Stellen, die Sie ergänzen müssen — ersetzen Sie einfach den Platzhaltertext in den Klammern durch Ihren konkreten Inhalt.
+> 💡 **Tipp**: Die meisten Prompts markieren mit eckigen Klammern `[...]` die Stellen, die Sie ergänzen müssen. Ersetzen Sie den Platzhaltertext in den Klammern durch Ihre konkrete Anforderung — das Ergebnis wird deutlich besser.
+
+## Prompt-Variablen ausfüllen
+
+Prompts mit `[Platzhaltern]` zeigen oberhalb des Inhalts die Leiste „**Platzhalter ausfüllen**":
+
+- jeder Platzhalter entspricht einem Eingabefeld; füllen Sie aus, was Sie brauchen
+- ein Klick auf einen hervorgehobenen Platzhalter im Text setzt den Fokus auf das zugehörige Eingabefeld
+- nach der Eingabe wird aus der Kopierschaltfläche „**Ausgefüllten kopieren**" — kopiert wird dann der fertig ausgefüllte Prompt
+- mit „Leeren" werden alle Eingaben auf einmal entfernt und die ursprüngliche Vorlage wiederhergestellt
+
+Variablen gelten nur auf der aktuellen Seite: Sie werden nicht im Konto gespeichert und nicht mit dem Prompt synchronisiert.
 
 ## Schnellzugriff
 
-| Ich möchte...                       | Wohin                                          |
-| ----------------------------------- | ---------------------------------------------- |
-| Prompts kopieren und verwenden      | Direkt auf [Startseite](/) suchen oder stöbern |
-| Auf KI-Konversationsseiten aufrufen | [Browser-Erweiterung](../extension/)           |
-| Prompts sammeln und verwalten       | [Meine Sammlung](./my-collection)              |
-| Eigene Prompts erstellen            | [Benutzerdefinierte Prompts](./user-prompts)   |
-| Registrieren oder Anmelden          | [Kontoverwaltung](./account)                   |
-| Community-Beiträge entdecken        | [Community-Prompts](./community)               |
-| Offline-/Intranet-Bereitstellung    | [Offline-Version](../deploy/offline)                   |
+| Ich möchte ...                          | Wohin                                                   |
+| --------------------------------------- | ------------------------------------------------------- |
+| Prompt kopieren und verwenden           | Direkt auf der [Startseite](/) suchen oder stöbern      |
+| Prompts von einer KI-Chatseite aus aufrufen | [Browser-Erweiterung](../extension/)                |
+| Prompts sammeln und verwalten           | [Meine Sammlung](./my-collection)                       |
+| Eigene Prompts erstellen                | [Eigene Prompts](./user-prompts)                        |
+| Registrieren oder anmelden              | [Kontoverwaltung](./account)                            |
+| Community-Beiträge entdecken            | [Community-Prompts](./community)                        |
+| Offline-/Intranet-Bereitstellung        | [Offline-Variante](../deploy/offline)                   |
 
 ## Gängige KI-Modelle
 
 ### Internationale Modelle
 
-- [ChatGPT](https://chatgpt.com) — OpenAI
-- [Gemini](https://gemini.google.com/app) — Google
-- [Claude](https://claude.ai/chats) — Anthropic
-- [Grok](https://grok.com/) — xAI
-- [Le Chat](https://chat.mistral.ai/) — Mistral AI (Frankreich, EU-konform)
+- [ChatGPT](https://chatgpt.com)
+- [Gemini](https://gemini.google.com/app)
+- [Claude](https://claude.ai/chats)
+- [Grok](https://grok.com/)
 
 ### Modelle aus China
-
-In der DACH-Region weniger verbreitet, aber teils stark in Mathematik, Programmierung und mehrsprachigen Aufgaben. Bitte prüfen Sie vor der Nutzung die Datenschutzbestimmungen — insbesondere bei sensiblen oder personenbezogenen Daten (DSGVO).
 
 - [DeepSeek](https://chat.deepseek.com)
 - [Tongyi Qianwen](https://www.qianwen.com/)
@@ -64,6 +72,6 @@ In der DACH-Region weniger verbreitet, aber teils stark in Mathematik, Programmi
 
 ## Verwandte Dokumentation
 
-- [Schnittstellen-Leitfaden](./interface) - Such- und Filterfunktionen
-- [Meine Sammlung](./my-collection) - Sammlung, Tags und Sortierung
+- [Schnittstellen-Leitfaden](./interface) - Startseiten-Layout, Suche und Filter
+- [Meine Sammlung](./my-collection) - Favoriten, Tags und Sortierung
 - [Kontoverwaltung](./account) - Anmeldung und Registrierung

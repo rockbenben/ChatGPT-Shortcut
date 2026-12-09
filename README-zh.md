@@ -54,7 +54,8 @@
 
 1. 打开 [aishort.top](https://www.aishort.top/)
 2. 搜索或浏览你需要的提示词
-3. 点击「复制」，粘贴到任意 AI 工具——ChatGPT 等对话页、Cursor 等编程工具、API 调用等场景都适用
+3. 点开提示词，如有 `[方括号占位符]`，在「快速填写变量」里补齐（没有变量时不会出现）
+4. 点击「复制」（或「复制已填内容」），粘贴到任意 AI 工具——ChatGPT 等对话页、Cursor 等编程工具、API 调用等场景都适用
 
 ![AiShort Interface](static/img/docs/zh/interface-home.png)
 
@@ -70,25 +71,25 @@
 
 ### 核心功能
 
-🚀 **一键复制** — 卡片上点一下就进剪贴板，粘进任意对话框直接用。
+🚀 **一键复制** — 卡片上点一下就进剪贴板，粘进任意对话框直接用；带 `[占位符]` 的提示词可以在详情里填好变量，复制成品。
 
-🔍 **标签 + 关键词搜索** — 26 个场景标签筛选，或 `Ctrl / ⌘ + K` 直接搜关键词。
+🔍 **标签 + 关键词搜索** — 25 个场景标签筛选，或 `Ctrl / ⌘ + K` 直接搜关键词；首页没搜到会自动到社区库再搜一次。
 
 🌍 **18 种语言** — 界面与提示词翻译完整，可指定母语回复。
 
 ### 高级功能（登录后）
 
-📂 **我的收藏** — 拖拽排序，自定义标签分类。
+📂 **我的收藏** — 拖拽排序，11 色自定义标签分类。
 
 ✏️ **自定义提示词** — 创建、编辑、管理自己的提示词。
 
-🗳️ **社区互动** — 分享提示词到社区，参与投票与评论讨论。
+🗳️ **社区互动** — 分享提示词到社区，参与投票、评论讨论（支持表情和 GIF）。
 
-📤 **数据导出** — 所有提示词一键导出为 JSON。
+📤 **导入 / 导出** — 提示词、收藏、标签和排序一键备份，也可从 JSON 恢复。
 
 🔐 **多种登录方式** — 账号密码、Google、无密码邮件链接。
 
-🏆 **等级系统** — 分享提示词到社区，解锁 L0–L9 等级。
+🏆 **等级系统** — 分享提示词到社区升级 L0–L9，首页与账户页展示当前进度。
 
 ## 📸 截图预览
 
@@ -102,11 +103,11 @@
     <td align="center"><strong>浏览器扩展</strong> — 内嵌 ChatGPT/Gemini/Claude 侧边栏</td>
   </tr>
   <tr>
-    <td width="50%"><img src="static/img/docs/prompt-card.webp" alt="提示词卡片" /></td>
+    <td width="50%"><img src="static/img/docs/zh/prompt-card.png" alt="提示词详情" /></td>
     <td width="50%"><img src="static/img/docs/zh/community-page.png" alt="社区" /></td>
   </tr>
   <tr>
-    <td align="center"><strong>提示词卡片</strong> — 预览 + 一键复制</td>
+    <td align="center"><strong>提示词详情</strong> — 填写变量 + 一键复制</td>
     <td align="center"><strong>社区提示词</strong> — 发现 + 投票</td>
   </tr>
 </table>
@@ -120,12 +121,13 @@
 - [我的收藏](https://www.aishort.top/docs/guides/my-collection) — 收藏、打标签、拖拽整理
 - [自定义提示词](https://www.aishort.top/docs/guides/user-prompts) — 创建、编辑、导入导出
 - [社区提示词](https://www.aishort.top/docs/guides/community) — 发现、投票、讨论
-- [账户管理](https://www.aishort.top/docs/guides/account) — 登录方式与数据管理
+- [账户管理](https://www.aishort.top/docs/guides/account) — 登录方式、等级与数据管理
+- [常见问题](https://www.aishort.top/docs/guides/faq) — 14 条使用、隐私、授权与等级答疑
 - [部署指南](https://www.aishort.top/docs/deploy) — 自托管你自己的实例
 
 ## 🧩 浏览器扩展
 
-AiShort 扩展让你随时调用提示词库。支持 Chrome、Edge、Firefox，使用 `Alt + Shift + S` 快速唤出侧边栏。
+AiShort 扩展让你随时调用提示词库。支持 Chrome、Edge、Firefox，提供侧边栏、弹窗、独立窗口三种模式，使用 `Alt + Shift + S` 快速唤出。提示词库随扩展本地打包，扩展只保存偏好设置，不读取也不修改你访问的网页内容。
 
 - **Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge**: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)
@@ -166,7 +168,9 @@ AiShort 扩展让你随时调用提示词库。支持 Chrome、Edge、Firefox，
    <img src="https://img.shields.io/discord/1048780149899939881?color=%2385c8c8&label=Discord&logo=discord&style=for-the-badge" alt="Discord" />
 </a>
 
-![](https://img.newzone.top/qrcode/qq1092926837.jpg?imageMogr2/thumbnail/300x/format/webp)
+<a href="https://qm.qq.com/q/xBIoofc52w">
+   <img src="static/img/icons/qq-group-badge.svg" alt="QQ" />
+</a>
 
 ## 🌟 Star 历史
 

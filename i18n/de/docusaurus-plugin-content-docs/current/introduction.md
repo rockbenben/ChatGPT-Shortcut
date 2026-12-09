@@ -1,66 +1,75 @@
 ---
 slug: /
 sidebar_label: AI Short Einführung
-title: Kuratierte KI Prompt-Bibliothek | Ein-Klick-Kopieren
-description: AI Short - kuratierte Bibliothek mit KI-Prompts für ChatGPT, Gemini, Claude, Mistral Le Chat und weitere Modelle. Ein-Klick-Kopieren, Sammlungsverwaltung und DSGVO-konforme Offline-Variante mit lokaler Datenspeicherung für Unternehmen.
+title: Kuratierte KI-Prompt-Bibliothek | Ein-Klick-Kopieren für mehr Effizienz
+description: AI Short ist eine kuratierte KI-Prompt-Bibliothek für ChatGPT, DeepSeek und weitere führende Modelle. Ein-Klick-Kopieren, mehrsprachige Übersetzungen, Favoritenverwaltung und Community-Austausch – einfach produktiver arbeiten.
 ---
 
 # Einführung in AI Short
 
-AI Short (ChatGPT Shortcut) ist eine nach Szenarien kategorisierte KI-Prompt-Bibliothek zum sofortigen Kopieren und Verwenden.
+AI Short (ChatGPT Shortcut) ist eine nach Szenarien gegliederte KI-Prompt-Bibliothek — kopieren und direkt verwenden.
 
-> **Was ist ein „Prompt"?** Ein Prompt ist die Anweisung, die Sie der KI geben — sie bestimmt die Qualität der Ausgabe. Gute Prompts liefern professionelle, präzise Antworten; vage Prompts nur mittelmäßige. AiShort sammelt für Sie hochwertige Prompts für verschiedene Szenarien (Schreiben, Programmieren, Büro, Lernen ...), damit Sie sich nicht selbst überlegen müssen, wie Sie die richtige Frage stellen.
+> **Was ist ein „Prompt"?** Ein Prompt ist die Anweisung, die Sie der KI geben — er entscheidet über die Qualität der Antwort. Ein guter Prompt führt zu professionellen, präzisen Antworten; ein vager Prompt liefert nur Mittelmaß. AiShort stellt für Sie hochwertige Prompts für alle möglichen Szenarien zusammen (Schreiben, Programmieren, Büroarbeit, Lernen …) und erspart Ihnen die Überlegung, wie Sie Ihre Anfrage am besten formulieren.
 
-## 30-Sekunden Schnellstart
+## Schnellstart in 30 Sekunden
 
 1. Öffnen Sie AI Short
-2. Suchen oder durchsuchen Sie den benötigten Prompt
-3. Klicken Sie auf "Kopieren" und fügen Sie ihn in ein beliebiges KI-Tool ein — Chat-Seiten wie ChatGPT, Gemini oder Claude, Programmier-Tools wie Cursor, API-Aufrufe oder andere KI-Anwendungen
+2. Suchen Sie den benötigten Prompt oder stöbern Sie danach
+3. Öffnen Sie den Prompt und ergänzen Sie Ihre Angaben unter „Platzhalter ausfüllen" (die Leiste erscheint nur, wenn der Prompt `[eckige Klammern]` enthält)
+4. Klicken Sie auf „Kopieren" und fügen Sie den Inhalt in ein beliebiges KI-Tool ein — Chat-Seiten wie ChatGPT, Programmier-Tools wie Cursor, API-Aufrufe und mehr
 
-So einfach ist das — weitere Funktionen finden Sie im [Erste-Schritte-Leitfaden](./guides/getting-started).
+So einfach ist das — weitere Möglichkeiten finden Sie im [Erste-Schritte-Leitfaden](./guides/getting-started).
 
 ## Kernfunktionen
 
-🚀 **Kuratierte Prompts**: Abdeckung von Schreiben, Programmieren, Büro und mehr — sofort einsatzbereit.
+🚀 **Kuratierte Prompts**: Schreiben, Programmieren, Büroarbeit und viele weitere Szenarien — sofort einsatzbereit.
 
-🔍 **Tag- und Stichwortsuche**: Nach Szenario-Tags filtern oder direkt Stichwörter suchen.
+✍️ **Variablen direkt ausfüllen**: Die `[Platzhalter]` eines Prompts werden als Eingabefelder angezeigt; nach dem Ausfüllen lässt sich der vollständige Inhalt mit einem Klick kopieren.
 
-🌍 **18 Sprachen**: Vollständige Übersetzung der Oberfläche und Prompts, Antwort in der Muttersprache möglich.
+🔍 **Suche nach Tags und Stichwörtern**: nach Szenario-Tags filtern oder direkt nach Stichwörtern suchen; findet die Startseite nichts, wird automatisch zusätzlich in der Community gesucht.
 
-📦 **Sofort einsatzbereit**: Keine Registrierung erforderlich, einfach besuchen und nutzen.
+🌍 **18 Sprachen**: Oberfläche und Prompts vollständig übersetzt, Antwort in der Muttersprache möglich.
 
-## Erweiterte Funktionen (Nach Anmeldung)
+📦 **Sofort einsatzbereit**: keine Registrierung nötig — öffnen und loslegen.
 
-📂 **Meine Sammlung**: Drag-and-Drop-Sortierung, benutzerdefinierte Tag-Klassifizierung.
+🧩 **Browser-Erweiterung**: ruft die Prompt-Bibliothek direkt in der Seitenleiste von ChatGPT, Gemini, Claude und anderen Chat-Seiten auf.
 
-✏️ **Benutzerdefinierte Prompts**: Erstellen, bearbeiten und verwalten Sie Ihre eigenen Prompts.
+## Erweiterte Funktionen (nach dem Anmelden)
 
-🗳️ **Community-Interaktion**: Teilen Sie Prompts in der Community und nehmen Sie an Abstimmungen teil.
+📂 **Meine Sammlung**: Drag-and-drop-Sortierung, benutzerdefinierte Tags, Filtern und Suchen nach Tags.
 
-📤 **Datenexport**: Exportieren Sie alle Prompts mit einem Klick als JSON.
+✏️ **Eigene Prompts**: eigene Prompts erstellen, bearbeiten und verwalten.
 
-🔐 **Mehrere Anmeldemethoden**: Konto-Passwort, Google, passwortlose E-Mail-Links.
+🗳️ **Community-Austausch**: Prompts in der Community teilen, an Abstimmungen, Kommentaren und Diskussionen teilnehmen.
 
-🏆 **Level**: Verdienen Sie Level (L0–L9), indem Sie Prompts mit der Community teilen.
+📤 **Datenexport / -import**: alle Prompts und Favoriten mit einem Klick als JSON exportieren und aus einem Backup wiederherstellen.
+
+🔐 **Mehrere Anmeldemethoden**: Benutzername und Passwort, Google, passwortloser Anmeldelink per E-Mail.
+
+🏆 **Stufensystem**: teilen Sie Prompts öffentlich in der Community, sammeln Sie Erfahrung und steigen Sie von L00 bis L09 auf.
 
 ## Offline-Version
 
-Die [Offline-Version](./deploy/offline) ist speziell für Unternehmens-Intranets, Behördennetzwerke und andere Szenarien ohne Internetzugang konzipiert. Es ist kein Backend-Server und kein Konto erforderlich — nach der Bereitstellung sofort einsatzbereit. Sie behält die Kernfunktionen Browsen, Suchen, Sammeln und Anpassen bei, und das Datenformat ist mit der Online-Version kompatibel.
+Die [Offline-Variante](./deploy/offline) ist für Unternehmens-Intranets, Behördennetzwerke und andere Umgebungen ohne Internetzugang gedacht. Kein Backend-Server und kein Konto erforderlich: nach der Bereitstellung sofort einsatzbereit, mit den Kernfunktionen (Browsen, Suchen, Favoriten, eigene Prompts) und einem Datenformat, das mit der Online-Version kompatibel ist.
 
 ## Prompt-Quellen
 
-Prompts stammen aus Internet-Auswahlen, Community-Beiträgen und [Awesome ChatGPT Prompts](https://github.com/f/awesome-chatgpt-prompts) und werden kontinuierlich aktualisiert.
+Die Prompts stammen aus Internet-Auswahlen, Community-Beiträgen und [Awesome ChatGPT Prompts](https://github.com/f/awesome-chatgpt-prompts) und werden laufend ergänzt.
 
-> Noch Fragen? Siehe [FAQ](./guides/faq) — 13 Themen zu Kostenlos/API-Key, Modellkompatibilität, kommerzieller Nutzung und Datenschutz.
+> Noch Fragen? Lesen Sie die [FAQ](./guides/faq) — Kostenlos/API-Key, modellübergreifende Nutzung, kommerzielle Lizenz und Datenschutz in 14 klaren Antworten.
 
-## Treten Sie der Community bei
+## Der Community beitreten
 
-Willkommen in unserer Community, um Ideen und Feedback auszutauschen:
+Treten Sie unserer Community bei und tauschen Sie Ideen und Feedback aus:
 
 <a href="https://t.me/aishort_top">
-   <img src="https://img.shields.io/badge/Telegram-Group-blue?logo=telegram&style=for-the-badge" alt="join Telegram group" />
+   <img src="https://img.shields.io/badge/Telegram-Group-blue?logo=telegram&style=for-the-badge" alt="join Telegram group" height="28" loading="lazy" decoding="async" />
 </a>
 
 <a href="https://discord.gg/PZTQfJ4GjX">
-   <img src="https://img.shields.io/discord/1048780149899939881?color=%2385c8c8&label=Discord&logo=discord&style=for-the-badge" alt="chat on Discord" />
+   <img src="https://img.shields.io/discord/1048780149899939881?color=%2385c8c8&label=Discord&logo=discord&style=for-the-badge" alt="chat on Discord" height="28" loading="lazy" decoding="async" />
+</a>
+
+<a href="https://qm.qq.com/q/xBIoofc52w">
+   <img src="/img/icons/qq-group-badge.svg" alt="join QQ group" height="28" loading="lazy" decoding="async" />
 </a>

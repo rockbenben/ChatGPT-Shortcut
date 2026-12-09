@@ -1,61 +1,67 @@
 ---
-sidebar_label: Standard तैनाती
-title: AI Short Standard तैनाती | स्थानीय बिल्ड, Vercel, Cloudflare, Docker
-description: AI Short Standard तैनाती गाइड, आधिकारिक साझा बैकएंड का पुनः उपयोग करती है, स्थानीय बिल्ड, Vercel एक-क्लिक तैनाती, Cloudflare Pages और Docker का समर्थन, तुरंत काम करती है।
+sidebar_label: मानक परिनियोजन
+title: AI Short मानक परिनियोजन | स्थानीय निर्माण, Vercel, Cloudflare, Docker
+description: AI Short मानक परिनियोजन ट्यूटोरियल — आधिकारिक साझा बैकएंड का पुनः उपयोग, स्थानीय निर्माण, Vercel एक-क्लिक परिनियोजन, Cloudflare Pages और Docker के साथ सीधे तैयार।
 ---
 
-# Standard तैनाती
+# मानक परिनियोजन
 
-आधिकारिक साझा बैकएंड का पुनः उपयोग करती है और तुरंत काम करती है। पहले प्रोजेक्ट को Fork करें, फिर नीचे दी गई किसी एक विधि से तैनात करें।
+आधिकारिक साझा बैकएंड का पुनः उपयोग करें, सीधे तैयार। पहले इस परियोजना को fork करें, फिर परिनियोजन का कोई एक तरीका चुनें।
 
-**आवश्यकताएँ**: [Node.js 20.0](https://nodejs.org/) या उससे ऊपर का संस्करण, macOS, Windows (WSL सहित), या Linux पर।
+**पर्यावरण आवश्यकताएँ**: [Node.js 20.0](https://nodejs.org/) या नया संस्करण; macOS, Windows (WSL सहित) और Linux समर्थित। निर्माण के समय नेटवर्क तक पहुँच भी ज़रूरी है (सामुदायिक प्रॉम्प्ट स्नैपशॉट लाने के लिए; न मिलने पर स्थानीय स्नैपशॉट उपयोग होता है और निर्माण सफल ही रहता है)।
 
-![Standard तैनाती टोपोलॉजी: Fork करने के बाद स्थानीय बिल्ड, Vercel, Cloudflare Pages या Docker के माध्यम से तैनात करें — सभी आधिकारिक साझा बैकएंड का पुनः उपयोग करते हैं (लॉगिन, पसंदीदा, समुदाय, टिप्पणियाँ, क्रॉस-डिवाइस सिंक)](/img/docs/standard-deploy-topology.svg)
+![मानक परिनियोजन टोपोलॉजी: परियोजना fork करने के बाद स्थानीय निर्माण, Vercel, Cloudflare Pages या Docker में से कोई एक तरीका चुनें; आधिकारिक साझा बैकएंड (लॉगिन, संग्रह, समुदाय, टिप्पणियाँ, क्रॉस-डिवाइस सिंक) सीधे उपयोग होता है](/img/docs/standard-deploy-topology.svg)
 
-## स्थानीय बिल्ड
+## स्थानीय निर्माण
 
 ```shell
-# डिपेंडेंसी इंस्टॉल करें
+# निर्भरताएँ इंस्टॉल करें
 yarn
 
-# स्थानीय विकास
+# स्थानीय डेवलपमेंट
 yarn start
 
-# build: सभी 18 भाषाएँ खंडों में बनाता है (एक ही बार में मेमोरी खत्म हो जाती है); आउटपुट build/ में — केवल एक भाषा के लिए नीचे --locale देखें
+# निर्माण: सभी 18 भाषाओं को चरणों में बनाएँ (एक साथ बनाने पर OOM हो सकता है), आउटपुट build फ़ोल्डर में; केवल एक भाषा के लिए नीचे देखें --locale
 yarn build
 ```
 
-> **केवल विशिष्ट भाषाएँ बिल्ड करें**: `yarn build --locale <locale>` का उपयोग करें (जैसे `zh-Hans`, `en`, `ja`… पूरी locale सूची `scripts/i18nLocales.mjs` में देखें)।
+> **केवल कुछ भाषाएँ बनाना**: `yarn build --locale <locale>` का उपयोग करें (जैसे `zh-Hans`, `en`, `ja`…… पूरी locale सूची `scripts/i18nLocales.mjs` में)।
 >
-> ⚠ केवल **एक नॉन-डिफ़ॉल्ट** locale देने पर वही भाषा साइट का रूट बन जाती है (आउटपुट सीधे `build/` में जाता है, URL में `/en/` उपसर्ग नहीं)। कई भाषाएँ एक साथ पाने के लिए सभी locale **एक ही** कमांड में सूचीबद्ध करें, डिफ़ॉल्ट पहले: `yarn build --locale zh-Hans --locale en` (→ `build/` चाइनीज़ रूट के रूप में और `build/en/`)। सभी 18 भाषाओं के लिए सादा `yarn build` उपयोग करें (स्वतः खंडन + merged sitemap)।
+> ⚠ केवल **एक गैर-डिफ़ॉल्ट** locale देने पर वही भाषा साइट की जड़ बन जाती है (आउटपुट सीधे `build/` में, URL में `/en/` प्रीफ़िक्स नहीं)। एक साथ कई भाषाएँ बनाने के लिए सभी locale **एक ही** कमांड में दें, डिफ़ॉल्ट भाषा सबसे पहले: `yarn build --locale zh-Hans --locale en` (→ `build/` चीनी जड़ + `build/en/`)। सभी 18 भाषाओं के लिए सीधे `yarn build` (अपने आप चरणों में + sitemap विलय)।
 
-## Vercel तैनाती
+निर्माण पूरा होने पर `build/` किसी भी स्टैटिक सर्वर पर परिनियोजित करने योग्य आउटपुट है; स्थानीय रूप से `yarn serve` से पूर्वावलोकन कर सकते हैं।
 
-Vercel पर एक क्लिक में तैनात करने के लिए नीचे दिए गए बटन पर क्लिक करें:
+> निर्माण से पहले pre हुक अपने आप `scripts/generate.mjs` चलाता है: antd स्टैटिक स्टाइल, 5000+ प्रॉम्प्ट विवरण पेज शेल, सामुदायिक स्नैपशॉट आदि बनाता है। पहली बार निर्माण धीमा होना सामान्य बात है।
+
+## Vercel परिनियोजन
+
+नीचे दिए बटन से एक क्लिक में Vercel पर परिनियोजित करें:
 
 [![Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frockbenben%2FChatGPT-Shortcut%2Ftree%2Fmain)
 
-> **नोट**: Vercel का मुफ़्त टियर मेमोरी सीमा के कारण विफल हो सकता है। इसके बजाय एकल भाषा तैनात करें — प्रोजेक्ट की **Settings → Build & Deployment → Build Command** पर जाएँ, **Override** क्लिक करें और एकल-भाषा कमांड सेट करें (चीनी के लिए `yarn build --locale zh-Hans`, पुर्तगाली के लिए `yarn build --locale pt`, आदि)।
+> **ध्यान दें**: Vercel का मुफ़्त संस्करण मेमोरी कम पड़ने पर त्रुटि दे सकता है। एक भाषा में परिनियोजन कर लें — परियोजना की **Settings → Build & Deployment → Build Command** में जाकर **Override** पर क्लिक करें और एक-भाषा कमांड डालें (चीनी `yarn build --locale zh-Hans`, पुर्तगाली `yarn build --locale pt`, अन्य भाषाओं के लिए इसी तरह)।
+>
+> अगर आगे चलकर एक क्लिक में अपस्ट्रीम अपडेट के साथ चलना चाहते हैं, तो नया रिपॉज़िटरी बनाने के बजाय Fork करें; विवरण देखें [सिंक अपडेट चालू करें](./sync-updates)।
 
-## Cloudflare Pages तैनाती
+## Cloudflare Pages परिनियोजन
 
-पहले 👉 [इस प्रोजेक्ट को Fork करें](https://github.com/rockbenben/ChatGPT-Shortcut/fork), फिर तैनात करें:
+पहले 👉 [इस परियोजना को fork करें](https://github.com/rockbenben/ChatGPT-Shortcut/fork), फिर इन चरणों से परिनियोजित करें:
 
-1. [Pages निर्माण पेज](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages) खोलें और **Connect to Git** चुनें। अगर Create a Worker पेज खुले, तो Pages का प्रवेश नीचे दिए **Get started** लिंक से है
-2. आपने जो रिपॉजिटरी Fork की है उसे कनेक्ट करें
-3. बिल्ड कॉन्फ़िगर करें:
-   - **Build command**: `yarn build --locale zh-Hans` (जो भाषा तैनात करनी हो उसके अनुसार locale बदलें, जैसे पुर्तगाली के लिए `yarn build --locale pt`)
+1. [Pages निर्माण पेज](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages) खोलें और **Connect to Git** चुनें। यदि Create a Worker पेज पर पहुँच जाएँ, तो Pages का प्रवेश नीचे **Get started** में है
+2. अभी fork किया गया रिपॉज़िटरी जोड़ें
+3. निर्माण कॉन्फ़िगर करें:
+   - **Build command**: `yarn build --locale zh-Hans` (परिनियोजित भाषा के अनुसार locale बदलें, पुर्तगाली के लिए `yarn build --locale pt`)
    - **Output directory**: `build`
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
-4. **Deploy** क्लिक करें और Cloudflare Pages के बिल्ड पूरा होने की प्रतीक्षा करें
+4. **परिनियोजित करें** पर क्लिक करें और Cloudflare Pages का निर्माण पूरा होने की प्रतीक्षा करें
 
-> **`YARN_VERSION` ज़रूरी है**: Cloudflare का v3 बिल्ड सिस्टम डिफ़ॉल्ट रूप से Yarn 4.9.1 लेता है और v2 की तरह `yarn.lock` से वर्ज़न नहीं पहचानता। इस रिपॉज़िटरी में Yarn Classic का v1 lockfile है, इसलिए पिन किए बिना Yarn 4 संभाल लेगा। Node सेट करने की ज़रूरत नहीं: v3 डिफ़ॉल्ट 22.16.0 है, जो आवश्यक 20 से पहले ही ऊपर है।
+> **`YARN_VERSION` नहीं छोड़ सकते**: Cloudflare की v3 निर्माण प्रणाली डिफ़ॉल्ट रूप से Yarn 4.9.1 उपयोग करती है और v2 की तरह `yarn.lock` से संस्करण नहीं निकालती। यह रिपॉज़िटरी Yarn Classic v1 का lockfile है; संस्करण नहीं बाँधा गया तो Yarn 4 उसे संभाल लेता है। Node सेट करने की ज़रूरत नहीं — v3 में डिफ़ॉल्ट 22.16.0 है, जो इस परियोजना की 20+ आवश्यकता पूरी करता है।
 
-इसके बाद हर push पर स्वचालित रूप से बिल्ड और तैनाती ट्रिगर होती है।
+इसके बाद हर बार नया कोड push करने पर निर्माण और परिनियोजन अपने आप चलेगा।
 
-## Docker तैनाती
+## Docker परिनियोजन
 
-एक लाइन में तैनाती:
+एक कमांड में परिनियोजित करें:
 
 ```bash
 # ghcr.io
@@ -65,7 +71,7 @@ docker run -d -p 3000:3000 --name chatgpt-shortcut ghcr.io/rockbenben/chatgpt-sh
 docker run -d -p 3000:3000 --name chatgpt-shortcut rockben/chatgpt-shortcut:latest
 ```
 
-या `docker-compose` के साथ:
+या `docker-compose` का उपयोग करें:
 
 ```yml
 services:
@@ -76,3 +82,16 @@ services:
       - "3000:3000"
     restart: unless-stopped
 ```
+
+इमेज GitHub पर रिलीज़ के समय बनकर push होती है, amd64 और arm64 दोनों समर्थित; `latest` स्थिर संस्करण के साथ अपडेट होता है। इस रिपॉज़िटरी की जड़ में सीधे भी बना सकते हैं:
+
+```bash
+docker build -t chatgpt-shortcut .
+docker run -d -p 3000:3000 --name chatgpt-shortcut chatgpt-shortcut
+```
+
+## संबंधित दस्तावेज़
+
+- [कॉन्फ़िगरेशन और अनुकूलन](./configuration) - साइट का शीर्षक, प्रॉम्प्ट और बैकएंड बदलें
+- [ऑफ़लाइन परिनियोजन संस्करण](./offline) - बिना बाहरी नेटवर्क वाले वातावरण का ऑफ़लाइन समाधान
+- [सिंक अपडेट चालू करें](./sync-updates) - अपने fork को अपस्ट्रीम के साथ चलाएँ

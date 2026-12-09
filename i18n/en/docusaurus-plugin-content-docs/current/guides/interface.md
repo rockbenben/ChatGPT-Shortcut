@@ -1,70 +1,87 @@
 ---
 sidebar_label: Interface Guide
 title: AI Short Interface Guide | Tag Filtering & Smart Search
-description: Master the AI Short interface! Quickly locate prompts via tag filtering and keyword search, understand card details and collection operations.
+description: Master the AI Short interface! Learn the homepage layout, tag filters, keyword search, card details, and variable filling so you can locate the prompt you want fast.
 ---
 
 # Interface Guide
 
-The AiShort homepage has four parts — the **title and entry buttons** at the top, the **tag filters** below them, the **search bar**, and the **prompt cards** that fill the rest of the page. This section covers how to use them together to find the prompt you need.
+The AI Short homepage is divided top to bottom into four blocks: the **brand header**, the **category filter bar**, the **search box**, and the **prompt card list**. Once you sign in, a view switcher, prompt creation, and an account menu appear as well. This section explains how to use them to find what you want quickly.
 
-![](/img/docs/interface-home.png)
+![AiShort homepage](/img/docs/interface-home.png)
 
-## Top Entry Buttons
+## Brand header
 
-The buttons under the page title differ slightly before and after you log in:
+The top of the page shows the brand name, a tagline, and the supported models (ChatGPT, DeepSeek, Claude, Gemini, and more); the entry buttons sit right below:
 
-- **Logged out**: "**Sign in free**" + "**Browse Community**"
-- **Logged in**: a view switcher ("**Explore**" ⇄ "**My collection**"), "**Create prompt**", and a settings menu on the right ("My account", "Logout")
+- **Signed out**: "**Community prompts**" + "**Sign in**"
+- **Signed in**: the view switcher ("**Explore**" ⇄ "**My collection**"), "**Create prompt**", and a settings menu on the right ("**My account**", "**Sign out**")
 
-> 💡 You can browse, search, and copy every curated prompt without logging in. Logging in just adds collecting, creating, and cross-device sync.
+> 💡 You can browse, search, and copy every curated prompt without signing in. Signing in is only needed for favorites, creating, syncing, and sharing.
 
-## Tag Filtering
+## Category filters
 
-Filter prompts by domain and function. The **OR / AND** switcher in the top right controls how multiple tags are combined:
+Filter prompts by domain and function. The 8 most-used categories show by default; the rest are tucked under "**More (17)**", which expands to reveal all 25 tags.
 
-- **OR** (default): Show prompts matching any of the selected tags
-- **AND**: Show only prompts matching all selected tags
+- Click "**All**" to clear the tag filter
+- Once a tag is selected, "**Clear filters (n)**" appears on the left and wipes both tags and keywords in one click
+- With **2 or more tags** selected, an **OR / AND** switcher appears at the top right:
+  - **OR** (default): show prompts matching any of the selected tags
+  - **AND**: show only prompts matching all selected tags
 
-Once tags are selected, a "**Clear filters**" button appears to wipe them in one click. On mobile, tags are collapsed by default — tap "**Show Tags**" to expand.
+On mobile the tag row scrolls horizontally, and "More" wraps onto new lines when expanded.
 
-![](/img/docs/interface-filter.png)
+![Tag filters](/img/docs/interface-filter.png)
 
-## Keyword Search
+## Keyword search
 
-Searches across prompt titles, descriptions, content, and notes.
+Searches prompt titles, descriptions, content, and notes.
 
-- On desktop, press **`Ctrl + K`** (`⌘ + K` on macOS) to focus the search box; `Esc` to exit
-- Homepage search covers the **curated prompts**. When tags are selected, search is scoped to those tags
-- After logging in, search expands to include your **collections** and **custom prompts**
-- If short keywords return nothing on the homepage, AiShort automatically searches the [Community Prompts](./community) too
+- On desktop press **`Ctrl + K`** (`⌘ + K` on macOS) to focus the search box; press `Esc` to exit
+- Homepage search covers the **curated prompts**; once signed in it also searches your **favorites** and **custom prompts**
+- With tags selected, search is limited to those tags
+- Search and filter results are sorted by **copy popularity**
+- When the homepage finds nothing, it automatically searches [Community prompts](./community) again; community results are labelled with their source
 
-![](/img/docs/interface-search.png)
+![Keyword search](/img/docs/interface-search.png)
 
-## Prompt Cards
+> A search failure (network or service error) and "no matching results" are two different states: a failure shows "Couldn't load the data" with a **Try again** button instead of pretending that nothing matched.
 
-Curated prompts are sorted by cumulative copy count, so the most-used content shows first.
+## Prompt cards
 
-### Card Info
+Curated prompts default to editorial order; after a search or filter they are sorted by copy popularity.
 
-Each card shows the prompt's title, description, content preview, and tags. The flame icon and number in the top-right corner show its cumulative copy count.
+### Card info
 
-### View Details
+Each card shows the title, description, tags, and source link. The flame icon and number in the top-right corner are the cumulative copy count; community prompts also show the author and the like/dislike counts.
 
-Click a card to open the details popup — read the full content and notes, then copy in one click.
+### View details
 
-![](/img/docs/prompt-card.webp)
+- Click anywhere on a card to open the **detail modal**: read the full content, translation, and notes, and fill in variables and copy right there
+- Click the card title to open the **detail page**: besides the content you get related prompts, FAQs, share buttons, and a discussion section
 
-### Copy Prompt
+![Prompt card](/img/docs/prompt-card.webp)
 
-Click the "**Copy**" button on the card or in the details popup, then paste into any AI tool (chat pages, coding tools, API calls, etc.).
+### Copy a prompt
 
-### Collect Prompt
+Click the **Copy** button on a card, or **Copy prompt** in the detail view. For prompts with [placeholders], you can fill them in first with **Fill placeholders** and then copy the **Copy filled prompt** result.
 
-After logging in, a heart button appears on each card — click it to add the prompt to [My Collection](./my-collection).
+### Favorite a prompt
+
+Once signed in, a heart button appears on each card — click it to add the prompt to [My collection](./my-collection).
+
+## List loading
+
+The curated prompt list **loads more automatically as you scroll to the bottom** — no manual paging. If loading fails, "Couldn't load the data" and a **Try again** button appear at the bottom of the list.
+
+The floating share button in the bottom-right corner lets you share AiShort with friends — through the system share sheet, by copying the link, and on X, Telegram, LinkedIn, WhatsApp, Facebook, Reddit, and Weibo.
+
+## My collection view
+
+Once signed in, switch to "**My collection**" — the layout differs from the prompt library: your stats and level badge are at the top, followed by a type filter, custom tags, and a search box. See [My collection](./my-collection) for details.
 
 ## Related Documentation
 
 - [Getting Started](./getting-started) - Basic usage
-- [My Collection](./my-collection) - Collection, tags, and sorting
-- [Community Prompts](./community) - Discover and share
+- [My collection](./my-collection) - Favorites, tags, and sorting
+- [Community prompts](./community) - Discover and share

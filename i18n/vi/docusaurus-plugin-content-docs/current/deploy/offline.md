@@ -1,88 +1,92 @@
 ---
-sidebar_label: Phiên bản ngoại tuyến (Mạng nội bộ)
-title: Triển khai AI Short Ngoại tuyến | Mạng nội bộ doanh nghiệp không cần máy chủ ngoài
-description: Phiên bản ngoại tuyến của AI Short được thiết kế cho các doanh nghiệp, cơ quan nhà nước, ngân hàng và môi trường không thể truy cập Internet công cộng. Không cần máy chủ backend, không cần đăng ký, dữ liệu lưu cục bộ trong trình duyệt — phù hợp yêu cầu bảo vệ dữ liệu cá nhân theo NĐ-13/2023, triển khai một lần là cả nhóm dùng được.
+sidebar_label: Phiên bản ngoại tuyến (mạng nội bộ)
+title: Triển khai ngoại tuyến AI Short | Mạng nội bộ doanh nghiệp không cần máy chủ ngoài
+description: Phiên bản ngoại tuyến của AI Short dành cho doanh nghiệp và nhóm không thể truy cập Internet. Không cần máy chủ backend, không cần đăng ký tài khoản, dữ liệu lưu trong trình duyệt và dùng được ngay.
 ---
 
-# Triển khai Phiên bản Ngoại tuyến
+# Phiên bản triển khai ngoại tuyến
 
-> **Đối tượng đọc**: Quản trị viên IT hoặc người phụ trách kỹ thuật chịu trách nhiệm triển khai. Người dùng cuối chỉ cần mở địa chỉ nội bộ mà quản trị viên cung cấp, không cần đọc tài liệu này.
+> **Đối tượng độc giả**: quản trị viên IT hoặc người phụ trách kỹ thuật chịu trách nhiệm triển khai. Người dùng thông thường chỉ cần truy cập địa chỉ mạng nội bộ do quản trị viên triển khai, không cần đọc trang này.
 
-**Phù hợp với**: Mạng nội bộ doanh nghiệp, mạng cơ quan nhà nước, ngân hàng và các tổ chức tài chính, môi trường có yêu cầu bảo mật dữ liệu cao (tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân, Luật An ninh mạng), mạng trường học, cũng như các môi trường khác **không thể hoặc không tiện truy cập Internet công cộng**.
+**Tình huống áp dụng**: mạng nội bộ doanh nghiệp, mạng chính phủ, môi trường bảo mật, mạng trường học… những môi trường **không thể hoặc không thuận tiện truy cập Internet**.
 
-Không backend, không cần đăng ký — toàn bộ dữ liệu nằm trong trình duyệt của người dùng. Nhờ vậy, phiên bản ngoại tuyến đặc biệt phù hợp với các tổ chức cần **lưu trữ dữ liệu trong nước** theo NĐ-13/2023: không có bất kỳ dữ liệu cá nhân nào được truyền ra máy chủ bên ngoài. Sau khi triển khai một lần, các thành viên trong mạng nội bộ chỉ cần mở trình duyệt là dùng được.
+Không backend, không cần đăng ký — mọi dữ liệu lưu trong trình duyệt. Sau khi triển khai, nhóm nội bộ mở trình duyệt là dùng được.
 
-## Cách sử dụng trong nhóm
+## Cách nhóm sử dụng
 
-Phiên bản ngoại tuyến là website tĩnh thuần. Sau khi triển khai lên máy chủ nội bộ, các thành viên truy cập địa chỉ nội bộ bằng trình duyệt là dùng được:
+Phiên bản ngoại tuyến là trang web tĩnh thuần túy. Sau khi triển khai lên máy chủ nội bộ, thành viên truy cập địa chỉ nội bộ bằng trình duyệt là dùng được:
 
 1. **Quản trị viên** triển khai phiên bản ngoại tuyến lên máy chủ nội bộ (ví dụ `http://192.168.1.100:3000`)
-2. **Thành viên nhóm** mở địa chỉ đó bằng trình duyệt, sau đó có thể duyệt, tìm kiếm và sao chép prompt
-3. **Bộ sưu tập và prompt tự tạo của mỗi người được lưu trong trình duyệt của chính họ**, hoàn toàn độc lập với nhau
-4. Không cần đăng ký tài khoản, không cần cài đặt phần mềm nào, mở là dùng được
+2. **Thành viên trong nhóm** mở địa chỉ đó bằng trình duyệt để duyệt, tìm kiếm và sao chép prompt
+3. **Mục yêu thích và prompt tự tạo của mỗi người lưu trong trình duyệt của chính họ**, không ảnh hưởng lẫn nhau
+4. Không cần đăng ký tài khoản, không cần cài phần mềm, mở là dùng
 
-![Kiến trúc dữ liệu phiên bản ngoại tuyến: một máy chủ nội bộ lưu trữ thư viện prompt dùng chung ở chế độ chỉ đọc; bộ sưu tập, prompt, thứ tự sắp xếp và thẻ của mỗi người dùng nằm trong localStorage của trình duyệt riêng — độc lập, không cần tài khoản](/img/docs/offline-architecture.svg)
+![Kiến trúc dữ liệu phiên bản ngoại tuyến: một máy chủ nội bộ lưu thư viện prompt chia sẻ chỉ đọc, còn yêu thích, prompt, thứ tự và thẻ của mỗi người nằm trong localStorage của trình duyệt riêng, độc lập và không cần tài khoản](/img/docs/offline-architecture.svg)
 
 :::tip[Lưu ý]
 
-Thư viện prompt (các prompt tuyển chọn) là dữ liệu tĩnh được đóng gói khi build, nên mọi người dùng đều thấy cùng nội dung. Bộ sưu tập, prompt tự tạo, thứ tự sắp xếp và thẻ của mỗi người được lưu trong localStorage của trình duyệt riêng, hoàn toàn độc lập.
+Thư viện prompt (prompt tuyển chọn) là dữ liệu tĩnh được đóng gói khi build, mọi người dùng đều thấy nội dung giống nhau. Mục yêu thích, prompt tự tạo, thứ tự và thẻ của mỗi người được lưu trong localStorage của trình duyệt tương ứng, độc lập với nhau.
 
 :::
 
 ## Khác biệt so với phiên bản trực tuyến
 
 | Tính năng | Phiên bản trực tuyến | Phiên bản ngoại tuyến |
-| --------- | -------------------- | --------------------- |
-| Duyệt / tìm kiếm / lọc prompt | Có | Có |
-| Sao chép prompt | Có | Có |
-| Quản lý bộ sưu tập | Lưu trên máy chủ | Lưu cục bộ trong trình duyệt |
-| Prompt tùy chỉnh | Lưu trên máy chủ | Lưu cục bộ trong trình duyệt |
-| Bộ sưu tập của tôi (kéo thả, thẻ) | Có | Có |
-| Hỗ trợ đa ngôn ngữ (18 ngôn ngữ) | Có | Có |
-| Nhập / xuất dữ liệu | Có | Có (định dạng tương thích) |
-| Trang chi tiết prompt | Có | Có (dữ liệu tĩnh, không có bình luận) |
-| Đăng ký / đăng nhập | Có | Không (không cần tài khoản) |
-| Danh sách prompt cộng đồng / bình chọn | Có | Không |
-| Bình luận và phản hồi | Có | Không |
+| ---- | ------ | ------ |
+| Duyệt/tìm kiếm/lọc prompt | ✅ | ✅ |
+| Sao chép prompt / điền biến số | ✅ | ✅ |
+| Quản lý yêu thích | Lưu trên máy chủ | Lưu trong trình duyệt |
+| Prompt tùy chỉnh | Lưu trên máy chủ | Lưu trong trình duyệt |
+| Bộ sưu tập của tôi (kéo thả sắp xếp, thẻ 11 màu) | ✅ | ✅ |
+| Trang Tài khoản của tôi (tên hiển thị cục bộ/cấp độ/quản lý dữ liệu) | ✅ | ✅ (không mật khẩu, không đăng nhập) |
+| Hệ thống cấp độ (L00–L09) | ✅ | ✅ |
+| Hỗ trợ đa ngôn ngữ (18 ngôn ngữ) | ✅ | ✅ |
+| Nhập/xuất dữ liệu | ✅ | ✅ (định dạng tương thích) |
+| Trang chi tiết prompt | ✅ | ✅ (dữ liệu tĩnh, không bình luận) |
+| Đăng ký/đăng nhập người dùng | ✅ | ❌ (không cần tài khoản) |
+| Danh sách prompt cộng đồng / bỏ phiếu | ✅ | ❌ (trang danh sách báo chỉ dùng được trực tuyến) |
+| Bình luận, thảo luận, trả lời AI | ✅ | ❌ |
 
 ## Lưu trữ dữ liệu
 
-Dữ liệu của mỗi người dùng được lưu trong localStorage của **trình duyệt của chính họ**, không liên quan đến máy chủ:
+Dữ liệu của mỗi người được lưu trong localStorage của **trình duyệt của chính họ**, độc lập với máy chủ:
 
 | Dữ liệu | Khóa lưu trữ | Mô tả |
-| ------- | ------------ | ----- |
-| Danh sách bộ sưu tập | `local_favorites` | Mảng ID các prompt đã thu thập |
+| ---- | ------ | ---- |
+| Danh sách yêu thích | `local_favorites` | Mảng ID các prompt đã lưu |
 | Prompt tự tạo | `local_user_prompts` | Dữ liệu prompt do người dùng tạo |
 | Thứ tự sắp xếp | `local_myspace_order` | Thứ tự thẻ trong Bộ sưu tập của tôi |
-| Thẻ tùy chỉnh | `local_custom_tags` | Định nghĩa và phân bổ thẻ |
+| Thẻ tùy chỉnh | `local_custom_tags` | Định nghĩa thẻ và quan hệ gán thẻ |
+| Tên hiển thị cục bộ | `local_display_name` | Tên người dùng hiển thị trên trang Tài khoản của tôi |
 
-:::caution[Lưu ý]
+:::caution[Chú ý]
 
-- Bộ nhớ cục bộ trình duyệt giới hạn khoảng 5 MB, đủ dùng cho nhu cầu hàng ngày.
-- Xóa dữ liệu trình duyệt sẽ làm mất dữ liệu cá nhân — khuyến nghị định kỳ sao lưu qua "Tài khoản của tôi → Quản lý dữ liệu → Xuất".
-- Khi đổi máy tính hoặc trình duyệt, cần nhập lại dữ liệu.
+- Bộ nhớ cục bộ của trình duyệt có giới hạn khoảng 5MB, đủ cho nhu cầu hằng ngày.
+- Xóa dữ liệu trình duyệt sẽ mất dữ liệu cá nhân — khuyến nghị sao lưu định kỳ qua "Tài khoản của tôi → Quản lý dữ liệu → Xuất dữ liệu".
+- Khi đổi máy tính hoặc trình duyệt cần nhập lại dữ liệu.
+- **"Xóa Cache" của phiên bản ngoại tuyến sẽ xóa vĩnh viễn toàn bộ dữ liệu trong trình duyệt này** (yêu thích, prompt, thẻ, thứ tự, tên hiển thị), không thể khôi phục. Ý nghĩa khác với "Xóa Cache" của phiên bản trực tuyến — bản trực tuyến chỉ đồng bộ lại. Hãy xuất bản sao lưu trước khi thao tác.
 
 :::
 
 ## Triển khai
 
-Phiên bản ngoại tuyến dựa trên nhánh `offline`. Sau khi quản trị viên triển khai một lần, các thành viên không cần thao tác gì thêm.
+Phiên bản ngoại tuyến dựa trên nhánh `offline`. Sau khi quản trị viên triển khai một lần, thành viên trong nhóm không cần làm gì thêm.
 
-### Triển khai Docker (Khuyến nghị)
+### Triển khai bằng Docker (khuyến nghị)
 
-Cách triển khai đơn giản nhất, chỉ một dòng lệnh là chạy được trên máy chủ nội bộ:
+Cách đơn giản nhất, một dòng lệnh là chạy được trên máy chủ nội bộ:
 
 ```bash
-# Dùng image dựng sẵn của phiên bản ngoại tuyến
+# dùng image phiên bản ngoại tuyến đã build sẵn
 docker run -d -p 3000:3000 --name aishort-offline ghcr.io/rockbenben/chatgpt-shortcut:offline
 
-# Hoặc dùng Docker Hub
+# hoặc dùng Docker Hub
 docker run -d -p 3000:3000 --name aishort-offline rockben/chatgpt-shortcut:offline
 ```
 
-Sau khi triển khai, thành viên truy cập `http://<IP-máy-chủ>:3000` là dùng được.
+Sau khi triển khai, thành viên truy cập `http://<IP máy chủ>:3000` là dùng được.
 
-Sử dụng `docker-compose`:
+Dùng `docker-compose`:
 
 ```yml
 services:
@@ -96,29 +100,29 @@ services:
 
 ### Build từ mã nguồn
 
-Khi cần tùy chỉnh nội dung prompt hoặc thay đổi cấu hình:
+Nếu cần tùy chỉnh nội dung prompt hoặc sửa cấu hình:
 
 ```bash
-# Clone nhánh ngoại tuyến
+# clone nhánh phiên bản ngoại tuyến
 git clone -b offline https://github.com/rockbenben/ChatGPT-Shortcut.git
 cd ChatGPT-Shortcut
 
-# Cài đặt dependencies
+# cài đặt phụ thuộc
 yarn
 
-# Phát triển cục bộ
+# phát triển cục bộ
 yarn start
 
-# Build phiên bản đơn ngôn ngữ (tiếng Việt)
-yarn build --locale vi
+# build bản một ngôn ngữ (tiếng Trung)
+yarn build --locale zh-Hans
 
-# Build tất cả ngôn ngữ
+# build tất cả ngôn ngữ
 yarn build
 ```
 
-Kết quả build nằm trong thư mục `build/`, có thể triển khai trên bất kỳ máy chủ file tĩnh nào (Nginx, Apache, Caddy, v.v.).
+Sản phẩm build nằm trong thư mục `build/`, có thể triển khai lên bất kỳ máy chủ tệp tĩnh nào (Nginx, Apache, Caddy…). Nhánh ngoại tuyến không có bước lấy dữ liệu cộng đồng, build không cần Internet.
 
-### Cấu hình Nginx mẫu
+### Ví dụ cấu hình Nginx
 
 ```nginx
 server {
@@ -135,64 +139,73 @@ server {
 
 ### Triển khai trên nền tảng
 
-Khi triển khai trên Vercel, Cloudflare Pages hay các nền tảng tương tự, chỉ cần chọn nhánh `offline`, các bước còn lại giống phiên bản trực tuyến. Xem chi tiết tại [Triển khai dự án](../deploy).
+Khi triển khai trên các nền tảng như Vercel, Cloudflare Pages, chỉ cần chọn nhánh `offline`; các bước khác giống phiên bản trực tuyến, chi tiết xem [Triển khai dự án](../deploy).
 
-## Nhập xuất dữ liệu
+## Trang Tài khoản của tôi
+
+Phiên bản ngoại tuyến không có hệ thống tài khoản, nhưng vẫn giữ trang "Tài khoản của tôi" để quản lý hồ sơ cục bộ và sao lưu:
+
+- **Hồ sơ cục bộ**: hiển thị tên hiển thị (có thể nhấp biểu tượng chỉnh sửa); không có mật khẩu, đăng nhập hay đăng xuất, email để trống
+- **Thẻ cấp độ**: tính cấp độ theo số prompt **đã chia sẻ công khai** trong cục bộ, quy tắc giống phiên bản trực tuyến
+- **Quản lý dữ liệu**: xuất, nhập, xóa dữ liệu cục bộ
+
+## Nhập và xuất dữ liệu
 
 ### Xuất
 
-Vào "Tài khoản của tôi → Quản lý dữ liệu → Xuất" để xuất bộ sưu tập và prompt tự tạo thành file JSON.
+Vào "Tài khoản của tôi → Quản lý dữ liệu → Xuất dữ liệu" để xuất mục yêu thích cá nhân và prompt tự tạo ra tệp JSON. Tệp xuất bao gồm prompt, yêu thích, thứ tự sắp xếp, thẻ tùy chỉnh và phân loại thẻ.
 
 ### Nhập
 
-Hỗ trợ nhập các định dạng file JSON sau:
+Hỗ trợ nhập tệp JSON theo các định dạng sau:
 
-- **File xuất từ phiên bản ngoại tuyến**: Khôi phục đầy đủ bộ sưu tập, prompt, thứ tự và thẻ
-- **File xuất từ phiên bản trực tuyến**: Tự động xử lý tương thích
-  - Prompt người dùng → Gộp vào cục bộ (chống trùng theo tiêu đề)
-  - Bộ sưu tập tuyển chọn (card) → Gộp vào bộ sưu tập cục bộ
-  - Bộ sưu tập cộng đồng (community) → Tự động chuyển thành prompt tự tạo cục bộ
-  - Thứ tự MySpace → Khôi phục về cục bộ
-  - Thẻ tùy chỉnh → Gộp thêm (không ghi đè thẻ hiện có)
+- **Bản sao lưu xuất từ máy này**: phục hồi prompt theo ID (nội dung đã sửa cũng khôi phục được), đồng thời phục hồi đầy đủ yêu thích, thứ tự, định nghĩa thẻ và phân loại thẻ
+- **Tệp từ nguồn khác** (gồm bản xuất của phiên bản trực tuyến, bản xuất của phiên bản ngoại tuyến cũ, tệp người khác chia sẻ):
+  - prompt người dùng → hợp nhất và loại trùng theo tiêu đề; mục cùng tên không ghi đè nội dung đã có trên máy
+  - yêu thích tuyển chọn (card) → hợp nhất vào yêu thích cục bộ
+  - yêu thích cộng đồng (community) → tự động chuyển thành prompt tự tạo cục bộ và giữ riêng tư
+  - thứ tự MySpace → phục hồi về cục bộ
+  - thẻ tùy chỉnh → hợp nhất thêm vào (không ghi đè thẻ đã có)
 
-### Di chuyển từ phiên bản trực tuyến
+### Chuyển từ phiên bản trực tuyến
 
-1. Xuất dữ liệu tại trang "Tài khoản của tôi" trên phiên bản trực tuyến (aishort.top)
-2. Nhập file JSON đó tại "Tài khoản của tôi → Quản lý dữ liệu → Nhập" trên phiên bản ngoại tuyến
-3. Bộ sưu tập cộng đồng sẽ tự động chuyển thành prompt cục bộ, bộ sưu tập tuyển chọn đồng bộ bình thường
+1. Xuất dữ liệu tại trang "Tài khoản của tôi" của phiên bản trực tuyến (aishort.top)
+2. Nhập tệp JSON đó vào "Tài khoản của tôi → Quản lý dữ liệu" của phiên bản ngoại tuyến
+3. Yêu thích cộng đồng sẽ tự động chuyển thành prompt cục bộ, yêu thích tuyển chọn đồng bộ bình thường
 
 ## Câu hỏi thường gặp
 
 ### Sau khi triển khai, nhóm sử dụng thế nào?
 
-Sau khi quản trị viên triển khai lên máy chủ nội bộ, chỉ cần thông báo địa chỉ truy cập (ví dụ `http://192.168.1.100:3000`) cho các thành viên. Mỗi người mở bằng trình duyệt, không cần cài đặt, không cần đăng ký.
+Sau khi quản trị viên triển khai lên máy chủ nội bộ, chỉ cần thông báo địa chỉ truy cập (ví dụ `http://192.168.1.100:3000`) cho thành viên. Mỗi người mở bằng trình duyệt, không cần cài đặt, không cần đăng ký.
 
-### Dữ liệu của mọi người có ảnh hưởng lẫn nhau không?
+### Dữ liệu của mỗi người có ảnh hưởng lẫn nhau không?
 
-Không. Bộ sưu tập và prompt tự tạo của mỗi người được lưu trong localStorage của trình duyệt riêng, hoàn toàn độc lập. Trên máy chủ chỉ có thư viện prompt dùng chung (chỉ đọc).
+Không. Yêu thích và prompt tự tạo của mỗi người lưu trong localStorage của trình duyệt riêng, hoàn toàn độc lập. Trên máy chủ chỉ có thư viện prompt chia sẻ (chỉ đọc).
 
 ### Dữ liệu có bị mất không?
 
 Các thao tác sau sẽ làm mất dữ liệu cá nhân:
 
-- Xóa dữ liệu / cache trình duyệt
-- Duyệt web ở chế độ ẩn danh / riêng tư
+- Xóa dữ liệu/bộ nhớ đệm trình duyệt
+- Duyệt ở chế độ riêng tư/ẩn danh
 - Đổi máy tính hoặc trình duyệt
+- Nhấp "Xóa Tất cả Cache" trong "Tài khoản của tôi → Quản lý dữ liệu" (phiên bản ngoại tuyến xóa thẳng toàn bộ dữ liệu cục bộ)
 
-Khuyến nghị sao lưu dữ liệu quan trọng định kỳ thành file JSON qua "Tài khoản của tôi → Quản lý dữ liệu → Xuất".
+Khuyến nghị sao lưu dữ liệu quan trọng định kỳ thành tệp JSON qua "Tài khoản của tôi → Quản lý dữ liệu → Xuất dữ liệu".
 
-### Có thể chia sẻ prompt tự tạo giữa các thành viên không?
+### Có thể chia sẻ prompt tự tạo trong nhóm không?
 
-Có. Một người xuất file JSON, các thành viên khác nhập vào tại "Tài khoản của tôi → Quản lý dữ liệu → Nhập" là xong, tự động chống trùng.
+Có. Một người xuất tệp JSON, các thành viên khác nhập vào "Tài khoản của tôi → Quản lý dữ liệu → Nhập dữ liệu", hệ thống tự động loại trùng theo tiêu đề; nhập prompt từ tệp của người khác không ghi đè mục cùng tên bạn đã có.
 
-### Làm sao để cập nhật thư viện prompt?
+### Cách cập nhật thư viện prompt?
 
-Thư viện prompt là dữ liệu tĩnh được đóng gói khi build. Cách cập nhật:
+Thư viện prompt là dữ liệu tĩnh đóng gói khi build. Cách cập nhật:
 
-1. Quản trị viên kéo mã mới nhất từ nhánh `offline`
-2. Build và triển khai lại (hoặc pull image Docker mới nhất)
-3. Thành viên nhóm chỉ cần refresh trình duyệt là thấy nội dung mới (dữ liệu cá nhân không bị ảnh hưởng)
+1. Quản trị viên kéo mã mới nhất của nhánh `offline`
+2. Build lại và triển khai lại (hoặc kéo image Docker mới nhất)
+3. Thành viên làm mới trình duyệt là thấy nội dung mới (dữ liệu cá nhân không bị ảnh hưởng)
 
 ### Định dạng dữ liệu của phiên bản ngoại tuyến có tương thích với phiên bản trực tuyến không?
 
-Có. Định dạng JSON xuất ra giống nhau, có thể nhập qua lại giữa hai phiên bản. ID prompt khác nhau (phiên bản trực tuyến dùng ID máy chủ, phiên bản ngoại tuyến dùng ID timestamp), nhưng việc nhập sẽ chống trùng theo tiêu đề nên không xung đột.
+Có. JSON xuất ra có thể nhập qua lại giữa hai phiên bản. ID prompt khác nhau (bản trực tuyến dùng ID máy chủ, bản ngoại tuyến dùng ID theo thời gian), khi nhập sẽ loại trùng theo tiêu đề nên không xung đột; bản sao lưu của riêng phiên bản ngoại tuyến được phục hồi nguyên trạng theo ID.

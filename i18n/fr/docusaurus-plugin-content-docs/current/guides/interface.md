@@ -1,32 +1,35 @@
 ---
 sidebar_label: Guide de l'interface
-title: Guide de l'interface AI Short | Filtres par balises et recherche
-description: Prenez en main l'interface d'AI Short en quelques minutes. Trouvez le bon prompt grâce au filtrage par balises et à la recherche par mots-clés, puis copiez-le en un clic pour ChatGPT, Le Chat ou Claude.
+title: Guide de l'interface AI Short | Filtres par étiquettes et recherche intelligente
+description: "Maîtrisez l'interface d'AI Short : disposition de la page d'accueil, filtres par étiquettes, recherche par mots-clés, détails des cartes et remplissage des variables, pour trouver rapidement le prompt qu'il vous faut."
 ---
 
 # Guide de l'interface
 
-La page d'accueil d'AiShort s'articule autour de quatre zones&nbsp;: **les boutons de titre et d'accès** en haut, **les filtres par balises** en dessous, **la barre de recherche**, et **les cartes de prompts** qui remplissent le reste de la page. Cette section explique comment les combiner pour trouver le prompt dont vous avez besoin.
+La page d'accueil d'AI Short se divise de haut en bas en quatre blocs : **la zone de marque**, **la barre de filtres par catégorie**, **le champ de recherche** et **la liste de cartes de prompts**. Une fois connecté, s'y ajoutent le changement de vue, la création de prompts et le menu du compte. Cette section explique comment les utiliser pour trouver rapidement le contenu recherché.
 
 ![](/img/docs/interface-home.png)
 
-## Boutons d'accès en haut de page
+## Zone de marque
 
-Les boutons situés sous le titre de la page diffèrent légèrement selon que vous êtes connecté ou non&nbsp;:
+En haut de la page figurent le nom de la marque, un slogan et les modèles pris en charge (ChatGPT, DeepSeek, Claude, Gemini, etc.). Juste en dessous se trouvent les boutons d'accès :
 
-- **Non connecté**&nbsp;: «&nbsp;**Connexion gratuite**&nbsp;» + «&nbsp;**Explorer la communauté**&nbsp;»
-- **Connecté**&nbsp;: un sélecteur de vue («&nbsp;**Explorer**&nbsp;» ⇄ «&nbsp;**Ma Collection**&nbsp;»), «&nbsp;**Créer un prompt**&nbsp;», et un menu de paramètres à droite («&nbsp;Mon Compte&nbsp;», «&nbsp;Se déconnecter&nbsp;»)
+- **Non connecté** : « Prompts communautaires » + « Se connecter »
+- **Connecté** : changement de vue (« Explorer » ⇄ « Ma Collection »), « Créer un prompt », et à droite le menu de paramètres (« Mon Compte », « Se déconnecter »)
 
-> 💡 Vous pouvez parcourir, rechercher et copier tous les prompts sélectionnés sans vous connecter. La connexion ajoute uniquement la collecte, la création et la synchronisation entre appareils.
+> 💡 AiShort permet de parcourir, rechercher et copier tous les prompts sélectionnés sans se connecter. La connexion ne sert qu'à collectionner, créer, synchroniser et partager.
 
-## Filtrage par balises
+## Filtrage par catégorie
 
-Filtrez les prompts par domaine et par fonction. Le sélecteur **OU / ET** en haut à droite définit la règle de combinaison des balises&nbsp;:
+Filtrez les prompts par domaine et par fonction. Les 8 catégories les plus utilisées sont affichées par défaut ; les autres se trouvent sous « **Plus (17)** », et un clic déploie les 25 étiquettes au complet.
 
-- **OU** (par défaut)&nbsp;: affiche les prompts correspondant à au moins une des balises sélectionnées
-- **ET**&nbsp;: n'affiche que les prompts portant toutes les balises sélectionnées
+- Cliquez sur « **Tout** » pour effacer le filtre d'étiquettes
+- Une fois une étiquette sélectionnée, « **Effacer les filtres (n)** » apparaît à gauche pour vider d'un coup les étiquettes et le mot-clé
+- Lorsque **2 étiquettes ou plus** sont sélectionnées, un commutateur **OR / AND** apparaît en haut à droite :
+  - **OR** (par défaut) : affiche les prompts correspondant à au moins une étiquette
+  - **AND** : n'affiche que les prompts correspondant à toutes les étiquettes
 
-Une fois des balises sélectionnées, un bouton «&nbsp;**Effacer les filtres**&nbsp;» apparaît pour les supprimer en un clic. Sur mobile, les balises sont réduites par défaut — appuyez sur «&nbsp;**Afficher les tags**&nbsp;» pour les afficher.
+Sur mobile, la ligne d'étiquettes défile horizontalement ; une fois « Plus » déployé, les étiquettes passent à la ligne.
 
 ![](/img/docs/interface-filter.png)
 
@@ -34,37 +37,51 @@ Une fois des balises sélectionnées, un bouton «&nbsp;**Effacer les filtres**&
 
 La recherche couvre le titre, la description, le contenu et les remarques des prompts.
 
-- Sur ordinateur, appuyez sur **`Ctrl + K`** (`⌘ + K` sur macOS) pour activer la barre de recherche&nbsp;; `Échap` pour quitter
-- La recherche sur la page d'accueil couvre les **prompts sélectionnés**. Si des balises sont déjà sélectionnées, la recherche se limite à ces balises
-- Après connexion, la recherche s'étend à vos **collections** et à vos **prompts personnalisés**
-- Si un mot-clé court ne donne aucun résultat sur la page d'accueil, AiShort recherche automatiquement dans les [Prompts de la communauté](./community) également
+- Sur ordinateur, appuyez sur **`Ctrl + K`** (`⌘ + K` sur macOS) pour placer le focus dans le champ de recherche, et sur `Esc` pour en sortir
+- Sur la page d'accueil, la recherche porte sur les **prompts sélectionnés** ; une fois connecté, elle couvre aussi vos **favoris** et vos **prompts personnalisés**
+- Si des étiquettes sont sélectionnées, la recherche se limite à ces étiquettes
+- Les résultats de recherche et de filtrage sont triés par **popularité de copie**
+- Si la page d'accueil ne trouve rien, une seconde recherche est lancée automatiquement dans les [Prompts communautaires](./community) ; les résultats de la communauté indiquent leur source
 
 ![](/img/docs/interface-search.png)
 
+> Un échec de recherche (réseau ou service indisponible) et l'absence de résultat sont deux états distincts : en cas d'échec, « Échec du chargement des données » s'affiche avec un bouton « Réessayer », sans faire semblant de n'avoir rien trouvé.
+
 ## Cartes de prompts
 
-Les prompts sélectionnés sont triés par nombre cumulé de copies, de sorte que les contenus les plus utilisés s'affichent en premier.
+Par défaut, les prompts sélectionnés suivent l'ordre de recommandation éditoriale ; après une recherche ou un filtrage, ils sont triés par popularité de copie.
 
 ### Informations de la carte
 
-Chaque carte affiche le titre, la description, un aperçu du contenu et les balises du prompt. L'icône en forme de flamme et le chiffre en haut à droite indiquent le nombre cumulé de copies.
+Chaque carte affiche le titre, la description, les étiquettes et le lien de la source. L'icône de flamme et le chiffre en haut à droite correspondent à la popularité cumulée de copie ; les prompts communautaires affichent en plus l'auteur et le nombre de votes positifs/négatifs.
 
 ### Voir les détails
 
-Cliquez sur une carte pour ouvrir la fenêtre de détails — lisez le contenu complet et les remarques, puis copiez en un clic.
+- Cliquez n'importe où sur la carte pour ouvrir la **fenêtre de détails** : contenu complet, traduction, remarques, remplissage des variables et copie immédiate
+- Cliquez sur le titre de la carte pour accéder à la **page de détail** : en plus du contenu, vous y trouverez des recommandations associées, une FAQ, un bouton de partage et une zone de discussion
 
 ![](/img/docs/prompt-card.webp)
 
 ### Copier un prompt
 
-Cliquez sur le bouton «&nbsp;Copier&nbsp;» sur la carte ou dans la fenêtre de détails, puis collez dans n'importe quel outil d'IA (pages de conversation, outils de codage, appels API, etc.).
+Cliquez sur le bouton « **Copier** » en bas de la carte ou sur la page de détail. Pour un prompt contenant des `[espaces réservés]`, complétez d'abord les champs via « Remplir les variables », puis utilisez « Copier rempli ».
 
-### Collectionner un prompt
+### Ajouter un prompt aux favoris
 
-Après connexion, un bouton en forme de cœur apparaît sur chaque carte — cliquez dessus pour ajouter le prompt à [Ma Collection](./my-collection).
+Une fois connecté, une icône de cœur apparaît sur chaque carte : cliquez dessus pour ajouter le prompt à [Ma Collection](./my-collection).
+
+## Chargement de la liste
+
+La liste des prompts sélectionnés **charge automatiquement la suite lorsque vous faites défiler vers le bas**, sans pagination manuelle. En cas d'échec, « Échec du chargement des données » et un bouton « Réessayer » apparaissent en bas de la liste.
+
+Le bouton de partage flottant en bas à droite de la page permet de recommander AiShort à vos amis : partage système, copie du lien, X, Telegram, LinkedIn, WhatsApp, Facebook, Reddit et Weibo.
+
+## Vue Ma Collection
+
+Une fois connecté, basculez sur « **Ma Collection** » : la disposition diffère de la vue « Explorer ». En haut s'affichent vos statistiques et votre badge de niveau ; en dessous, le filtre par type, les étiquettes personnalisées et le champ de recherche. Voir [Ma Collection](./my-collection) pour le détail.
 
 ## Documentation associée
 
 - [Bien commencer](./getting-started) - Méthodes d'utilisation de base
-- [Ma collection](./my-collection) - Collection, balises et tri
-- [Prompts de la communauté](./community) - Découvrir et partager
+- [Ma Collection](./my-collection) - Favoris, étiquettes et tri
+- [Prompts communautaires](./community) - Découvrir et partager
