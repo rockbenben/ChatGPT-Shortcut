@@ -1,86 +1,90 @@
 ---
-sidebar_label: Offline-Version (Unternehmens-Intranet)
-title: AI Short Offline-Bereitstellung | Intranet-Lösung ohne externe Server
-description: Die Offline-Version von AI Short ist für Unternehmen, Behörden und regulierte Branchen konzipiert, die keinen externen Internetzugang nutzen dürfen. Kein Backend-Server, keine Registrierung, alle Daten verbleiben lokal im Browser — DSGVO-konform und sofort einsatzbereit.
+sidebar_label: Offline-Variante (Unternehmens-Intranet)
+title: Offline-Bereitstellung AI Short | Unternehmens-Intranet ohne externen Server
+description: Die Offline-Variante von AI Short ist für Unternehmen und Teams ohne Internetzugang gedacht. Kein Backend-Server, keine Registrierung, Daten im Browser gespeichert – sofort einsatzbereit.
 ---
 
-# Offline-Bereitstellung
+# Offline-Variante
 
-> **Zielgruppe**: IT-Administratoren oder technisch Verantwortliche, die die Bereitstellung durchführen. Endanwender rufen lediglich die vom Administrator bereitgestellte Intranet-Adresse auf und müssen dieses Dokument nicht lesen.
+> **Zielgruppe**: IT-Administratoren oder technisch Verantwortliche, die die Bereitstellung übernehmen. Normale Nutzer rufen einfach die vom Administrator bereitgestellte Intranet-Adresse auf — dieses Dokument ist für sie nicht nötig.
 
-**Einsatzszenarien**: Unternehmens-Intranets, Behördennetze, Banken und Versicherungen, regulierte Branchen mit strengen Compliance-Anforderungen (BaFin, KRITIS), Forschungs- und Bildungsnetze sowie sonstige Umgebungen, in denen der Zugriff auf das öffentliche Internet **nicht möglich oder nicht erwünscht** ist.
+**Einsatzszenarien**: Unternehmens-Intranets, Behördennetzwerke, abgeschottete Umgebungen, Campus-Netze und andere Umgebungen **ohne oder mit eingeschränktem Internetzugang**.
 
-Kein Backend, keine Registrierung — sämtliche Daten verbleiben im Browser des jeweiligen Benutzers. Damit ist die Offline-Version besonders geeignet für **DSGVO-konforme Bereitstellungen** mit strikter Datenresidenz in Deutschland, Österreich oder der Schweiz: Es findet keinerlei Übertragung personenbezogener Daten an externe Server statt. Nach der einmaligen Bereitstellung im Intranet genügt für die Nutzung ein moderner Browser.
+Kein Backend, keine Registrierung — alle Daten liegen im Browser. Nach der Bereitstellung öffnet das Intranet-Team einfach den Browser.
 
 ## Nutzung im Team
 
-Die Offline-Version ist eine rein statische Website. Sobald sie auf einem Intranet-Server bereitgestellt ist, rufen die Teammitglieder die interne Adresse im Browser auf:
+Die Offline-Variante ist eine rein statische Website. Nach der Bereitstellung auf einem Intranet-Server greifen die Mitglieder über die Intranet-Adresse mit ihrem Browser zu:
 
-1. **Der Administrator** stellt die Offline-Version auf einem Intranet-Server bereit (z. B. `http://192.168.1.100:3000`)
-2. **Teammitglieder** öffnen diese Adresse im Browser, um Prompts zu durchsuchen, zu filtern und zu kopieren
-3. Sammlungen und selbst erstellte Prompts jedes Benutzers werden **ausschließlich im jeweils eigenen Browser** gespeichert und beeinflussen sich gegenseitig nicht
-4. Keine Kontoanmeldung, keine Installation — einfach öffnen und verwenden
+1. **Der Administrator** stellt die Offline-Variante auf einem Intranet-Server bereit (z. B. `http://192.168.1.100:3000`)
+2. **Die Teammitglieder** öffnen diese Adresse im Browser und können Prompts durchsuchen, suchen und kopieren
+3. Die **Favoriten und selbst erstellten Prompts jedes Einzelnen sind im eigenen Browser gespeichert**, ohne Überschneidungen
+4. Keine Kontoerstellung, keine Softwareinstallation — öffnen und nutzen
 
-![Datenarchitektur der Offline-Version: Ein Intranet-Server stellt eine gemeinsame, schreibgeschützte Prompt-Bibliothek bereit; Sammlung, eigene Prompts, Sortierreihenfolge und Tags jedes Benutzers liegen im localStorage des jeweils eigenen Browsers — voneinander unabhängig und ohne Konto.](/img/docs/offline-architecture.svg)
+![Datenarchitektur der Offline-Variante: Ein Intranet-Server hostet die gemeinsam genutzte, schreibgeschützte Prompt-Bibliothek; Favoriten, Prompts, Sortierung und Tags jedes Nutzers liegen im localStorage des jeweiligen Browsers, getrennt voneinander, ohne Konto](/img/docs/offline-architecture.svg)
 
-:::tip[Hinweis]
+:::tip[Tipp]
 
-Die Prompt-Bibliothek (kuratierte Prompts) wird zur Build-Zeit als statisches Datenpaket erzeugt — alle Benutzer sehen denselben Inhalt. Sammlungen, eigene Prompts, Sortierreihenfolge und Tags werden im localStorage des jeweiligen Browsers abgelegt und bleiben strikt voneinander getrennt.
+Die Prompt-Bibliothek (kuratierte Prompts) besteht aus statischen Daten, die beim Build verpackt werden: Alle Nutzer sehen denselben Inhalt. Favoriten, eigene Prompts, Sortierung und Tags jedes Nutzers werden im localStorage des jeweiligen Browsers gespeichert und sind voneinander unabhängig.
 
 :::
 
 ## Unterschiede zur Online-Version
 
-| Funktion | Online-Version | Offline-Version |
+| Funktion | Online-Version | Offline-Variante |
 | ---- | ------ | ------ |
-| Prompts durchsuchen/filtern | ✅ | ✅ |
-| Prompts kopieren | ✅ | ✅ |
-| Sammlungsverwaltung | Serverseitig gespeichert | Lokal im Browser |
-| Eigene Prompts | Serverseitig gespeichert | Lokal im Browser |
-| Meine Sammlung (Drag-and-Drop-Sortierung, Tags) | ✅ | ✅ |
-| Mehrsprachigkeit (18 Sprachen) | ✅ | ✅ |
-| Datenimport/-export | ✅ | ✅ (Formate kompatibel) |
+| Prompts durchsuchen / suchen / filtern | ✅ | ✅ |
+| Prompt kopieren / Variablen ausfüllen | ✅ | ✅ |
+| Favoritenverwaltung | Server-Speicherung | Lokale Speicherung im Browser |
+| Eigene Prompts | Server-Speicherung | Lokale Speicherung im Browser |
+| Meine Sammlung (Drag-and-drop-Sortierung, Tags in 11 Farben) | ✅ | ✅ |
+| Seite Mein Konto (lokaler Name / Stufe / Datenverwaltung) | ✅ | ✅ (ohne Passwort, ohne Anmeldung) |
+| Stufensystem (L00–L09) | ✅ | ✅ |
+| Mehrsprachige Unterstützung (18 Sprachen) | ✅ | ✅ |
+| Datenimport / -export | ✅ | ✅ (Formate austauschbar) |
 | Prompt-Detailseite | ✅ | ✅ (statische Daten, ohne Kommentare) |
-| Registrierung/Anmeldung | ✅ | ❌ (kein Konto erforderlich) |
-| Community-Prompts/Abstimmungen | ✅ | ❌ |
-| Kommentare und Feedback | ✅ | ❌ |
+| Nutzerregistrierung / -anmeldung | ✅ | ❌ (kein Konto erforderlich) |
+| Community-Prompt-Liste / Abstimmung | ✅ | ❌ (Listenseite weist auf reine Online-Verfügbarkeit hin) |
+| Kommentare, Diskussionsbereich, KI-Antworten | ✅ | ❌ |
 
 ## Datenspeicherung
 
-Die Daten jedes Benutzers werden **im jeweils eigenen Browser** im localStorage abgelegt — es findet keinerlei Serverkommunikation statt:
+Die Daten jedes Nutzers liegen im localStorage **seines eigenen Browsers**, unabhängig vom Server:
 
-| Daten | Speicherschlüssel | Beschreibung |
+| Datum | Speicherschlüssel | Beschreibung |
 | ---- | ------ | ---- |
-| Sammlungsliste | `local_favorites` | Array der gesammelten Prompt-IDs |
-| Eigene Prompts | `local_user_prompts` | Vom Benutzer erstellte Prompt-Daten |
-| Sortierreihenfolge | `local_myspace_order` | Kartensortierung in „Meine Sammlung" |
-| Eigene Tags | `local_custom_tags` | Tag-Definitionen und Zuordnungen |
+| Favoritenliste | `local_favorites` | Array der IDs der favorisierten Prompts |
+| Eigene Prompts | `local_user_prompts` | Daten der vom Nutzer erstellten Prompts |
+| Sortierung | `local_myspace_order` | Kartenreihenfolge in Meine Sammlung |
+| Benutzerdefinierte Tags | `local_custom_tags` | Tag-Definitionen und Zuordnungen |
+| Lokaler Name | `local_display_name` | Auf der Seite Mein Konto angezeigter Benutzername |
 
 :::caution[Achtung]
 
-- Der localStorage des Browsers ist auf etwa 5 MB begrenzt — für den normalen Betrieb ist das ausreichend.
-- Das Löschen der Browserdaten führt zum Verlust der persönlichen Daten. Wir empfehlen daher, regelmäßig über „Mein Konto → Datenverwaltung → Exportieren" eine Sicherung anzulegen.
-- Beim Wechsel des Geräts oder Browsers müssen die Daten neu importiert werden.
+- Der lokale Browserspeicher ist auf etwa 5 MB begrenzt — für den täglichen Gebrauch ausreichend.
+- Das Löschen der Browserdaten führt zum Verlust persönlicher Daten — sichern Sie regelmäßig über „Mein Konto → Datenverwaltung → Daten exportieren".
+- Nach einem Wechsel von Computer oder Browser müssen die Daten erneut importiert werden.
+- **„Cache leeren" in der Offline-Variante löscht dauerhaft alle Daten in diesem Browser** (Favoriten, Prompts, Tags, Sortierung, Name) und ist nicht wiederherstellbar. Die Bedeutung unterscheidet sich von der Online-Version, in der „Cache leeren" lediglich neu synchronisiert. Exportieren Sie vor der Operation ein Backup.
 
 :::
 
 ## Bereitstellung
 
-Die Offline-Version basiert auf dem Branch `offline`. Nach der einmaligen Bereitstellung durch den Administrator können die Teammitglieder die Anwendung ohne weitere Vorbereitung nutzen.
+Die Offline-Variante basiert auf dem Branch `offline`. Nach einer einmaligen Bereitstellung durch den Administrator müssen die Teammitglieder nichts weiter tun.
 
-### Docker-Bereitstellung (empfohlen)
+### Bereitstellung mit Docker (empfohlen)
 
-Die einfachste Variante — eine einzige Zeile genügt, um die Anwendung auf einem Intranet-Server zu starten:
+Die einfachste Methode: Eine einzige Befehlszeile genügt, um sie auf einem Intranet-Server laufen zu lassen:
 
 ```bash
-# Vorgefertigtes Offline-Image verwenden
+# vorgefertigtes Image der Offline-Variante verwenden
 docker run -d -p 3000:3000 --name aishort-offline ghcr.io/rockbenben/chatgpt-shortcut:offline
 
-# Alternativ über Docker Hub
+# oder über Docker Hub
 docker run -d -p 3000:3000 --name aishort-offline rockben/chatgpt-shortcut:offline
 ```
 
-Anschließend rufen die Teammitglieder `http://<Server-IP>:3000` auf.
+Nach der Bereitstellung greifen die Teammitglieder über `http://<Server-IP>:3000` zu.
 
 Mit `docker-compose`:
 
@@ -96,7 +100,7 @@ services:
 
 ### Build aus dem Quellcode
 
-Falls Sie Prompt-Inhalte anpassen oder die Konfiguration verändern möchten:
+Um Prompt-Inhalte oder die Konfiguration anzupassen:
 
 ```bash
 # Offline-Branch klonen
@@ -106,19 +110,19 @@ cd ChatGPT-Shortcut
 # Abhängigkeiten installieren
 yarn
 
-# Lokale Entwicklung
+# lokale Entwicklung
 yarn start
 
-# Build für eine einzelne Sprache (z. B. Deutsch)
-yarn build --locale de
+# einsprachigen Build erstellen (Chinesisch)
+yarn build --locale zh-Hans
 
-# Build für alle Sprachen
+# alle Sprachen bauen
 yarn build
 ```
 
-Die Build-Artefakte liegen anschließend im Verzeichnis `build/` und können auf einem beliebigen statischen Webserver (Nginx, Apache, Caddy usw.) bereitgestellt werden.
+Das Build-Ergebnis liegt im Verzeichnis `build/` und lässt sich auf jedem statischen Dateiserver bereitstellen (Nginx, Apache, Caddy usw.). Der Offline-Branch hat keinen Community-Abrufschritt; der Build benötigt kein Internet.
 
-### Beispiel-Konfiguration für Nginx
+### Beispielkonfiguration für Nginx
 
 ```nginx
 server {
@@ -133,66 +137,75 @@ server {
 }
 ```
 
-### Bereitstellung über Plattformen
+### Bereitstellung auf Plattformen
 
-Für Vercel, Cloudflare Pages und vergleichbare Plattformen wählen Sie einfach den Branch `offline` aus. Die übrigen Schritte entsprechen der Online-Version — Details siehe [Projektbereitstellung](../deploy).
+Bei Vercel, Cloudflare Pages und anderen Plattformen wählen Sie einfach den Branch `offline`; die übrigen Schritte gleichen der Online-Version, siehe [Projektbereitstellung](../deploy).
+
+## Seite Mein Konto
+
+Die Offline-Variante hat kein Kontosystem, behält aber die Seite „Mein Konto" zur Verwaltung lokaler Daten und Backups:
+
+- **Lokale Daten**: zeigt den Namen (über das Bearbeiten-Symbol änderbar); kein Passwort, keine Anmeldung und keine Abmeldung, E-Mail-Adresse leer
+- **Stufenkarte**: Die Stufe wird anhand der Anzahl der lokal **öffentlich geteilten** Prompts berechnet, nach denselben Regeln wie in der Online-Version
+- **Datenverwaltung**: lokale Daten exportieren, importieren und löschen
 
 ## Datenimport und -export
 
 ### Export
 
-Öffnen Sie „Mein Konto → Datenverwaltung → Exportieren", um persönliche Sammlungen und eigene Prompts als JSON-Datei zu sichern.
+Öffnen Sie „Mein Konto → Datenverwaltung → Daten exportieren", um persönliche Favoriten und eigene Prompts als JSON-Datei zu exportieren. Die Datei enthält Prompts, Favoriten, Sortierung, benutzerdefinierte Tags und Tag-Zuordnungen.
 
 ### Import
 
-Es werden JSON-Dateien in den folgenden Formaten unterstützt:
+Der Import unterstützt folgende JSON-Formate:
 
-- **Exporte aus der Offline-Version**: vollständige Wiederherstellung von Sammlung, Prompts, Sortierung und Tags
-- **Exporte aus der Online-Version**: werden automatisch kompatibel verarbeitet
-  - Eigene Prompts → werden lokal zusammengeführt (Deduplizierung anhand des Titels)
-  - Kuratierte Sammlung (card) → wird mit der lokalen Sammlung zusammengeführt
-  - Community-Sammlung (community) → wird automatisch in lokale, eigene Prompts überführt
-  - MySpace-Sortierung → wird lokal wiederhergestellt
-  - Eigene Tags → werden ergänzend zusammengeführt (vorhandene Tags bleiben erhalten)
+- **Backup von diesem Rechner**: stellt Prompts per ID an Ort und Stelle wieder her (auch geänderte Inhalte) und stellt Favoriten, Sortierung, Tag-Definitionen und Tag-Zuordnungen vollständig wieder her
+- **Dateien aus anderen Quellen** (einschließlich Export der Online-Version, Export einer älteren Offline-Version, von anderen geteilte Dateien):
+  - eigene Prompts → Zusammenführung nach Titel, gleichnamige Einträge überschreiben vorhandene Inhalte nicht
+  - kuratierte Favoriten (card) → in die lokalen Favoriten zusammengeführt
+  - Community-Favoriten (community) → automatisch in lokale eigene Prompts umgewandelt und privat gehalten
+  - MySpace-Sortierung → lokal wiederhergestellt
+  - benutzerdefinierte Tags → ergänzend zusammengeführt (vorhandene werden nicht überschrieben)
 
-### Migration aus der Online-Version
+### Migration von der Online-Version
 
-1. Exportieren Sie Ihre Daten in der Online-Version (aishort.top) unter „Mein Konto"
-2. Importieren Sie die JSON-Datei in der Offline-Version unter „Mein Konto → Datenverwaltung → Importieren"
-3. Community-Sammlungen werden automatisch in lokale Prompts überführt, kuratierte Sammlungen werden regulär übernommen
+1. Exportieren Sie die Daten auf der Seite „Mein Konto" der Online-Version (aishort.top)
+2. Importieren Sie die JSON-Datei in der Offline-Variante unter „Mein Konto → Datenverwaltung"
+3. Community-Favoriten werden automatisch in lokale Prompts umgewandelt, kuratierte Favoriten normal synchronisiert
 
 ## Häufige Fragen
 
-### Wie nutzt das Team die Anwendung nach der Bereitstellung?
+### Wie nutzt das Team die Bereitstellung?
 
-Nach der Bereitstellung auf dem Intranet-Server teilen Sie den Teammitgliedern lediglich die Zugriffsadresse mit (z. B. `http://192.168.1.100:3000`). Jeder öffnet diese im Browser — ohne Installation und ohne Registrierung.
+Nachdem der Administrator auf dem Intranet-Server bereitgestellt hat, teilt er den Teammitgliedern einfach die Zugriffsadresse mit (z. B. `http://192.168.1.100:3000`). Jeder öffnet sie im Browser — ohne Installation, ohne Registrierung.
 
-### Beeinflussen sich die Daten der einzelnen Benutzer gegenseitig?
+### Beeinflussen sich die Daten der Einzelnen?
 
-Nein. Sammlung und eigene Prompts jedes Benutzers liegen im localStorage des jeweils eigenen Browsers und sind vollständig voneinander getrennt. Auf dem Server befindet sich ausschließlich die gemeinsam genutzte Prompt-Bibliothek (Read-only).
+Nein. Die Favoriten und eigenen Prompts jedes Einzelnen liegen im localStorage seines eigenen Browsers und sind völlig unabhängig. Auf dem Server liegt nur die gemeinsam genutzte Prompt-Bibliothek (schreibgeschützt).
 
 ### Können Daten verloren gehen?
 
-Folgende Aktionen führen zum Verlust der persönlichen Daten:
+Folgende Vorgänge führen zum Verlust persönlicher Daten:
 
-- Löschen der Browserdaten bzw. des Caches
-- Nutzung im Privat- oder Inkognito-Modus
-- Wechsel des Geräts oder Browsers
+- Löschen der Browserdaten / des Caches
+- Surfen im privaten / Inkognito-Modus
+- Wechsel von Computer oder Browser
+- Klick auf „Gesamten Cache leeren" in „Mein Konto → Datenverwaltung" (die Offline-Variante löscht dabei direkt alle lokalen Daten)
 
-Wir empfehlen, wichtige Daten regelmäßig über „Mein Konto → Datenverwaltung → Exportieren" als JSON-Datei zu sichern.
+Es empfiehlt sich, wichtige Daten regelmäßig als JSON-Datei über „Mein Konto → Datenverwaltung → Daten exportieren" zu sichern.
 
-### Lassen sich eigene Prompts im Team austauschen?
+### Lassen sich selbst erstellte Prompts im Team teilen?
 
-Ja. Eine Person exportiert die JSON-Datei, die übrigen Teammitglieder importieren sie unter „Mein Konto → Datenverwaltung → Importieren". Die Deduplizierung erfolgt automatisch.
+Ja. Eine Person exportiert die JSON-Datei, die anderen Mitglieder importieren sie über „Mein Konto → Datenverwaltung → Daten importieren"; die Deduplizierung nach Titel erfolgt automatisch, und aus der Datei anderer importierte Prompts überschreiben Ihre gleichnamigen Einträge nicht.
 
 ### Wie wird die Prompt-Bibliothek aktualisiert?
 
-Die Prompt-Bibliothek ist zum Build-Zeitpunkt fest verankert. Zur Aktualisierung:
+Die Prompt-Bibliothek besteht aus statischen Daten, die beim Build verpackt werden. Aktualisierung:
 
-1. Der Administrator ruft den aktuellen Stand des Branches `offline` ab
-2. Anschließend wird die Anwendung neu gebaut und bereitgestellt (oder das aktuelle Docker-Image gezogen)
-3. Die Teammitglieder sehen die neuen Inhalte nach einem Browser-Refresh — persönliche Daten bleiben unverändert erhalten
+1. Der Administrator holt den neuesten Code des Branches `offline`
+2. Er baut neu und stellt neu bereit (oder zieht das neueste Docker-Image)
+3. Die Teammitglieder aktualisieren ihren Browser, um die neuen Inhalte zu sehen (persönliche Daten bleiben unberührt)
 
-### Sind die Datenformate von Offline- und Online-Version kompatibel?
+### Ist das Datenformat der Offline-Variante mit der Online-Version kompatibel?
 
-Ja. Die exportierten JSON-Dateien folgen demselben Format und können zwischen beiden Varianten ausgetauscht werden. Die Prompt-IDs unterscheiden sich (Online: Server-IDs, Offline: Zeitstempel-IDs), beim Import erfolgt die Deduplizierung jedoch über den Titel — es kommt also nicht zu Konflikten.
+Ja. Exportierte JSON-Dateien lassen sich in beiden Versionen importieren. Die Prompt-IDs unterscheiden sich (Server-IDs in der Online-Version, zeitstempelbasierte IDs in der Offline-Variante); der Import dedupliziert nach Titel, ohne Konflikte, und Backups der Offline-Variante werden per ID unverändert wiederhergestellt.

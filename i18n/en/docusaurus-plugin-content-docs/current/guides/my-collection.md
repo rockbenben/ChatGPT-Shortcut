@@ -1,87 +1,106 @@
 ---
 sidebar_label: My Collection
-title: My Collection | Organize AI Prompts with Tags & Sorting
-description: Collect your favorite AI prompts and organize them with custom tags. Drag-and-drop sorting builds a personalized prompt library.
+title: AI Short My Collection | Tags & Drag-and-Drop Sorting
+description: Favorite the AI prompts you love and organize them with custom tags. Drag-and-drop sorting and search help you build a personalized prompt library.
 ---
 
 # My Collection
 
-Once you're logged in, **My collection** gives you a bookmarks-style space for your favorite prompts — drag to reorder, tag for context, and filter by tag when you need something fast. Prompts you create show up here too.
+Once signed in, the **My collection** view lets you organize the prompts you like the way you manage bookmarks — drag to reorder, tag for context, and filter by tag for quick access. Prompts you create show up here too.
 
-:::tip[Online vs. Offline]
+:::tip[Online vs. offline]
 
-In the online edition, collection data is stored on the server (login required). In the [offline edition](../deploy/offline), collection data is stored locally in the browser (localStorage, no login required). The functionality is the same.
+In the online edition, favorites are stored on the server (sign-in required); in the [offline edition](../deploy/offline), favorites are stored locally in the browser (localStorage, no sign-in required). The features are essentially the same.
 
 :::
 
-## View Switching
+## Switching views
 
-The view switcher at the top of the homepage offers two modes:
+The view switcher at the top of the page offers two modes:
 
-- **My collection**: Shows your collected and custom prompts
-- **Explore**: Browses the public curated library
+- **Explore**: browse the public curated prompts
+- **My collection**: shows your favorites and custom prompts
 
-Your browser remembers the last view you used, so you pick up right where you left off.
+The browser remembers your choice and returns to the same view next time. You can also target a view directly with the links `/?view=explore` and `/?view=collection`.
 
-![My Collection View](/img/docs/my-collection-view.webp)
+![My collection view](/img/docs/my-collection-view.webp)
 
-## Collection Overview
+## Collection overview
 
-A summary card at the top of the My Collection view gives you the highlights at a glance:
+At the top of the My collection view is an overview card:
 
-- Four stats — **Total** / **My Prompts** / **Favorites** / **Custom Tags**
-- A **level badge** (L0–L9) that climbs as you **share more prompts to the community**
+- Four stats: **Total** / **My prompts** / **Favorites** / **Custom tags**
+- A **level badge** (L0–L9, displayed as L00–L09) — it advances with **the number of prompts you have shared publicly**; click the badge to see level details in [My account](./account)
 
-## Add to Collection
+## Adding favorites
 
-Click the heart "Collect" button on a card to add it to My Collection.
+Click the heart "**Favorites**" button on a prompt card or in the detail view to add the prompt to My collection.
 
-Collecting a community prompt automatically casts an upvote, helping quality content gain more visibility.
+Favoriting a community prompt automatically casts a like, helping quality content reach more people.
 
-## Remove from Collection
+## Filtering and search
 
-In the My Collection view, click the heart icon on a card to remove it.
+The toolbar at the top of the collection view helps you locate things fast:
 
-## Filter and Search
+- The **All / Prompts / Favorites** segmented switch filters by type
+- Click a custom tag chip to filter by that tag (only one tag applies at a time; click it again to clear)
+- The search box looks up keywords (press **`Ctrl + K`** on desktop to focus, `Esc` to exit)
 
-The toolbar at the top of the collection view helps you find things fast:
+When nothing matches locally, the page first recommends **curated prompts**, and then **community prompts** if those don't match either — you are never left staring at a bare "not found".
 
-- A segmented **All / Prompts / Favorites** switch to filter by type
-- Custom tag chips — click to filter by tag
-- A search box (`Ctrl + K` to focus) for keyword lookup
+## Custom tags
 
-## Custom Tags
+Tag the prompts you favorite to make them easier to classify.
 
-Add tags to your collected prompts for easier classification:
+### Adding a tag
 
-### Add Tag
+1. Click "**Manage tags**" in the toolbar
+2. Enter a tag name and pick one of **11 preset colors** by clicking a color dot
+3. Click "**Add**"; once saved, you can filter by that tag in the filter bar
 
-1. Click "**Manage Tags**" on the toolbar
-2. Enter a tag name and pick one of **11 preset colors**
-3. Save — the tag is now available in the filter bar
+### Managing tags
 
-### Manage Tags
-
-In the "Manage Tags" dialog you can:
+In the "Manage tags" dialog you can:
 
 - Rename tags
-- Change tag color (11 preset colors)
+- Change a tag's color (11 preset colors)
 - Delete tags
 
-![Tag Management Popup](/img/docs/my-collection-tag.png)
+Tag names cannot be empty; while any tag is empty the "**Save**" button stays disabled. Deleting a tag removes only the tag itself — your prompts and favorites are unaffected.
 
-## Drag and Drop Sorting
+![Tag management dialog](/img/docs/my-collection-tag.png)
 
-Drag-and-drop reordering is supported in the My Collection view:
+### Assigning tags to prompts
 
-1. Grab the drag handle on the left edge of the card
-2. Drop it at the target position
-3. The new order saves automatically (to the server in the online edition, to your browser in the offline edition)
+Click the tag icon on a card (grey when the prompt has no tags) and tick the tags you want to bind in the dropdown:
 
-![Drag and Drop Sorting](/img/docs/my-collection-drag.webp)
+- Several tags can be ticked at once
+- Changes save automatically when the dropdown closes
+- If you have no custom tags yet, clicking the tag icon opens the "Manage tags" dialog directly
+
+## Drag-and-drop sorting
+
+In the My collection view you can drag cards to reorder them:
+
+1. Drag the handle on the left edge of a card
+2. Release at the target position
+3. The new order saves automatically (to the server in the online edition, to the browser in the offline edition)
+
+While a filter is active, dragging only adjusts the relative order of the visible cards. If saving fails, the order rolls back to where it was before the drag and a message appears. Keyboard users can pick a card up with Space/Enter, move it with the arrow keys, and drop it with Space/Enter again.
+
+![Drag-and-drop sorting](/img/docs/my-collection-drag.webp)
+
+## Removing favorites and unavailable entries
+
+Click the heart icon on a card to remove it from your favorites. When the original author of a community prompt stops sharing it, the card shows a notice:
+
+- **Convert to private**: copies the prompt's content into a private prompt of your own, then removes it from favorites
+- **Remove from favorites**: removes just this favorite
+
+Unavailable entries with no local cache can only be removed — they cannot be converted.
 
 ## Related Documentation
 
-- [Custom Prompts](./user-prompts) - Create and manage prompts
-- [Interface Guide](./interface) - Search and filter
-- [Account Management](./account) - Login and settings
+- [Custom prompts](./user-prompts) - Create and manage prompts
+- [Interface Guide](./interface) - Search and filters
+- [Account](./account) - Sign-in and settings

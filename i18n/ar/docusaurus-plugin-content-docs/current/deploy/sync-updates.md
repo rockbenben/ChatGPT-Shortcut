@@ -1,29 +1,49 @@
 ---
-sidebar_label: مزامنة Fork مع المصدر
-title: مزامنة تحديثات AI Short | Fork يتابع المصدر تلقائيًا
-description: اجعل Fork الخاص بـ AI Short يتابع تحديثات المصدر تلقائيًا — حل لمشكلة عدم ظهور التحديثات في نشر Vercel، وتفعيل المزامنة التلقائية عبر GitHub Actions.
+sidebar_label: تفعيل التحديث المتزامن
+title: تحديث AI Short المتزامن | متابعة الـ fork للمستودع الأصلي
+description: اجعل الـ fork الخاص بك من AI Short يتابع تحديثات المستودع الأصلي — وحل مشكلة عدم ظهور التحديثات في نشر Vercel باستخدام Sync fork أو الدمج اليدوي.
 ---
 
-# مزامنة Fork مع المصدر
+# تفعيل التحديث المتزامن
 
-قد يظل النشر بنقرة واحدة على Vercel يعرض تنبيه "تحديث متاح" — لأن Vercel يُنشئ مشروعًا جديدًا بدلًا من Fork، فلا يستطيع اكتشاف التحديثات الأصلية. لإصلاح ذلك:
+عند النشر على Vercel بنقرة واحدة، ينشئ Vercel افتراضياً **مستودعاً جديداً** بدلاً من fork، لذلك لا يرى تحديثات المستودع الأصلي ويبقى المشروع على النسخة القديمة. الحل هو عمل Fork أولاً ثم استيراد الـ fork إلى Vercel:
 
-1. احذف المستودع الأصلي
-2. استخدم زر **Fork** في أعلى يمين الصفحة لعمل Fork لهذا المشروع
-3. في [صفحة مشروع Vercel الجديد](https://vercel.com/new)، أعد استيراد المستودع المُفرَّع ضمن Import Git Repository وانشره
+1. في صفحة المشروع على GitHub انقر زر **Fork** في أعلى اليمين
+2. افتح [صفحة مشروع Vercel الجديد](https://vercel.com/new) واختر في Import Git Repository المستودع الذي عملت له fork ثم انشره
+3. بعد ذلك، عند كل مزامنة مع المستودع الأصلي، يعيد Vercel البناء تلقائياً
 
-## تفعيل التحديث التلقائي
+## مزامنة كود المستودع الأصلي
 
-> إذا واجهت خطأ Upstream Sync، شغّل Sync Fork يدويًا مرة واحدة!
+### الطريقة الأولى: المزامنة من صفحة GitHub (موصى بها)
 
-بعد عمل Fork، فعّل Workflows يدويًا من صفحة Actions وشغّل Upstream Sync Action مرة واحدة. بعد التفعيل، يتزامن المشروع تلقائيًا كل يوم:
+1. افتح صفحة المستودع الذي عملت له fork
+2. فوق الفرع انقر **Sync fork**
+3. انقر **Update branch**
 
-![Auto-update](https://img.newzone.top/2023-05-19-11-57-59.png?imageMogr2/format/webp)
+بعد المزامنة يُطلق Vercel نشراً تلقائياً. هذه ميزة أصلية في GitHub ولا تحتاج إلى إعداد Actions إضافي.
 
-![Enable auto-update](https://img.newzone.top/2023-05-19-11-59-26.png?imageMogr2/format/webp)
+### الطريقة الثانية: الدمج اليدوي محلياً
 
-## التحديث اليدوي
+```bash
+# إضافة المستودع الأصلي (مرة واحدة فقط)
+git remote add upstream https://github.com/rockbenben/ChatGPT-Shortcut.git
 
-هل تريد التحديث فورًا يدويًا؟ راجع [توثيق GitHub لمزامنة Fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork).
+# جلب تحديثات المستودع الأصلي
+git fetch upstream
 
-يمكنك وضع نجمة / متابعة هذا المشروع لتلقّي إشعارات بالميزات الجديدة.
+# الدمج في فرعك (اختر main أو speedup/data-retrieval حسب فرع النشر)
+git checkout main
+git merge upstream/main
+
+# الدفع إلى الـ fork
+git push origin main
+```
+
+يمكنك أيضاً الرجوع إلى [توثيق GitHub لمزامنة الـ fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork).
+
+## ملاحظات
+
+- **اختيار الفرع**: `main` هو الأساس مفتوح المصدر (بلا إعلانات وإحصاءات)، و`speedup/data-retrieval` فرع النشر عبر الإنترنت، ونسخة عدم الاتصال تستخدم `offline`. زامن الفرع الذي تنشره.
+- **اجمع تخصيصاتك في مكان واحد**: بعد تعديل عنوان الموقع أو الموجّهات أو الإعدادات قد تظهر تعارضات عند المزامنة. ضع تعديلاتك في commits منفصلة، واحتفظ بتعديلاتك عند التعارض.
+- **لا تزامن `gh-pages`**: فهو فرع مخرجات النشر ويحدّثه Actions تلقائياً.
+- ضع Star / Watch للمشروع لتصلك إشعارات الميزات الجديدة في وقتها.

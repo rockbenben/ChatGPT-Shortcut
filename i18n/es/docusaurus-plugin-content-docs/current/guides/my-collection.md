@@ -1,87 +1,106 @@
 ---
-sidebar_label: Mi Colección
-title: Mi Colección | Organiza Prompts de IA con Etiquetas y Orden Personalizado
-description: "Reúne tus prompts favoritos y organízalos con etiquetas personalizadas. El orden por arrastrar y soltar crea una biblioteca de prompts personalizada."
+sidebar_label: Mi colección
+title: Mi colección de AI Short | Etiquetas y orden arrastrando
+description: Guarda los prompts de IA que te gustan y organízalos con etiquetas personalizadas. Ordena arrastrando, filtra y busca para crear tu propia biblioteca de prompts.
 ---
 
-# Mi Colección
+# Mi colección
 
-Una vez que hayas iniciado sesión, **Mi Colección** te ofrece un espacio estilo marcadores para tus prompts favoritos — arrástralos para reordenarlos, ponles etiquetas para contextualizarlos y filtra por etiqueta cuando necesites encontrar algo rápido. Los prompts que creas también aparecen aquí.
+Con la sesión iniciada, la vista **Mi colección** te permite organizar los prompts que te gustan como si fueran marcadores: ordenar arrastrando y soltando, etiquetas personalizadas y filtrado por etiqueta para tenerlos siempre a mano. Los prompts que crees también aparecen aquí.
 
-:::tip[Versión online vs. versión offline]
+:::tip[Versión online y versión offline]
 
-En la versión online, los datos de la colección se guardan en el servidor (requiere iniciar sesión). En la [versión offline](../deploy/offline), los datos se guardan localmente en el navegador (localStorage, sin necesidad de iniciar sesión). Las funciones son las mismas.
+En la versión online los favoritos se guardan en el servidor (es necesario iniciar sesión); en la [versión de despliegue offline](../deploy/offline) se guardan en el navegador (localStorage, sin inicio de sesión). Las funciones son prácticamente las mismas.
 
 :::
 
-## Cambio de Vista
+## Cambio de vista
 
-El selector de vista en la parte superior de la página de inicio ofrece dos modos:
+El botón de cambio de vista de la parte superior ofrece dos modos:
 
-- **Mi Colección**: muestra tus prompts coleccionados y personalizados
-- **Explorar**: navega por la biblioteca pública curada
+- **Explorar**: consulta los prompts públicos seleccionados
+- **Mi colección**: muestra tus favoritos y tus prompts personalizados
 
-El navegador recuerda la última vista que usaste, para que puedas retomar exactamente donde lo dejaste.
+El navegador recuerda tu elección y la próxima vez vuelve a la última vista. También puedes forzarla con los enlaces `/?view=explore` y `/?view=collection`.
 
-![Vista Mi Colección](/img/docs/my-collection-view.webp)
+![Vista Mi colección](/img/docs/my-collection-view.webp)
 
-## Resumen de la Colección
+## Resumen de la colección
 
-Una tarjeta de resumen en la parte superior de la vista Mi Colección te muestra los aspectos más destacados de un vistazo:
+En la parte superior de la vista Mi colección hay una tarjeta de resumen:
 
-- Cuatro estadísticas — **Total** / **Mis Prompts** / **Favoritos** / **Etiquetas Personalizadas**
-- Un **distintivo de nivel** (L0–L9) que sube a medida que **compartes más prompts con la comunidad**
+- Cuatro estadísticas: **Total** / **Mis prompts** / **Favoritos** / **Etiquetas personalizadas**
+- Una **insignia de nivel** (L0–L9, que en la página se muestra como L00–L09): sube según el **número de prompts que has compartido públicamente**; pulsa la insignia para abrir [Mi Cuenta](./account) y ver los detalles del nivel
 
-## Añadir a la Colección
+## Añadir favoritos
 
-Haz clic en el botón de corazón "Coleccionar" de una tarjeta para añadirla a Mi Colección.
+Pulsa el botón de corazón «Guardar en favoritos» en la tarjeta o en la página de detalles para añadir el prompt a Mi colección.
 
-Coleccionar un prompt de la comunidad emite automáticamente un voto a favor, ayudando a que el contenido de calidad gane más visibilidad.
+Al guardar un prompt de la comunidad se emite automáticamente un voto positivo, lo que ayuda a que el buen contenido tenga más visibilidad.
 
-## Eliminar de la Colección
+## Filtros y búsqueda
 
-En la vista Mi Colección, haz clic en el icono de corazón de una tarjeta para eliminarla.
+La barra de herramientas de la parte superior de la vista de colección permite localizar contenido rápido:
 
-## Filtrar y Buscar
+- Tres pestañas **Todo / Prompts / Favoritos** para filtrar por tipo
+- Pulsa una etiqueta personalizada para filtrar por ella (solo hay una etiqueta activa a la vez; púlsala de nuevo para quitarla)
+- El cuadro de búsqueda encuentra por palabra clave (en escritorio, **`Ctrl + K`** para enfocar y `Esc` para salir)
 
-La barra de herramientas en la parte superior de la vista de colección te ayuda a encontrar lo que buscas rápidamente:
+Si no hay resultados locales, la página recomienda primero **prompts seleccionados** y, si tampoco hay, **prompts de la comunidad**: nunca te deja delante de un frío «no se encontró».
 
-- Un selector segmentado **Todo / Prompts / Favoritos** para filtrar por tipo
-- Chips de etiquetas personalizadas — haz clic para filtrar por etiqueta
-- Un cuadro de búsqueda (`Ctrl + K` para enfocar) para búsqueda por palabras clave
+## Etiquetas personalizadas
 
-## Etiquetas Personalizadas
+Añade etiquetas a tus prompts guardados para clasificarlos.
 
-Añade etiquetas a tus prompts coleccionados para una clasificación más cómoda:
+### Añadir etiquetas
 
-### Añadir Etiqueta
+1. Pulsa «**Administrar etiquetas**» en la barra de herramientas
+2. Escribe el nombre de la etiqueta y elige uno de los **11 colores predefinidos** pulsando el punto de color
+3. Pulsa «Añadir»; tras guardar ya puedes filtrar por esa etiqueta en la barra de filtros
 
-1. Haz clic en "**Administrar Etiquetas**" en la barra de herramientas
-2. Escribe un nombre de etiqueta y elige uno de los **11 colores predefinidos**
-3. Guarda — la etiqueta ya estará disponible en la barra de filtros
+### Gestionar etiquetas
 
-### Administrar Etiquetas
+En la ventana «Administrar etiquetas» puedes:
 
-En el diálogo "Administrar Etiquetas" puedes:
-
-- Renombrar etiquetas
+- Cambiar el nombre de la etiqueta
 - Cambiar el color de la etiqueta (11 colores predefinidos)
-- Eliminar etiquetas
+- Eliminar la etiqueta
 
-![Ventana de Gestión de Etiquetas](/img/docs/my-collection-tag.png)
+El nombre no puede quedar vacío: si hay etiquetas sin nombre, el botón «Guardar» se desactiva. Al eliminar una etiqueta solo se elimina la etiqueta en sí; los prompts y los favoritos no se ven afectados.
 
-## Reordenar Arrastrando
+![Ventana Administrar etiquetas](/img/docs/my-collection-tag.png)
 
-El reordenamiento por arrastrar y soltar está disponible en la vista Mi Colección:
+### Asignar etiquetas a un prompt
 
-1. Sujeta el tirador en el borde izquierdo de la tarjeta
+Pulsa el icono de etiqueta de la tarjeta (gris si no tiene etiquetas) y marca en la lista desplegable las etiquetas que quieras vincular:
+
+- Puedes marcar varias etiquetas a la vez
+- Al cerrar la lista desplegable se guarda automáticamente
+- Si aún no tienes etiquetas personalizadas, al pulsar el icono se abre directamente la ventana «Administrar etiquetas»
+
+## Orden arrastrando
+
+En la vista Mi colección puedes arrastrar para cambiar el orden de las tarjetas:
+
+1. Arrastra el asa de la izquierda de la tarjeta
 2. Suéltala en la posición de destino
-3. El nuevo orden se guarda automáticamente (en el servidor en la versión online, en el navegador en la versión offline)
+3. El nuevo orden se guarda automáticamente (en la versión online en el servidor; en la offline en el navegador)
 
-![Reordenar Arrastrando](/img/docs/my-collection-drag.webp)
+Con un filtro activo, el arrastre solo cambia el orden relativo de las tarjetas visibles. Si falla el guardado, la tarjeta vuelve a su posición anterior y se avisa. Con el teclado también puedes coger una tarjeta con espacio/Intro, moverla con las flechas y soltarla con espacio/Intro.
 
-## Documentación Relacionada
+![Operación de arrastrar y soltar](/img/docs/my-collection-drag.webp)
 
-- [Prompts Personalizados](./user-prompts) - Crear y gestionar prompts
-- [Guía de Interfaz](./interface) - Búsqueda y filtros
-- [Gestión de Cuenta](./account) - Inicio de sesión y ajustes
+## Quitar favoritos y entradas no disponibles
+
+Pulsa el icono de corazón de la tarjeta para quitar el favorito. Si el autor original deja de compartir un prompt de la comunidad, la tarjeta muestra un aviso:
+
+- **Convertir a privado**: copia el contenido de ese prompt como un prompt privado propio y lo quita de los favoritos
+- **Quitar de favoritos**: solo elimina esa entrada
+
+Las entradas no disponibles sin caché local solo se pueden quitar; no se pueden convertir a privado.
+
+## Documentación relacionada
+
+- [Prompts personalizados](./user-prompts) - Crear y gestionar prompts
+- [Guía de interfaz](./interface) - Búsqueda y filtros
+- [Gestión de cuenta](./account) - Inicio de sesión y ajustes

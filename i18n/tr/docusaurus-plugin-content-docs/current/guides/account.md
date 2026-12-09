@@ -1,75 +1,96 @@
 ---
 sidebar_label: Hesap Yönetimi
 title: AI Short Hesap Yönetimi | Google ve Şifresiz Giriş
-description: AI Short'ta Google ile tek tıkla giriş yapın veya e-posta tabanlı şifresiz girişi kullanın. Şifrenizi sıfırlayın, önbelleği temizleyin ve koleksiyonlarınıza tüm cihazlarınızdan saniyeler içinde erişin.
+description: Google ile tek tıkla giriş yapın veya e-posta bağlantısıyla şifresiz girişi kullanın. Hesap sayfasındaki seviye ilerlemesini, veri yönetimini ve güvenlik ayarlarını öğrenin.
 ---
 
 # Hesap Yönetimi
 
-AiShort hesap olmadan da çalışır — ancak **giriş yapmak** favori promptlarınızı toplamanıza, kendi promptlarınızı oluşturmanıza, bunları toplulukla paylaşmanıza ve cihazlar arasında senkronize etmenize olanak tanır. Bu sayfa giriş, kayıt, şifre ve verileri kapsar.
+AiShort giriş yapmadan da çalışır — ancak **giriş yaptıktan sonra** beğendiğiniz promptları kaydedebilir, kendi promptlarınızı oluşturabilir, toplulukta paylaşabilir ve verilerinizi cihazlar arasında senkronize edebilirsiniz. Aşağıda giriş, kayıt, hesap sayfası ve veri yönetimi anlatılır.
 
 ## Giriş Yöntemleri
 
-Giriş iletişim kutusu "**Şifre ile Giriş**" ve "**Şifresiz Giriş**" sekmeleri ile tek tıkla Google girişi sunar.
+Ana sayfanın sağ üst köşesindeki "**Giriş Yap**"a tıklayarak giriş penceresini açın: iki yöntem ve ek olarak tek tıkla Google girişi sunulur.
 
 ### Şifre ile Giriş
 
-Kullanıcı adınız veya kayıtlı e-postanız ile şifrenizi kullanarak giriş yapın.
+**Kullanıcı adı veya kayıtlı e-posta** ve şifreyle giriş yapın. Şifrenizi unuttuysanız giriş alanının altındaki "Şifremi unuttum?"a tıklayın.
 
 ### Şifresiz Giriş
 
-1. "Şifresiz Giriş"e geçin ve kayıtlı e-postanızı girin
-2. "**Giriş Bağlantısı Al**"a tıklayın — gelen kutunuza bir giriş bağlantısı gönderilir
-3. Giriş yapmak için bağlantıyı açın
+1. "**Şifresiz Giriş**"e geçin ve kayıtlı e-postanızı girin (kullanıcı adı da kabul edilir)
+2. "**Giriş Bağlantısı Al**"a tıklayın — giriş bağlantısı e-postanıza gönderilir
+3. E-postadaki bağlantıyı açarak giriş yapın
 
-Hatırlanacak bir şey yok — ara sıra giriş yapanlar için kullanışlı.
+Şifre ezberlemeye gerek yok; sık giriş yapmayanlar için uygundur. Bağlantının geçerlilik süresi vardır, aldıktan sonra mümkün olan en kısa sürede tıklayın.
 
 ### Google ile Giriş
 
-Tek tıkla giriş yapmak için giriş iletişim kutusundaki Google düğmesine tıklayın. Bunu ilk kez yaptığınızda, ayrı bir kayıt adımı olmadan sizin için otomatik olarak bir hesap oluşturulur.
+Giriş penceresinin altındaki Google düğmesine tıklayın ve açılan pencerede yetkilendirmeyi tamamlayın. İlk girişte hesap otomatik olarak oluşturulur.
 
 ![](/img/docs/account-login.png)
 
-## Hesap Kaydı
+## Hesap Oluşturma
 
-1. Giriş iletişim kutusunda kayda geçmek için "**Hemen Kaydol**"a tıklayın
-2. E-posta, kullanıcı adı ve şifre girin; Gizlilik Politikası ve Kullanım Koşullarını kabul edin
-3. Gönderdikten sonra otomatik olarak giriş yapılır
+1. Giriş penceresinde "**Hemen Kaydol**"a tıklayarak kayıt sekmesine geçin
+2. Kullanıcı adı, e-posta ve şifre girin; "Kullanım Koşulları" ve "Gizlilik Politikası"nı kabul edin
+3. "Kayıt Ol"a tıklayın — başarılı kayıttan sonra otomatik olarak giriş yapılır
 
 ![](/img/docs/account-register.png)
 
-## Hesabım
+## "Hesabım" Sayfası
 
-Giriş yaptıktan sonra profilinizi, şifrenizi, seviyenizi ve verilerinizi yönetmek için "**Hesabım**" sayfasını açın.
+Girişten sonra sağ üstteki ayarlar menüsünden "**Hesabım**"a gidin (doğrudan `/user` adresini de açabilirsiniz). Sayfa üç bölümden oluşur:
 
-![Hesabım sayfası](/img/docs/account-profile.png)
+- **Hesap kartı**: avatar (kullanıcı adının ilk harfi), kullanıcı adı, e-posta ve hesap türü (Google hesabı / e-posta hesabı)
+- **Seviye kartı**: mevcut seviye, yükselme ilerlemesi ve sonraki seviye ipucu
+- **Veri istatistikleri**: promptlarım, herkese açık, favoriler, özel etiketler ve "Koleksiyonum"a hızlı geçiş
 
-### Kullanıcı Adını Değiştir
+Altında "Veri Yönetimi" ve "Güvenlik Ayarları" kartları yer alır.
 
-Kullanıcı adınızın yanındaki düzenleme simgesine tıklayın, ardından kaydedin.
+!["Hesabım" sayfası](/img/docs/account-profile.png)
 
-### Şifre Değiştir
+### Kullanıcı Adını Değiştirme
 
-1. Mevcut şifrenizi girin
-2. Yeni şifrenizi girin ve onaylayın
-3. Göndermek için "Şifreyi Değiştir"e tıklayın
-
-Şifrenizi mi unuttunuz? Giriş iletişim kutusunda "Şifremi Unuttum"a tıklayın, kayıtlı e-postanızı girin, "Sıfırlama E-postası Gönder"e tıklayın ve bağlantıyı takip edin.
+Kullanıcı adının yanındaki düzenleme simgesine tıklayın, yeni adı girip Enter'a veya kaydet düğmesine basın; Esc iptal eder.
 
 ### Seviyem
 
-Hesap sayfası **seviyenizi (L0–L9)** ve bir sonraki aşamaya ilerlemenizi gösterir — seviyeniz **toplulukta kaç prompt paylaştığınıza** göre belirlenir.
+Seviye, **herkese açık paylaştığınız prompt sayısına** göre otomatik hesaplanır; toplam 10 seviye vardır (L0–L9, sayfada L00–L09 olarak gösterilir):
 
-## Veri Yönetimi
+| Seviye | Ad               | Gereken herkese açık paylaşım |
+| ------ | ---------------- | ----------------------------- |
+| L0     | Acemi Kâşif      | 0                             |
+| L1     | Bronz            | 1                             |
+| L2     | Gümüş            | 3                             |
+| L3     | Altın            | 8                             |
+| L4     | Platin           | 18                            |
+| L5     | Elmas            | 35                            |
+| L6     | Safir            | 60                            |
+| L7     | Yakut            | 100                           |
+| L8     | Zümrüt           | 160                           |
+| L9     | Yıldız Tozu      | 260                           |
 
-"Hesabım → Veri Yönetimi" bölümü üç işlem sunar:
+Seviye kartı mevcut seviyeyi ve "sonraki seviye için N tane daha paylaşın" biçimindeki ilerlemeyi gösterir. Seviye kartına tıklayarak "Tüm seviyeleri gör" penceresini açabilir, 10 seviyenin adını, açılma koşullarını ve güncel ilerlemenizi önizleyebilirsiniz.
 
-- **Önbelleği Temizle** — yerel önbelleğe alınmış verileri yeniler; veriler senkronize olmadığında veya görüntülemede sorun yaşandığında kullanın. Koleksiyonlarınız ve özel promptlarınız kaybolmaz, bu yalnızca yeniden senkronizasyonu zorlar
-- **Promptları Dışa Aktar** — yedekleme için bir JSON dosyası dışa aktarır (bkz. [Özel Promptlar](./user-prompts#promptları-dışa-aktar))
-- **Promptları İçe Aktar** — bir JSON dosyasından promptları ve koleksiyonları içe aktarır
+### Veri Yönetimi
+
+- **Promptları Dışa Aktar** — promptları, favorileri, sıralamayı ve özel etiketleri JSON dosyası olarak dışa aktarır (düğmenin üstünde dosyaya kaç prompt ve favori gireceği görünür)
+- **Promptları İçe Aktar** — düğmeye tıklayıp JSON dosyası seçin veya dosyayı doğrudan bu satıra sürükleyin; sistem verileri otomatik birleştirir (kurallar için bkz. [Özel Promptlar → Promptları içe aktarma](./user-prompts#promptları-içe-aktarma))
+- **Önbelleği Temizle** — tarayıcıdaki yerel önbelleği temizler ve verileri sunucudan yeniden senkronize eder. Favoriler ve özel promptlar kaybolmaz; veriler senkronize olmadığında veya görüntülemede sorun çıktığında kullanın
+
+### Güvenlik Ayarları
+
+- **Şifre Değiştir** — şifre değiştirme penceresi açılır; e-posta hesapları önce mevcut şifreyi girmelidir, Google hesapları doğrudan yeni şifre belirler
+- **Şifremi unuttum?** — kayıtlı e-postayı girin, "Sıfırlama E-postası Gönder"e tıklayın ve e-postadaki bağlantıyı izleyin
+- **Çıkış** — bu cihazdaki oturumu kapatır ve yerel oturum önbelleğini temizler
+
+## Giriş Yapmadan Hesap Sayfasını Açma
+
+`/user` adresine doğrudan giriş yapmadan gidildiğinde sayfa "Hesabınızı görmek için giriş yapın" mesajını, giriş düğmesini ve ana sayfaya dönüş bağlantısını gösterir. Yükleme başarısız olursa "Tekrar dene" görünür; hata boş sayfa gibi gösterilmez.
 
 ## İlgili Belgeler
 
-- [Başlarken](./getting-started) - Temel kullanım
-- [Koleksiyonum](./my-collection) - Koleksiyon yönetimi
-- [Özel Promptlar](./user-prompts) - Oluşturma ve yönetim
+- [Başlarken](./getting-started) — temel kullanım
+- [Koleksiyonum](./my-collection) — favori yönetimi
+- [Özel Promptlar](./user-prompts) — oluşturma ve yönetim

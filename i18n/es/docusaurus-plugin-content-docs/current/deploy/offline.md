@@ -1,86 +1,90 @@
 ---
-sidebar_label: Versión Offline (intranet corporativa)
-title: Despliegue Offline de AI Short | Intranet corporativa sin servidores externos
-description: La versión offline de AI Short está pensada para empresas y equipos que no pueden acceder a internet. Sin backend, sin registro de cuentas, los datos se almacenan localmente en el navegador. Listo para usar.
+sidebar_label: Versión offline (intranet corporativa)
+title: Despliegue offline de AI Short | Intranet corporativa sin servidor externo
+description: La versión offline de AI Short está pensada para empresas y equipos sin acceso a internet. Sin servidor backend ni registro, con los datos guardados en el navegador y lista para usar.
 ---
 
-# Despliegue en Versión Offline
+# Versión de despliegue offline
 
-> **Audiencia objetivo**: administradores de TI o responsables técnicos encargados del despliegue. Los usuarios finales solo necesitan acceder a la dirección interna que el administrador haya desplegado; no necesitan leer este documento.
+> **A quién va dirigido**: administradores de TI o responsables técnicos encargados del despliegue. Los usuarios normales solo tienen que abrir la dirección de la intranet que les indique el administrador; no necesitan leer esto.
 
-**Escenarios de uso**: intranets corporativas, redes del sector gobierno, entornos clasificados, sectores regulados (banca, salud, seguros), redes universitarias y cualquier otro entorno en el que **no se pueda o no convenga acceder a internet**.
+**Caso de uso**: entornos que no pueden o no quieren acceder a internet, como intranets corporativas, redes gubernamentales, entornos clasificados o redes de campus.
 
-Sin backend, sin registro: todos los datos se guardan localmente en el navegador. Una vez desplegado, el equipo solo tiene que abrir el navegador en la red interna para empezar a usarlo.
+Sin backend y sin registro: todos los datos se guardan en el navegador. Una vez desplegada, el equipo de la intranet abre el navegador y la usa directamente.
 
-## Cómo lo usa el equipo
+## Cómo la usa el equipo
 
-La versión offline es un sitio estático puro. Tras desplegarlo en un servidor de la intranet, los miembros del equipo acceden a la dirección interna desde su navegador:
+La versión offline es un sitio web puramente estático. Tras desplegarla en un servidor de la intranet, los miembros acceden a la dirección interna desde el navegador:
 
-1. El **administrador** despliega la versión offline en un servidor de la intranet (por ejemplo, `http://192.168.1.100:3000`)
-2. Los **miembros del equipo** abren esa dirección en su navegador y pueden explorar, buscar y copiar prompts
-3. Los **favoritos y prompts personalizados de cada persona se guardan en su propio navegador**, sin interferir entre sí
-4. No hace falta registrarse ni instalar ningún software: se abre y se usa
+1. **El administrador** despliega la versión offline en un servidor de la intranet (p. ej. `http://192.168.1.100:3000`)
+2. **Los miembros del equipo** abren esa dirección en el navegador y ya pueden navegar, buscar y copiar prompts
+3. Los **favoritos y prompts propios de cada persona se guardan en su propio navegador**, sin afectarse entre sí
+4. No hace falta cuenta ni instalar nada: se abre y se usa
 
-![Arquitectura de datos de la versión offline: un único servidor de la intranet aloja una biblioteca de prompts compartida y de solo lectura; los favoritos, prompts, orden y etiquetas de cada usuario viven en el localStorage de su propio navegador, de forma independiente y sin cuentas.](/img/docs/offline-architecture.svg)
+![Arquitectura de datos de la versión offline: un servidor de la intranet aloja la biblioteca de prompts compartida y de solo lectura; los favoritos, prompts, orden y etiquetas de cada usuario se guardan en el localStorage de su navegador, de forma independiente y sin cuenta](/img/docs/offline-architecture.svg)
 
-:::tip[Nota]
+:::tip[Aviso]
 
-La biblioteca de prompts (prompts curados) son datos estáticos empaquetados en tiempo de compilación, por lo que todos los usuarios ven el mismo contenido. Los favoritos, prompts personalizados, orden y etiquetas de cada usuario se guardan en el localStorage de su propio navegador y son completamente independientes.
+La biblioteca de prompts (prompts seleccionados) es un dato estático empaquetado en el build: todos los usuarios ven el mismo contenido. Los favoritos, los prompts propios, el orden y las etiquetas de cada usuario se guardan en el localStorage de su navegador, de forma independiente.
 
 :::
 
 ## Diferencias con la versión online
 
 | Función | Versión online | Versión offline |
-| ------- | -------------- | --------------- |
-| Explorar/buscar/filtrar prompts | ✅ | ✅ |
-| Copiar prompts | ✅ | ✅ |
-| Gestión de favoritos | Servidor | Navegador local |
-| Prompts personalizados | Servidor | Navegador local |
-| Mi Colección (arrastrar para ordenar, etiquetas) | ✅ | ✅ |
+| ---- | ------ | ------ |
+| Navegar, buscar y filtrar prompts | ✅ | ✅ |
+| Copiar prompts / rellenar variables | ✅ | ✅ |
+| Gestión de favoritos | Almacenamiento en servidor | Almacenamiento local en el navegador |
+| Prompts personalizados | Almacenamiento en servidor | Almacenamiento local en el navegador |
+| Mi colección (orden arrastrando, etiquetas de 11 colores) | ✅ | ✅ |
+| Página Mi Cuenta (alias, nivel y gestión de datos locales) | ✅ | ✅ (sin contraseña ni inicio de sesión) |
+| Sistema de niveles (L00–L09) | ✅ | ✅ |
 | Soporte multilingüe (18 idiomas) | ✅ | ✅ |
-| Importación/exportación de datos | ✅ | ✅ (formatos compatibles) |
-| Página de detalle del prompt | ✅ | ✅ (datos estáticos, sin comentarios) |
-| Registro/inicio de sesión | ✅ | ❌ (sin cuentas) |
-| Listado/votación de prompts de la comunidad | ✅ | ❌ |
-| Comentarios y feedback | ✅ | ❌ |
+| Importar / exportar datos | ✅ | ✅ (formato compatible) |
+| Página de detalles del prompt | ✅ | ✅ (datos estáticos, sin comentarios) |
+| Registro / inicio de sesión | ✅ | ❌ (no se necesita cuenta) |
+| Lista y votación de prompts de la comunidad | ✅ | ❌ (la página de lista indica que solo está disponible online) |
+| Comentarios, debate y respuestas de IA | ✅ | ❌ |
 
 ## Almacenamiento de datos
 
 Los datos de cada usuario se guardan en el localStorage de **su propio navegador**, sin relación con el servidor:
 
-| Datos | Clave de almacenamiento | Descripción |
-| ----- | ----------------------- | ----------- |
-| Lista de favoritos | `local_favorites` | Array con los IDs de los prompts favoritos |
-| Prompts personalizados | `local_user_prompts` | Datos de los prompts creados por el usuario |
-| Orden de presentación | `local_myspace_order` | Orden de las tarjetas en Mi Colección |
-| Etiquetas personalizadas | `local_custom_tags` | Definición de etiquetas y sus asignaciones |
+| Dato | Clave de almacenamiento | Descripción |
+| ---- | ------ | ---- |
+| Lista de favoritos | `local_favorites` | Array de ID de los prompts favoritos |
+| Prompts propios | `local_user_prompts` | Datos de los prompts creados por el usuario |
+| Orden | `local_myspace_order` | Orden de las tarjetas en Mi colección |
+| Etiquetas personalizadas | `local_custom_tags` | Definiciones de etiquetas y sus asignaciones |
+| Alias local | `local_display_name` | Nombre de usuario que se muestra en Mi Cuenta |
 
 :::caution[Atención]
 
-- El almacenamiento local del navegador tiene un límite de aproximadamente 5 MB, suficiente para el uso diario.
-- Borrar los datos del navegador implica perder los datos personales — se recomienda hacer copia de seguridad periódica desde "Mi cuenta → Gestión de datos → Exportar datos".
-- Al cambiar de equipo o de navegador será necesario reimportar los datos.
+- El almacenamiento local del navegador tiene un límite de unos 5 MB, suficiente para el uso diario.
+- Borrar los datos del navegador hace perder los datos personales: conviene hacer copias periódicas con «Mi Cuenta → Gestión de datos → Exportar datos».
+- Si cambias de ordenador o de navegador tendrás que volver a importar los datos.
+- **El «Borrar caché» de la versión offline elimina permanentemente todos los datos de este navegador** (favoritos, prompts, etiquetas, orden y alias) y no se pueden recuperar. Su significado difiere del «Borrar caché» de la versión online, que solo resincroniza. Haz una exportación de seguridad antes de usarlo.
 
 :::
 
 ## Despliegue
 
-La versión offline se basa en la rama `offline`. Una vez que el administrador haya hecho el despliegue, los miembros del equipo no tendrán que hacer absolutamente nada para empezar a usarlo.
+La versión offline se basa en la rama `offline`. Una vez que el administrador la despliega, los miembros del equipo pueden usarla sin hacer nada.
 
 ### Despliegue con Docker (recomendado)
 
-Es la forma más sencilla: una sola línea de comando para levantarlo en un servidor de la intranet:
+La forma más sencilla: un solo comando para ejecutarla en un servidor de la intranet:
 
 ```bash
-# Usando la imagen offline preconstruida
+# usar la imagen offline precompilada
 docker run -d -p 3000:3000 --name aishort-offline ghcr.io/rockbenben/chatgpt-shortcut:offline
 
-# O desde Docker Hub
+# o usar Docker Hub
 docker run -d -p 3000:3000 --name aishort-offline rockben/chatgpt-shortcut:offline
 ```
 
-Tras el despliegue, los miembros del equipo acceden desde `http://<IP-del-servidor>:3000`.
+Tras el despliegue, el equipo accede a `http://<IP del servidor>:3000`.
 
 Con `docker-compose`:
 
@@ -96,27 +100,27 @@ services:
 
 ### Construcción desde el código fuente
 
-Si necesita personalizar el contenido de los prompts o modificar la configuración:
+Si necesitas personalizar el contenido de los prompts o cambiar la configuración:
 
 ```bash
-# Clonar la rama offline
+# clonar la rama offline
 git clone -b offline https://github.com/rockbenben/ChatGPT-Shortcut.git
 cd ChatGPT-Shortcut
 
-# Instalar dependencias
+# instalar dependencias
 yarn
 
-# Desarrollo local
+# desarrollo local
 yarn start
 
-# Construir una sola versión de idioma (español)
-yarn build --locale es
+# compilar una sola versión de idioma (chino)
+yarn build --locale zh-Hans
 
-# Construir todos los idiomas
+# compilar todos los idiomas
 yarn build
 ```
 
-El resultado de la construcción queda en el directorio `build/` y puede desplegarse en cualquier servidor de archivos estáticos (Nginx, Apache, Caddy, etc.).
+El artefacto queda en el directorio `build/` y puede desplegarse en cualquier servidor de archivos estático (Nginx, Apache, Caddy, etc.). La rama offline no incluye el paso de obtención de la comunidad, así que el build no necesita internet.
 
 ### Ejemplo de configuración de Nginx
 
@@ -135,64 +139,73 @@ server {
 
 ### Despliegue en plataformas
 
-Al desplegar en Vercel, Cloudflare Pages u otras plataformas, basta con seleccionar la rama `offline`; el resto de los pasos coincide con el despliegue de la versión online, descrito en [Despliegue del proyecto](../deploy).
+Para desplegar en plataformas como Vercel o Cloudflare Pages basta con elegir la rama `offline`; los demás pasos son los mismos que en la versión online (ver [Despliegue del proyecto](../deploy)).
 
-## Importación y exportación de datos
+## Página Mi Cuenta
+
+La versión offline no tiene sistema de cuentas, pero conserva la página «Mi Cuenta» para gestionar el perfil local y las copias de seguridad:
+
+- **Perfil local**: muestra el alias (editable con un clic); no hay contraseña, inicio de sesión ni cierre de sesión, y el correo está vacío
+- **Tarjeta de nivel**: calcula el nivel según el número de prompts **compartidos públicamente** en local, con las mismas reglas que la versión online
+- **Gestión de datos**: exportar, importar y borrar los datos locales
+
+## Importar y exportar datos
 
 ### Exportar
 
-Acceda a "Mi cuenta → Gestión de datos → Exportar datos" para exportar sus favoritos y prompts personalizados a un archivo JSON.
+Entra en «Mi Cuenta → Gestión de datos → Exportar datos» para exportar tus favoritos y prompts propios a un archivo JSON. El archivo incluye prompts, favoritos, orden, etiquetas personalizadas y la asignación de etiquetas.
 
 ### Importar
 
-Se admite la importación de archivos JSON en los siguientes formatos:
+Admite archivos JSON con los siguientes formatos:
 
-- **Archivos exportados desde la versión offline**: restauración completa de favoritos, prompts, orden y etiquetas
-- **Archivos exportados desde la versión online**: compatibilidad automática
-  - Prompts de usuario → se fusionan localmente (deduplicación por título)
-  - Favoritos curados (card) → se fusionan con los favoritos locales
-  - Favoritos de la comunidad (community) → se convierten automáticamente en prompts personalizados locales
-  - Orden de MySpace → se restaura localmente
-  - Etiquetas personalizadas → se añaden sin sobrescribir las existentes
+- **Copia de seguridad exportada en este equipo**: restaura los prompts por ID en su sitio (también los que se hayan modificado) y recupera por completo los favoritos, el orden, las definiciones de etiquetas y la asignación de etiquetas
+- **Archivos de otras fuentes** (incluidas exportaciones de la versión online, de una versión offline antigua o archivos compartidos por otra persona):
+  - Prompts de usuario → se combinan deduplicando por título; las entradas con el mismo nombre no sobrescriben el contenido que ya existe en el equipo
+  - Favoritos de prompts seleccionados (card) → se combinan con los favoritos locales
+  - Favoritos de la comunidad (community) → se convierten automáticamente en prompts propios locales y se mantienen privados
+  - Orden de MySpace → se restaura en local
+  - Etiquetas personalizadas → se añaden combinándolas (sin sobrescribir las existentes)
 
-### Migración desde la versión online
+### Migrar desde la versión online
 
-1. En la versión online (aishort.top), exporte sus datos desde la página "Mi Cuenta"
-2. En la versión offline, importe ese archivo JSON desde "Mi cuenta → Gestión de datos → Importar datos"
-3. Los favoritos de la comunidad se convierten automáticamente en prompts locales y los favoritos curados se sincronizan con normalidad
+1. En la página «Mi Cuenta» de la versión online (aishort.top), exporta los datos
+2. En la «Mi Cuenta → Gestión de datos» de la versión offline, importa ese archivo JSON
+3. Los favoritos de la comunidad se convierten automáticamente en prompts locales; los favoritos de prompts seleccionados se sincronizan con normalidad
 
 ## Preguntas frecuentes
 
-### Tras el despliegue, ¿cómo lo usa el equipo?
+### ¿Cómo usa el equipo la versión offline después del despliegue?
 
-Una vez que el administrador haya desplegado la aplicación en un servidor de la intranet, basta con comunicar a los miembros del equipo la dirección de acceso (por ejemplo, `http://192.168.1.100:3000`). Cada persona la abre en su navegador, sin instalación ni registro.
+Una vez que el administrador la despliega en un servidor de la intranet, basta con comunicar la dirección de acceso al equipo (p. ej. `http://192.168.1.100:3000`). Cada persona la abre en el navegador, sin instalar nada ni registrarse.
 
-### ¿Los datos de unos usuarios afectan a los de otros?
+### ¿Los datos de cada persona se afectan entre sí?
 
-No. Los favoritos y prompts personalizados de cada usuario se guardan en el localStorage de su propio navegador y son completamente independientes. En el servidor solo reside la biblioteca de prompts compartida (de solo lectura).
+No. Los favoritos y prompts propios de cada persona se guardan en el localStorage de su propio navegador y son totalmente independientes. En el servidor solo está la biblioteca de prompts compartida (de solo lectura).
 
 ### ¿Se pueden perder los datos?
 
-Las siguientes acciones provocan la pérdida de datos personales:
+Estas operaciones hacen perder los datos personales:
 
 - Borrar los datos o la caché del navegador
-- Navegar en modo incógnito/privado
-- Cambiar de equipo o de navegador
+- Navegar en modo privado o incógnito
+- Cambiar de ordenador o de navegador
+- Pulsar «Borrar toda la caché» en «Mi Cuenta → Gestión de datos» (en la versión offline elimina directamente todos los datos locales)
 
-Se recomienda hacer copia de seguridad periódica de los datos importantes en un archivo JSON desde "Mi cuenta → Gestión de datos → Exportar datos".
+Conviene hacer copias periódicas de los datos importantes con «Mi Cuenta → Gestión de datos → Exportar datos» en un archivo JSON.
 
-### ¿Se pueden compartir prompts personalizados dentro del equipo?
+### ¿Se pueden compartir los prompts propios dentro del equipo?
 
-Sí. Una persona exporta el archivo JSON y el resto del equipo lo importa desde "Mi cuenta → Gestión de datos → Importar datos"; la deduplicación es automática.
+Sí. Basta con que una persona exporte el archivo JSON y los demás lo importen en «Mi Cuenta → Gestión de datos → Importar datos»; se deduplica automáticamente por título y los prompts del archivo de otra persona no sobrescriben las entradas con el mismo nombre que ya tengas.
 
 ### ¿Cómo se actualiza la biblioteca de prompts?
 
-La biblioteca de prompts son datos estáticos empaquetados en tiempo de compilación. Para actualizarla:
+La biblioteca de prompts es un dato estático empaquetado en el build. Para actualizarla:
 
-1. El administrador descarga el código más reciente de la rama `offline`
-2. Reconstruye y despliega (o descarga la imagen Docker más reciente)
-3. Los miembros del equipo solo tienen que refrescar el navegador para ver el contenido nuevo (sus datos personales no se ven afectados)
+1. El administrador obtiene el último código de la rama `offline`
+2. Vuelve a compilar y desplegar (o descarga la imagen Docker más reciente)
+3. Los miembros actualizan el navegador y ven el contenido nuevo (sus datos personales no se ven afectados)
 
-### ¿El formato de datos de la versión offline es compatible con el de la versión online?
+### ¿El formato de datos de la versión offline es compatible con el de la online?
 
-Sí, son compatibles. El formato JSON exportado es el mismo y los archivos se pueden importar en ambas versiones. Los IDs de los prompts difieren (la versión online usa IDs de servidor y la offline usa IDs basados en marca de tiempo), pero la importación deduplica por título, por lo que no hay conflictos.
+Sí. El JSON exportado se puede importar en ambas versiones. Los ID de los prompts son distintos (la versión online usa el ID del servidor y la offline un ID de marca de tiempo), pero al importar se deduplica por título y no hay conflictos; las copias de seguridad de la propia versión offline se restauran por ID tal cual.

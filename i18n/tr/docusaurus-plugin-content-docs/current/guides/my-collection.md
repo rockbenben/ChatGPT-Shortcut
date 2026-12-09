@@ -1,87 +1,106 @@
 ---
 sidebar_label: Koleksiyonum
-title: AI Short Koleksiyonum | Etiket Sınıflandırması ve Sürükle-Bırak Sıralama
-description: AI Short'ta sevdiğiniz promptları toplayın, özel etiketlerle sınıflandırın ve sürükle-bırak sıralamayla kişisel prompt kütüphanenizi oluşturun. Tüm cihazlarınız arasında otomatik senkronize olur.
+title: AI Short Koleksiyonum | Etiketlerle Sınıflandırma ve Sürükle-Bırak Sıralama
+description: Beğendiğiniz AI promptlarını kaydedin ve özel etiketlerle düzenleyin. Sürükle-bırak sıralama ve arama ile kişisel bir prompt kütüphanesi oluşturun.
 ---
 
 # Koleksiyonum
 
-Giriş yaptıktan sonra, **Koleksiyonum** size favori promptlarınız için bir yer imi alanı sunar — yeniden sıralamak için sürükleyip bırakın, bağlam için etiket ekleyin ve bir şeye hızlıca ulaşmanız gerektiğinde etikete göre filtreleyin. Oluşturduğunuz promptlar da burada görünür.
+Giriş yaptıktan sonra **"Koleksiyonum"** görünümü beğendiğiniz promptları yer imleri gibi düzenlemenizi sağlar: sürükle-bırak sıralama, özel etiketler, etikete göre filtreleme — hepsi hızlı erişim için. Oluşturduğunuz promptlar da burada görünür.
 
-:::tip[Çevrimiçi ve Çevrimdışı Sürüm]
+:::tip[Çevrimiçi ve çevrimdışı sürümler]
 
-Çevrimiçi sürümde koleksiyon verileri sunucuda saklanır (giriş gerektirir). [Çevrimdışı sürümde](../deploy/offline) koleksiyon verileri tarayıcıda yerel olarak saklanır (localStorage, giriş gerektirmez). İşlevler aynıdır.
+Çevrimiçi sürümde favori verileri sunucuda saklanır (giriş gerekir); [çevrimdışı dağıtım sürümünde](../deploy/offline) ise tarayıcıda (localStorage, giriş gerekmez) saklanır ve özellikler büyük ölçüde aynıdır.
 
 :::
 
 ## Görünüm Değiştirme
 
-Ana sayfanın üstündeki görünüm değiştirici iki mod sunar:
+Sayfanın üstündeki görünüm değiştirme düğmeleri iki mod sunar:
 
-- **Koleksiyonum**: Topladığınız ve özel promptlarınızı gösterir
-- **Keşfet**: Herkese açık seçilmiş kütüphaneye göz atar
+- **Prompt kütüphanesi**: herkese açık seçilmiş promptlara göz atma
+- **Koleksiyonum**: favorileriniz + özel promptlarınız
 
-Tarayıcınız en son kullandığınız görünümü hatırlar; kaldığınız yerden devam edersiniz.
+Tarayıcı seçiminizi hatırlar ve bir sonraki ziyarette otomatik olarak son görünüme döner. Görünümü `/?view=explore` veya `/?view=collection` bağlantısıyla da belirleyebilirsiniz.
 
-![Koleksiyonum görünümü](/img/docs/my-collection-view.webp)
+!["Koleksiyonum" görünümü](/img/docs/my-collection-view.webp)
 
-## Koleksiyona Genel Bakış
+## Koleksiyon Özeti
 
-Koleksiyonum görünümünün üstündeki özet kart size önemli bilgileri bir bakışta sunar:
+"Koleksiyonum" görünümünün üstünde bir özet kartı bulunur:
 
-- Dört istatistik — **Toplam** / **Promptlarım** / **Favoriler** / **Özel Etiketler**
-- **Seviye rozeti** (L0–L9) — **toplulukla ne kadar çok prompt paylaşırsanız** o kadar yükselir
+- Dört istatistik: **Toplam** / **Promptlarım** / **Favoriler** / **Özel Etiketler**
+- Bir **seviye rozeti** (L0–L9, sayfada L00–L09 olarak gösterilir) — **herkese açık paylaştığınız prompt sayısına** göre yükselir; rozete tıklayarak [Hesabım](./account) sayfasında seviye ayrıntılarını görebilirsiniz
 
-## Koleksiyona Ekle
+## Favorilere Ekleme
 
-Koleksiyonuma eklemek için karttaki kalp "Topla" düğmesine tıklayın.
+Prompt kartındaki veya prompt sayfasındaki kalp "Favoriler" düğmesine tıklayarak promptu koleksiyonunuza ekleyin.
 
-Bir topluluk promptunu toplamak otomatik olarak olumlu oy kullanır ve kaliteli içeriğin daha fazla görünürlük kazanmasına yardımcı olur.
+Topluluk promptunu favorilere eklemek otomatik olarak bir beğeni oyu verir ve kaliteli içeriğin daha fazla görünürlük kazanmasına yardımcı olur.
 
-## Koleksiyondan Kaldır
+## Filtreleme ve Arama
 
-Koleksiyonum görünümünde, bir kartın kalp simgesine tıklayarak kaldırın.
+Koleksiyon görünümünün üstündeki araç çubuğu içeriği hızla bulmanızı sağlar:
 
-## Filtrele ve Ara
+- **Tümü / Promptlar / Favoriler** üçlü değiştirici türe göre filtreler
+- Özel etiket çipine tıklamak o etikete göre filtreler (aynı anda yalnızca bir etiket etkindir; tekrar tıklamak seçimi kaldırır)
+- Arama kutusu anahtar kelimeyle arar (masaüstünde `Ctrl + K` odaklanır, `Esc` çıkar)
 
-Koleksiyon görünümünün üstündeki araç çubuğu şeyleri hızlıca bulmanıza yardımcı olur:
-
-- Türe göre filtrelemek için bölümlü **Tümü / Promptlar / Favoriler** geçişi
-- Özel etiket yongaları — etikete göre filtrelemek için tıklayın
-- Anahtar kelime araması için bir arama kutusu (odaklanmak için `Ctrl + K`)
+Yerelde eşleşme yoksa sayfa önce **seçilmiş promptları**, orada da yoksa **topluluk promptlarını** önerir — sizi soğuk bir "sonuç bulunamadı" mesajıyla baş başa bırakmaz.
 
 ## Özel Etiketler
 
-Topladığınız promptlara daha kolay sınıflandırma için etiket ekleyin:
+Favori promptlara etiket ekleyerek kolayca sınıflandırın.
 
-### Etiket Ekle
+### Etiket Ekleme
 
 1. Araç çubuğundaki "**Etiketleri Yönet**"e tıklayın
-2. Bir etiket adı girin ve **11 önceden tanımlı renk**ten birini seçin
-3. Kaydedin — etiket artık filtre çubuğunda kullanılabilir
+2. Etiket adını girin, renk dairesine tıklayarak **11 hazır renkten** birini seçin
+3. "Ekle"ye tıklayın — kaydedildikten sonra filtre çubuğunda bu etikete göre filtreleyebilirsiniz
 
-### Etiketleri Yönet
+### Etiketleri Yönetme
 
-"Etiketleri Yönet" iletişim kutusunda şunları yapabilirsiniz:
+"Etiketleri Yönet" penceresinde şunları yapabilirsiniz:
 
-- Etiketleri yeniden adlandırın
-- Etiket rengini değiştirin (11 önceden tanımlı renk)
-- Etiketleri silin
+- etiket adını değiştirme
+- etiket rengini değiştirme (11 hazır renk)
+- etiketi silme
+
+Etiket adı boş olamaz; boş etiket olduğunda "Kaydet" düğmesi devre dışı kalır. Etiketi silmek yalnızca etiketin kendisini kaldırır; promptlar ve favoriler etkilenmez.
 
 ![Etiket yönetimi penceresi](/img/docs/my-collection-tag.png)
 
+### Promptlara Etiket Atama
+
+Karttaki etiket simgesine (etiket yoksa gri görünür) tıklayın ve açılır listede bağlamak istediğiniz etiketleri işaretleyin:
+
+- aynı anda birden çok etiket işaretlenebilir
+- açılır liste kapatıldığında otomatik kaydedilir
+- henüz özel etiket yoksa etiket simgesine tıklamak doğrudan "Etiketleri Yönet" penceresini açar
+
 ## Sürükle-Bırak Sıralama
 
-Koleksiyonum görünümünde sürükle-bırak yeniden sıralama desteklenir:
+"Koleksiyonum" görünümünde kartların sırasını sürükleyerek değiştirebilirsiniz:
 
-1. Kartın sol kenarındaki sürükleme tutamacını tutun
-2. Hedef konuma bırakın
-3. Yeni sıralama otomatik olarak kaydedilir (çevrimiçi sürümde sunucuya, çevrimdışı sürümde tarayıcınıza)
+1. Kartın solundaki sürükleme tutamacından tutun
+2. İstediğiniz konuma taşıyıp bırakın
+3. Yeni sıra otomatik kaydedilir (çevrimiçi sürümde sunucuda, çevrimdışı sürümde tarayıcıda)
+
+Filtre etkinken sürükleme yalnızca görünen kartların göreli sırasını değiştirir. Kaydetme başarısız olursa konum sürüklemeden önceki hâline döner ve uyarı gösterilir. Klavye kullanıcıları kartı boşluk/Enter ile tutup yön tuşlarıyla taşıyabilir, tekrar boşluk/Enter ile bırakabilir.
 
 ![Sürükle-bırak sıralama](/img/docs/my-collection-drag.webp)
 
+## Favorilerden Çıkarma ve Kullanılamayan Öğeler
+
+Karttaki kalp simgesine tıklayarak promptu favorilerden çıkarın. Bir topluluk promptunun yazarı paylaşımı iptal ederse kartta bir bilgi çubuğu görünür:
+
+- **Özel'e Dönüştür**: prompt içeriğini kendi özel promptunuz olarak kopyalayıp bu öğeyi favorilerden çıkarır
+- **Favorilerden Çıkar**: yalnızca bu favoriyi kaldırır
+
+Yerel önbelleği olmayan kullanılamayan öğeler yalnızca kaldırılabilir, özele dönüştürülemez.
+
 ## İlgili Belgeler
 
-- [Özel Promptlar](./user-prompts) - Promptları oluşturun ve yönetin
-- [Arayüz Kılavuzu](./interface) - Arama ve filtreleme
-- [Hesap Yönetimi](./account) - Giriş ve ayarlar
+- [Özel Promptlar](./user-prompts) — prompt oluşturma ve yönetimi
+- [Arayüz Rehberi](./interface) — arama ve filtreleme
+- [Hesap Yönetimi](./account) — giriş ve ayarlar

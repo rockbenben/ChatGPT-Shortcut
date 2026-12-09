@@ -54,7 +54,8 @@
 
 1. 開啟 [aishort.top](https://www.aishort.top/zh-Hant/)
 2. 搜尋或瀏覽你需要的提示詞
-3. 點擊「複製」，貼到任意 AI 工具——ChatGPT 等對話頁、Cursor 等程式設計工具、API 呼叫等場景都適用
+3. 點開提示詞，如有 `[方括號佔位符]`，在**「快速填寫變數」**裡補齊（沒有變數時不會出現）
+4. 點擊「複製」（或「複製已填內容」），貼到任意 AI 工具——ChatGPT 等對話頁、Cursor 等程式設計工具、API 呼叫等場景都適用
 
 ![AiShort Interface](../static/img/docs/zh/interface-home.png)
 
@@ -70,25 +71,25 @@
 
 ### 核心功能
 
-🚀 **一鍵複製** — 卡片上點一下就進剪貼簿，貼進任意對話框直接用。
+🚀 **一鍵複製** — 卡片上點一下就進剪貼簿，貼進任意對話框直接用；帶 `[佔位符]` 的提示詞可以在詳情裡填好變數，複製成品。
 
-🔍 **標籤 + 關鍵字搜尋** — 26 個場景標籤篩選，或 `Ctrl / ⌘ + K` 直接搜尋關鍵字。
+🔍 **標籤 + 關鍵字搜尋** — 25 個場景標籤篩選，或 `Ctrl / ⌘ + K` 直接搜尋關鍵字；首頁沒搜到會自動到社群庫再搜一次。
 
 🌍 **18 種語言** — 介面與提示詞翻譯完整，可指定母語回覆。
 
 ### 高級功能（登入後）
 
-📂 **我的收藏** — 拖曳排序，自訂標籤分類。
+📂 **我的收藏** — 拖曳排序，11 色自訂標籤分類。
 
 ✏️ **自訂提示詞** — 建立、編輯、管理自己的提示詞。
 
-🗳️ **社群互動** — 分享提示詞到社群，參與投票與評論討論。
+🗳️ **社群互動** — 分享提示詞到社群，參與投票與評論討論（支援表情符號和 GIF）。
 
-📤 **資料匯出** — 所有提示詞一鍵匯出為 JSON。
+📤 **匯入 / 匯出** — 提示詞、收藏、標籤和排序一鍵備份，也可從 JSON 還原。
 
 🔐 **多種登入方式** — 帳號密碼、Google、無密碼郵件連結。
 
-🏆 **等級系統** — 分享提示詞到社群，解鎖 L0–L9 等級。
+🏆 **等級系統** — 分享提示詞到社群，解鎖 L0–L9 等級；首頁與帳戶頁會顯示目前進度。
 
 ## 📸 截圖預覽
 
@@ -102,11 +103,11 @@
     <td align="center"><strong>瀏覽器擴充套件</strong> — 內嵌 ChatGPT/Gemini/Claude 側邊欄</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="提示詞卡片" /></td>
+    <td width="50%"><img src="../static/img/docs/zh/prompt-card.png" alt="提示詞詳情" /></td>
     <td width="50%"><img src="../static/img/docs/zh/community-page.png" alt="社群" /></td>
   </tr>
   <tr>
-    <td align="center"><strong>提示詞卡片</strong> — 預覽 + 一鍵複製</td>
+    <td align="center"><strong>提示詞詳情</strong> — 填寫變數 + 一鍵複製</td>
     <td align="center"><strong>社群提示詞</strong> — 發現 + 投票</td>
   </tr>
 </table>
@@ -120,12 +121,13 @@
 - [我的收藏](https://www.aishort.top/zh-Hant/docs/guides/my-collection) — 收藏、打標籤、拖曳整理
 - [自訂提示詞](https://www.aishort.top/zh-Hant/docs/guides/user-prompts) — 建立、編輯、匯入匯出
 - [社群提示詞](https://www.aishort.top/zh-Hant/docs/guides/community) — 發現、投票、討論
-- [帳戶管理](https://www.aishort.top/zh-Hant/docs/guides/account) — 登入方式與資料管理
+- [帳戶管理](https://www.aishort.top/zh-Hant/docs/guides/account) — 登入方式、等級與資料管理
+- [常見問題](https://www.aishort.top/zh-Hant/docs/guides/faq) — 14 條使用、隱私、授權與等級答疑
 - [部署指南](https://www.aishort.top/zh-Hant/docs/deploy) — 自架你自己的實例
 
 ## 🧩 瀏覽器擴充套件
 
-AiShort 擴充套件讓你隨時呼叫提示詞庫。支援 Chrome、Edge、Firefox，使用 `Alt + Shift + S` 快速喚出側邊欄。
+AiShort 擴充套件讓你隨時呼叫提示詞庫。支援 Chrome、Edge、Firefox，提供側邊欄、彈出視窗、獨立視窗三種模式，使用 `Alt + Shift + S` 快速喚出。提示詞庫隨擴充套件本地打包，擴充套件只儲存偏好設定，不會讀取或修改你瀏覽的網頁內容。
 
 - **Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge**: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)
@@ -166,7 +168,9 @@ AiShort 擴充套件讓你隨時呼叫提示詞庫。支援 Chrome、Edge、Fire
    <img src="https://img.shields.io/discord/1048780149899939881?color=%2385c8c8&label=Discord&logo=discord&style=for-the-badge" alt="Discord" />
 </a>
 
-![](https://img.newzone.top/qrcode/qq1092926837.jpg?imageMogr2/thumbnail/300x/format/webp)
+<a href="https://qm.qq.com/q/xBIoofc52w">
+   <img src="../static/img/icons/qq-group-badge.svg" alt="QQ" />
+</a>
 
 ## 🌟 Star 歷史
 

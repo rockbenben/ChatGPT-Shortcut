@@ -1,87 +1,106 @@
 ---
-sidebar_label: Ma collection
-title: Ma collection AI Short | Balises personnalisées et tri par glisser-déposer
-description: Organisez vos prompts IA favoris avec des balises personnalisées et un tri par glisser-déposer. Construisez votre bibliothèque de prompts sur mesure pour ChatGPT, Le Chat et Claude, synchronisée entre vos appareils.
+sidebar_label: Ma Collection
+title: AI Short Ma Collection | Catégories d'étiquettes et tri par glisser-déposer
+description: Collectionnez vos prompts IA préférés et organisez-les grâce à des étiquettes personnalisées. Tri par glisser-déposer et recherche pour bâtir une bibliothèque de prompts sur mesure.
 ---
 
-# Ma collection
+# Ma Collection
 
-Une fois connecté, **Ma Collection** vous offre un espace de type marque-pages pour vos prompts favoris — glissez pour réordonner, ajoutez des balises pour le contexte, et filtrez par balise quand vous avez besoin de retrouver quelque chose rapidement. Les prompts que vous créez s'y affichent également.
+Une fois connecté, la vue **Ma Collection** vous permet d'organiser vos prompts préférés comme des marque-pages : tri par glisser-déposer, étiquettes personnalisées, filtrage par étiquette, pour les retrouver rapidement. Les prompts que vous créez y apparaissent également.
 
 :::tip[Version en ligne et version hors ligne]
 
-Dans la version en ligne, les données de collection sont stockées sur le serveur (connexion requise). Dans la [version déployée hors ligne](../deploy/offline), elles restent dans le navigateur (localStorage, sans connexion). Les fonctionnalités sont identiques.
+Dans la version en ligne, les favoris sont stockés sur le serveur (connexion requise) ; dans la [version de déploiement hors ligne](../deploy/offline), ils sont stockés dans le navigateur (localStorage, sans connexion), pour des fonctionnalités globalement identiques.
 
 :::
 
 ## Changement de vue
 
-Le sélecteur de vue en haut de la page d'accueil propose deux modes&nbsp;:
+Le bouton de changement de vue en haut de la page propose deux modes :
 
-- **Ma Collection**&nbsp;: affiche vos prompts collectés et personnalisés
-- **Explorer**&nbsp;: parcourir la bibliothèque publique sélectionnée
+- **Explorer** : parcourir les prompts sélectionnés publics
+- **Ma Collection** : afficher vos favoris et vos prompts personnalisés
 
-Votre navigateur retient la dernière vue utilisée, vous reprenez donc exactement où vous en étiez.
+Le navigateur mémorise votre choix et rouvre automatiquement la dernière vue à la prochaine visite. Vous pouvez aussi forcer la vue via les liens `/?view=explore` et `/?view=collection`.
 
-![Vue Ma collection](/img/docs/my-collection-view.webp)
+![Vue Ma Collection](/img/docs/my-collection-view.webp)
 
-## Aperçu de la collection
+## Aperçu des favoris
 
-Une carte récapitulative en haut de la vue Ma Collection vous donne les informations essentielles d'un coup d'œil&nbsp;:
+En haut de la vue Ma Collection se trouve une carte d'aperçu :
 
-- Quatre statistiques — **Total** / **Mes Prompts** / **Favoris** / **Étiquettes Personnalisées**
-- Un **badge de niveau** (L0–L9) qui progresse au fur et à mesure que vous **partagez davantage de prompts avec la communauté**
+- quatre statistiques : **Total** / **Mes Prompts** / **Favoris** / **Étiquettes personnalisées**
+- un **badge de niveau** (L0–L9, affiché L00–L09) — il progresse selon le **nombre de prompts que vous avez partagés publiquement** ; cliquez dessus pour consulter le détail dans [Mon Compte](./account)
 
-## Ajouter à la collection
+## Ajouter un favori
 
-Cliquez sur le bouton «&nbsp;Collectionner&nbsp;» en forme de cœur sur une carte pour l'ajouter à Ma Collection.
+Cliquez sur l'icône de cœur « Favoris » d'une carte ou d'une page de détail pour ajouter le prompt à Ma Collection.
 
-Collectionner un prompt de la communauté équivaut automatiquement à un vote positif, aidant les contenus de qualité à gagner en visibilité.
-
-## Retirer de la collection
-
-Dans la vue Ma Collection, cliquez sur l'icône en forme de cœur sur une carte pour la retirer.
+Collectionner un prompt communautaire lui attribue automatiquement un vote positif, ce qui aide les contenus de qualité à gagner en visibilité.
 
 ## Filtrer et rechercher
 
-La barre d'outils en haut de la vue de collection vous aide à trouver rapidement ce que vous cherchez&nbsp;:
+La barre d'outils en haut de la vue favoris permet de retrouver rapidement un contenu :
 
-- Un sélecteur segmenté **Tout / Prompts / Favoris** pour filtrer par type
-- Des étiquettes de balises personnalisées — cliquez pour filtrer par balise
-- Une barre de recherche (`Ctrl + K` pour l'activer) pour la recherche par mots-clés
+- commutateur à trois positions **Tout / Prompts / Favoris**, pour filtrer par type
+- cliquez sur une puce d'étiquette personnalisée pour filtrer par étiquette (une seule étiquette active à la fois ; cliquez de nouveau pour annuler)
+- le champ de recherche retrouve par mot-clé (sur ordinateur, **`Ctrl + K`** place le focus, `Esc` en sort)
 
-## Balises personnalisées
+Si aucun résultat local ne correspond, la page recommande d'abord les **prompts sélectionnés**, puis les **prompts communautaires** s'il n'y a toujours rien — vous n'êtes jamais laissé devant un « aucun résultat » sec.
 
-Ajoutez des balises à vos prompts collectés pour une classification plus facile&nbsp;:
+## Étiquettes personnalisées
 
-### Ajouter une balise
+Ajoutez des étiquettes aux prompts de vos favoris pour mieux les classer.
 
-1. Cliquez sur «&nbsp;**Gérer les Étiquettes**&nbsp;» dans la barre d'outils
-2. Saisissez un nom de balise et choisissez parmi les **11 couleurs prédéfinies**
-3. Enregistrez — la balise est désormais disponible dans la barre de filtrage
+### Ajouter une étiquette
 
-### Gérer les balises
+1. Cliquez sur « **Gérer les étiquettes** » dans la barre d'outils
+2. Saisissez le nom de l'étiquette, puis cliquez sur une pastille de couleur pour choisir parmi **11 couleurs prédéfinies**
+3. Cliquez sur « Ajouter » : une fois enregistrée, l'étiquette est disponible dans la barre de filtres
 
-Dans le dialogue «&nbsp;Gérer les Étiquettes&nbsp;» vous pouvez&nbsp;:
+### Gérer les étiquettes
 
-- Renommer des balises
-- Changer la couleur d'une balise (11 couleurs prédéfinies)
-- Supprimer des balises
+Dans la fenêtre « Gérer les étiquettes personnalisées », vous pouvez :
 
-![Fenêtre de gestion des balises](/img/docs/my-collection-tag.png)
+- modifier le nom d'une étiquette
+- changer sa couleur (11 couleurs prédéfinies)
+- supprimer une étiquette
+
+Le nom d'une étiquette ne peut pas être vide ; si une étiquette est vide, le bouton « Enregistrer » est désactivé. Supprimer une étiquette ne retire que l'étiquette : les prompts et les favoris ne sont pas affectés.
+
+![Fenêtre de gestion des étiquettes](/img/docs/my-collection-tag.png)
+
+### Attribuer des étiquettes à un prompt
+
+Cliquez sur l'icône d'étiquette d'une carte (grise en l'absence d'étiquette), puis cochez les étiquettes à associer dans la liste déroulante :
+
+- plusieurs étiquettes peuvent être cochées simultanément
+- la fermeture de la liste enregistre automatiquement
+- tant qu'aucune étiquette personnalisée n'existe, cliquer sur l'icône d'étiquette ouvre directement la fenêtre « Gérer les étiquettes »
 
 ## Tri par glisser-déposer
 
-Le réordonnancement par glisser-déposer est pris en charge dans la vue Ma Collection&nbsp;:
+Dans la vue Ma Collection, l'ordre des cartes se modifie par glisser-déposer :
 
-1. Saisissez la poignée de déplacement sur le bord gauche de la carte
-2. Déposez-la à la position cible
-3. Le nouvel ordre est enregistré automatiquement (sur le serveur pour la version en ligne, dans votre navigateur pour la version hors ligne)
+1. Faites glisser la poignée située à gauche de la carte
+2. Déposez la carte à l'emplacement souhaité
+3. Le nouvel ordre est enregistré automatiquement (sur le serveur pour la version en ligne, dans le navigateur pour la version hors ligne)
 
-![Tri par glisser-déposer](/img/docs/my-collection-drag.webp)
+Lorsqu'un filtre est actif, le glisser-déposer ne modifie que l'ordre relatif des cartes visibles. En cas d'échec d'enregistrement, la position revient automatiquement à l'état d'avant le déplacement, avec un message d'alerte. Les utilisateurs au clavier peuvent aussi saisir une carte avec Espace/Entrée, la déplacer avec les flèches, puis la déposer avec Espace/Entrée.
+
+![Opération de tri par glisser-déposer](/img/docs/my-collection-drag.webp)
+
+## Retirer des favoris et entrées invalides
+
+Cliquez sur l'icône de cœur d'une carte pour la retirer des favoris. Lorsque l'auteur d'un prompt communautaire a cessé de le partager, la carte affiche une barre d'information :
+
+- **Convertir en privé** : copie le contenu du prompt dans un prompt privé qui vous appartient, puis retire le favori
+- **Retirer des favoris** : retire uniquement ce favori
+
+Une entrée invalide sans cache local ne peut qu'être retirée, sans conversion en privé.
 
 ## Documentation associée
 
 - [Prompts personnalisés](./user-prompts) - Créer et gérer des prompts
-- [Guide de l'interface](./interface) - Recherche et filtrage
-- [Gestion de compte](./account) - Connexion et paramètres
+- [Guide de l'interface](./interface) - Recherche et filtres
+- [Gestion du compte](./account) - Connexion et paramètres

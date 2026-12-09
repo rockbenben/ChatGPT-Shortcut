@@ -1,119 +1,128 @@
 ---
-sidebar_label: FAQ
-title: "AI Short FAQ | Uso, Ottimizzazione, Uso Commerciale e Privacy"
-description: "AiShort è gratuito? I prompt sono multi-modello? Uso commerciale ammesso? Questa guida risponde a 13 domande su uso, ottimizzazione, uso commerciale e privacy dei dati."
+sidebar_label: Domande frequenti
+title: Domande frequenti su AI Short | Uso, ottimizzazione, uso commerciale e privacy
+description: AiShort è gratuito? Funziona tra modelli diversi? Si può usare in progetti commerciali? 14 risposte su uso, ottimizzazione, livelli, licenza commerciale e privacy dei dati.
 ---
 
-# FAQ
+# Domande frequenti
 
 ## AiShort è un generatore di prompt IA?
 
-No. AiShort è una libreria di template di prompt **selezionati e curati manualmente** per scenario, non uno strumento che genera prompt automaticamente con un LLM. Ogni prompt è filtrato e classificato per tag: ti basta copiarlo e incollarlo in qualsiasi strumento di chat IA — ChatGPT, Claude, Gemini, DeepSeek e simili. Se cerchi uno strumento che «genera prompt automaticamente a partire da un'esigenza», PromptPerfect o ChatGPT prompt generator sono un'altra categoria di prodotti.
+No. AiShort è una raccolta di modelli di prompt **curati e organizzati manualmente** per scenario, non uno strumento che genera prompt automaticamente con un LLM. Ogni prompt è selezionato e classificato per tag; basta copiarlo e incollarlo in qualsiasi strumento di conversazione IA come ChatGPT / Claude / Gemini / DeepSeek. Se cerchi strumenti che "generano il prompt a partire da una richiesta", PromptPerfect e ChatGPT prompt generator sono un'altra categoria di prodotto.
 
-## AiShort è gratuito? Serve una API Key?
+## AiShort è a pagamento? Serve una API Key?
 
-Completamente gratuito, **senza API Key e senza registrazione**. Per sfogliare, cercare e copiare i prompt non serve alcun account.
+È completamente gratuito: **nessuna API Key, nessuna registrazione**. Per sfogliare, cercare e copiare i prompt non serve alcun account.
 
-Con la registrazione sblocchi funzionalità aggiuntive — preferiti con ordinamento drag-and-drop, tag personalizzati, creazione e gestione di prompt privati, condivisione e voto nella community, esportazione dei dati in JSON, sincronizzazione tra dispositivi — anch'esse gratuite. Il codice è completamente open source su [GitHub](https://github.com/rockbenben/ChatGPT-Shortcut).
+Dopo la registrazione sblocchi funzioni aggiuntive come preferiti con trascinamento, tag personalizzati, creazione e gestione di prompt privati, condivisione e voto nella community, commenti, esportazione dati in JSON e sistema di livelli: sempre gratis. Il codice è interamente open source su [GitHub](https://github.com/rockbenben/ChatGPT-Shortcut).
 
-Nota: AiShort fornisce solo i prompt. **Se l'uso del modello IA in sé è a pagamento dipende dal servizio IA che utilizzi** (per esempio versione gratuita/a pagamento di ChatGPT, fatturazione API, ecc.).
+Nota: AiShort fornisce solo i prompt; **se l'uso del modello IA sia a pagamento dipende dal servizio IA che usi** (per esempio la versione gratuita o a pagamento di ChatGPT, la fatturazione delle API e così via).
 
-## Quanti prompt ci sono? Quali scenari coprono?
+## Quanti prompt sono raccolti? Quali scenari coprono?
 
-AiShort ospita **5000+ prompt in totale**, organizzati in due librerie:
+AiShort raccoglie complessivamente **oltre 5000 prompt**, divisi in due librerie:
 
-- **Libreria curata** —— selezionati manualmente, classificati per 25+ tag di scenari, completamente tradotti in 18 lingue. Tag: assistenza alla scrittura, IT/programmazione, articoli/report, SEO/marketing, funzioni aziendali, accademici/insegnanti, istruzione/studenti, lingua/traduzione, psicologia/sociale, allenamento mentale, strumenti di produttività, terminal/interprete, dibattito/discorso, recensione/critica, scienza divertente, enciclopedia della vita, salute medica, consulente finanziario, musica/arte, filosofia/religione, testo/parole, giochi divertenti, consulente professionale, ecc.
-- **[Libreria della community](./community)** —— la stragrande maggioranza, contribuita continuamente dagli utenti, ordinabile per popolarità o novità con ricerca; copre scenari più fini e ampi della curata.
+- **Libreria curata** —— selezionata a mano, classificata in **25 tag di scenario**, tradotta completamente in 18 lingue. Tag coperti: Aiuto alla scrittura, IT/Programmazione, Articolo/Rapporto, SEO, Funzioni aziendali, Accademico/Insegnante, Istruzione/Studenti, Lingua/Traduzione, Psicologia/Sociale, Allenamento mentale, Strumenti di produttività, Terminale/Interprete, Dibattito/Discorso, Critica/Valutazione, Curiosità, Enciclopedia della vita, Salute medica, Consulente finanziario, Musica e Arte, Filosofia/Religione, Testo/Parole, Giochi divertenti, Consulente professionale e altri.
+- **[Libreria della community](./community)** —— la parte più ampia, alimentata dalle pubblicazioni continue degli utenti, ordinabile per popolarità o per data, con ricerca e filtri; gli scenari sono più specifici e ampi rispetto alla libreria curata.
 
-Se non trovi nella curata, cerca nella community.
+Se nella libreria curata non trovi quello che cerchi, prova a cercare ancora nella libreria della community.
 
-## Quali modelli IA sono supportati? I prompt funzionano su modelli diversi?
+## Quali modelli IA sono supportati? Lo stesso prompt funziona su modelli diversi?
 
-I prompt di AiShort sono universali e si adattano a **qualunque scenario IA in cui si possa inserire un prompt** — non solo le pagine di chat, ma anche strumenti di coding come Cursor, chiamate API, agenti IA e altro. Di seguito i modelli conversazionali più comuni:
+I prompt di AiShort sono universali: **si adattano a qualsiasi scenario in cui puoi inserire un prompt**, non solo alle pagine di chat ma anche a strumenti di programmazione come Cursor, chiamate API, agenti IA e così via. Qui i modelli conversazionali più comuni:
 
 - Internazionali: ChatGPT, Gemini, Claude, Grok
-- Cina continentale: DeepSeek, Tongyi Qianwen, Ernie Bot, Doubao, Kimi, ChatGLM, iFLYTEK Spark, Tencent Yuanbao
+- Cinesi: DeepSeek, Qwen (Tongyi Qianwen), ERNIE Bot, Doubao, Kimi, ChatGLM, iFlytek Spark, Tencent Yuanbao
 - Piattaforme API: OpenRouter, SiliconFlow, Groq
 
-Per l'elenco completo dei modelli vedi [Avvio Rapido → Modelli IA Comuni](./getting-started#modelli-ia-comuni).
+L'elenco completo è in [Per iniziare → Modelli IA più comuni](./getting-started#modelli-ia-più-comuni).
 
-**Compatibilità multi-modello**: la grande maggioranza dei prompt testuali funziona trasversalmente — scrittura, traduzione, programmazione, Q&A sono task generici e lo stesso prompt produce risultati validi sui principali LLM. Ogni prompt di AiShort è progettato per default senza dipendenze da un modello specifico. L'unica eccezione sono i prompt per la generazione di immagini (Midjourney / Stable Diffusion / DALL·E), che vanno adattati alla sintassi di ciascuno strumento.
+**Compatibilità tra modelli**: i prompt testuali non dipendono dal modello: per attività generali come scrittura, traduzione, programmazione e domande e risposte, lo stesso prompt funziona bene sui principali grandi modelli linguistici, e ogni prompt di AiShort non è associato per default a un modello specifico. L'unica eccezione sono i prompt per la generazione di immagini (Midjourney / Stable Diffusion / DALL·E), che vanno adattati alla sintassi di ciascuno.
 
 ## Perché i prompt sono in inglese?
 
-Nel contesto tech italiano l'inglese è già la lingua di lavoro quotidiana (documentazione, ticket, code review), quindi usare prompt in inglese si integra naturalmente nel flusso. In più i modelli IA sono addestrati prevalentemente su corpus in inglese: le istruzioni risultano più precise e gli output più stabili, mentre lo stesso prompt scritto in italiano può dare risultati più variabili tra un'esecuzione e l'altra.
+I modelli IA capiscono l'inglese con maggiore precisione e producono output più stabili. Anche i prompt in cinese funzionano, ma ripetendo più volte lo stesso prompt in cinese i risultati variano di più. Per gli scenari importanti consigliamo l'inglese.
 
-La buona notizia: **prompt in inglese + risposta in italiano funziona benissimo** con ChatGPT, Gemini e Claude.
-
-> 💡 Vuoi una risposta in italiano? Aggiungi `rispondi in italiano` (oppure `respond in Italian`) alla fine del prompt. Entrambe le formulazioni funzionano in modo affidabile sui modelli principali.
+> 💡 Vuoi una risposta in italiano? Aggiungi in fondo al prompt la frase `respond in Italian`.
 
 ## Devo inserire il prompt ogni volta?
 
-**Uso API**: imposta il prompt come `system prompt`, che verrà applicato automaticamente alle conversazioni successive.
+**Chiamate API**: imposta il prompt come `system prompt` e sarà valido automaticamente nelle conversazioni successive.
 
-**Versione Web**: se non cambi conversazione, ChatGPT ricorderà il prompt corrente. Quando la risposta inizia a deviare, significa che l'IA l'ha «dimenticato»: basta incollarlo di nuovo.
+**Versione web**: se non cambi conversazione, ChatGPT ricorda il prompt corrente. Se le risposte iniziano a deviare significa che lo ha "dimenticato": incollalo di nuovo.
 
-**Suggerimento**: salva le conversazioni che usi spesso come segnalibri del browser per riaprirle al volo.
+**Trucco**: salva le conversazioni più usate tra i segnalibri del browser, oppure salva i prompt più usati in [La Mia Collezione](./my-collection) e aprili direttamente la volta dopo.
 
 ## Come scelgo il prompt giusto?
 
-Parti dall'output che ti serve e vai a ritroso: per scrivere articoli usa i tag [`write`](/?tags=write) o [`article`](/?tags=article); per scrivere codice [`code`](/?tags=code) o [`interpreter`](/?tags=interpreter); per tradurre [`language`](/?tags=language); per il role-play [`games`](/?tags=games). Se i tag non ti sono familiari, cerca direttamente per parola chiave. Ogni card mostra l'indice di popolarità (numero di copie): i prompt più copiati di solito offrono una qualità più costante.
+Parti dal risultato che vuoi e cerca all'indietro: per scrivere un articolo usa il tag [`write`](/?tags=write) o [`article`](/?tags=article); per scrivere codice usa [`code`](/?tags=code) o [`interpreter`](/?tags=interpreter); per tradurre usa [`language`](/?tags=language); per il gioco di ruolo usa [`games`](/?tags=games); se non conosci i tag cerca direttamente per parola chiave, oppure apri "Altri (17)" per vedere tutti i tag. Ogni scheda mostra la popolarità (numero di copie): i prompt più copiati di solito sono anche più affidabili.
 
-## Perché non trovo prompt correlati?
+## Perché non trovo prompt pertinenti?
 
-L'ambito di ricerca della home page è la **libreria di prompt curati** (più i tuoi prompt personali dopo l'accesso) e **non include** i prompt condivisi nella community.
+La ricerca nella home copre la **libreria curata**; dopo l'accesso cerca anche nei tuoi preferiti e nei prompt personalizzati. Se la home non trova nulla, AiShort cerca automaticamente anche nei [Prompt della Community](./community) e i risultati della community sono contrassegnati con la fonte; puoi anche cercare direttamente nella pagina della community, dove **non serve l'accesso**.
 
-Se non trovi risultati nella home page usando parole chiave brevi, vai alla pagina [Prompt della Community](./community) e cerca lì: contiene più contenuti condivisi dagli utenti.
+Se non trovi nulla in nessuno dei due posti, prova con una parola chiave più breve oppure rimuovi i filtri dei tag e riprova: i tag selezionati limitano la ricerca a quei tag.
 
-## Cosa fare se l'IA fornisce informazioni false?
+## Cosa fare se l'IA produce informazioni false?
 
-L'IA a volte produce «allucinazioni», generando informazioni che sembrano plausibili ma in realtà sono errate. Come gestirle:
+A volte l'IA produce "allucinazioni": informazioni che sembrano plausibili ma sono sbagliate. Come gestirle:
 
-1. **Verifica le informazioni chiave**: soprattutto dati, citazioni, codice, ecc.
-2. **Ottimizzazione a più turni**: chiedi all'IA di controllare e ottimizzare nuovamente la risposta.
-3. **Verifica incrociata**: usa prompt o modelli diversi per verificare le conclusioni importanti.
+1. **Verifica le informazioni chiave**: soprattutto dati, citazioni e codice
+2. **Ottimizza in più turni**: chiedi all'IA di ricontrollare e migliorare la risposta
+3. **Verifica incrociata**: usa prompt o modelli diversi per validare le conclusioni importanti
 
-Prompt appropriati possono ridurre le allucinazioni dell'IA.
+Un prompt adeguato riduce le allucinazioni dell'IA.
 
-## Il prompt non rende bene — come lo aggiusto?
+## Come migliorare un prompt che non dà buoni risultati?
 
-Non cambiare subito prompt, parti da queste leve:
+Non cambiare subito prompt: prova prima a intervenire in queste direzioni:
 
-1. **Rendi più specifici i `[segnaposto]` tra parentesi quadre** — aggiungi stile, lunghezza, dominio, profilo del lettore e altri dettagli
-2. **Chiedi all'IA di iterare**: di fronte a una risposta insoddisfacente chiedi «riscrivilo in modo più X» o «riformulalo in stile Y»; in genere bastano una o due iterazioni per avvicinarsi al risultato, e puoi anche far auto-valutare e migliorare la risposta dall'IA stessa
-3. **Confronta modelli diversi**: prova lo stesso prompt su un altro modello (Claude / ChatGPT / Gemini / DeepSeek, ecc.) — ogni modello ha i suoi punti di forza e i risultati possono variare parecchio
-4. **Prova la community**: nei [Prompt della Community](./community) potresti trovare versioni più adatte — e sei benvenuto a condividere i tuoi prompt validi
-5. **Feedback e suggerimenti**: hai trovato problemi o hai suggerimenti? Sei benvenuto a inviare un [Feedback](/feedback)
+1. **Prima compila le variabili in modo concreto** — completa i `[segnaposto]` del prompt con "Compila variabili" nella pagina di dettaglio, aggiungendo stile, lunghezza, ambito, profilo del destinatario e altri dettagli, poi copia il "contenuto compilato"
+2. **Chiedi all'IA di ottimizzare**: alla risposta insoddisfacente chiedi "rendila più X" o "riscrivila in stile Y"; di solito in uno o due giri di iterazione l'IA si avvicina all'obiettivo, e puoi anche chiederle di valutare e migliorare la propria risposta
+3. **Confronta modelli diversi**: prova lo stesso prompt su un altro modello (Claude / ChatGPT / Gemini / DeepSeek e altri); ogni modello ha i suoi punti di forza e la differenza può essere notevole
+4. **Prova la community**: nei [Prompt della Community](./community) potrebbero esserci versioni più adatte; e sei il benvenuto se vuoi condividere lì i tuoi buoni prompt
+5. **Invia un feedback**: problemi o suggerimenti di miglioramento? Scrivici tramite [feedback](/feedback)
 
 ## Come faccio il backup dei miei prompt?
 
-1. Entra in «Il mio account» → trova la sezione «Gestione dati → Esporta prompt»
-2. Clicca sul pulsante «Esporta dati»
-3. Il sistema genera automaticamente un file JSON da scaricare
+1. Vai a "Il mio account" → "Gestione Dati"
+2. Clicca "Esporta dati": il sistema genera e scarica automaticamente un file JSON
 
-Si raccomanda di fare backup regolari per evitare la perdita di dati.
+L'esportazione include prompt, preferiti, ordinamento e tag personalizzati. Per ripristinare, in "Gestione Dati" clicca "Importa dati" oppure trascina dentro il file JSON (regole di unione in [Prompt personalizzati → Importare prompt](./user-prompts#importare-prompt)).
 
-## Posso usare i prompt di AiShort in progetti commerciali?
+> Nella versione online l'importazione ripristina solo prompt e preferiti; i campi di ordinamento e tag vengono conservati come backup e non sovrascrivono l'ordinamento e i tag attuali.
 
-Sì, ma la licenza dipende dalla fonte:
+## I prompt di AiShort si possono usare in progetti commerciali?
 
-1. I contenuti da [Awesome ChatGPT Prompts](https://github.com/f/awesome-chatgpt-prompts) sono rilasciati in **CC0 (pubblico dominio)**, senza alcuna restrizione
-2. I contenuti originali di AiShort e quelli inviati dalla community sono per default in licenza **CC BY-SA 4.0** — uso commerciale, ridistribuzione e adattamento sono ammessi, a patto di mantenere l'attribuzione a AiShort / autore originale e di rilasciare a valle con la stessa apertura
-3. Il copyright dei **contenuti IA che generi tramite i prompt** segue i termini d'uso del provider IA che utilizzi (OpenAI / Anthropic / Google ecc.): nella maggior parte dei casi appartiene a te
-4. Fanno eccezione le rare card in cui la descrizione del prompt indica esplicitamente «solo uso personale»
+Sì, ma la licenza dipende dal caso:
 
-## Copiare un prompt rivela i miei dati?
+1. I contenuti provenienti da [Awesome ChatGPT Prompts](https://github.com/f/awesome-chatgpt-prompts) seguono **CC0 di pubblico dominio**, senza alcuna restrizione
+2. I contenuti creati da AiShort e quelli pubblicati dalla community usano di default la licenza aperta **CC BY-SA 4.0**: uso commerciale, ridistribuzione e adattamento sono consentiti, a condizione di mantenere l'attribuzione ad AiShort / all'autore originale e di permettere che anche i prodotti derivati restino aperti
+3. Il copyright dei **contenuti generati dall'IA con i prompt** segue i termini d'uso del fornitore IA che usi (OpenAI / Anthropic / Google e altri); nella maggior parte dei casi appartiene a te
+4. Fanno eccezione i rarissimi elementi in cui la descrizione della scheda specifica chiaramente "solo uso personale"
 
-No. I prompt di AiShort sono impacchettati come JSON statico nelle risorse del sito, e **l'azione di copia avviene localmente nella clipboard del tuo browser**.
+## Come si sale di livello? A cosa serve?
 
-Quello che **inserisci nei segnaposto tra parentesi quadre e le risposte che l'IA ti fornisce** viaggiano direttamente tra te e la piattaforma IA scelta (ChatGPT / Claude / Gemini / DeepSeek e simili): AiShort non li vede.
+Il livello è calcolato automaticamente in base al **numero di prompt che hai condiviso pubblicamente nella community**: 10 livelli in tutto (L0–L9, visualizzati come L00–L09), da Esploratore Novizio a Polvere di Stelle, con soglie rispettivamente di 0 / 1 / 3 / 8 / 18 / 35 / 60 / 100 / 160 / 260 prompt.
 
-Una precisazione: al momento della copia viene inviato al backend un **evento anonimo di conteggio** (POST `/cards/<id>/copy`), usato solo per misurare la popolarità di ciascun prompt (il «numero di copie» mostrato sulla card). **Viene trasmesso solo l'ID della card**: niente contenuto da te inserito, niente dati personali, nessun collegamento all'identità utente.
+- Il badge di livello in cima a "La Mia Collezione" nella home e la pagina [Il mio account](./account#il-mio-livello) mostrano il livello attuale e i progressi
+- Il livello è solo una vetrina di risultati nella community: non influisce sull'uso, sui preferiti o sull'esportazione dei prompt
 
-**Dopo il login**, l'elenco preferiti, i prompt personalizzati e i contributi alla community vengono sincronizzati sul backend per consentire la sincronizzazione tra dispositivi; in qualsiasi momento puoi esportare tutto in JSON.
+## Copiare un prompt da AiShort rivela i miei dati?
 
-## Documentazione Correlata
+No. I prompt di AiShort sono impacchettati come risorse statiche JSON nel sito e **l'azione di copia avviene localmente nella clipboard del tuo browser**.
 
-- [Avvio Rapido](./getting-started) - Metodi di utilizzo base
-- [La Mia Collezione](./my-collection) - Gestione collezioni e tag
+I **contenuti che inserisci negli segnaposto tra parentesi quadre e le risposte che l'IA ti dà** viaggiano direttamente tra te e la piattaforma IA che hai scelto (ChatGPT / Claude / Gemini / DeepSeek e altre): AiShort non li vede.
+
+Va precisato che: copiando un **prompt curato** viene inviato al backend un **evento di conteggio anonimo** (`POST /cards/<id>/copy`), usato solo per statistiche sulla popolarità di ogni prompt (il "numero di copie" mostrato sulla scheda). **Viene trasmesso solo l'ID della scheda, senza** il contenuto che hai inserito, senza informazioni personali e senza collegamento all'identità dell'utente. La copia dei prompt della community non viene conteggiata.
+
+**Dopo l'accesso all'account**, l'elenco dei preferiti, i prompt personalizzati e le pubblicazioni nella community vengono sincronizzati sul backend per il sync tra dispositivi, e puoi esportarli in JSON in qualsiasi momento.
+
+Il sito online registra anche statistiche anonime sulle sorgenti di traffico (per esempio da quali servizi IA arrivano le visite) e sulle visualizzazioni delle pagine, per migliorare il prodotto e non per identificare le persone. L'estensione per browser salva preferenze e stato di accesso nella memoria locale dell'estensione e non legge il contenuto delle pagine che visiti. Per tutti i dettagli consulta la [politica sulla privacy](../privacy-policy).
+
+## Documentazione correlata
+
+- [Per iniziare](./getting-started) - Uso di base
+- [La Mia Collezione](./my-collection) - Preferiti e gestione dei tag
 - [Prompt della Community](./community) - Scoprire e condividere
+- [Gestione account](./account) - Accesso, livello e gestione dati

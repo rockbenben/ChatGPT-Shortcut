@@ -1,70 +1,87 @@
 ---
-sidebar_label: Explicação da Interface
-title: Guia da Interface AI Short | Filtros por Tag e Busca Inteligente
-description: Aprenda a usar a interface do AI Short. Encontre prompts na hora com filtros de tag e palavras-chave e conheça os detalhes dos cartões e o fluxo de favoritos.
+sidebar_label: Explicação da interface
+title: Guia da interface do AI Short | Filtros por tags e busca inteligente
+description: "Domine a interface do AI Short: entenda o layout da página inicial, os filtros por tags, a busca por palavras-chave, os detalhes dos cartões e o preenchimento de variáveis para encontrar o prompt que você precisa."
 ---
 
-# Explicação da Interface
+# Explicação da interface
 
-A página inicial do AiShort é composta por quatro áreas — os **botões de título e acesso** no topo, os **filtros de tag** abaixo deles, a **barra de busca** e os **cartões de prompt** que preenchem o restante da página. Esta seção explica como usar cada área para encontrar o prompt que você precisa.
+A página inicial do AI Short é dividida de cima para baixo em quatro blocos: **área da marca**, **barra de filtros por categoria**, **campo de busca** e **lista de cartões de prompts**. Após o login aparecem também a troca de visualização, a criação de prompts e o menu da conta. Esta seção mostra como usar tudo isso para encontrar rapidamente o que você procura.
 
 ![](/img/docs/interface-home.png)
 
-## Botões de Acesso no Topo
+## Área da marca
 
-Os botões abaixo do título da página variam conforme o status de login:
+No topo ficam o nome da marca, um slogan e os modelos compatíveis (ChatGPT, DeepSeek, Claude, Gemini, etc.); logo abaixo, os botões de acesso:
 
-- **Sem login**: "**Entrar grátis**" + "**Explorar comunidade**"
-- **Com login**: alternador de visualização ("**Explorar**" ⇄ "**Minha Coleção**"), "**Criar prompt**" e um menu de configurações à direita ("Minha Conta", "Sair")
+- **Sem login**: «Prompts da comunidade» + «Entrar»
+- **Com login**: troca de visualização («Explorar» ⇄ «Minha coleção»), «Criar prompt» e, à direita, o menu de ajustes («Minha Conta» e «Sair»)
 
-> 💡 Você pode navegar, pesquisar e copiar todos os prompts selecionados sem fazer login. Fazer login apenas adiciona coleta, criação e sincronização entre dispositivos.
+> 💡 No AiShort você pode explorar, pesquisar e copiar todos os prompts selecionados sem fazer login. A conta serve apenas para favoritar, criar, sincronizar e compartilhar.
 
-## Filtros de Tag
+## Filtros por categoria
 
-Filtre prompts por domínio e função. O seletor **OR / AND** no canto superior direito controla como múltiplas tags são combinadas:
+Filtre por área e função do prompt. Por padrão são exibidas as 8 categorias mais usadas e o restante fica em «**Mais (17)**»; ao expandir, você vê as 25 tags completas.
 
-- **OR** (padrão): exibe prompts que correspondam a qualquer uma das tags selecionadas
-- **AND**: exibe apenas prompts que correspondam a todas as tags selecionadas
+- Clique em «**Tudo**» para remover o filtro de tags
+- Com uma tag selecionada, aparece à esquerda «**Limpar filtros (n)**», que apaga de uma vez tags e palavras-chave
+- Ao selecionar **2 tags ou mais**, surge no canto superior direito o alternador **OR / AND**:
+  - **OR** (padrão): exibe os prompts que correspondem a qualquer uma das tags
+  - **AND**: exibe apenas os que correspondem a todas elas
 
-Após selecionar tags, o botão "**Limpar filtros**" aparece para removê-las com um clique. No mobile, as tags ficam recolhidas por padrão — toque em "**Mostrar etiquetas**" para expandir.
+No celular, a linha de tags rola na horizontal e, ao expandir «Mais», as tags quebram em várias linhas.
 
 ![](/img/docs/interface-filter.png)
 
-## Busca por Palavras-chave
+## Busca por palavras-chave
 
-Pesquisa por título, descrição, conteúdo e observações do prompt.
+Pesquisa no título, na descrição, no conteúdo e nas observações dos prompts.
 
-- No desktop, pressione **`Ctrl + K`** (`⌘ + K` no macOS) para focar a caixa de busca; `Esc` para sair
-- A busca na página inicial cobre os **prompts selecionados**. Se houver tags selecionadas, a busca fica restrita a essas tags
-- Após o login, a busca se expande para incluir suas **coleções** e **prompts personalizados**
-- Se palavras-chave curtas não retornam resultados na página inicial, o AiShort busca automaticamente nos [Prompts da Comunidade](./community) também
+- No desktop, pressione **`Ctrl + K`** (**`⌘ + K`** no macOS) para focar o campo de busca e `Esc` para sair
+- Na página inicial, a busca cobre os **prompts selecionados**; com login, também pesquisa seus **favoritos** e **prompts personalizados**
+- Com tags selecionadas, a busca fica limitada a essas tags
+- Os resultados de busca e filtragem são ordenados por **popularidade de cópia**
+- Se não houver resultados na página inicial, a busca é refeita automaticamente nos [prompts da comunidade](./community); os resultados da comunidade indicam a origem
 
 ![](/img/docs/interface-search.png)
 
-## Cartões de Prompt
+> Falha na busca (rede ou serviço) e «nenhum resultado» são estados diferentes: em caso de falha aparecem «Falha ao carregar dados» e um botão «Tentar novamente», sem fingir que a busca voltou vazia.
 
-Os prompts em destaque são ordenados pela contagem acumulada de cópias, de modo que o conteúdo mais utilizado aparece primeiro.
+## Cartões de prompts
 
-### Informações do Cartão
+Os prompts selecionados seguem a ordem de recomendação editorial; depois de buscar ou filtrar, são ordenados por popularidade de cópia.
 
-Cada cartão exibe o título, a descrição, uma prévia do conteúdo e as tags do prompt. O ícone de chama e o número no canto superior direito são a contagem acumulada de cópias.
+### Informações do cartão
 
-### Ver Detalhes
+Cada cartão mostra título, descrição, tags e link de origem. O ícone de chama e o número no canto superior direito indicam a popularidade acumulada de cópias; os prompts da comunidade também exibem o autor e os votos positivos e negativos.
 
-Clique em um cartão para abrir o popup de detalhes — leia o conteúdo completo e as observações e copie com um clique.
+### Ver detalhes
+
+- Clique em qualquer parte do cartão para abrir a **janela de detalhes**: conteúdo completo, tradução e observações, com preenchimento de variáveis e cópia direta
+- Clique no título para abrir a **página de detalhes**: além do conteúdo, inclui recomendações relacionadas, perguntas frequentes, botão de compartilhar e área de discussão
 
 ![](/img/docs/prompt-card.webp)
 
-### Copiar Prompt
+### Copiar prompt
 
-Clique no botão "**Copiar**" no cartão ou no popup de detalhes e cole em qualquer ferramenta de IA (páginas de chat, ferramentas de código, chamadas de API etc.).
+Clique em «**Copiar**» na parte inferior do cartão ou na página de detalhes. Nos prompts com `[marcadores]`, você pode completá-los antes com «Preencher variáveis» e depois copiar o resultado com «Copiar preenchido».
 
-### Favoritar Prompt
+### Favoritar prompt
 
-Após o login, um botão de coração aparece em cada cartão — clique para adicionar o prompt à [Minha Coleção](./my-collection).
+Com login, aparece um botão de coração no cartão; clique para adicionar o prompt à [Minha coleção](./my-collection).
 
-## Documentação Relacionada
+## Carregamento da lista
 
-- [Início Rápido](./getting-started) - Uso básico
-- [Minha Coleção](./my-collection) - Favoritos, tags e ordenação
-- [Prompts da Comunidade](./community) - Descoberta e compartilhamento
+A lista de prompts selecionados **carrega mais automaticamente ao chegar ao final**, sem paginação manual. Se o carregamento falhar, aparecem na parte inferior «Falha ao carregar dados» e um botão «Tentar novamente».
+
+O botão flutuante de compartilhar no canto inferior direito permite indicar o AiShort para amigos: compartilhamento do sistema, cópia do link e X, Telegram, LinkedIn, WhatsApp, Facebook e Reddit, além do Weibo.
+
+## Visualização Minha coleção
+
+Com login, alterne para «**Minha coleção**»: o layout é diferente da biblioteca de prompts e mostra no topo suas estatísticas e o selo de nível e, abaixo, os filtros por tipo, as tags personalizadas e o campo de busca. Os detalhes estão em [Minha coleção](./my-collection).
+
+## Documentação relacionada
+
+- [Primeiros passos](./getting-started) - Uso básico
+- [Minha coleção](./my-collection) - Favoritos, tags e ordenação
+- [Prompts da comunidade](./community) - Descobrir e compartilhar

@@ -1,29 +1,49 @@
 ---
-sidebar_label: Menjaga Fork Anda Tetap Sinkron
-title: AI Short Sinkronisasi Pembaruan | Fork Otomatis Mengikuti Upstream
-description: Buat fork AI Short Anda otomatis mengikuti pembaruan upstream — atasi masalah deployment Vercel yang tidak mendeteksi pembaruan, aktifkan sinkronisasi otomatis GitHub Actions.
+sidebar_label: Mengaktifkan Pembaruan Sinkron
+title: Pembaruan Sinkron AI Short | Fork Mengikuti Upstream Otomatis
+description: Buat fork AI Short Anda mengikuti pembaruan upstream — atasi masalah deploy Vercel yang tidak menampilkan pembaruan, gunakan Sync fork GitHub atau penggabungan manual.
 ---
 
-# Menjaga Fork Anda Tetap Sinkron
+# Mengaktifkan Pembaruan Sinkron
 
-Deployment satu klik Vercel mungkin terus menampilkan prompt "pembaruan tersedia" — karena Vercel membuat proyek baru alih-alih fork, sehingga tidak dapat mendeteksi pembaruan upstream. Untuk memperbaikinya:
+Saat deploy satu klik dengan Vercel, Vercel secara default **membuat repositori baru**, bukan fork, sehingga tidak dapat mengetahui pembaruan upstream dan proyek akan tertahan di versi lama. Solusinya adalah lakukan Fork terlebih dahulu, lalu impor fork tersebut ke Vercel:
 
-1. Hapus repositori asli
-2. Gunakan tombol **Fork** di kanan atas halaman untuk fork proyek ini
-3. Di [halaman proyek baru Vercel](https://vercel.com/new), impor ulang repositori yang di-fork di bawah Import Git Repository dan deploy
+1. Di halaman proyek GitHub, klik tombol **Fork** di kanan atas
+2. Buka [halaman proyek baru Vercel](https://vercel.com/new), pilih repositori yang baru di-fork di Import Git Repository, lalu deploy
+3. Setelah itu, setiap kali Anda menyinkronkan upstream, Vercel otomatis membangun ulang
 
-## Aktifkan Pembaruan Otomatis
+## Menyinkronkan Kode Upstream
 
-> Jika Anda menemui error Upstream Sync, jalankan Sync Fork secara manual sekali!
+### Cara pertama: sinkron via halaman GitHub (disarankan)
 
-Setelah fork, aktifkan Workflows secara manual di halaman Actions dan jalankan Upstream Sync action sekali. Setelah diaktifkan, proyek akan otomatis disinkronkan setiap hari:
+1. Buka halaman repositori hasil fork Anda
+2. Klik **Sync fork** di atas cabang
+3. Klik **Update branch**
 
-![Pembaruan otomatis](https://img.newzone.top/2023-05-19-11-57-59.png?imageMogr2/format/webp)
+Setelah sinkron, Vercel otomatis memicu satu deployment. Ini fitur bawaan GitHub, tidak perlu konfigurasi Actions tambahan.
 
-![Aktifkan pembaruan otomatis](https://img.newzone.top/2023-05-19-11-59-26.png?imageMogr2/format/webp)
+### Cara kedua: penggabungan manual lokal
 
-## Pembaruan Manual
+```bash
+# Tambahkan repositori upstream (hanya sekali)
+git remote add upstream https://github.com/rockbenben/ChatGPT-Shortcut.git
 
-Ingin memperbarui secara manual segera? Lihat [dokumentasi fork-syncing GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork).
+# Ambil pembaruan upstream
+git fetch upstream
 
-Anda juga dapat memberi bintang / mengikuti proyek ini untuk mendapatkan notifikasi fitur baru.
+# Gabungkan ke cabang Anda (pilih main atau speedup/data-retrieval sesuai cabang deployment)
+git checkout main
+git merge upstream/main
+
+# Push kembali ke fork Anda
+git push origin main
+```
+
+Anda juga dapat merujuk ke [dokumentasi sinkron fork GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork).
+
+## Hal yang Perlu Diperhatikan
+
+- **Pilihan cabang**: `main` adalah dasar sumber terbuka (tanpa iklan/statistik), `speedup/data-retrieval` adalah cabang deployment online, dan versi offline memakai `offline`. Sinkronkan cabang yang sesuai dengan cara deployment Anda.
+- **Pusatkan konten kustom**: setelah mengubah judul situs, prompt, atau konfigurasi, sinkronisasi upstream mungkin menimbulkan konflik. Simpan perubahan kustom dalam commit terpisah; jika konflik, pertahankan perubahan Anda sendiri.
+- **Jangan ikut menyinkronkan `gh-pages`**: itu cabang hasil deployment yang diperbarui otomatis oleh Actions.
+- Beri Star / Watch pada proyek agar mendapat notifikasi fitur baru tepat waktu.

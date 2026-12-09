@@ -1,18 +1,18 @@
 ---
-sidebar_label: Distribuzione Standard
-title: AI Short Distribuzione Standard | Build locale, Vercel, Cloudflare, Docker
-description: Guida alla distribuzione standard di AI Short, che riutilizza il backend condiviso ufficiale, con supporto per build locale, deploy con un clic su Vercel, Cloudflare Pages e Docker, pronta all'uso.
+sidebar_label: Deploy standard
+title: Deploy standard di AI Short | Build locale, Vercel, Cloudflare, Docker
+description: "Tutorial per il deploy standard di AI Short: backend ufficiale condiviso, build locale, deploy con un clic su Vercel, Cloudflare Pages e Docker, pronti all'uso."
 ---
 
-# Distribuzione Standard
+# Deploy standard
 
-Riutilizza il backend condiviso ufficiale e funziona immediatamente. Prima fai il fork del progetto, poi distribuisci con uno dei metodi seguenti.
+Riutilizza il backend ufficiale condiviso, pronto all'uso. Prima fai il fork del progetto, poi scegli uno dei metodi di deploy.
 
-**Requisiti**: [Node.js 20.0](https://nodejs.org/) o successivo, su macOS, Windows (incluso WSL) o Linux.
+**Requisiti**: [Node.js 20.0](https://nodejs.org/) o versione successiva, con supporto a macOS, Windows (incluso WSL) e Linux. La build richiede anche l'accesso alla rete (per scaricare lo snapshot dei prompt della community; se non è raggiungibile si usa lo snapshot locale e la build riesce comunque).
 
-![Topologia di distribuzione standard: dopo il fork, distribuisci tramite build locale, Vercel, Cloudflare Pages o Docker — tutti riutilizzano il backend condiviso ufficiale (accesso, collezioni, community, commenti, sincronizzazione cross-device)](/img/docs/standard-deploy-topology.svg)
+![Topologia del deploy standard: dopo il fork del progetto, distribuisci con build locale, Vercel, Cloudflare Pages o Docker e riutilizzi subito il backend ufficiale condiviso (accesso, preferiti, community, commenti, sincronizzazione tra dispositivi)](/img/docs/standard-deploy-topology.svg)
 
-## Build Locale
+## Build locale
 
 ```shell
 # installa le dipendenze
@@ -21,41 +21,47 @@ yarn
 # sviluppo locale
 yarn start
 
-# build: compila tutte le 18 lingue a blocchi (un'unica passata esaurisce la memoria); output in build/ — per una sola lingua vedi --locale sotto
+# build: compila tutte le 18 lingue a blocchi (una sola passata esaurisce la memoria), output in build/; per una sola lingua vedi --locale sotto
 yarn build
 ```
 
-> **Build solo per lingue specifiche**: usa `yarn build --locale <locale>` (es. `zh-Hans`, `en`, `ja`… vedi l'elenco completo dei locale in `scripts/i18nLocales.mjs`).
+> **Build solo di alcune lingue**: usa `yarn build --locale <locale>` (ad esempio `zh-Hans`, `en`, `ja`… l'elenco completo dei locale è in `scripts/i18nLocales.mjs`).
 >
-> ⚠ Indicare un **singolo locale non predefinito** rende quella lingua la radice del sito (l'output finisce direttamente in `build/`, URL senza prefisso `/en/`). Per più lingue in una volta, elenca tutti i locale in **un solo** comando, con il predefinito prima: `yarn build --locale zh-Hans --locale en` (→ `build/` come radice cinese più `build/en/`). Per tutte le 18 lingue usa direttamente `yarn build` (suddivisione automatica + sitemap unito).
+> ⚠ Indicando **un solo locale non predefinito**, quella lingua diventa la radice del sito (l'output finisce direttamente in `build/`, URL senza prefisso `/en/`). Per produrre più lingue in una volta, elenca tutti i locale nello **stesso** comando, con la lingua predefinita per prima: `yarn build --locale zh-Hans --locale en` (→ `build/` come radice cinese + `build/en/`). Per tutte le 18 lingue usa direttamente `yarn build` (suddivisione automatica + sitemap unito).
 
-## Distribuzione su Vercel
+A build terminata, `build/` è il prodotto distribuibile su qualsiasi server statico; in locale puoi fare l'anteprima con `yarn serve`.
+
+> Prima della build l'hook pre esegue automaticamente `scripts/generate.mjs`: genera gli stili statici di antd, le shell di oltre 5000 pagine di dettaglio dei prompt, lo snapshot della community e altro. La prima build è più lenta: è normale.
+
+## Deploy su Vercel
 
 Clicca il pulsante qui sotto per distribuire su Vercel con un clic:
 
 [![Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frockbenben%2FChatGPT-Shortcut%2Ftree%2Fmain)
 
-> **Nota**: il piano gratuito di Vercel potrebbe fallire a causa dei limiti di memoria. In tal caso distribuisci una sola lingua — vai nelle **Settings → Build & Deployment → Build Command** del progetto, clicca su **Override** e imposta un comando per una singola lingua (`yarn build --locale zh-Hans` per il cinese, `yarn build --locale pt` per il portoghese, ecc.).
+> **Nota**: il piano gratuito di Vercel potrebbe dare errori per memoria insufficiente. In tal caso passa a un deploy per una sola lingua: nel progetto vai su **Settings → Build & Deployment → Build Command**, clicca **Override** e imposta il comando per una singola lingua (cinese `yarn build --locale zh-Hans`, portoghese `yarn build --locale pt`, ecc.).
+>
+> Se vuoi poter seguire in seguito gli aggiornamenti upstream con un clic, usa il Fork invece di creare un nuovo repository: dettagli in [Attivare gli aggiornamenti sincronizzati](./sync-updates).
 
-## Distribuzione su Cloudflare Pages
+## Deploy su Cloudflare Pages
 
-Prima 👉 [Fai il fork di questo progetto](https://github.com/rockbenben/ChatGPT-Shortcut/fork), poi distribuisci:
+Prima 👉 [fai il fork del progetto](https://github.com/rockbenben/ChatGPT-Shortcut/fork), poi segui questi passi:
 
-1. Apri la [pagina di creazione di Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages) e scegli **Connect to Git**. Se finisci su Create a Worker, l'accesso a Pages è il link **Get started** in fondo
-2. Collega il repository che hai appena forkato
+1. Apri la [pagina di creazione di Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages) e scegli **Connect to Git**. Se finisci sulla pagina Create a Worker, l'accesso a Pages è in fondo alla voce **Get started**
+2. Collega il repository appena forkato
 3. Configura la build:
-   - **Build command**: `yarn build --locale zh-Hans` (sostituisci il locale con la lingua che vuoi distribuire, es. `yarn build --locale pt` per il portoghese)
+   - **Build command**: `yarn build --locale zh-Hans` (cambia il locale secondo la lingua da distribuire; per il portoghese `yarn build --locale pt`)
    - **Output directory**: `build`
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
-4. Clicca su **Deploy** e attendi che Cloudflare Pages completi la build
+4. Clicca **Deploy** e attendi il completamento della build di Cloudflare Pages
 
-> **`YARN_VERSION` è obbligatoria**: il sistema di build v3 di Cloudflare usa Yarn 4.9.1 come predefinito e non deduce più la versione da `yarn.lock` come faceva v2. Questo repository ha un lockfile v1 di Yarn Classic, quindi senza fissarla subentra Yarn 4. Node non va configurato: v3 usa 22.16.0 come predefinito, già sopra il 20 richiesto dal progetto.
+> **`YARN_VERSION` non è opzionale**: il sistema di build v3 di Cloudflare usa di default Yarn 4.9.1 e non deduce più la versione da `yarn.lock` come faceva la v2. Questo repository ha un lockfile di Yarn Classic v1: senza bloccare la versione, il progetto viene preso in carico da Yarn 4. Node non va impostato — la v3 usa di default la 22.16.0, già superiore al minimo di 20 richiesto dal progetto.
 
-Ogni push successivo attiva automaticamente una build e una distribuzione.
+Da quel momento ogni push di nuovo codice attiva automaticamente build e deploy.
 
-## Distribuzione Docker
+## Deploy con Docker
 
-Distribuzione con un solo comando:
+Deploy con una riga di comando:
 
 ```bash
 # ghcr.io
@@ -76,3 +82,16 @@ services:
       - "3000:3000"
     restart: unless-stopped
 ```
+
+L'immagine viene costruita e pubblicata in occasione delle release su GitHub, con supporto sia amd64 sia arm64; il tag `latest` si aggiorna con le versioni stabili. Puoi anche costruirla direttamente nella radice di questo repository:
+
+```bash
+docker build -t chatgpt-shortcut .
+docker run -d -p 3000:3000 --name chatgpt-shortcut chatgpt-shortcut
+```
+
+## Documentazione correlata
+
+- [Configurazione e personalizzazione](./configuration) - Modificare titolo, prompt e backend del sito
+- [Versione con deploy offline](./offline) - Soluzione offline per ambienti senza Internet
+- [Attivare gli aggiornamenti sincronizzati](./sync-updates) - Mantenere aggiornato il fork

@@ -1,40 +1,48 @@
 ---
-sidebar_label: Instal Ekstensi Browser
-title: Ekstensi AI Short | Sidebar ChatGPT/Gemini/Claude · Instal di Chrome/Edge/Firefox
-description: Panggil prompt AiShort dari sidebar, popup, atau jendela terpisah di browser, tepat di samping ChatGPT, Gemini, dan Claude. Instal sekali klik di Chrome, Edge, dan Firefox.
+sidebar_label: Memasang Ekstensi Browser
+title: Ekstensi AI Short | Sidebar ChatGPT/Gemini/Claude · Chrome/Edge/Firefox
+description: Panggil prompt AiShort langsung dari sidebar browser, berdampingan dengan halaman chat ChatGPT, Gemini, dan Claude, tanpa berpindah tab untuk salin-tempel. Pemasangan satu klik di Chrome, Edge, dan Firefox.
 ---
 
-# Instal Ekstensi Browser
+# Memasang Ekstensi Browser
 
-Ekstensi AI Short (ChatGPT Shortcut) membundel 5.000+ prompt di dalam ekstensi dan membukanya sebagai **sidebar, popup, atau jendela terpisah** di samping ChatGPT, Gemini, Claude, DeepSeek, dan obrolan AI lainnya, sehingga Anda tidak perlu kembali ke aishort.top untuk menyalin dan menempel. Mendukung Chrome, Edge, Firefox, dan dapat dipanggil cepat dengan `Alt + Shift + S`.
+Ekstensi AI Short (ChatGPT Shortcut) mengemas 5000+ prompt secara lokal bersama ekstensi dan menyajikannya dalam **sidebar, popup, jendela terpisah** di samping halaman chat ChatGPT, Gemini, Claude, DeepSeek, dan lainnya — tidak perlu kembali ke aishort.top untuk salin-tempel. Mendukung Chrome, Edge, Firefox; tekan `Alt + Shift + S` untuk membukanya dengan cepat.
 
-## Cara Instalasi
+## Cara Memasang
 
-### 1. Toko Aplikasi (Direkomendasikan, instal sekali klik)
+### 1. Toko aplikasi (disarankan, pemasangan satu klik)
 
 - **Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge**: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)
-- **Firefox**: [Firefox Browser ADD-ONS](https://addons.mozilla.org/firefox/addon/aishort/) (sejak v4.4.0 sama dengan versi Chrome; lihat [perbedaannya](./firefox-extension-setting))
+- **Firefox**: [Firefox Browser ADD-ONS](https://addons.mozilla.org/firefox/addon/aishort/) (sejak v4.4.0 selaras dengan versi Chrome; perbedaannya lihat [Pengaturan ekstensi Firefox](./firefox-extension-setting))
 
-### 2. Toko Tidak Bisa Dibuka? Paket Instalasi Lokal
+### 2. Toko tidak bisa dibuka? Paket pemasangan lokal
 
-Unduh dari saluran berikut, lalu instal mengikuti panduan terkait:
+Unduh dari kanal berikut, lalu pasang sesuai tutorialnya:
 
 - **GitHub**: [GitHub Release](https://github.com/rockbenben/ChatGPT-Shortcut/releases/latest)
+- **Mirror Tiongkok**: [Alist Cloud Drive](https://alist.newzone.top:9003/apps/ChatGPT%20Shortcut%20Extension); [Lanzou Cloud (kata sandi: 1qow)](https://wwva.lanzouq.com/b01lsc9vi)
 
-> 📖 Panduan instalasi: [File CRX](./manual-chrome-extension) · [File ZIP](./manual-chrome-extension-zip)
+> 📖 Tutorial pemasangan: [File CRX](./manual-chrome-extension) · [File ZIP](./manual-chrome-extension-zip)
 
-## Setelah Terinstal
+## Setelah Terpasang
 
-Tekan `Alt + Shift + S` untuk memanggil, atau klik ikon di toolbar. Lihat [panduan penggunaan](./usage) untuk detail.
+Tekan `Alt + Shift + S` untuk membukanya, atau klik ikon di toolbar. Penggunaan lengkap lihat [Tutorial penggunaan](./usage).
 
-## Script Tampermonkey
+## Catatan Privasi
 
-Selain ekstensi, kami juga menyediakan [**Script Tampermonkey ChatGPT Shortcut Anywhere**](https://greasyfork.org/scripts/482907-chatgpt-shortcut-anywhere).
-Tampermonkey adalah ekstensi browser yang memungkinkan pengguna menjalankan script kustom untuk meningkatkan fungsi halaman web.
+- Ekstensi memiliki perpustakaan prompt bawaan; menjelajah, mencari, dan menyalin tidak memerlukan akun, dan ekstensi tidak menyisipkan konten ke situs yang Anda kunjungi
+- Preferensi seperti bahasa, tema, dan mode tampilan disimpan di penyimpanan lokal ekstensi browser
+- Hanya fitur yang memerlukan akun — login, komunitas, sinkronisasi koleksi — yang meminta API AiShort; konten halaman yang Anda kunjungi tidak dibaca atau diubah (sesuai keterangan izin di masing-masing toko aplikasi)
+- Penjelasan lengkap pemrosesan data ada di [Kebijakan Privasi](../privacy-policy)
 
-Dengan script ini, Anda dapat memanggil sidebar AiShort di situs web mana pun. Namun perlu dicatat, karena halaman resmi ChatGPT membatasi injeksi script, di halaman tersebut script akan berjalan dalam bentuk **popup** alih-alih sidebar.
+## Skrip Tampermonkey (userscript)
 
-Setelah mengaktifkan sidebar AiShort, Anda akan melihat ikon hijau di pojok kanan bawah halaman web yang didukung. Klik ikon ini untuk membuka atau menutup sidebar. Saat ini secara default mendukung ChatGPT, Gemini, Claude, Doubao, dll.
+Selain ekstensi, kami juga menyediakan [**skrip Tampermonkey ChatGPT Shortcut Anywhere**](https://greasyfork.org/scripts/482907-chatgpt-shortcut-anywhere).
+Tampermonkey adalah ekstensi browser yang memungkinkan pengguna menjalankan skrip kustom untuk memperkaya fungsi halaman web.
+
+Dengan skrip ini Anda dapat memunculkan sidebar AiShort di situs mana pun. Perlu diperhatikan, karena halaman resmi ChatGPT membatasi injeksi skrip, di halaman tersebut skrip berjalan sebagai **popup**, bukan sidebar.
+
+Setelah mengaktifkan sidebar AiShort, Anda akan melihat ikon hijau di sudut kanan bawah halaman yang didukung. Klik ikon tersebut untuk membuka atau menutup sidebar. Saat ini secara default didukung ChatGPT, Gemini, Claude, Doubao, dan lainnya.
 
 ![](/img/docs/extension-sidebar.webp)

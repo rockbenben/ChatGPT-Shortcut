@@ -1,47 +1,75 @@
 ---
 sidebar_label: Prompt della Community
-title: Community AI Short | Scopri e condividi prompt IA di qualità
-description: Esplora i prompt IA condivisi dalla community AI Short. Il sistema di voto fa emergere i migliori; condividi i tuoi o tienili privati a tua scelta.
+title: Community di AI Short | Scopri e condividi prompt IA di qualità
+description: Scopri i prompt IA selezionati dalla community! Filtra i contenuti di qualità con i voti, condividi le tue idee per ottenere visibilità o tienile private.
 ---
 
 # Prompt della Community
 
-I Prompt della Community provengono da altri utenti — sfoglia per trovare ispirazione, poi condividi ciò che hai creato. Il **sistema di voto** mantiene i migliori in cima: i prompt utili salgono, quelli di scarsa qualità scivolano in basso silenziosamente.
+I prompt della community sono condivisi dagli utenti: qui puoi trovare ispirazione e condividere le tue idee. Il **meccanismo di voto** fa emergere i contenuti migliori: i prompt che tutti trovano utili ottengono più visibilità, quelli di qualità inferiore scivolano in fondo.
 
 ![](/img/docs/community-page.png)
 
-## Ordinare e Filtrare
+## Entrare nella community
 
-- **Più recenti**: vedi gli ultimi prompt condivisi (predefinito)
-- **Più votati**: vedi i prompt con più voti a favore
-- **Ricerca per parole chiave**: cerca prompt su argomenti specifici
+- Nell'area brand della home clicca "**Prompt della Community**"
+- Nella barra di navigazione in alto clicca "Prompt della Community"
+- Oppure apri direttamente `/community-prompts`
 
-## Come Funziona il Voto
+## Sfogliare e ordinare
 
-I voti a favore e contro determinano la visibilità di un prompt:
+L'elenco mostra 16 prompt per pagina e supporta due ordinamenti:
 
-- **A favore**: porta i contenuti di qualità davanti a più persone
-- **Contro**: quando un prompt accumula abbastanza voti contrari, viene nascosto dal feed
+- **Più recenti**: le condivisioni più nuove (predefinito)
+- **Più votati**: i prompt che hanno ricevuto più voti positivi
 
-**Colleziona = Voto a favore**: aggiungere un prompt della community alla propria collezione vale automaticamente come un voto a favore.
+Il paginatore in fondo permette di inserire direttamente il numero di pagina. La ricerca non richiede l'accesso e cerca in tutti i prompt pubblici della community.
 
-![Stato del Pulsante di Voto](/img/docs/community-vote.png)
+## Schede dei prompt
 
-> Il voto è riservato agli utenti autenticati; per ciascun prompt conta solo il voto più recente espresso.
+Le schede della community mostrano autore, numero di voti positivi/negativi, tag e un'anteprima del contenuto. Clicca il titolo per aprire la pagina di dettaglio, clicca la scheda per vedere prima il popup di anteprima; dopo l'accesso puoi salvare nei preferiti o votare.
 
-## Prompt Privati
+## Meccanismo di voto
 
-Le idee che preferisci tenere per te possono essere impostate come private:
+I voti positivi e negativi determinano la visibilità dei prompt:
 
-- Disattiva "Condividi con la community" durante la creazione o la modifica
-- I prompt privati sono visibili solo a te
-- Puoi passare tra pubblico e privato in qualsiasi momento
+- **Voto positivo**: fa vedere il contenuto di qualità a più persone
+- **Voto negativo**: raggiunta una soglia di voti negativi, il prompt viene nascosto
+
+**Preferiti collegati ai voti**: salvare nei preferiti un prompt della community registra automaticamente un voto positivo.
+
+![Stato dei pulsanti di voto](/img/docs/community-vote.png)
+
+> Il voto è riservato agli utenti autenticati; per lo stesso prompt vale l'ultimo voto espresso. Se clicchi sul voto senza aver effettuato l'accesso, si apre subito la finestra di login.
+
+## Pagina di dettaglio
+
+L'indirizzo della pagina di dettaglio è del tipo `/community-prompt?id=123` e contiene:
+
+- Titolo, autore, numero di caratteri e stima dei token
+- Note dell'autore e contenuto completo del prompt
+- "**Compila variabili**": se il prompt contiene `[segnaposto]` puoi compilarli direttamente e copiare il contenuto compilato
+- Pulsanti voto positivo / voto negativo, preferiti e condivisione
+- Discussione
+
+Con l'interfaccia in cinese, i prompt cinesi della community vengono mostrati automaticamente in caratteri semplificati o tradizionali.
 
 ## Discussione
 
-Apri la pagina dei dettagli di qualsiasi prompt della community e, accanto al contenuto completo, dopo l'accesso puoi pubblicare commenti e partecipare alla discussione (emoji e GIF supportate).
+In fondo alla pagina di dettaglio c'è la discussione: dopo l'accesso puoi pubblicare commenti e rispondere agli altri (con supporto a emoji e GIF). I commenti sono paginati e le bozze vengono salvate automaticamente nel browser, così non le perdi se chiudi la pagina per errore.
 
-## Documentazione Correlata
+Dopo che pubblichi un commento, l'assistente IA di AiShort può rispondere automaticamente e la pagina mostra l'avanzamento "L'IA sta rispondendo".
 
-- [Prompt Personalizzati](./user-prompts) - Creare e gestire prompt
-- [La Mia Collezione](./my-collection) - Gestione collezioni
+## Prompt privati
+
+Le idee che non vuoi pubblicare possono essere rese private:
+
+- In creazione o modifica disattiva "Condividi nella pagina della community"
+- Un prompt privato è visibile solo a te
+- Puoi passare da pubblico a privato e viceversa in qualsiasi momento; dopo aver disattivato la condivisione, le voci salvate da altri mostrano "L'autore ha smesso di condividere"
+
+## Documentazione correlata
+
+- [Prompt personalizzati](./user-prompts) - Creare e gestire i prompt
+- [La Mia Collezione](./my-collection) - Preferiti e gestione dei tag
+- [Guida all'interfaccia](./interface) - Ricerca e filtri nella home

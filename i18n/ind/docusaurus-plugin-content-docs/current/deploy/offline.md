@@ -1,88 +1,92 @@
 ---
 sidebar_label: Versi Offline (Intranet Perusahaan)
 title: Deploy Offline AI Short | Intranet Perusahaan Tanpa Server Eksternal
-description: Versi offline AI Short dirancang untuk perusahaan dan tim yang tidak dapat mengakses internet eksternal. Tanpa server backend, tanpa registrasi akun, data tersimpan lokal di browser, siap pakai langsung.
+description: Versi offline AI Short dirancang untuk perusahaan dan tim yang tidak dapat mengakses jaringan luar. Tanpa server backend, tanpa pendaftaran akun, data disimpan di browser secara lokal dan siap pakai.
 ---
 
 # Versi Deploy Offline
 
-> **Pembaca yang dituju**: administrator IT atau penanggung jawab teknis yang melakukan deployment. Pengguna biasa cukup mengakses alamat intranet yang sudah disiapkan administrator dan tidak perlu membaca dokumen ini.
+> **Target pembaca**: administrator IT atau penanggung jawab teknis yang bertugas melakukan deployment. Pengguna biasa cukup mengakses alamat intranet yang sudah di-deploy administrator; mereka tidak perlu membaca dokumen ini.
 
-**Skenario yang sesuai**: intranet perusahaan, jaringan pemerintah, lingkungan rahasia, jaringan kampus, instansi pemerintah, perbankan, BUMN dengan kebutuhan data residency, serta lingkungan lain yang **tidak dapat atau tidak diizinkan mengakses internet eksternal**.
+**Skenario yang cocok**: intranet perusahaan, jaringan pemerintahan, lingkungan rahasia, jaringan kampus, dan lingkungan lain yang **tidak dapat atau tidak nyaman mengakses jaringan luar**.
 
-Tanpa backend, tanpa registrasi — semua data tersimpan lokal di browser. Setelah di-deploy, tim intranet cukup membuka browser untuk langsung menggunakannya.
+Tanpa backend, tanpa pendaftaran — semua data disimpan di browser secara lokal. Setelah deployment, tim intranet cukup membuka browser dan langsung memakainya.
 
-## Cara Penggunaan Tim
+## Cara Tim Menggunakan
 
-Versi offline adalah situs statis murni. Setelah di-deploy ke server intranet, anggota tim dapat menggunakannya dengan mengakses alamat intranet melalui browser:
+Versi offline adalah situs statis murni. Setelah di-deploy ke server intranet, anggota tim cukup mengakses alamat intranet melalui browser:
 
 1. **Administrator** men-deploy versi offline ke server intranet (misalnya `http://192.168.1.100:3000`)
 2. **Anggota tim** membuka alamat tersebut di browser untuk menjelajah, mencari, dan menyalin prompt
-3. **Koleksi dan prompt kustom setiap orang tersimpan di browser masing-masing**, tidak saling memengaruhi
-4. Tanpa perlu mendaftar akun, tanpa perlu menginstal software apa pun, buka dan langsung pakai
+3. **Koleksi dan prompt buatan sendiri disimpan di browser masing-masing**, tidak saling memengaruhi
+4. Tidak perlu mendaftar akun atau memasang perangkat lunak apa pun; buka dan langsung pakai
 
-![Arsitektur data versi offline: satu server intranet menyimpan perpustakaan prompt bersama yang read-only; koleksi, prompt, urutan, dan tag setiap pengguna tersimpan di localStorage browser masing-masing — independen, tanpa akun](/img/docs/offline-architecture.svg)
+![Arsitektur data versi offline: satu server intranet menghosting perpustakaan prompt bersama yang hanya-baca; koleksi, prompt, urutan, dan tag setiap pengguna tersimpan di localStorage browser masing-masing, tidak saling memengaruhi, tanpa akun](/img/docs/offline-architecture.svg)
 
 :::tip[Tips]
 
-Perpustakaan prompt (prompt pilihan) adalah data statis yang dipaket saat build, semua pengguna melihat konten yang sama. Koleksi, prompt kustom, urutan, dan tag setiap pengguna tersimpan di localStorage browser masing-masing, terpisah satu sama lain.
+Perpustakaan prompt (prompt pilihan) adalah data statis yang dikemas saat build, sehingga semua pengguna melihat konten yang sama. Koleksi, prompt buatan sendiri, urutan, dan tag setiap pengguna tersimpan di localStorage browser masing-masing secara independen.
 
 :::
 
 ## Perbedaan dengan Versi Online
 
-| Fitur | Versi Online | Versi Offline |
-| ---- | ------ | ------ |
-| Jelajah/cari/filter prompt | ✅ | ✅ |
-| Salin prompt | ✅ | ✅ |
-| Manajemen koleksi | Tersimpan di server | Tersimpan lokal di browser |
-| Prompt kustom | Tersimpan di server | Tersimpan lokal di browser |
-| Koleksi Saya (seret-lepas, tag) | ✅ | ✅ |
-| Dukungan multi-bahasa (18 bahasa) | ✅ | ✅ |
-| Impor/ekspor data | ✅ | ✅ (format kompatibel) |
-| Halaman detail prompt | ✅ | ✅ (data statis, tanpa komentar) |
-| Registrasi/login pengguna | ✅ | ❌ (tanpa akun) |
-| Daftar/voting prompt komunitas | ✅ | ❌ |
-| Komentar umpan balik | ✅ | ❌ |
+| Fitur                                              | Versi online       | Versi offline                          |
+| -------------------------------------------------- | ------------------ | -------------------------------------- |
+| Menjelajah/mencari/menyaring prompt                | ✅                 | ✅                                     |
+| Menyalin prompt / mengisi variabel                  | ✅                 | ✅                                     |
+| Manajemen koleksi                                   | Disimpan di server | Disimpan lokal di browser              |
+| Prompt kustom                                       | Disimpan di server | Disimpan lokal di browser              |
+| Koleksi Saya (urutan seret, tag 11 warna)           | ✅                 | ✅                                     |
+| Halaman Akun Saya (nama panggilan/level/data lokal) | ✅                 | ✅ (tanpa kata sandi, tanpa login)      |
+| Sistem level (L00–L09)                              | ✅                 | ✅                                     |
+| Dukungan multibahasa (18 bahasa)                    | ✅                 | ✅                                     |
+| Impor/ekspor data                                   | ✅                 | ✅ (format saling kompatibel)           |
+| Halaman detail prompt                               | ✅                 | ✅ (data statis, tanpa komentar)        |
+| Registrasi/login pengguna                           | ✅                 | ❌ (tanpa akun)                         |
+| Daftar/pemberian suara prompt komunitas             | ✅                 | ❌ (halaman daftar memberi tahu hanya tersedia online) |
+| Komentar, area diskusi, balasan AI                  | ✅                 | ❌                                     |
 
 ## Penyimpanan Data
 
-Data setiap pengguna tersimpan di localStorage **browser masing-masing**, tidak berhubungan dengan server:
+Data setiap pengguna tersimpan di localStorage **browser masing-masing**, terpisah dari server:
 
-| Data | Kunci Penyimpanan | Keterangan |
-| ---- | ------ | ---- |
-| Daftar koleksi | `local_favorites` | Array ID prompt yang dikoleksi |
-| Prompt kustom | `local_user_prompts` | Data prompt yang dibuat pengguna |
-| Urutan tampilan | `local_myspace_order` | Urutan kartu di Koleksi Saya |
-| Tag kustom | `local_custom_tags` | Definisi tag dan relasi penugasan |
+| Data                | Kunci penyimpanan     | Keterangan                                  |
+| ------------------- | --------------------- | ------------------------------------------- |
+| Daftar koleksi      | `local_favorites`     | Array ID prompt yang disimpan                |
+| Prompt buatan sendiri | `local_user_prompts` | Data prompt yang dibuat pengguna             |
+| Urutan              | `local_myspace_order` | Urutan kartu di Koleksi Saya                 |
+| Tag kustom          | `local_custom_tags`   | Definisi tag dan pemetaannya                 |
+| Nama panggilan lokal | `local_display_name`  | Nama pengguna yang tampil di halaman Akun Saya |
 
 :::caution[Perhatian]
 
-- Penyimpanan lokal browser memiliki batas kapasitas sekitar 5MB, cukup untuk penggunaan harian.
-- Membersihkan data browser akan menghapus data pribadi — disarankan mencadangkan secara berkala melalui "Akun Saya → Manajemen Data → Ekspor".
-- Setelah berganti komputer atau browser, perlu mengimpor ulang data.
+- Kapasitas penyimpanan lokal browser sekitar 5MB, cukup untuk penggunaan sehari-hari.
+- Menghapus data browser akan menghilangkan data pribadi — disarankan mencadangkan secara berkala lewat "Akun Saya → Manajemen Data → Ekspor Prompt".
+- Setelah mengganti komputer atau browser, data perlu diimpor ulang.
+- **"Hapus Cache" pada versi offline akan menghapus permanen seluruh data di browser ini** (koleksi, prompt, tag, urutan, nama panggilan) dan tidak dapat dipulihkan. Artinya berbeda dari "Hapus Cache" versi online yang hanya menyinkronkan ulang. Ekspor cadangan terlebih dahulu sebelum melakukannya.
 
 :::
 
 ## Deployment
 
-Versi offline berbasis branch `offline`. Setelah administrator menyelesaikan deployment sekali, anggota tim dapat langsung menggunakannya tanpa operasi apa pun.
+Versi offline berbasis pada cabang `offline`. Setelah administrator menyelesaikan deployment sekali, anggota tim tidak perlu melakukan apa pun.
 
-### Deployment Docker (Direkomendasikan)
+### Deploy dengan Docker (disarankan)
 
-Cara deployment paling sederhana, satu baris perintah cukup untuk menjalankan di server intranet:
+Cara deployment paling sederhana — jalankan di server intranet dengan satu perintah:
 
 ```bash
-# Menggunakan image versi offline pre-built
+# Gunakan image versi offline yang sudah dibangun
 docker run -d -p 3000:3000 --name aishort-offline ghcr.io/rockbenben/chatgpt-shortcut:offline
 
-# Atau menggunakan Docker Hub
+# Atau gunakan Docker Hub
 docker run -d -p 3000:3000 --name aishort-offline rockben/chatgpt-shortcut:offline
 ```
 
-Setelah deployment, anggota tim mengakses `http://<IP-server>:3000` untuk langsung menggunakannya.
+Setelah deployment, anggota tim cukup mengakses `http://<IP-server>:3000`.
 
-Menggunakan `docker-compose`:
+Gunakan `docker-compose`:
 
 ```yml
 services:
@@ -94,31 +98,31 @@ services:
     restart: unless-stopped
 ```
 
-### Build dari Source Code
+### Build dari sumber
 
-Jika ingin mengkustomisasi konten prompt atau mengubah konfigurasi:
+Jika ingin menyesuaikan isi prompt atau mengubah konfigurasi:
 
 ```bash
-# Clone branch versi offline
+# Kloning cabang versi offline
 git clone -b offline https://github.com/rockbenben/ChatGPT-Shortcut.git
 cd ChatGPT-Shortcut
 
-# Instalasi dependensi
+# Instal dependensi
 yarn
 
 # Pengembangan lokal
 yarn start
 
-# Build versi satu bahasa (Bahasa Indonesia)
-yarn build --locale ind
+# Build versi satu bahasa (Mandarin)
+yarn build --locale zh-Hans
 
 # Build semua bahasa
 yarn build
 ```
 
-Hasil build berada di direktori `build/`, dapat di-deploy ke server file statis mana pun (Nginx, Apache, Caddy, dll.).
+Hasil build ada di direktori `build/` dan dapat di-deploy ke server file statis mana pun (Nginx, Apache, Caddy, dll.). Cabang offline tidak memiliki langkah pengambilan data komunitas, sehingga build tidak memerlukan jaringan luar.
 
-### Contoh Konfigurasi Nginx
+### Contoh konfigurasi Nginx
 
 ```nginx
 server {
@@ -133,66 +137,75 @@ server {
 }
 ```
 
-### Deployment Platform
+### Deploy ke platform
 
-Saat deploy ke platform seperti Vercel, Cloudflare Pages, dll., cukup pilih branch `offline`. Langkah lainnya sama dengan versi online, lihat selengkapnya di [Deployment Proyek](../deploy).
+Saat men-deploy ke platform seperti Vercel atau Cloudflare Pages, pilih cabang `offline`; langkah lainnya sama dengan versi online, lihat [Deployment proyek](../deploy).
+
+## Halaman Akun Saya
+
+Versi offline tidak memiliki sistem akun, tetapi halaman "Akun Saya" tetap ada untuk mengelola data lokal dan cadangan:
+
+- **Data lokal**: menampilkan nama panggilan (dapat diubah lewat ikon edit); tanpa kata sandi, login, atau logout, dan email kosong
+- **Kartu level**: level dihitung dari jumlah prompt yang **dibagikan secara publik** secara lokal, aturannya sama dengan versi online
+- **Manajemen data**: ekspor, impor, dan hapus data lokal
 
 ## Impor dan Ekspor Data
 
 ### Ekspor
 
-Masuk ke "Akun Saya → Manajemen Data → Ekspor", ekspor koleksi pribadi dan prompt kustom sebagai file JSON.
+Masuk ke "Akun Saya → Manajemen Data → Ekspor Prompt" untuk mengekspor koleksi pribadi dan prompt buatan sendiri ke file JSON. File ekspor mencakup prompt, koleksi, urutan, tag kustom, dan pemetaan tag.
 
 ### Impor
 
 Mendukung impor file JSON dengan format berikut:
 
-- **File ekspor dari versi offline**: pemulihan penuh koleksi, prompt, urutan, dan tag
-- **File ekspor dari versi online**: ditangani otomatis dengan kompatibilitas
-  - Prompt pengguna → digabungkan ke lokal (deduplikasi berdasarkan judul)
+- **Cadangan yang diekspor dari mesin ini**: memulihkan prompt di tempat berdasarkan ID (konten yang pernah diubah juga dapat dipulihkan), serta memulihkan koleksi, urutan, definisi tag, dan pemetaan tag secara lengkap
+- **File dari sumber lain** (termasuk ekspor versi online, ekspor versi offline lama, file yang dibagikan orang lain):
+  - Prompt pengguna → digabungkan dengan deduplikasi berdasarkan judul; entri dengan judul sama tidak menimpa konten yang sudah ada di mesin ini
   - Koleksi pilihan (card) → digabungkan ke koleksi lokal
-  - Koleksi komunitas (community) → otomatis dikonversi menjadi prompt kustom lokal
-  - Urutan MySpace → dipulihkan ke lokal
-  - Tag kustom → digabungkan dengan menambahkan (tidak menimpa yang sudah ada)
+  - Koleksi komunitas (community) → otomatis dikonversi menjadi prompt buatan sendiri lokal dan tetap pribadi
+  - Urutan MySpace → dipulihkan secara lokal
+  - Tag kustom → digabungkan dengan penambahan (tidak menimpa yang sudah ada)
 
-### Migrasi dari Versi Online
+### Migrasi dari versi online
 
-1. Ekspor data di halaman "Akun Saya" versi online (aishort.top)
+1. Ekspor data dari halaman "Akun Saya" di versi online (aishort.top)
 2. Impor file JSON tersebut di "Akun Saya → Manajemen Data" versi offline
 3. Koleksi komunitas otomatis dikonversi menjadi prompt lokal, koleksi pilihan tersinkron normal
 
 ## Pertanyaan Umum
 
-### Bagaimana tim menggunakannya setelah di-deploy?
+### Bagaimana tim menggunakan setelah deployment?
 
-Setelah administrator men-deploy ke server intranet, cukup beritahukan alamat akses (misalnya `http://192.168.1.100:3000`) kepada anggota tim. Setiap orang membuka melalui browser, tanpa perlu instalasi, tanpa perlu registrasi.
+Setelah administrator men-deploy ke server intranet, cukup beri tahu alamat aksesnya (misalnya `http://192.168.1.100:3000`) kepada anggota tim. Setiap orang membuka di browser, tanpa perlu instalasi atau pendaftaran.
 
 ### Apakah data setiap orang saling memengaruhi?
 
-Tidak. Koleksi dan prompt kustom setiap orang tersimpan di localStorage browser masing-masing, sepenuhnya independen. Di server hanya ada perpustakaan prompt bersama (read-only).
+Tidak. Koleksi dan prompt buatan sendiri setiap orang tersimpan di localStorage browser masing-masing, sepenuhnya independen. Di server hanya ada perpustakaan prompt bersama (hanya-baca).
 
 ### Apakah data bisa hilang?
 
-Operasi berikut dapat menyebabkan data pribadi hilang:
+Tindakan berikut dapat menyebabkan data pribadi hilang:
 
-- Membersihkan data/cache browser
-- Menggunakan mode privat/incognito untuk browsing
-- Berganti komputer atau browser
+- Menghapus data/cache browser
+- Menjelajah dalam mode privat/incognito
+- Mengganti komputer atau browser
+- Mengklik "Hapus Semua Cache" di "Akun Saya → Manajemen Data" (versi offline langsung menghapus semua data lokal)
 
-Disarankan mencadangkan data penting secara berkala sebagai file JSON melalui "Akun Saya → Manajemen Data → Ekspor".
+Disarankan mencadangkan data penting secara berkala sebagai file JSON lewat "Akun Saya → Manajemen Data → Ekspor Prompt".
 
-### Bisakah berbagi prompt kustom antar anggota tim?
+### Apakah prompt buatan sendiri bisa dibagikan di dalam tim?
 
-Bisa. Satu orang mengekspor file JSON, kemudian anggota lain mengimpornya di "Akun Saya → Manajemen Data → Impor", deduplikasi berjalan otomatis.
+Bisa. Setelah satu orang mengekspor file JSON, anggota lain cukup mengimpornya di "Akun Saya → Manajemen Data → Impor Prompt"; judul yang sama otomatis dideduplikasi sehingga prompt dari file orang lain tidak menimpa entri Anda yang bernama sama.
 
-### Bagaimana cara memperbarui perpustakaan prompt?
+### Bagaimana memperbarui perpustakaan prompt?
 
-Perpustakaan prompt adalah data statis yang dipaket saat build. Cara pembaruan:
+Perpustakaan prompt adalah data statis yang dikemas saat build. Cara memperbaruinya:
 
-1. Administrator menarik kode branch `offline` terbaru
-2. Build ulang dan deploy (atau tarik image Docker terbaru)
-3. Anggota tim cukup me-refresh browser untuk melihat konten baru (data pribadi tidak terpengaruh)
+1. Administrator menarik kode cabang `offline` terbaru
+2. Build dan deploy ulang (atau tarik image Docker terbaru)
+3. Anggota tim menyegarkan browser untuk melihat konten baru (data pribadi tidak terpengaruh)
 
 ### Apakah format data versi offline kompatibel dengan versi online?
 
-Kompatibel. Format JSON yang diekspor identik, dapat diimpor timbal-balik antara kedua versi. ID prompt berbeda (versi online menggunakan ID server, versi offline menggunakan ID timestamp), tetapi impor melakukan deduplikasi berdasarkan judul sehingga tidak akan terjadi konflik.
+Kompatibel. JSON hasil ekspor dapat diimpor di antara kedua versi. ID prompt berbeda (versi online memakai ID server, versi offline memakai ID stempel waktu), saat impor dideduplikasi berdasarkan judul sehingga tidak bentrok; cadangan milik versi offline dipulihkan apa adanya berdasarkan ID.

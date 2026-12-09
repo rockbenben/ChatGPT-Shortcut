@@ -53,8 +53,9 @@ Deutsch |
 ## ⚡ Schnellstart
 
 1. Besuchen Sie [aishort.top](https://www.aishort.top/de/)
-2. Suchen oder durchsuchen Sie den benötigten Prompt
-3. Klicken Sie auf „Kopieren" und fügen Sie es in ein beliebiges KI-Tool ein — Chat-Seiten im ChatGPT-Stil, Programmier-Tools wie Cursor, eigene API-Aufrufe usw.
+2. Suchen Sie nach dem benötigten Prompt oder stöbern Sie durch die Bibliothek
+3. Öffnen Sie einen Prompt und tragen Sie alle `[Platzhalter]` im Bereich **Platzhalter ausfüllen** ein (der Bereich erscheint nur, wenn der Prompt Variablen enthält)
+4. Klicken Sie auf „Prompt kopieren" (oder „Ausgefüllten kopieren") und fügen Sie den Prompt in ein beliebiges KI-Tool ein — Chat-Seiten im ChatGPT-Stil, Programmier-Tools wie Cursor, eigene API-Aufrufe usw.
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
@@ -70,25 +71,25 @@ Keine Anmeldung. Kein Abo. Keine Installation. Einfach öffnen und loslegen.
 
 ### Kernfunktionen
 
-🚀 **Kopieren mit einem Klick** — Karte antippen, der Prompt liegt in der Zwischenablage und lässt sich in jedes Chatfenster einfügen.
+🚀 **Kopieren mit einem Klick** — Karte antippen, der Prompt liegt in der Zwischenablage und lässt sich in jedes Chatfenster einfügen. Prompts mit `[Platzhaltern]` lassen sich direkt in der Detailansicht ausfüllen und als fertigen Text kopieren.
 
-🔍 **Tag- und Stichwortsuche** — Nach 26 Szenario-Tags filtern oder mit `Ctrl / ⌘ + K` suchen.
+🔍 **Tag- und Stichwortsuche** — Nach 25 Szenario-Tags filtern oder mit `Ctrl / ⌘ + K` suchen. Findet die Startseite nichts, wird automatisch die Community-Bibliothek durchsucht.
 
 🌍 **18 Sprachen** — Vollständige Übersetzung der Benutzeroberfläche und Prompts, Antworten in Ihrer Muttersprache.
 
 ### Erweiterte Funktionen (Anmeldung erforderlich)
 
-📂 **Meine Sammlung** — Drag-and-Drop-Sortierung, benutzerdefinierte Tag-Klassifizierung.
+📂 **Meine Sammlung** — Drag-and-Drop-Sortierung und benutzerdefinierte Tags in 11 Farben.
 
 ✏️ **Eigene Prompts** — Erstellen, bearbeiten und verwalten Sie Ihre eigenen Prompts.
 
-🗳️ **Community** — Prompts in der Community teilen, abstimmen und in Kommentaren diskutieren.
+🗳️ **Community** — Prompts in der Community teilen, abstimmen und in Kommentaren diskutieren (Emoji und GIF werden unterstützt).
 
-📤 **Datenexport** — Alle Prompts mit einem Klick als JSON exportieren.
+📤 **Import / Export** — Prompts, Favoriten, Tags und Reihenfolge als JSON sichern und wiederherstellen.
 
 🔐 **Mehrere Anmeldeoptionen** — Passwort, Google oder passwortloser E-Mail-Link.
 
-🏆 **Level** — Verdienen Sie Level (L0–L9), indem Sie Prompts mit der Community teilen.
+🏆 **Level** — Verdienen Sie Level (L0–L9), indem Sie Prompts mit der Community teilen; der Fortschritt wird auf der Startseite und der Kontoseite angezeigt.
 
 ## 📸 Screenshots
 
@@ -102,11 +103,11 @@ Keine Anmeldung. Kein Abo. Keine Installation. Einfach öffnen und loslegen.
     <td align="center"><strong>Browser-Erweiterung</strong> — Seitenleiste in ChatGPT, Gemini, Claude…</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="Prompt-Karte" /></td>
+    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="Prompt-Details" /></td>
     <td width="50%"><img src="../static/img/docs/community-page.png" alt="Community" /></td>
   </tr>
   <tr>
-    <td align="center"><strong>Prompt-Karte</strong> — Vorschau & Ein-Klick-Kopieren</td>
+    <td align="center"><strong>Prompt-Details</strong> — Variablen ausfüllen & Ein-Klick-Kopieren</td>
     <td align="center"><strong>Community</strong> — entdecken & abstimmen</td>
   </tr>
 </table>
@@ -120,12 +121,13 @@ Vollständige Anleitungen auf [aishort.top](https://www.aishort.top/de/docs/):
 - [Meine Sammlung](https://www.aishort.top/de/docs/guides/my-collection) — sammeln, taggen, per Drag-and-Drop organisieren
 - [Eigene Prompts](https://www.aishort.top/de/docs/guides/user-prompts) — erstellen, bearbeiten, importieren/exportieren
 - [Community-Prompts](https://www.aishort.top/de/docs/guides/community) — entdecken, abstimmen, diskutieren
-- [Konto](https://www.aishort.top/de/docs/guides/account) — Anmeldemethoden & Datenverwaltung
+- [Konto](https://www.aishort.top/de/docs/guides/account) — Anmeldemethoden, Level & Datenverwaltung
+- [FAQ](https://www.aishort.top/de/docs/guides/faq) — 14 Antworten zu Nutzung, Datenschutz, Lizenzierung und Level
 - [Bereitstellung](https://www.aishort.top/de/docs/deploy) — eigene Instanz selbst hosten
 
 ## 🧩 Browser-Erweiterung
 
-Greifen Sie überall auf AiShort-Prompts zu — mit unserer Browser-Erweiterung. Unterstützt Chrome, Edge und Firefox — Seitenleiste öffnen mit `Alt + Shift + S`.
+Greifen Sie überall auf AiShort-Prompts zu — mit unserer Browser-Erweiterung. Unterstützt Chrome, Edge und Firefox mit den Modi Seitenleiste, Pop-up und eigenständigem Fenster — öffnen Sie sie mit `Alt + Shift + S`. Die Prompt-Bibliothek wird lokal mitgeliefert; die Erweiterung speichert nur Ihre Einstellungen und liest oder verändert die von Ihnen besuchten Seiten nicht.
 
 - **Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge**: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)

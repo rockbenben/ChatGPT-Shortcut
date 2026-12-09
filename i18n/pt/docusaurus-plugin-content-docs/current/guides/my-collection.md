@@ -1,87 +1,106 @@
 ---
-sidebar_label: Minha Coleção
-title: Minha Coleção AI Short | Classificação por Tags e Ordenação por Arrastar
-description: Salve seus prompts de IA favoritos e organize com tags personalizadas. Reordene arrastando e solte para montar uma biblioteca de prompts do seu jeito.
+sidebar_label: Minha coleção
+title: Minha coleção do AI Short | Tags personalizadas e ordenação por arrastar
+description: Favorites os prompts de IA de que mais gosta e organize tudo com tags personalizadas. Ordene arrastando, filtre e pesquise para montar sua própria biblioteca de prompts.
 ---
 
-# Minha Coleção
+# Minha coleção
 
-Após o login, a **Minha Coleção** oferece um espaço estilo favoritos para seus prompts preferidos — arraste para reordenar, adicione tags para classificar e filtre por tag quando precisar encontrar algo rapidamente. Os prompts que você criar também aparecem aqui.
+Com a conta conectada, a visualização **Minha coleção** permite organizar os prompts de que você gosta como se fossem favoritos do navegador: ordem por arrastar e soltar, tags personalizadas e filtro por tag para tê-los sempre à mão. Os prompts que você criar também aparecem aqui.
 
-:::tip[Versão Online vs Versão Offline]
+:::tip[Versão online e versão offline]
 
-Na versão online, os dados de coleção ficam armazenados no servidor (requer login); na [versão offline](../deploy/offline) ficam localmente no navegador (localStorage, sem necessidade de login), com funcionalidades idênticas.
+Na versão online os favoritos ficam no servidor (é preciso fazer login); na [versão de implantação offline](../deploy/offline) ficam no navegador (localStorage, sem login). As funcionalidades são praticamente as mesmas.
 
 :::
 
-## Alternância de Visualização
+## Alternância de visualização
 
-O alternador de visualização no topo da página inicial oferece dois modos:
+O botão de troca de visualização no topo oferece dois modos:
 
-- **Minha Coleção**: exibe seus prompts coletados e personalizados
-- **Explorar**: navega pela biblioteca pública de prompts
+- **Explorar**: navega pelos prompts públicos selecionados
+- **Minha coleção**: mostra seus favoritos e seus prompts personalizados
 
-O navegador lembra a última visualização usada, então você retorna exatamente de onde parou.
+O navegador lembra da sua escolha e volta à última visualização no próximo acesso. Você também pode forçá-la pelos links `/?view=explore` e `/?view=collection`.
 
-![Visualização Minha Coleção](/img/docs/my-collection-view.webp)
+![Visualização Minha coleção](/img/docs/my-collection-view.webp)
 
-## Visão Geral da Coleção
+## Visão geral da coleção
 
-Um cartão de resumo no topo da visualização Minha Coleção apresenta as informações principais de relance:
+No topo da visualização Minha coleção há um cartão de resumo:
 
-- Quatro estatísticas — **Total** / **Meus Prompts** / **Favoritos** / **Tags Personalizadas**
-- Um **selo de nível** (L0–L9) que avança conforme você **compartilha mais prompts com a comunidade**
+- Quatro estatísticas: **Total** / **Meus Prompts** / **Favoritos** / **Tags Personalizadas**
+- Um **selo de nível** (L0–L9, exibido na página como L00–L09): sobe conforme o **número de prompts que você compartilhou publicamente**; clique no selo para abrir [Minha Conta](./account) e ver os detalhes do nível
 
-## Adicionar à Coleção
+## Adicionar favoritos
 
-Clique no botão de coração "Favoritar" em um cartão para adicioná-lo à Minha Coleção.
+Clique no botão de coração «Favoritar» no cartão ou na página de detalhes para adicionar o prompt à Minha coleção.
 
-Favoritar um prompt da comunidade conta automaticamente como um voto positivo, ajudando o conteúdo de qualidade a ganhar mais visibilidade.
+Ao favoritar um prompt da comunidade, um voto positivo é registrado automaticamente, o que ajuda o bom conteúdo a ganhar mais visibilidade.
 
-## Remover da Coleção
+## Filtros e busca
 
-Na visualização Minha Coleção, clique no ícone de coração no cartão para removê-lo.
+A barra de ferramentas no topo da visualização de coleção ajuda a localizar conteúdo rapidamente:
 
-## Filtrar e Pesquisar
+- Três abas **Tudo / Prompts / Favoritos** para filtrar por tipo
+- Clique em uma tag personalizada para filtrar por ela (só uma tag vale por vez; clique de novo para remover)
+- O campo de busca localiza por palavra-chave (no desktop, **`Ctrl + K`** para focar e `Esc` para sair)
 
-A barra de ferramentas no topo da visualização de coleção ajuda a encontrar itens rapidamente:
+Se não houver resultado local, a página recomenda primeiro **prompts selecionados** e, se também não houver, **prompts da comunidade**: você nunca fica diante de um «nada encontrado» seco.
 
-- Um seletor segmentado **Tudo / Prompts / Favoritos** para filtrar por tipo
-- Chips de tags personalizadas — clique para filtrar por tag
-- Uma caixa de busca (`Ctrl + K` para focar) para pesquisa por palavras-chave
+## Tags personalizadas
 
-## Tags Personalizadas
+Adicione tags aos prompts favoritados para classificá-los.
 
-Adicione tags aos prompts coletados para facilitar a classificação:
+### Adicionar tags
 
-### Adicionar Tag
+1. Clique em «**Gerenciar Tags**» na barra de ferramentas
+2. Digite o nome da tag e escolha uma das **11 cores predefinidas** clicando no ponto colorido
+3. Clique em «Adicionar»; depois de salvar, já é possível filtrar por essa tag na barra de filtros
 
-1. Clique em "**Gerenciar Tags**" na barra de ferramentas
-2. Digite um nome de tag e escolha uma das **11 cores predefinidas**
-3. Salve — a tag já estará disponível na barra de filtros
+### Gerenciar tags
 
-### Gerenciar Tags
+Na janela «Gerenciar Tags» você pode:
 
-No diálogo "Gerenciar Tags" você pode:
+- Renomear a tag
+- Trocar a cor da tag (11 cores predefinidas)
+- Excluir a tag
 
-- Renomear tags
-- Alterar a cor da tag (11 cores predefinidas)
-- Excluir tags
+O nome não pode ficar vazio: se houver tags sem nome, o botão «Salvar» fica desativado. Excluir uma tag remove apenas a tag em si; os prompts e os favoritos não são afetados.
 
-![Janela de Gerenciamento de Tags](/img/docs/my-collection-tag.png)
+![Janela Gerenciar Tags](/img/docs/my-collection-tag.png)
 
-## Ordenação por Arrastar e Soltar
+### Atribuir tags a um prompt
 
-A reordenação por arrastar é suportada na visualização Minha Coleção:
+Clique no ícone de tag do cartão (cinza quando não há tags) e marque na lista suspensa as tags que deseja vincular:
 
-1. Segure a alça de arrastar na borda esquerda do cartão
-2. Solte na posição de destino
-3. A nova ordem é salva automaticamente (no servidor na versão online, no navegador na versão offline)
+- É possível marcar várias tags ao mesmo tempo
+- Ao fechar a lista suspensa, tudo é salvo automaticamente
+- Se você ainda não tem nenhuma tag personalizada, clicar no ícone abre direto a janela «Gerenciar Tags»
 
-![Operação de Ordenação por Arrastar](/img/docs/my-collection-drag.webp)
+## Ordenação por arrastar
 
-## Documentação Relacionada
+Na visualização Minha coleção você pode arrastar para mudar a ordem dos cartões:
 
-- [Prompts Personalizados](./user-prompts) - Criar e gerenciar prompts
-- [Explicação da Interface](./interface) - Pesquisa e filtros
-- [Gerenciamento de Conta](./account) - Login e configurações
+1. Arraste a alça à esquerda do cartão
+2. Solte na posição desejada
+3. A nova ordem é salva automaticamente (na versão online, no servidor; na offline, no navegador)
+
+Com um filtro ativo, o arrastar muda apenas a ordem relativa dos cartões visíveis. Se o salvamento falhar, o cartão volta à posição anterior e um aviso aparece. Usando o teclado, também é possível pegar o cartão com espaço/Enter, movê-lo com as setas e soltá-lo com espaço/Enter.
+
+![Operação de arrastar e soltar](/img/docs/my-collection-drag.webp)
+
+## Remover favoritos e itens indisponíveis
+
+Clique no ícone de coração do cartão para remover o favorito. Se o autor original deixar de compartilhar um prompt da comunidade, o cartão mostra um aviso:
+
+- **Converter para Privado**: copia o conteúdo desse prompt como um prompt privado seu e o remove dos favoritos
+- **Remover dos favoritos**: remove apenas essa entrada
+
+Itens indisponíveis sem cache local só podem ser removidos; não é possível convertê-los em privados.
+
+## Documentação relacionada
+
+- [Prompts personalizados](./user-prompts) - Criar e gerenciar prompts
+- [Explicação da interface](./interface) - Busca e filtros
+- [Gerenciamento de conta](./account) - Login e ajustes

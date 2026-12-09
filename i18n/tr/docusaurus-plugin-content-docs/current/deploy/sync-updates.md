@@ -1,29 +1,49 @@
 ---
-sidebar_label: Senkronize Güncellemeleri Etkinleştirin
-title: AI Short Senkronize Güncellemeler | Fork Yukarı Akışı Otomatik Takip Eder
-description: AI Short fork'unuzun yukarı akış güncellemelerini otomatik olarak takip etmesini sağlayın — Vercel dağıtımının güncelleme bildirmemesi sorununu çözün ve GitHub Actions otomatik senkronizasyonunu etkinleştirin.
+sidebar_label: Güncellemeleri Eşitlemeyi Açma
+title: AI Short Güncelleme Eşitleme | Fork'un Üst Kaynağı Otomatik İzlemesi
+description: AiShort fork'unuzun üst kaynaktaki güncellemeleri izlemesini sağlayın — Vercel dağıtımının güncelleme göstermemesi sorununu çözün, GitHub Sync fork veya elle birleştirme ile eşitleyin.
 ---
 
-# Senkronize Güncellemeleri Etkinleştirin
+# Güncellemeleri Eşitlemeyi Açma
 
-Tek tıkla Vercel dağıtımı, "güncelleme mevcut" uyarısını göstermeye devam edebilir — çünkü Vercel bir fork değil yeni bir proje oluşturur ve bu nedenle yukarı akış güncellemelerini algılayamaz. Bunu düzeltmek için:
+Vercel'e tek tıkla dağıtırken Vercel varsayılan olarak **yeni bir depo** oluşturur, fork oluşturmaz; bu yüzden üst kaynaktaki güncellemeleri görmez ve proje eski sürümde kalır. Çözüm önce Fork oluşturup ardından fork'u Vercel'e aktarmaktır:
 
-1. Orijinal depoyu silin
-2. Sayfanın sağ üst köşesindeki **Fork** düğmesini kullanarak bu projeyi fork edin
-3. [Vercel yeni proje sayfasında](https://vercel.com/new), Import Git Repository altından fork ettiğiniz depoyu yeniden içe aktarın ve dağıtın
+1. GitHub proje sayfasında sağ üstteki **Fork** düğmesine tıklayın
+2. [Vercel yeni proje sayfasını](https://vercel.com/new) açın, Import Git Repository bölümünde az önce fork'ladığınız depoyu seçip dağıtın
+3. Bundan sonra üst kaynakla her eşitlediğinizde Vercel otomatik olarak yeniden derler
 
-## Otomatik Güncellemeyi Etkinleştirin
+## Üst Kaynak Kodunu Eşitleme
 
-> Upstream Sync hatasıyla karşılaşırsanız Sync Fork'u bir kez manuel olarak çalıştırın!
+### Yöntem 1: GitHub Sayfasından Eşitleme (önerilen)
 
-Fork ettikten sonra Actions sayfasında Workflows'u manuel olarak etkinleştirin ve Upstream Sync action'ını bir kez çalıştırın. Etkinleştirildikten sonra proje her gün otomatik olarak senkronize edilir:
+1. Fork'ladığınız deponun sayfasını açın
+2. Dalın üzerinde **Sync fork**'a tıklayın
+3. **Update branch**'e tıklayın
 
-![Otomatik güncelleme](https://img.newzone.top/2023-05-19-11-57-59.png?imageMogr2/format/webp)
+Eşitlemeden sonra Vercel otomatik olarak bir dağıtım tetikler. Bu, GitHub'ın yerleşik özelliğidir; ek Actions yapılandırması gerekmez.
 
-![Otomatik güncellemeyi etkinleştir](https://img.newzone.top/2023-05-19-11-59-26.png?imageMogr2/format/webp)
+### Yöntem 2: Yerel Elle Birleştirme
 
-## Manuel Güncelleme
+```bash
+# üst kaynak deposunu ekle (yalnızca bir kez)
+git remote add upstream https://github.com/rockbenben/ChatGPT-Shortcut.git
 
-Hemen elle güncellemek mi istiyorsunuz? [GitHub fork senkronizasyon belgelerine](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) bakın.
+# üst kaynak güncellemelerini çek
+git fetch upstream
 
-Bu projeyi yıldızlayabilir / takip edebilirsiniz; böylece yeni özelliklerden haberdar olursunuz.
+# kendi dalınıza birleştir (dağıtım dalınıza göre main veya speedup/data-retrieval seçin)
+git checkout main
+git merge upstream/main
+
+# fork'unuza geri gönderin
+git push origin main
+```
+
+[GitHub'ın fork eşitleme belgelerine](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) de bakabilirsiniz.
+
+## Dikkat Edilecekler
+
+- **Dal seçimi**: `main` açık kaynak temelidir (reklam/istatistik yok), `speedup/data-retrieval` çevrimiçi dağıtım dalıdır, çevrimdışı sürüm `offline` dalını kullanır. Dağıttığınız dala göre eşitleyin.
+- **Özelleştirmelerinizi tek yerde toplayın**: site başlığını, promptları veya yapılandırmayı değiştirdikten sonra eşitlemede çakışmalar çıkabilir. Kendi değişikliklerinizi ayrı commit'lerde tutun, çakışmada kendi değişikliklerinizi koruyun.
+- **`gh-pages` dalını eşitlemeyin**: bu, dağıtım çıktısı dalıdır ve Actions tarafından otomatik güncellenir.
+- Projeye Star / Watch vererek yeni özellik bildirimlerini zamanında alabilirsiniz.

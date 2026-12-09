@@ -1,30 +1,30 @@
 ---
-sidebar_label: Triển khai
-title: Triển khai AI Short | Thiết lập Vercel, Docker & Cloudflare
-description: Muốn tự lưu trữ thư viện prompt AI của riêng bạn? Triển khai AI Short dễ dàng bằng Vercel, Docker hoặc Cloudflare. Bao gồm mẹo cấu hình và script tự động cập nhật.
+sidebar_label: Triển khai dự án
+title: Hướng dẫn triển khai AI Short | Vercel và Docker cấu hình một chạm
+description: Triển khai nhanh dự án AI Short! Hỗ trợ Vercel, Cloudflare, Docker với nhiều cách khác nhau, kèm hướng dẫn tùy chỉnh cấu hình và cập nhật tự động.
 ---
 
-# Triển khai Dự án
+# Triển khai dự án
 
-> **Dành cho ai**: các nhà phát triển muốn tự lưu trữ hoặc tùy chỉnh AiShort. Người dùng thông thường chỉ cần truy cập [aishort.top](https://www.aishort.top) — không cần đọc tài liệu này.
+> **Đối tượng độc giả**: nhà phát triển muốn tự triển khai hoặc tùy chỉnh AiShort. Người dùng thông thường chỉ cần dùng [aishort.top](https://www.aishort.top), không cần đọc trang này.
 
-## Chọn Mô hình Triển khai
+## Chọn hình thức triển khai
 
-Chọn mô hình phù hợp với nhu cầu của bạn:
+Trước tiên hãy chọn một hình thức triển khai theo nhu cầu:
 
-| Mô hình                          | Backend                                       | Ghi chú                                                                                                                                                                           |
-| -------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tiêu chuẩn** (mặc định)        | Dùng lại backend chính thức dùng chung        | Sau khi fork, bạn có thể tùy chỉnh tên trang web, mô tả, prompt, v.v. (xem [Cấu hình](./deploy/configuration)); đăng nhập, yêu thích, cộng đồng và đồng bộ hoạt động ngay lập tức |
-| **Phiên bản Ngoại tuyến**        | Không có backend, dữ liệu lưu cục bộ trên trình duyệt | Mạng nội bộ doanh nghiệp hoặc chính phủ bị cô lập; không cần tài khoản                                                                                                          |
-| **Backend tự lưu trữ hoàn toàn** | Backend độc lập của riêng bạn                 | Khi bạn cần hệ thống tài khoản độc lập, toàn quyền sở hữu dữ liệu và cộng đồng riêng tư                                                                                         |
+| Hình thức                            | Backend                        | Mô tả                                                                                                                                                |
+| ------------------------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Triển khai tiêu chuẩn** (mặc định) | Dùng chung backend chính thức  | Sau khi fork có thể tùy chỉnh tên trang, mô tả, prompt… (xem [Cấu hình và tùy chỉnh](./deploy/configuration)); đăng nhập, yêu thích, cộng đồng, đồng bộ dùng được ngay |
+| **Phiên bản triển khai ngoại tuyến** | Không backend, dữ liệu trong trình duyệt | Dành cho mạng nội bộ doanh nghiệp, mạng chính phủ… không có Internet, không cần tài khoản                                                  |
+| **Tự triển khai đầy đủ có backend**  | Backend độc lập                | Cần hệ thống tài khoản riêng, dữ liệu tự chủ hoàn toàn, cộng đồng riêng                                                                             |
 
-Hai mô hình đầu được đề cập trong hướng dẫn này. Đối với mô hình thứ ba, vì dịch vụ backend không phải mã nguồn mở, vui lòng [gửi email cho nhà phát triển](mailto:qingwhat@gmail.com) kèm mô tả ngắn về trường hợp sử dụng và quy mô của bạn để nhận kế hoạch triển khai và hỗ trợ.
+Hai hình thức đầu chỉ cần làm theo trang này. Với hình thức thứ ba, do dịch vụ backend chưa được mã nguồn mở, hãy [gửi email cho tác giả](mailto:qingwhat@gmail.com) mô tả ngắn gọn tình huống sử dụng và quy mô, bạn sẽ nhận được phương án triển khai và hỗ trợ.
 
-## Tài liệu Triển khai
+## Tài liệu triển khai
 
-Quy trình triển khai được tách thành các tài liệu sau, tham khảo khi cần:
+Tài liệu được chia thành các trang theo quy trình triển khai, tra cứu khi cần:
 
-- **[Triển khai Tiêu chuẩn](./deploy/standard)** — Dùng lại backend chính thức dùng chung, hỗ trợ build cục bộ, Vercel, Cloudflare Pages và Docker.
-- **[Phiên bản ngoại tuyến (Mạng nội bộ)](./deploy/offline)** — Giải pháp ngoại tuyến cho mạng nội bộ doanh nghiệp, mạng cơ quan nhà nước và các môi trường bị cô lập, không cần backend hay tài khoản.
-- **[Cấu hình và Tùy chỉnh](./deploy/configuration)** — Sửa tiêu đề trang web, mô tả, prompt và đối tác backend tùy chỉnh.
-- **[Bật Đồng bộ Cập nhật](./deploy/sync-updates)** — Để fork của bạn tự động cập nhật theo upstream, tránh bị tụt hậu tính năng.
+- **[Triển khai tiêu chuẩn](./deploy/standard)** —— dùng chung backend chính thức, hỗ trợ bốn cách: build cục bộ, Vercel, Cloudflare Pages, Docker.
+- **[Phiên bản triển khai ngoại tuyến](./deploy/offline)** —— giải pháp ngoại tuyến cho mạng nội bộ doanh nghiệp, mạng chính phủ và môi trường không có Internet, không cần backend và tài khoản.
+- **[Cấu hình và tùy chỉnh](./deploy/configuration)** —— sửa tiêu đề, mô tả, prompt của trang và kết nối backend tùy chỉnh.
+- **[Bật cập nhật đồng bộ](./deploy/sync-updates)** —— giúp bản fork theo kịp upstream, không bị tụt lại về tính năng.

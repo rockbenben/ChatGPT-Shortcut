@@ -1,30 +1,30 @@
 ---
-sidebar_label: Implantação
-title: Implantação do AI Short - Guia Vercel, Docker e Cloudflare
-description: Implante o AI Short facilmente - Suporte a Vercel, Docker e Cloudflare. Guia de configuração e atualizações automáticas.
+sidebar_label: Implantação do projeto
+title: Guia de implantação do AI Short | Configuração de Vercel/Docker em um clique
+description: Implante rapidamente o projeto de prompts AI Short. Compatível com Vercel, Cloudflare e Docker, com configuração personalizada e atualização automática.
 ---
 
-# Implantação do Projeto
+# Implantação do projeto
 
-> **Para quem é este guia**: desenvolvedores que desejam hospedar ou personalizar o AiShort. Usuários comuns podem simplesmente usar o [aishort.top](https://www.aishort.top) — não é necessário ler este documento.
+> **Para quem é este guia**: desenvolvedores que querem autoimplantar ou personalizar o AiShort. Para o uso comum, basta acessar o [aishort.top](https://www.aishort.top); não precisa ler este artigo.
 
-## Escolha um Modelo de Implantação
+## Escolha um modelo de implantação
 
-Escolha o modelo que melhor se adapta às suas necessidades:
+Primeiro escolha uma forma de implantação conforme a sua necessidade:
 
-| Modelo                            | Backend                                          | Observações                                                                                                                                                                                                 |
-| --------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Padrão** (recomendado)          | Reutiliza o backend compartilhado oficial        | Após fazer o fork, você pode personalizar o nome do site, descrição, prompts, etc. (consulte [Configuração](./deploy/configuration)); login, favoritos, comunidade e sincronização funcionam de imediato |
-| **Edição Offline**                | Sem backend; dados armazenados localmente no navegador | Redes corporativas ou governamentais isoladas; nenhuma conta necessária                                                                                                                                     |
-| **Backend totalmente auto-hospedado** | Seu próprio backend independente            | Quando você precisa de um sistema de contas independente, total propriedade dos dados e uma comunidade privada                                                                                               |
+| Forma                                          | Backend                          | Descrição                                                                                                                                                          |
+| ---------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Implantação padrão** (predeterminado)        | Reutiliza o backend compartilhado oficial | Depois do fork, você pode personalizar nome, descrição e prompts do site (veja [Configuração e personalização](./deploy/configuration)); login, favoritos, comunidade e sincronização já funcionam |
+| **Versão de implantação offline**              | Sem backend; dados no navegador  | Intranets corporativas, redes governamentais e outros ambientes sem internet; não exige conta                                                                       |
+| **Autoimplantação completa com backend**       | Backend próprio independente     | Exige sistema de contas próprio, controle total dos dados e comunidade privada                                                                                     |
 
-Os dois primeiros modelos são abordados neste guia. Para o terceiro, como o serviço de backend não é de código aberto, por favor [envie um e-mail ao desenvolvedor](mailto:qingwhat@gmail.com) com uma breve descrição do seu caso de uso e escala para obter um plano de implantação e suporte.
+Para as duas primeiras, basta seguir este artigo. Para a terceira, como o serviço de backend não é open source, [envie um e-mail ao desenvolvedor](mailto:qingwhat@gmail.com) explicando brevemente seu cenário de uso e a escala para obter um plano de implantação e suporte.
 
-## Documentação de Implantação
+## Documentação de implantação
 
-Dividida nas seções a seguir conforme o fluxo de implantação; consulte conforme a necessidade:
+Dividida conforme o fluxo de implantação; consulte a que precisar:
 
-- **[Implantação Padrão](./deploy/standard)** — reutiliza o backend compartilhado oficial, com suporte a build local, Vercel, Cloudflare Pages e Docker.
-- **[Versão Offline (Intranet Corporativa)](./deploy/offline)** — solução offline para ambientes isolados como intranets corporativas ou redes governamentais, sem backend nem contas.
-- **[Configuração e Personalização](./deploy/configuration)** — modifique o título e a descrição do site, os prompts e conecte um backend personalizado.
-- **[Mantendo Seu Fork Atualizado](./deploy/sync-updates)** — faça seu fork acompanhar automaticamente as atualizações upstream e evite ficar para trás.
+- **[Implantação padrão](./deploy/standard)** — reutiliza o backend compartilhado oficial e aceita build local, Vercel, Cloudflare Pages e Docker.
+- **[Versão de implantação offline](./deploy/offline)** — solução offline para intranets corporativas, redes governamentais e outros ambientes sem acesso à internet, sem backend nem conta.
+- **[Configuração e personalização](./deploy/configuration)** — altere título, descrição e prompts do site e conecte um backend próprio.
+- **[Ativar a sincronização de atualizações](./deploy/sync-updates)** — faça seu fork acompanhar automaticamente o projeto original e não fique para trás em recursos.

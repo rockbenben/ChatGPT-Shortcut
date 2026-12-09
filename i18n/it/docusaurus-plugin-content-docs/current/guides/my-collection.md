@@ -1,87 +1,106 @@
 ---
 sidebar_label: La Mia Collezione
-title: La Mia Collezione AI Short | Classificazione con tag e ordinamento drag-and-drop
-description: Salva i tuoi prompt IA preferiti su AI Short, organizzali con tag personalizzati e riordinali col drag-and-drop per creare la tua libreria su misura.
+title: La Mia Collezione su AI Short | Tag personalizzati e trascinamento
+description: Salva i prompt IA che preferisci e organizzali con tag personalizzati. Ordinamento con trascinamento e ricerca per costruire la tua libreria su misura.
 ---
 
 # La Mia Collezione
 
-Una volta effettuato l'accesso, **La Mia Collezione** ti offre uno spazio stile segnalibri per i tuoi prompt preferiti — trascina per riordinare, aggiungi tag per contesto e filtra per tag quando hai bisogno di trovare qualcosa rapidamente. I prompt che crei compaiono qui.
+Dopo l'accesso, la vista **La Mia Collezione** ti permette di organizzare i prompt che preferisci come segnalibri: trascinamento per ordinare, tag personalizzati, filtri per tag per richiamarli al volo. Anche i prompt che crei compaiono qui.
 
-:::tip[Versione Online vs Versione Offline]
+:::tip[Versione online e versione offline]
 
-Nella versione online i dati di collezione sono salvati sul server (richiede accesso); nella [versione deploy offline](../deploy/offline) i dati sono salvati localmente nel browser (localStorage, senza accesso). Le funzionalità sono identiche.
+Nella versione online i preferiti sono salvati sul server (serve l'accesso); nella [versione con deploy offline](../deploy/offline) i dati restano nel browser (localStorage, nessun accesso richiesto), con funzionalità sostanzialmente identiche.
 
 :::
 
-## Cambio Vista
+## Cambiare vista
 
-Lo switcher di vista in cima alla home page offre due modalità:
+In cima alla pagina il pulsante di cambio vista offre due modalità:
 
-- **La Mia Collezione**: mostra i prompt raccolti e quelli personalizzati
-- **Esplora**: sfoglia la libreria pubblica di prompt curati
+- **Esplora**: sfoglia i prompt curati pubblici
+- **La Mia Collezione**: mostra i tuoi preferiti + i prompt personalizzati
 
-Il browser ricorda l'ultima vista usata, così riprendi esattamente da dove avevi lasciato.
+Il browser ricorda la tua scelta e alla visita successiva torna automaticamente all'ultima vista. Puoi anche specificarla direttamente con i link `/?view=explore` e `/?view=collection`.
 
-![Vista La Mia Collezione](/img/docs/my-collection-view.webp)
+![La vista La Mia Collezione](/img/docs/my-collection-view.webp)
 
-## Riepilogo della Collezione
+## Panoramica della collezione
 
-Una scheda riepilogativa in cima alla vista La Mia Collezione ti mostra i punti salienti a colpo d'occhio:
+In cima alla vista La Mia Collezione c'è una scheda riepilogativa:
 
-- Quattro statistiche — **Totale** / **Miei Prompt** / **Preferiti** / **Tag Personalizzati**
-- Un **badge di livello** (L0–L9) che sale man mano che **condividi più prompt con la community**
+- Quattro statistiche: **Totale** / **I miei prompt** / **Preferiti** / **Tag personalizzati**
+- Un **badge di livello** (L0–L9, visualizzato come L00–L09): sale in base al **numero di prompt che hai condiviso pubblicamente**. Clicca il badge per aprire [Il mio account](./account) e vedere i dettagli del livello
 
-## Aggiungi alla Collezione
+## Aggiungere ai preferiti
 
-Clicca il pulsante "Colleziona" a cuore su una scheda per aggiungerla a La Mia Collezione.
+Clicca il pulsante a cuore "Salva nei preferiti" sulla scheda o nella pagina di dettaglio del prompt per aggiungerlo alla tua collezione.
 
-Aggiungere alla collezione un prompt della community vale anche come voto a favore, aiutando i contenuti di qualità ad avere più visibilità.
+Salvare nei preferiti un prompt della community registra automaticamente un voto positivo, aiutando i contenuti di qualità a ottenere più visibilità.
 
-## Rimuovi dalla Collezione
+## Filtri e ricerca
 
-Nella vista La Mia Collezione, clicca sull'icona del cuore su una scheda per rimuoverla.
+La barra degli strumenti in cima alla vista della collezione permette di trovare subito ciò che cerchi:
 
-## Filtra e Cerca
+- Tre filtri per tipo: **Tutto / Prompt / Preferiti**
+- Clicca un chip di tag personalizzato per filtrare per tag (ne vale uno alla volta; cliccando di nuovo lo annulli)
+- Cerca per parola chiave (su desktop **`Ctrl + K`** per portare il focus, **`Esc`** per uscire)
 
-La barra degli strumenti in cima alla vista collezione ti aiuta a trovare rapidamente quello che cerchi:
+Se localmente non ci sono risultati, la pagina ti consiglia prima i **prompt curati** e poi, se anche questi non bastano, i **prompt della community**: non ti lascia mai davanti a un freddo "nessun risultato".
 
-- Uno switch segmentato **Tutto / Prompt / Preferiti** per filtrare per tipo
-- Chip dei tag personalizzati — clicca per filtrare per tag
-- Una casella di ricerca (`Ctrl + K` per portare il focus) per la ricerca per parole chiave
+## Tag personalizzati
 
-## Tag Personalizzati
+Aggiungi tag ai prompt salvati per classificarli.
 
-Aggiungi tag ai prompt collezionati per una classificazione più comoda:
+### Aggiungere un tag
 
-### Aggiungi Tag
+1. Clicca "**Gestisci Tag**" nella barra degli strumenti
+2. Inserisci il nome del tag e scegli uno degli **11 colori predefiniti** cliccando il pallino colorato
+3. Clicca "Aggiungi": dopo il salvataggio puoi filtrare per quel tag nella barra dei filtri
 
-1. Clicca su "**Gestisci Tag**" nella barra degli strumenti
-2. Inserisci il nome del tag e scegli uno degli **11 colori preimpostati**
-3. Salva — il tag è ora disponibile nella barra dei filtri
+### Gestire i tag
 
-### Gestisci Tag
+Nella finestra "Gestisci Tag" puoi:
 
-Nel dialogo "Gestisci Tag" puoi:
+- Rinominare un tag
+- Cambiarne il colore (11 colori predefiniti)
+- Eliminare un tag
 
-- Rinominare i tag
-- Cambiare il colore del tag (11 colori preimpostati)
-- Eliminare i tag
+Il nome del tag non può essere vuoto: se ci sono tag senza nome, il pulsante "Salva" è disabilitato. Eliminare un tag rimuove solo il tag: prompt e preferiti non vengono toccati.
 
-![Popup Gestione Tag](/img/docs/my-collection-tag.png)
+![Finestra di gestione dei tag](/img/docs/my-collection-tag.png)
 
-## Ordinamento Drag-and-Drop
+### Assegnare i tag ai prompt
 
-Nella vista La Mia Collezione è supportato il riordinamento tramite drag-and-drop:
+Clicca l'icona dei tag sulla scheda (grigia se non ci sono tag) e spunta nel menu a discesa i tag da associare:
 
-1. Afferra la maniglia di trascinamento sul bordo sinistro della scheda
-2. Rilasciala nella posizione di destinazione
+- Puoi selezionare più tag contemporaneamente
+- Alla chiusura del menu la selezione viene salvata automaticamente
+- Se non hai ancora creato tag personalizzati, cliccando l'icona dei tag si apre direttamente la finestra "Gestisci Tag"
+
+## Ordinamento con trascinamento
+
+Nella vista La Mia Collezione puoi riordinare le schede trascinandole:
+
+1. Trascina la maniglia a sinistra della scheda
+2. Rilascia nella posizione desiderata
 3. Il nuovo ordine viene salvato automaticamente (sul server nella versione online, nel browser nella versione offline)
 
-![Ordinamento Drag-and-Drop](/img/docs/my-collection-drag.webp)
+Quando è attivo un filtro, il trascinamento cambia solo l'ordine relativo delle schede visibili. Se il salvataggio fallisce, la posizione torna a quella precedente e viene mostrato un avviso. Chi usa la tastiera può afferrare la scheda con Spazio/Invio, spostarla con le frecce e rilasciarla con Spazio/Invio.
 
-## Documentazione Correlata
+![Ordinamento con trascinamento](/img/docs/my-collection-drag.webp)
 
-- [Prompt Personalizzati](./user-prompts) - Creare e gestire prompt
-- [Guida Interfaccia](./interface) - Ricerca e filtro
-- [Gestione Account](./account) - Accesso e impostazioni
+## Rimuovere preferiti e voci non più disponibili
+
+Clicca l'icona a cuore sulla scheda per rimuovere il prompt dai preferiti. Se l'autore di un prompt della community smette di condividerlo, la scheda mostra un avviso:
+
+- **Converti in privato**: copia il contenuto del prompt in un tuo prompt privato e poi rimuovilo dai preferiti
+- **Rimuovi dai preferiti**: rimuove solo questa voce
+
+Le voci non più disponibili e senza cache locale possono essere solo rimosse, non convertite in private.
+
+## Documentazione correlata
+
+- [Prompt personalizzati](./user-prompts) - Creare e gestire i prompt
+- [Guida all'interfaccia](./interface) - Ricerca e filtri
+- [Gestione account](./account) - Accesso e impostazioni

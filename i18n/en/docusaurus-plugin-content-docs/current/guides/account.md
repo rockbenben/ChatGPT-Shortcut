@@ -1,75 +1,96 @@
 ---
 sidebar_label: Account
-title: AI Short Account | Google & Passwordless Login Guide
-description: Sign in with Google or passwordless email links to access your personal collection on AiShort. Reset your password in one click and recover your account data easily.
+title: AI Short Account | Google & Passwordless Sign-In
+description: One-click Google sign-in and passwordless email sign-in get you to your favorites fast. Learn about the level progress, data management, and security settings on your account page.
 ---
 
 # Account Management
 
-AiShort works without an account — but **logging in** lets you collect your favorite prompts, create your own, share them to the community, and sync across devices. This page covers login, registration, passwords, and data.
+AiShort works without signing in — but **once you sign in** you can favorite prompts you like, create your own, share them to the community, and sync across devices. This page covers sign-in, registration, the account page, and data management.
 
-## Login Methods
+## Sign-in methods
 
-The login dialog offers "**Password sign-in**" and "**Passwordless sign-in**" tabs, plus one-click Google sign-in.
+Click "**Sign in**" in the top-right corner of the homepage to open the sign-in dialog, which offers two methods plus one-click Google sign-in.
 
-### Password Login
+### Password sign-in
 
-Log in with your username or registered email plus your password.
+Sign in with your **username or registered email** and password. Forgot your password? Click "Forgot password" below the input.
 
-### Passwordless Login
+### Passwordless sign-in
 
-1. Switch to "Passwordless sign-in" and enter your registered email
-2. Click "**Get sign-in link**" — a sign-in link is sent to your inbox
-3. Open the link to log in
+1. Switch to "**Passwordless sign-in**" and enter your registered email (a username works too)
+2. Click "**Get sign-in link**" — the sign-in link is sent to your inbox
+3. Open the link from the email to sign in
 
-Nothing to remember — handy if you only sign in now and then.
+No password to remember, which suits people who only sign in now and then. The link expires, so click it soon after it arrives.
 
-### Google Login
+### Google sign-in
 
-Click the Google button in the login dialog for one-click sign-in. The first time you do this, we create an account for you automatically — no separate registration step.
+Click the Google button at the bottom of the sign-in dialog and complete the authorization in the popup. The first time you sign in, an account is created automatically.
 
-![](/img/docs/account-login.png)
+![AiShort sign-in dialog](/img/docs/account-login.png)
 
-## Register Account
+## Creating an account
 
-1. In the login dialog, click "**Create account**" to switch to register
-2. Fill in email, username, and password, and agree to the Privacy Policy and Terms of Service
-3. You'll be logged in automatically after submitting
+1. In the sign-in dialog, click "**Create account**" to switch to registration
+2. Fill in a username, email, and password, and tick to accept the "Terms of Service" and "Privacy Policy"
+3. Click "Create account" — you're signed in automatically on success
 
-![](/img/docs/account-register.png)
+![AiShort registration dialog](/img/docs/account-register.png)
 
-## My Account
+## My account page
 
-After logging in, open the "**My account**" page to manage your profile, password, level, and data.
+Once signed in, open the settings menu at the top right → "**My account**" to reach the account page (you can also go straight to `/user`). The page has three parts:
 
-![My Account Page](/img/docs/account-profile.png)
+- **Account card**: avatar (the first letter of your username), username, email, and account type (Google account / email account)
+- **Level card**: your current level, progress to the next one, and a hint about the next level
+- **Statistics**: my prompts, shared, favorites, custom tags, plus a shortcut into "My collection"
 
-### Change Username
+Below that are two cards: "Data management" and "Security settings".
 
-Click the edit icon next to your username, then save.
+![My account page](/img/docs/account-profile.png)
 
-### Change Password
+### Changing your username
 
-1. Enter your current password
-2. Enter your new password and confirm
-3. Click "Change password" to submit
+Click the edit icon next to your username, type the new name, then press Enter or click the save button; press Esc to cancel.
 
-Forgot your password? In the login dialog, click "Forgot Password", enter your registered email, click "Send Reset Email", and follow the link.
+### My level
 
-### My Level
+Your level is calculated automatically from **the number of prompts you have shared publicly**. There are 10 levels (L0–L9, displayed on the page as L00–L09):
 
-The account page shows your **level (L0–L9)** and progress to the next tier — your level is determined by **how many prompts you've shared to the community**.
+| Level | Name     | Shared prompts needed |
+| ----- | -------- | --------------------- |
+| L0    | Newcomer | 0                     |
+| L1    | Bronze   | 1                     |
+| L2    | Silver   | 3                     |
+| L3    | Gold     | 8                     |
+| L4    | Platinum | 18                    |
+| L5    | Diamond  | 35                    |
+| L6    | Sapphire | 60                    |
+| L7    | Ruby     | 100                   |
+| L8    | Emerald  | 160                   |
+| L9    | Stardust | 260                   |
 
-## Data Management
+The level card shows your current level and the "Share N more for the next level" progress. Click the level card to open the "**View all tiers**" dialog, where you can preview the names, unlock conditions, and current progress of all 10 levels.
 
-The "My account → Data management" section offers three actions:
+### Data management
 
-- **Clear cache** — refreshes locally cached data; use it when data isn't syncing or the display looks off. Your collections and custom prompts aren't lost, this just forces a re-sync
-- **Export prompts** — exports a JSON file for backup (see [Custom Prompts](./user-prompts#export-prompts))
-- **Import prompts** — imports prompts and collections from a JSON file
+- **Export prompts** — exports prompts, favorites, ordering, and custom tags as a JSON file (the number of prompts and favorites covered is shown above the button)
+- **Import prompts** — click the button to pick a JSON file, or drag the file straight onto that row; the data is merged automatically (rules in [Custom prompts → Import prompts](./user-prompts#importing-prompts))
+- **Clear cache** — clears the local browser cache and re-syncs from the server. Favorites and custom prompts are not lost; use it when data won't sync or displays oddly
+
+### Security settings
+
+- **Change password** — opens the password dialog; email accounts must enter their current password first, while Google accounts simply set a new one
+- **Forgot password** — enter your registered email and click "Send reset email", then follow the link in the email
+- **Sign out** — signs out on this device and clears the local session cache
+
+## Opening the account page while signed out
+
+If you open `/user` without signing in, the page shows "**Sign in to view your account**", with a sign-in button and a link back home. If loading fails it shows "**Try again**" instead of disguising the error as an empty page.
 
 ## Related Documentation
 
 - [Getting Started](./getting-started) - Basic usage
-- [My Collection](./my-collection) - Collection management
-- [Custom Prompts](./user-prompts) - Create and manage
+- [My collection](./my-collection) - Favorites management
+- [Custom prompts](./user-prompts) - Create and manage

@@ -137,6 +137,14 @@ server {
 
 Em plataformas como Vercel e Cloudflare Pages, basta selecionar o branch `offline` na implantação — os demais passos são iguais aos da versão online. Veja [Implantação do Projeto](../deploy) para detalhes.
 
+## Página Minha Conta
+
+A versão offline não tem sistema de contas, mas mantém a página "Minha conta" para gerenciar o perfil local e os backups:
+
+- **Perfil local**: mostra o apelido (editável) e o e-mail vazio; não há senha, login nem logout
+- **Cartão de nível**: calcula o nível pela quantidade de prompts **compartilhados publicamente** localmente, com as mesmas regras da versão online
+- **Gerenciamento de dados**: exportar, importar e limpar os dados locais
+
 ## Importação e Exportação de Dados
 
 ### Exportação

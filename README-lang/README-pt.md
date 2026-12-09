@@ -54,7 +54,8 @@ Português |
 
 1. Visite [aishort.top](https://www.aishort.top/pt/)
 2. Pesquise ou navegue pelo prompt que você precisa
-3. Clique em "Copiar" e cole em qualquer ferramenta de IA — páginas de chat como ChatGPT, ferramentas de programação como Cursor, chamadas de API, etc.
+3. Abra um prompt e, se houver `[marcadores]` entre colchetes, use a barra **Preencher variáveis** para preenchê-los (ela só aparece quando o prompt tem variáveis)
+4. Clique em "Copiar" (ou "Copiar preenchido") e cole em qualquer ferramenta de IA — páginas de chat como ChatGPT, ferramentas de programação como Cursor, chamadas de API, etc.
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
@@ -70,25 +71,25 @@ Sem cadastro. Sem assinatura. Sem instalação. Abra e use.
 
 ### Funcionalidades Principais
 
-🚀 **Cópia com um clique** — Toque no cartão e o prompt vai para a área de transferência, pronto para colar em qualquer chat.
+🚀 **Cópia com um clique** — Toque no cartão e o prompt vai para a área de transferência, pronto para colar em qualquer chat. Prompts com `[marcadores]` podem ser preenchidos na tela de detalhes e copiados já como texto final.
 
-🔍 **Busca por Tags + Palavras-chave** — Filtre por 26 tags de cenário ou pressione `Ctrl / ⌘ + K` para buscar.
+🔍 **Busca por Tags + Palavras-chave** — Filtre por 25 tags de cenário ou pressione `Ctrl / ⌘ + K` para buscar. Quando a página inicial não encontra nada, a busca continua automaticamente na biblioteca da comunidade.
 
 🌍 **18 Idiomas** — Interface completa e tradução de prompts, com respostas no seu idioma nativo.
 
 ### Funcionalidades Avançadas (Após Login)
 
-📂 **Minha Coleção** — Ordenação por arrastar e soltar, classificação por tags personalizadas.
+📂 **Minha Coleção** — Ordenação por arrastar e soltar, além de tags personalizadas em 11 cores.
 
 ✏️ **Prompts Personalizados** — Crie, edite e gerencie seus próprios prompts.
 
-🗳️ **Comunidade** — Compartilhe prompts com a comunidade, vote e discuta nos comentários.
+🗳️ **Comunidade** — Compartilhe prompts com a comunidade, vote e discuta nos comentários (com suporte a emojis e GIFs).
 
-📤 **Exportar Dados** — Exporte todos os seus prompts como JSON em um clique.
+📤 **Importar / Exportar** — Faça backup e restaure prompts, favoritos, tags e a ordem deles em JSON.
 
 🔐 **Múltiplas Opções de Login** — Senha, Google ou link de email sem senha.
 
-🏆 **Níveis** — Ganhe níveis (L0–L9) ao compartilhar prompts com a comunidade.
+🏆 **Níveis** — Ganhe níveis (L0–L9) ao compartilhar prompts com a comunidade; o progresso aparece na página inicial e na página da conta.
 
 ## 📸 Capturas de Tela
 
@@ -102,11 +103,11 @@ Sem cadastro. Sem assinatura. Sem instalação. Abra e use.
     <td align="center"><strong>Extensão de Navegador</strong> — barra lateral em ChatGPT, Gemini, Claude…</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="Cartão de Prompt" /></td>
+    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="Detalhes do prompt" /></td>
     <td width="50%"><img src="../static/img/docs/community-page.png" alt="Comunidade" /></td>
   </tr>
   <tr>
-    <td align="center"><strong>Cartão de Prompt</strong> — pré-visualize e copie em um clique</td>
+    <td align="center"><strong>Detalhes do prompt</strong> — preencha as variáveis e copie com um clique</td>
     <td align="center"><strong>Comunidade</strong> — descubra e vote</td>
   </tr>
 </table>
@@ -120,12 +121,13 @@ Guias completos em [aishort.top](https://www.aishort.top/pt/docs/):
 - [Minha Coleção](https://www.aishort.top/pt/docs/guides/my-collection) — colete, etiquete e organize arrastando
 - [Prompts Personalizados](https://www.aishort.top/pt/docs/guides/user-prompts) — crie, edite, importe/exporte
 - [Prompts da Comunidade](https://www.aishort.top/pt/docs/guides/community) — descubra, vote, discuta
-- [Conta](https://www.aishort.top/pt/docs/guides/account) — métodos de login e gestão de dados
+- [Conta](https://www.aishort.top/pt/docs/guides/account) — métodos de login, níveis e gestão de dados
+- [Perguntas frequentes](https://www.aishort.top/pt/docs/guides/faq) — 14 respostas sobre uso, privacidade, licenciamento e níveis
 - [Implantação](https://www.aishort.top/pt/docs/deploy) — hospede sua própria instância
 
 ## 🧩 Extensão de Navegador
 
-Acesse os prompts do AiShort em qualquer lugar com nossa extensão de navegador. Suporta Chrome, Edge e Firefox — abra a barra lateral com `Alt + Shift + S`.
+Acesse os prompts do AiShort em qualquer lugar com nossa extensão de navegador. Compatível com Chrome, Edge e Firefox, ela oferece três modos de exibição — barra lateral, pop-up e janela independente — e abre com `Alt + Shift + S`. A biblioteca de prompts vem empacotada dentro da extensão, que guarda apenas suas preferências e nunca lê nem modifica as páginas que você visita.
 
 - **Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge**: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)

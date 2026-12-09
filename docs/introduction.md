@@ -15,7 +15,8 @@ AI Short (ChatGPT Shortcut) 是一个按场景分类的 AI 提示词库，复制
 
 1. 打开 AI Short
 2. 搜索或浏览你需要的提示词
-3. 点击「复制」，粘贴到任意 AI 工具——ChatGPT 等对话页、Cursor 等编程工具、API 调用等场景都适用
+3. 点开提示词，在「快速填写变量」里补上你的具体内容（提示词里带 `[方括号]` 时才会出现）
+4. 点「复制」，粘贴到任意 AI 工具——ChatGPT 等对话页、Cursor 等编程工具、API 调用等场景都适用
 
 就这么简单——更多玩法见[上手指南](./guides/getting-started)。
 
@@ -23,25 +24,29 @@ AI Short (ChatGPT Shortcut) 是一个按场景分类的 AI 提示词库，复制
 
 🚀 **精选提示词**：覆盖写作、编程、办公等场景，复制即用。
 
-🔍 **标签 + 关键词搜索**：按场景标签筛选，或直接搜关键词。
+✍️ **变量直接填写**：提示词里的 `[占位符]` 会列成输入框，填完一键复制完整内容。
+
+🔍 **标签 + 关键词搜索**：按场景标签筛选，或直接搜关键词；首页没搜到时自动到社区再搜一次。
 
 🌍 **18 种语言**：界面与提示词翻译完整，可指定母语回复。
 
 📦 **开箱即用**：无需注册账号，打开即可使用。
 
+🧩 **浏览器插件**：在 ChatGPT、Gemini、Claude 等对话页侧边栏直接调用提示词库。
+
 ## 高级功能（登录后）
 
-📂 **我的收藏**：拖拽排序，自定义标签分类。
+📂 **我的收藏**：拖拽排序，自定义标签分类，支持标签筛选与搜索。
 
 ✏️ **自定义提示词**：创建、编辑、管理自己的提示词。
 
-🗳️ **社区互动**：分享提示词到社区，参与投票。
+🗳️ **社区互动**：分享提示词到社区，参与投票、评论和讨论。
 
-📤 **数据导出**：所有提示词一键导出为 JSON。
+📤 **数据导出 / 导入**：所有提示词与收藏一键导出为 JSON，也能从备份恢复。
 
 🔐 **多种登录方式**：账号密码、Google、无密码邮件链接。
 
-🏆 **等级系统**：分享提示词到社区，解锁 L0–L9 等级。
+🏆 **等级系统**：把提示词公开分享到社区即可获得经验值，从 L00 一路升到 L09。
 
 ## 离线部署版
 
@@ -51,7 +56,7 @@ AI Short (ChatGPT Shortcut) 是一个按场景分类的 AI 提示词库，复制
 
 提示词来源于网络精选、社区分享，以及 [Awesome ChatGPT Prompts](https://github.com/f/awesome-chatgpt-prompts)，持续更新中。
 
-> 还有疑问？看 [常见问题](./guides/faq) ——免费/API Key、跨模型通用、商用授权、数据隐私 13 条整理清楚。
+> 还有疑问？看 [常见问题](./guides/faq) ——免费/API Key、跨模型通用、商用授权、数据隐私 14 条整理清楚。
 
 ## 加入社群
 
@@ -65,4 +70,6 @@ AI Short (ChatGPT Shortcut) 是一个按场景分类的 AI 提示词库，复制
    <img src="https://img.shields.io/discord/1048780149899939881?color=%2385c8c8&label=Discord&logo=discord&style=for-the-badge" alt="chat on Discord" height="28" loading="lazy" decoding="async" />
 </a>
 
-<img src="https://img.newzone.top/qrcode/qq1092926837.jpg?imageMogr2/thumbnail/300x/format/webp" alt="QQ Group QR Code" width="300" height="300" loading="lazy" decoding="async" />
+<a href="https://qm.qq.com/q/xBIoofc52w">
+   <img src="/img/icons/qq-group-badge.svg" alt="join QQ group" height="28" loading="lazy" decoding="async" />
+</a>

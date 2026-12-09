@@ -28,6 +28,13 @@ Baixe por um dos canais abaixo e siga o tutorial correspondente para instalar:
 
 Pressione `Alt + Shift + S` para ativar, ou clique no ícone da barra de ferramentas. Veja o [tutorial de uso](./usage) para mais detalhes.
 
+## Privacidade
+
+- A biblioteca de prompts vem incluída na extensão: navegar, pesquisar e copiar não exige conta e não injeta conteúdo nos sites que você visita
+- Preferências como idioma, tema e modo de exibição ficam armazenadas no armazenamento local da extensão
+- Somente recursos que exigem conta (login, comunidade, sincronização de favoritos) acessam a API do AiShort; a extensão não lê nem modifica o conteúdo das páginas que você visita (consulte as permissões indicadas em cada loja)
+- Para detalhes sobre o tratamento de dados, veja a [Política de Privacidade](../privacy-policy)
+
 ## Script Tampermonkey
 
 Além da extensão, também fornecemos o [**Script ChatGPT Shortcut Anywhere**](https://greasyfork.org/scripts/482907-chatgpt-shortcut-anywhere).

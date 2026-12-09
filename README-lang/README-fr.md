@@ -53,8 +53,9 @@ Français |
 ## ⚡ Démarrage Rapide
 
 1. Visitez [aishort.top](https://www.aishort.top/fr/)
-2. Recherchez ou parcourez le prompt dont vous avez besoin
-3. Cliquez sur « Copier » et collez dans n'importe quel outil d'IA — pages de chat de type ChatGPT, outils de programmation comme Cursor, vos propres appels d'API, etc.
+2. Recherchez le prompt dont vous avez besoin ou parcourez la bibliothèque
+3. Ouvrez un prompt et remplissez les `[variables]` dans la section **Remplir les variables** (elle n'apparaît que si le prompt contient des variables)
+4. Cliquez sur « Copier le prompt » (ou « Copier rempli ») et collez le résultat dans n'importe quel outil d'IA — pages de chat de type ChatGPT, outils de programmation comme Cursor, vos propres appels d'API, etc.
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
@@ -70,25 +71,25 @@ Sans inscription. Sans abonnement. Sans installation. Ouvrez et utilisez.
 
 ### Fonctionnalités Principales
 
-🚀 **Copie en un clic** — Touchez la carte et le prompt est dans le presse-papiers, prêt à coller dans n'importe quelle conversation.
+🚀 **Copie en un clic** — Touchez la carte et le prompt est dans le presse-papiers, prêt à coller dans n'importe quelle conversation. Les prompts contenant des `[variables]` peuvent être remplis directement dans la vue détaillée, puis copiés comme texte finalisé.
 
-🔍 **Recherche par Tags + Mots-clés** — Filtrez par 26 tags de scénario ou appuyez sur `Ctrl / ⌘ + K` pour rechercher.
+🔍 **Recherche par Tags + Mots-clés** — Filtrez par 25 tags de scénario ou appuyez sur `Ctrl / ⌘ + K` pour rechercher. Si rien n'apparaît sur la page d'accueil, la recherche s'étend automatiquement à la bibliothèque communautaire.
 
 🌍 **18 Langues** — Interface et prompts entièrement traduits, avec des réponses dans votre langue maternelle.
 
 ### Fonctionnalités Avancées (Connexion Requise)
 
-📂 **Ma Collection** — Tri par glisser-déposer, classification par tags personnalisés.
+📂 **Ma Collection** — Tri par glisser-déposer et tags personnalisés en 11 couleurs.
 
 ✏️ **Prompts Personnalisés** — Créez, modifiez et gérez vos propres prompts.
 
-🗳️ **Communauté** — Partagez des prompts avec la communauté, votez et discutez dans les commentaires.
+🗳️ **Communauté** — Partagez des prompts avec la communauté, votez et discutez dans les commentaires (emoji et GIF pris en charge).
 
-📤 **Export de Données** — Export en un clic de tous vos prompts en JSON.
+📤 **Import / Export** — Sauvegardez et restaurez vos prompts, favoris, tags et ordre de tri au format JSON.
 
 🔐 **Méthodes de Connexion Multiples** — Mot de passe, Google ou lien email sans mot de passe.
 
-🏆 **Niveaux** — Gagnez des niveaux (L0–L9) en partageant des prompts avec la communauté.
+🏆 **Niveaux** — Gagnez des niveaux (L0–L9) en partageant des prompts avec la communauté ; votre progression s'affiche sur la page d'accueil et sur la page de votre compte.
 
 ## 📸 Captures d'écran
 
@@ -102,11 +103,11 @@ Sans inscription. Sans abonnement. Sans installation. Ouvrez et utilisez.
     <td align="center"><strong>Extension Navigateur</strong> — barre latérale dans ChatGPT, Gemini, Claude…</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="Carte de Prompt" /></td>
+    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="Détail du prompt" /></td>
     <td width="50%"><img src="../static/img/docs/community-page.png" alt="Communauté" /></td>
   </tr>
   <tr>
-    <td align="center"><strong>Carte de Prompt</strong> — aperçu et copie en un clic</td>
+    <td align="center"><strong>Détail du prompt</strong> — remplir les variables et copier en un clic</td>
     <td align="center"><strong>Communauté</strong> — découvrez et votez</td>
   </tr>
 </table>
@@ -120,12 +121,13 @@ Guides complets sur [aishort.top](https://www.aishort.top/fr/docs/) :
 - [Ma Collection](https://www.aishort.top/fr/docs/guides/my-collection) — collecter, tagger, organiser par glisser-déposer
 - [Prompts Personnalisés](https://www.aishort.top/fr/docs/guides/user-prompts) — créer, modifier, importer/exporter
 - [Prompts Communautaires](https://www.aishort.top/fr/docs/guides/community) — découvrir, voter, discuter
-- [Compte](https://www.aishort.top/fr/docs/guides/account) — méthodes de connexion et gestion des données
+- [Compte](https://www.aishort.top/fr/docs/guides/account) — méthodes de connexion, niveaux et gestion des données
+- [FAQ](https://www.aishort.top/fr/docs/guides/faq) — 14 réponses sur l'utilisation, la confidentialité, la licence et les niveaux
 - [Déploiement](https://www.aishort.top/fr/docs/deploy) — héberger votre propre instance
 
 ## 🧩 Extension Navigateur
 
-Accédez aux prompts AiShort partout grâce à notre extension de navigateur. Compatible avec Chrome, Edge et Firefox — ouvrez la barre latérale avec `Alt + Shift + S`.
+Accédez aux prompts AiShort partout grâce à notre extension de navigateur. Compatible avec Chrome, Edge et Firefox, avec les modes barre latérale, pop-up et fenêtre autonome — ouvrez-la avec `Alt + Shift + S`. La bibliothèque de prompts est intégrée localement ; l'extension se contente d'enregistrer vos préférences et ne lit ni ne modifie jamais les pages que vous consultez.
 
 - **Chrome** : [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge** : [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)
