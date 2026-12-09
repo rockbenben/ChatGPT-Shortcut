@@ -1,87 +1,106 @@
 ---
 sidebar_label: Meine Sammlung
-title: AI Short Meine Sammlung | Tag-Klassifizierung und Drag-and-Drop-Sortierung
-description: Sammeln Sie Ihre Lieblings-KI-Prompts, ordnen Sie sie mit eigenen Tags und sortieren Sie per Drag-and-Drop. Offline-Variante mit lokaler Speicherung für DSGVO-konforme Nutzung.
+title: AI Short Meine Sammlung | Tag-Kategorien und Drag-and-drop-Sortierung
+description: Sammeln Sie Ihre Lieblings-KI-Prompts und organisieren Sie sie mit benutzerdefinierten Tags. Drag-and-drop-Sortierung und Suche für eine ganz persönliche Prompt-Bibliothek.
 ---
 
 # Meine Sammlung
 
-Nach der Anmeldung bietet Ihnen **Meine Sammlung** einen lesezeichenartigen Bereich für Ihre Lieblings-Prompts — per Drag-and-Drop sortieren, Tags zur Klassifizierung hinzufügen und nach Tags filtern, wenn Sie schnell etwas finden müssen. Selbst erstellte Prompts erscheinen hier ebenfalls.
+Nach der Anmeldung können Sie in der Ansicht **Meine Sammlung** Ihre Lieblings-Prompts wie Lesezeichen organisieren — Drag-and-drop-Sortierung, benutzerdefinierte Tags, Filtern nach Tags, damit Sie sie schnell wiederfinden. Ihre selbst erstellten Prompts erscheinen hier ebenfalls.
 
-:::tip[Online- und Offline-Version]
+:::tip[Online-Version und Offline-Version]
 
-In der Online-Version werden Sammlungsdaten auf dem Server gespeichert (Anmeldung erforderlich). In der [Offline-Version](../deploy/offline) werden sie ausschließlich lokal im Browser (localStorage) abgelegt — keine Anmeldung erforderlich. Die Funktionen sind in beiden Varianten identisch.
+In der Online-Version werden die Favoriten auf dem Server gespeichert (Anmeldung erforderlich); in der [Offline-Variante](../deploy/offline) liegen sie im Browser (localStorage, ohne Anmeldung), mit weitgehend identischen Funktionen.
 
 :::
 
-## Ansicht wechseln
+## Ansichtsumschaltung
 
-Der Ansichts-Umschalter oben auf der Startseite bietet zwei Modi:
+Die Umschalt-Schaltfläche oben auf der Seite bietet zwei Modi:
 
-- **Meine Sammlung**: Zeigt Ihre gesammelten und benutzerdefinierten Prompts an
-- **Entdecken**: Durchsucht die öffentliche kuratierte Bibliothek
+- **Entdecken**: die öffentlichen kuratierten Prompts durchsuchen
+- **Meine Sammlung**: Ihre Favoriten und eigenen Prompts anzeigen
 
-Ihr Browser merkt sich die zuletzt verwendete Ansicht, sodass Sie dort weitermachen, wo Sie aufgehört haben.
+Der Browser merkt sich Ihre Wahl und kehrt beim nächsten Besuch automatisch zur zuletzt verwendeten Ansicht zurück. Sie können die Ansicht auch über die Links `/?view=explore` und `/?view=collection` direkt festlegen.
 
 ![Ansicht Meine Sammlung](/img/docs/my-collection-view.webp)
 
-## Sammlungsübersicht
+## Favoriten-Überblick
 
-Eine Übersichtskarte oben in der Ansicht „Meine Sammlung" zeigt Ihnen auf einen Blick das Wichtigste:
+Oben in der Ansicht Meine Sammlung steht eine Übersichtskarte:
 
-- Vier Statistiken — **Gesamt** / **Meine Prompts** / **Favoriten** / **Benutzerdefinierte Tags**
-- Ein **Level-Abzeichen** (L0–L9), das steigt, je **mehr Prompts Sie mit der Community teilen**
+- vier Statistiken: **Gesamt** / **Meine Prompts** / **Favoriten** / **Benutzerdefinierte Tags**
+- ein **Stufenabzeichen** (L0–L9, angezeigt als L00–L09) — es steigt mit der **Anzahl Ihrer öffentlich geteilten Prompts**; ein Klick darauf öffnet [Mein Konto](./account) mit den Stufendetails
 
-## Zur Sammlung hinzufügen
+## Favorit hinzufügen
 
-Klicken Sie auf einer Karte auf die Herz-Schaltfläche „Sammeln", um sie zu Meine Sammlung hinzuzufügen.
+Klicken Sie auf einer Karte oder Detailseite auf die Herz-Schaltfläche „Favoriten", um den Prompt zu Meine Sammlung hinzuzufügen.
 
-Beim Sammeln eines Community-Prompts wird automatisch eine positive Stimme abgegeben, was hochwertigen Inhalten zu mehr Sichtbarkeit verhilft.
-
-## Aus Sammlung entfernen
-
-Klicken Sie in der Ansicht „Meine Sammlung" auf das Herz-Symbol einer Karte, um sie zu entfernen.
+Das Sammeln eines Community-Prompts gibt automatisch eine positive Stimme ab und verhilft guten Inhalten zu mehr Sichtbarkeit.
 
 ## Filtern und Suchen
 
-Die Symbolleiste oben in der Sammlungsansicht hilft Ihnen, schnell das Richtige zu finden:
+Die Werkzeugleiste oben in der Favoritenansicht hilft beim schnellen Finden:
 
-- Ein segmentierter Umschalter **Alle / Prompts / Favoriten** zum Filtern nach Typ
-- Benutzerdefinierte Tag-Chips — klicken Sie darauf, um nach Tag zu filtern
-- Ein Suchfeld (`Strg + K` zum Fokussieren) für die Stichwortsuche
+- Umschalter mit drei Positionen **Alle / Prompts / Favoriten**, um nach Typ zu filtern
+- ein Klick auf einen benutzerdefinierten Tag-Chip filtert nach Tag (immer nur ein Tag aktiv; erneuter Klick hebt die Auswahl auf)
+- das Suchfeld sucht nach Stichwörtern (am Desktop fokussiert **`Strg + K`**, `Esc` verlässt es)
+
+Wenn lokal nichts passt, empfiehlt die Seite zuerst **kuratierte Prompts** und, falls auch dort nichts gefunden wird, **Community-Prompts** — Sie stehen nie vor einem nackten „nichts gefunden".
 
 ## Benutzerdefinierte Tags
 
-Versehen Sie gesammelte Prompts mit Tags, um sie übersichtlich zu klassifizieren:
+Versehen Sie Favoriten mit Tags, um sie besser zu ordnen.
 
 ### Tag hinzufügen
 
-1. Klicken Sie auf „**Tags verwalten**" in der Symbolleiste
-2. Geben Sie einen Tag-Namen ein und wählen Sie eine von **11 voreingestellten Farben**
-3. Speichern — das Tag ist nun in der Filterleiste verfügbar
+1. Klicken Sie in der Werkzeugleiste auf „**Tags verwalten**"
+2. Geben Sie den Tag-Namen ein und wählen Sie mit einem Klick auf einen Farbpunkt eine von **11 vordefinierten Farben**
+3. Klicken Sie auf „Hinzufügen": Nach dem Speichern steht der Tag in der Filterleiste zur Verfügung
 
 ### Tags verwalten
 
-Im Dialog „Tags verwalten" können Sie:
+Im Fenster „Benutzerdefinierte Tags verwalten" können Sie:
 
-- Tags umbenennen
-- Tag-Farbe ändern (11 voreingestellte Farben)
-- Tags löschen
+- den Namen eines Tags ändern
+- seine Farbe ändern (11 vordefinierte Farben)
+- einen Tag löschen
 
-![Tag-Verwaltungs-Popup](/img/docs/my-collection-tag.png)
+Ein Tag-Name darf nicht leer sein; ist ein Tag leer, ist die Schaltfläche „Speichern" deaktiviert. Das Löschen eines Tags entfernt nur den Tag selbst — Prompts und Favoriten bleiben unberührt.
 
-## Drag-and-Drop-Sortierung
+![Fenster zur Tag-Verwaltung](/img/docs/my-collection-tag.png)
 
-In der Ansicht „Meine Sammlung" wird eine Umsortierung per Drag-and-Drop unterstützt:
+### Tags einem Prompt zuweisen
 
-1. Greifen Sie den Ziehgriff am linken Rand der Karte
-2. Legen Sie sie an der Zielposition ab
-3. Die neue Reihenfolge wird automatisch gespeichert (in der Online-Version auf dem Server, in der Offline-Version lokal im Browser)
+Klicken Sie auf das Tag-Symbol einer Karte (grau, wenn kein Tag vorhanden ist) und haken Sie die zuzuordnenden Tags in der Dropdown-Liste an:
 
-![Drag-and-Drop-Sortierung](/img/docs/my-collection-drag.webp)
+- mehrere Tags können gleichzeitig angehakt werden
+- beim Schließen der Liste wird automatisch gespeichert
+- solange noch keine benutzerdefinierten Tags existieren, öffnet ein Klick auf das Tag-Symbol direkt das Fenster „Tags verwalten"
+
+## Drag-and-drop-Sortierung
+
+In der Ansicht Meine Sammlung lässt sich die Reihenfolge der Karten per Drag-and-drop ändern:
+
+1. Ziehen Sie am Griff links an der Karte
+2. Lassen Sie die Karte an der Zielposition los
+3. Die neue Reihenfolge wird automatisch gespeichert (Online-Version: auf dem Server, Offline-Version: im Browser)
+
+Bei aktivem Filter ändert das Ziehen nur die relative Reihenfolge der sichtbaren Karten. Schlägt das Speichern fehl, springt die Karte automatisch an ihre vorherige Position zurück und ein Hinweis erscheint. Tastaturnutzer können eine Karte mit Leertaste/Enter aufnehmen, mit den Pfeiltasten bewegen und mit Leertaste/Enter ablegen.
+
+![Drag-and-drop-Sortierung](/img/docs/my-collection-drag.webp)
+
+## Favoriten entfernen und ungültige Einträge
+
+Klicken Sie auf das Herz-Symbol einer Karte, um den Favoriten zu entfernen. Wenn der ursprüngliche Autor eines Community-Prompts die Freigabe aufgehoben hat, zeigt die Karte einen Hinweisbalken:
+
+- **In privat umwandeln**: kopiert den Inhalt des Prompts in einen eigenen privaten Prompt und entfernt anschließend den Favoriten
+- **Aus den Favoriten entfernen**: entfernt nur diesen Favoriten
+
+Ein ungültiger Eintrag ohne lokalen Cache lässt sich nur entfernen, nicht in privat umwandeln.
 
 ## Verwandte Dokumentation
 
-- [Benutzerdefinierte Prompts](./user-prompts) - Prompts erstellen und verwalten
-- [Schnittstellen-Leitfaden](./interface) - Suche und Filterung
+- [Eigene Prompts](./user-prompts) - Prompts erstellen und verwalten
+- [Schnittstellen-Leitfaden](./interface) - Suche und Filter
 - [Kontoverwaltung](./account) - Anmeldung und Einstellungen

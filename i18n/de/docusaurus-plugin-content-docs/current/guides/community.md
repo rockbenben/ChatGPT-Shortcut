@@ -1,47 +1,75 @@
 ---
 sidebar_label: Community-Prompts
-title: AI Short Community | Hochwertige KI-Prompts entdecken und teilen
-description: Entdecken Sie von der Community kuratierte KI-Prompts. Hochwertige Beiträge werden durch Abstimmungen sichtbar — teilen Sie eigene Ideen oder halten Sie sie privat.
+title: Community AI Short | Hochwertige KI-Prompts entdecken und teilen
+description: Entdecken Sie die von der Community ausgewählten KI-Prompts! Filtern Sie gute Inhalte durch Abstimmungen, teilen Sie Ihre Ideen für mehr Sichtbarkeit oder halten Sie sie privat.
 ---
 
 # Community-Prompts
 
-Community-Prompts stammen von anderen Nutzern — holen Sie sich Inspiration und teilen Sie Ihre eigenen Ideen. Durch **Abstimmungen** bleibt das Beste oben: Nützliche Prompts steigen auf, schwächere sinken still nach unten.
+Community-Prompts werden von Nutzern geteilt — hier finden Sie Inspiration und können Ihre eigenen Ideen teilen. Der **Abstimmungsmechanismus** bringt Qualität nach oben: Prompts, die als hilfreich gelten, werden von mehr Menschen gesehen, schwächere sinken nach und nach ab.
 
 ![](/img/docs/community-page.png)
 
-## Sortieren und Filtern
+## Community aufrufen
 
-- **Neueste**: Zeigt die zuletzt geteilten Prompts an (Standard)
-- **Meiste Likes**: Zeigt Prompts mit den meisten positiven Stimmen an
-- **Stichwortsuche**: Sucht gezielt nach bestimmten Themen
+- Klicken Sie im Markenbereich der Startseite auf „**Community-Prompts**"
+- Oder in der oberen Navigationsleiste auf „Community-Prompts"
+- Oder öffnen Sie direkt `/community-prompts`
 
-## Wie Abstimmungen funktionieren
+## Durchblättern und Sortieren
 
-Positive und negative Stimmen entscheiden über die Sichtbarkeit eines Prompts:
+Die Liste zeigt 16 Einträge pro Seite, mit zwei Sortierungen:
 
-- **Positiv**: Bringt gute Inhalte mehr Menschen zu Gesicht
-- **Negativ**: Sobald ein Prompt genug negative Stimmen gesammelt hat, wird er aus dem Feed ausgeblendet
+- **Neueste**: die neuesten Beiträge ansehen (Standard)
+- **Am meisten positiv bewertet**: die Prompts mit den meisten positiven Stimmen ansehen
 
-**Sammeln = Positive Stimme**: Wenn Sie einen Community-Prompt zu Ihrer Sammlung hinzufügen, wird automatisch eine positive Stimme dafür abgegeben.
+Mit der Seitennummerierung unten lässt sich direkt eine Seitenzahl eingeben. Die Suche ist ohne Anmeldung möglich und umfasst alle öffentlichen Prompts der Community.
 
-![Abstimmungsschalter-Status](/img/docs/community-vote.png)
+## Prompt-Karten
 
-> Abstimmungen stehen nur angemeldeten Nutzern offen; pro Prompt zählt jeweils nur Ihre zuletzt abgegebene Stimme.
+Community-Karten zeigen Autor, positive und negative Stimmen, Tags und eine Inhaltsvorschau. Ein Klick auf den Titel öffnet die Detailseite, ein Klick auf die Karte zunächst das Vorschaufenster; nach der Anmeldung können Sie favorisieren oder abstimmen.
+
+## Abstimmungsmechanismus
+
+Positive und negative Stimmen entscheiden über die Sichtbarkeit:
+
+- **Gefällt mir**: guten Inhalten zu mehr Sichtbarkeit verhelfen
+- **Gefällt mir nicht**: ab einem Schwellenwert negativer Stimmen wird der Prompt ausgeblendet
+
+**Verknüpfung mit Favoriten**: Das Sammeln eines Community-Prompts gibt automatisch eine positive Stimme ab.
+
+![Zustand der Abstimmungs-Schaltflächen](/img/docs/community-vote.png)
+
+> Abstimmen ist nur für angemeldete Nutzer möglich; pro Prompt zählt die jeweils letzte Abstimmung. Ein Klick auf Abstimmen ohne Anmeldung öffnet direkt das Anmeldefenster.
+
+## Detailseite
+
+Die Adresse der Detailseite sieht aus wie `/community-prompt?id=123` und enthält:
+
+- Titel, Autor, Zeichenzahl und Token-Schätzung
+- Anmerkungen des Autors und den vollständigen Prompt-Inhalt
+- „**Platzhalter ausfüllen**": Bei Prompts mit `[Platzhaltern]` lässt sich direkt ausfüllen und der ausgefüllte Inhalt kopieren
+- Schaltflächen für Gefällt mir / Gefällt mir nicht, Favorit und Teilen
+- den Diskussionsbereich
+
+In der chinesischen Oberfläche werden chinesische Community-Prompts je nach Fall automatisch in vereinfachtem oder traditionellem Chinesisch angezeigt.
+
+## Diskussionsbereich
+
+Unten auf der Detailseite befindet sich der Diskussionsbereich: Nach der Anmeldung können Sie Kommentare veröffentlichen und auf andere antworten (Emojis und GIFs werden unterstützt). Die Kommentare sind paginiert, und Entwürfe werden automatisch im Browser gespeichert — ein versehentliches Schließen der Seite geht nicht verloren.
+
+Nach dem Absenden eines Kommentars kann der KI-Assistent von AiShort automatisch antworten; die Seite zeigt dann den Fortschritt „KI antwortet".
 
 ## Private Prompts
 
-Ideen, die Sie lieber für sich behalten möchten, können als privat eingestellt werden:
+Ideen, die Sie nicht veröffentlichen möchten, können Sie privat halten:
 
-- Deaktivieren Sie beim Erstellen oder Bearbeiten die Option „Mit Community teilen"
-- Private Prompts sind nur für Sie sichtbar
-- Sie können jederzeit zwischen öffentlichem und privatem Status wechseln
-
-## Diskussion
-
-Öffnen Sie die Detailseite eines Community-Prompts — neben dem vollständigen Inhalt können Sie nach der Anmeldung kommentieren und an der Unterhaltung teilnehmen (Emoji und GIF werden unterstützt).
+- deaktivieren Sie beim Erstellen oder Bearbeiten „In der Community teilen"
+- ein privater Prompt ist nur für Sie sichtbar
+- der Status öffentlich/privat lässt sich jederzeit wechseln; nach dem Aufheben der Freigabe zeigen die Favoriten anderer Nutzer „Der Autor hat die Freigabe aufgehoben"
 
 ## Verwandte Dokumentation
 
-- [Benutzerdefinierte Prompts](./user-prompts) - Prompts erstellen und verwalten
-- [Meine Sammlung](./my-collection) - Sammlungsverwaltung
+- [Eigene Prompts](./user-prompts) - Prompts erstellen und verwalten
+- [Meine Sammlung](./my-collection) - Favoriten und Tag-Verwaltung
+- [Schnittstellen-Leitfaden](./interface) - Suche und Filter der Startseite

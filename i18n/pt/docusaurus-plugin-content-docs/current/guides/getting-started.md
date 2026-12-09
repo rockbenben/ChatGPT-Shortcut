@@ -1,54 +1,59 @@
 ---
-sidebar_label: Início Rápido
-title: Guia de Início Rápido do AI Short | Copie Prompts para ChatGPT/DeepSeek
-description: Comece em 30 segundos! Copie prompts para ChatGPT, Gemini, DeepSeek e outros modelos de IA e melhore imediatamente a qualidade do diálogo e a produtividade.
+sidebar_label: Primeiros passos
+title: Guia de início do AI Short | Copie prompts para ChatGPT/DeepSeek
+description: Comece em 30 segundos! Copie prompts para ChatGPT, Gemini, DeepSeek e outros modelos de IA, preencha as variáveis do prompt e melhore na hora a qualidade das conversas e a produtividade.
 ---
 
-# Início Rápido
+# Primeiros passos
 
-Bons prompts determinam a qualidade da resposta da IA. O AI Short reúne uma grande coleção de prompts selecionados, prontos para copiar e colar.
+Um bom prompt define a qualidade da resposta da IA. O AiShort reúne muitos prompts selecionados, prontos para copiar e colar.
 
-> 📋 **Antes de começar você precisa de**: um navegador + qualquer ferramenta de IA acessível — páginas de chat (ChatGPT, Gemini, Claude, DeepSeek), ferramentas de programação (Cursor, Copilot), agentes, chamadas de API ou similares. A versão web do AI Short não exige cadastro.
+> 📋 **Antes de começar, você precisa de**: um navegador e uma ferramenta de IA funcional (página de chat como ChatGPT ou Claude / ferramenta de programação como Cursor / sua própria chamada de API: escolha uma). A versão web do AiShort não exige cadastro.
 
-## Uso Básico
+## Uso básico
 
 1. Pesquise ou navegue pelos prompts de seu interesse na página inicial
-2. Encontre um prompt adequado e clique em "Copiar" (ou abra o cartão antes para ver o conteúdo completo)
-3. Cole em qualquer ferramenta de IA — páginas de chat como ChatGPT, ferramentas de programação como Cursor, chamadas de API, etc.
-4. Complete os **espaços reservados** do prompt (como `[conteúdo]`, `[tema]`) com suas necessidades específicas e envie à IA
+2. Clique em um cartão para abrir a pré-visualização (ou clique no título para entrar na página de detalhes) e veja o conteúdo completo
+3. Se o prompt tiver `[marcadores]` entre colchetes, preencha seu conteúdo específico na barra «Preencher variáveis»
+4. Clique no botão «Copiar» e cole em qualquer ferramenta de IA: páginas de chat como ChatGPT, ferramentas de programação como Cursor, chamadas de API, etc.
 
 ![](/img/docs/how-to-use-aishort.webp)
 
-> 💡 **Dica**: a maioria dos prompts usa colchetes `[...]` para marcar os campos que você precisa preencher — basta substituir o texto entre colchetes pelo seu conteúdo específico.
+> 💡 **Dica**: a maioria dos prompts usa colchetes `[...]` para marcar o que você precisa completar. Troque o texto entre colchetes pelo seu contexto real e o resultado melhora de forma evidente.
 
-## Acesso Rápido
+## Preencher as variáveis do prompt
 
-| Eu quero...                          | Onde ir                                                |
-| ------------------------------------ | ------------------------------------------------------ |
-| Copiar e usar prompts                | Pesquise ou navegue diretamente na [Página Inicial](/) |
-| Acessar em qualquer página de IA     | [Extensão de Navegador](../extension/)                 |
-| Favoritar e gerenciar prompts        | [Minha Coleção](./my-collection)                       |
-| Criar meus próprios prompts          | [Prompts Personalizados](./user-prompts)               |
-| Cadastrar ou Logar                   | [Gerenciamento de Conta](./account)                    |
-| Descobrir compartilhamentos          | [Prompts da Comunidade](./community)                   |
-| Implantação offline / em rede local  | [Versão Offline](../deploy/offline)                            |
+Os prompts que contêm `[marcadores]` exibem a barra «**Preencher variáveis**» acima do conteúdo:
 
-## Modelos de IA Comuns
+- Cada marcador tem seu próprio campo de entrada; preencha apenas o que precisar
+- Ao clicar em um marcador destacado no texto, o foco vai para o campo correspondente
+- Depois de preencher, o botão de copiar vira «**Copiar preenchido**»: o que você copia é o resultado já personalizado
+- Clique em «Limpar» para apagar tudo o que foi preenchido e voltar ao modelo original
 
-### Modelos Internacionais
+As variáveis valem apenas na página atual: não são salvas na conta nem sincronizadas com o prompt.
+
+## Acessos rápidos
+
+| Quero...                                 | Onde ir                                             |
+| ---------------------------------------- | --------------------------------------------------- |
+| Copiar e usar um prompt                  | Pesquise ou navegue na [página inicial](/)          |
+| Chamar prompts na página de chat da IA   | [Extensão de navegador](../extension/)              |
+| Salvar e gerenciar prompts               | [Minha coleção](./my-collection)                    |
+| Criar meus próprios prompts              | [Prompts personalizados](./user-prompts)            |
+| Cadastrar-me ou entrar                   | [Gerenciamento de conta](./account)                 |
+| Descobrir o que a comunidade compartilha | [Prompts da comunidade](./community)                |
+| Implantação offline / em intranet        | [Versão de implantação offline](../deploy/offline)  |
+
+## Modelos de IA mais usados
+
+### Modelos internacionais
 
 - [ChatGPT](https://chatgpt.com)
 - [Gemini](https://gemini.google.com/app)
 - [Claude](https://claude.ai/chats)
 - [Grok](https://grok.com/)
 
-> 💡 ChatGPT, Gemini e Claude têm excelente domínio do português brasileiro — você pode conversar com eles diretamente em português, sem perda significativa de qualidade.
-
-### Modelos com foco em português
-
-- [Maritalk](https://chat.maritaca.ai/) — desenvolvido pela Maritaca AI (Brasil), treinado e otimizado especificamente para o português, com bom desempenho em tarefas em PT-BR e custo competitivo via API
-
-### Modelos da China continental
+### Modelos chineses
 
 - [DeepSeek](https://chat.deepseek.com)
 - [Tongyi Qianwen](https://www.qianwen.com/)
@@ -65,8 +70,8 @@ Bons prompts determinam a qualidade da resposta da IA. O AI Short reúne uma gra
 - [SiliconFlow](https://cloud.siliconflow.cn/playground/chat)
 - [Groq](https://groq.com/)
 
-## Documentação Relacionada
+## Documentação relacionada
 
-- [Explicação da Interface](./interface) - Funções de pesquisa e filtro
-- [Minha Coleção](./my-collection) - Favoritos, tags e ordenação
-- [Gerenciamento de Conta](./account) - Login e registro
+- [Explicação da interface](./interface) - Layout da página inicial, pesquisa e filtros
+- [Minha coleção](./my-collection) - Favoritos, tags e ordenação
+- [Gerenciamento de conta](./account) - Login e cadastro

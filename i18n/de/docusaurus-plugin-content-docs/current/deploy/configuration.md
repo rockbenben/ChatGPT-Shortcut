@@ -1,24 +1,30 @@
 ---
 sidebar_label: Konfiguration und Anpassung
-title: AI Short Konfiguration und Anpassung | Titel, Prompts und benutzerdefiniertes Backend ändern
-description: AI Short anpassen — Site-Titel und Beschreibung ändern, Startseiten-Prompts hinzufügen, ein benutzerdefiniertes Backend anbinden, inklusive Erläuterung der API-Modulstruktur und des Caching-Mechanismus.
+title: Konfiguration und Anpassung AI Short | Titel, Prompts und eigenes Backend
+description: Passen Sie AI Short an — ändern Sie Titel und Beschreibung der Website, fügen Sie Startseiten-Prompts hinzu und binden Sie ein eigenes Backend an, inklusive Beschreibung der Build-Artefakte und der API-Modulstruktur.
 ---
 
 # Konfiguration und Anpassung
 
-AI Short ist Open Source — Sie können den Site-Titel, die Beschreibung, Prompts und vieles mehr frei anpassen.
+AI Short ist open source: Name der Website, Beschreibung, Prompts und Backend lassen sich frei ändern.
 
-## Site-Titel und -Beschreibung
+## Titel und Beschreibung der Website
 
-Bearbeiten Sie `docusaurus.config.js`.
+Bearbeiten Sie `docusaurus.config.js`:
 
-## Dokumentation und Anleitungen
+- `title` / `tagline`: Titel und Untertitel der Website
+- `url` / `baseUrl`: Bereitstellungsadresse
+- `i18n`: Sprachen und Standardsprache
 
-Bearbeiten Sie die entsprechenden Dateien unter `docs/`.
+SEO-Titel, Beschreibung und Slogan der Startseite stehen in `src/data/constants.tsx` (`TITLE`, `DESCRIPTION`, `SLOGAN`, `SITE_NAME` usw.).
+
+## Dokumentation und Vorstellung
+
+Ändern Sie die entsprechenden Dateien im Verzeichnis `docs/`; die Übersetzungen anderer Sprachen liegen in `i18n/<locale>/docusaurus-plugin-content-docs/current/`. Die Struktur der Seitenleiste ist in `sidebars.js` definiert.
 
 ## Startseiten-Prompts
 
-Die Quelldaten befinden sich in `src/data/prompt.json` — ein Array, bei dem jedes Objekt alle Sprachversionen nach Sprachcode (`zh` / `en` / `ja` usw.) gespeichert hat. Das Format zum Hinzufügen eines Prompts:
+Die Quelldaten liegen in `src/data/prompt.json` — ein Array, in dem jedes Objekt alle Sprachversionen unter den Sprachcodes `zh` / `en` / `ja` usw. speichert. Ein neuer Prompt folgt diesem Format:
 
 ```json
 {
@@ -41,31 +47,64 @@ Die Quelldaten befinden sich in `src/data/prompt.json` — ein Array, bei dem je
 }
 ```
 
-Nach dem Bearbeiten führen Sie `python CodeUpdateHandler.py` aus. Das Skript teilt `prompt.json` in sprachspezifische `prompt_<locale>.json`-Dateien auf und aktualisiert die Startseite und die kuratierten Prompt-Seiten jeder Sprache.
+- die Werte von `tags` stehen in `src/data/tags.tsx`; ein neuer Tag erfordert zugleich die Übersetzung in allen 18 Sprachen (`i18n/<locale>/code.json`)
+- `website` ist der Quellenlink; gibt es keinen, `null` eintragen
+- `weight` dient als Sortiergewicht; die Standardreihenfolge der Startseite hängt außerdem von `ALL_IDS` in `src/data/constants.tsx` ab
 
-![Datenpipeline: Die zentrale prompt.json wird von python CodeUpdateHandler.py verarbeitet — nach Sprache in sprachspezifische Prompt-Dateien aufgeteilt, wobei für jede ID die Karten-JSON generiert werden, mit OpenCC-Konvertierung von vereinfachtem zu traditionellem Chinesisch.](/img/docs/data-pipeline.svg)
+Nach der Bearbeitung führen Sie `python CodeUpdateHandler.py` aus; das Skript:
 
-> **Hinweis**: Setzen Sie `id` auf 500 oder höher, um ID-Kollisionen mit bestehenden Prompts oder Community-Inhalten zu vermeiden. Beim Ausführen von `python CodeUpdateHandler.py` werden für jeden Prompt (auch die neu hinzugefügten) automatisch die Kartendaten generiert — die Seiten-Hüllen erzeugt scripts/genPromptPages.mjs — Sie müssen keine Seitendateien manuell anlegen; benutzerdefinierte Prompts haben standardmäßig lediglich keine kuratierte Meta-Beschreibung und keine Kommentardaten.
+1. teilt auf und erzeugt `src/data/prompt_<locale>.json` pro Sprache
+2. erzeugt `src/data/cards/<id>_<locale>.json` für jeden Prompt und jede Sprache (verwandte Empfehlungen, Meta-Titel/-Beschreibung, FAQ, Veröffentlichungsdatum)
+3. erzeugt die Standardkarten-Sets (Favoriten / Sonstige) in `src/data/default/`
+4. führt die Konvertierung vereinfacht/traditionell mit OpenCC durch
+5. erzeugt die Startseiten-Hüllendateien je Sprache `i18n/<locale>/docusaurus-plugin-content-pages/index.tsx` (die Standardsprache verwendet direkt `src/pages/index.tsx`)
 
-## Benutzerdefiniertes Backend
+![Datenpipeline: Die Hauptdaten prompt.json werden über python CodeUpdateHandler.py nach Sprache aufgeteilt, wodurch die Prompt-Dateien jeder Sprache und die Karten-JSONs jeder id entstehen, mit Konvertierung vereinfacht/traditionell über OpenCC](/img/docs/data-pipeline.svg)
 
-Standardmäßig verbindet sich das Projekt mit einem gemeinsamen Backend (Login, Favoriten, Community, Kommentare und geräteübergreifende Synchronisierung hängen davon ab), und `src/api` dokumentiert den vollständigen Schnittstellenvertrag als Referenz. Der Backend-Dienst selbst ist nicht Open Source; für eine **vollständig selbst gehostete Bereitstellung mit eigenem Backend** siehe [Bereitstellungsmodell wählen](../deploy#bereitstellungsmodell-wählen) oben.
+`src/data/meta_cards.json` ist die Bearbeitungsquelle der SEO-Titel/-Beschreibungen jedes Prompts und `src/data/meta_faqs.json` die der FAQ der Detailseiten; beide werden von `CodeUpdateHandler.py` nach Sprache in die jeweiligen Karten eingebettet.
 
-API-Modulstruktur:
+> **Hinweis**: Es wird empfohlen, `id` auf über 500 zu setzen, um Konflikte mit vorhandenen Prompt- oder Community-IDs zu vermeiden. `CodeUpdateHandler.py` erzeugt die Kartendaten, die Gerüste der Detailseiten werden von `scripts/genPromptPages.mjs` erzeugt — beide laufen automatisch über `scripts/generate.mjs` in den Pre-Hooks, ohne manuelles Anlegen von Seitendateien. Ein eigener Prompt hat standardmäßig keine kuratierte Meta-Beschreibung und keine Kommentardaten.
+
+## Zur Build-Zeit erzeugte Artefakte
+
+Die folgenden Dateien werden von Skripten erzeugt und **sollten nicht von Hand bearbeitet werden** (die meisten stehen auch in `.gitignore`):
+
+| Artefakt | Generierungsskript |
+| --- | --- |
+| `src/css/antd.dark.css` (antd-Stile für hell und dunkel) | `scripts/genAntdCss.mjs` |
+| `src/pages/prompt/<id>.tsx` und die Hüllen je Sprache | `scripts/genPromptPages.mjs` |
+| `src/data/communitySnapshot.json` (Community-Snapshot der ersten Seite) | `scripts/genCommunitySnapshot.mjs` |
+| `src/data/community/` (vollständiger Community-Korpus, nur Bereitstellungs-Branch) | `scripts/genCommunityData.mjs` |
+| `/community-data/*.json` (gleich originierte Shards) | `plugin-community-shards.js` (`postBuild`) |
+
+`scripts/generate.mjs` ist der einzige Orchestrierungseinstieg: `prestart` / `predev` / `pretypecheck` / `prebuild` / `predeploy` sind alle nur `node scripts/generate.mjs [--prod]`. Das Skript überspringt Generatoren, die im aktuellen Branch nicht vorhanden sind, sodass derselbe Code in den Branches `speed` / `main` / `offline` funktioniert. In der Entwicklung schreibt der Community-Snapshot standardmäßig einen leeren Stub (ohne Netzwerk); nur `--prod` ruft echte Daten ab.
+
+## Eigenes Backend
+
+Das Projekt verbindet sich standardmäßig mit einem gemeinsam genutzten Backend (Anmeldung, Favoriten, Community, Kommentare und geräteübergreifende Synchronisierung hängen davon ab); `src/api` bietet einen vollständigen Schnittstellenvertrag als Referenz. Der Backend-Dienst selbst ist nicht open source; für ein **vollständiges Self-Hosting mit Backend** siehe [Bereitstellungsvariante wählen](../deploy#bereitstellungsvariante-wählen).
+
+Struktur der API-Module:
 
 ```
 src/api/
-├── index.ts       # unified export entry
-├── config.ts      # API URL configuration
-├── client.ts      # Axios client (with auth interceptor)
-├── auth.ts        # auth API (login/register/OAuth)
-├── prompts.ts     # prompt CRUD + search + voting
-├── favorites.ts   # favorites operations
-├── myspace.ts     # My Space data (core data source)
-├── comments.ts    # comment system
-├── user.ts        # user info
-├── homepage.ts    # Startseiten-Kartendaten (nur statisches JSON, kein Backend)
-└── sessionCache.ts # beim Abmelden zu löschende lokale Spuren (3 Abmeldewege teilen sie)
+├── index.ts        # einheitlicher Export-Einstieg
+├── config.ts       # Konfiguration der API-URL
+├── client.ts       # Axios-Client (mit Authentifizierungs-Interceptoren)
+├── token.ts        # Token lesen/schreiben (unabhängig von axios, damit axios nicht ins Hauptpaket gelangt)
+├── auth.ts         # Authentifizierungs-API (Anmeldung/Registrierung/OAuth/passwortlos)
+├── user.ts         # Nutzerinformationen
+├── prompts.ts      # Prompt-CRUD + Suche + Abstimmung
+├── favorites.ts    # inkrementelle Aktualisierung der Favoriten
+├── myspace.ts      # Daten von Mein Bereich (zentrale Datenquelle)
+├── comments.ts     # Kommentarsystem
+├── homepage.ts     # Kartendaten der Startseite (alles aus statischem JSON, ohne Backend)
+└── sessionCache.ts # lokale Spuren, die bei der Abmeldung gelöscht werden (von allen drei Abmeldewegen genutzt)
 ```
 
-Caching: API-Daten werden intelligent über `lscache` und ETag zwischengespeichert — wenn der Server 304 Not Modified zurückgibt, wird der lokale Cache wiederverwendet, um die Datenübertragung zu reduzieren.
+Cache-Mechanismus: Die API-Daten nutzen `lscache` in Kombination mit ETag für intelligentes Caching — bei einer 304 Not Modified des Servers wird der lokale Cache wiederverwendet, was die Datenübertragung reduziert. Die Prompt-Daten der Startseite sind je Sprache als statisches JSON verpackt und laufen nicht über das Backend.
+
+## Theme und Stile
+
+- die Ant-Design-Theme-Tokens stehen in `src/theme/antdTokens.mjs` und werden von `src/theme/Root.tsx` (Laufzeit-`ConfigProvider`) und `scripts/genAntdCss.mjs` (statische Extraktion beim Build) gemeinsam genutzt
+- die CSS-Variablen der Website und die beiden Farbsets für hell/dunkel stehen in `src/css/custom.css`
+- nach Änderungen an Tokens oder Komponentenverwendung führen Sie `node scripts/genAntdCss.mjs --force` aus, um die Stile neu zu erzeugen, und dann `yarn start` zur Vorschau

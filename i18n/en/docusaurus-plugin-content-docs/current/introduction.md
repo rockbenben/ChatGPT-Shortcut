@@ -2,65 +2,74 @@
 slug: /
 sidebar_label: Introduction
 title: Curated AI Prompt Library | Copy & Boost Productivity
-description: AI Short is a curated library of AI prompts for ChatGPT, Claude, Gemini, and other major models. Built for professionals and students — copy prompts instantly, translate across 18 languages, organize your personal collection, and share with the community.
+description: AI Short is a curated AI prompt library for ChatGPT, DeepSeek, and other leading models. Copy prompts in one click, with full translations, collection management, and community sharing to streamline your workflow.
 ---
 
 # Introduction to AI Short
 
-AI Short (ChatGPT Shortcut) is a scenario-based AI prompt library — copy and use.
+AI Short (ChatGPT Shortcut) is an AI prompt library organized by scenario — copy and use.
 
-> **What is a "prompt"?** A prompt is the instruction you give to an AI, and it determines the quality of what comes back. A good prompt yields professional, precise answers; a vague one only earns a mediocre reply. AiShort organizes high-quality prompts for every scenario (writing, coding, office work, learning, and more) so you don't have to spend time figuring out how to ask.
+> **What is a "prompt"?** A prompt is the instruction you give to an AI, and it decides the quality of what comes back. A good prompt gets you professional, precise answers; a vague one earns only a mediocre reply. AiShort gathers high-quality prompts for every scenario (writing, coding, office work, studying…) so you don't have to spend time working out how to ask.
 
-## 30-Second Quick Start
+## 30-second quick start
 
 1. Open AI Short
 2. Search or browse for the prompt you need
-3. Click "Copy" and paste into any AI tool — ChatGPT-style chat pages, coding tools like Cursor, your own API calls, etc.
+3. Open the prompt and add your specifics in **Fill placeholders** (this bar only appears when the prompt contains [square brackets])
+4. Click **Copy** and paste it into any AI tool — a chat page like ChatGPT, a coding tool like Cursor, an API call, and so on
 
-That's it — for more, see the [Getting Started guide](./guides/getting-started).
+That's all there is to it — for more, see the [Getting Started guide](./guides/getting-started).
 
-## Core Features
+## Core features
 
-🚀 **Curated Prompts**: Covering writing, coding, office work, and more — ready to copy and use.
+🚀 **Curated prompts**: Covering writing, coding, office work, and many other scenarios — ready to copy and use.
 
-🔍 **Tag + Keyword Search**: Filter by scenario tags, or search by keyword.
+✍️ **Fill variables inline**: [placeholders] inside a prompt become input boxes; fill them in and copy the finished content in one click.
 
-🌍 **18 Languages**: Full UI and prompt translation, with replies in your native language.
+🔍 **Tag + keyword search**: Filter by scenario tag or search by keyword; if the homepage finds nothing, AiShort automatically searches the community as well.
 
-📦 **Ready to Use**: No registration required — just open and go.
+🌍 **18 languages**: Full UI and prompt translations, plus replies in the language you choose.
 
-## Advanced Features (After Login)
+📦 **Ready out of the box**: No account needed — just open it and start.
 
-📂 **My collection**: Drag-and-drop sorting and custom tag classification.
+🧩 **Browser extension**: Call the prompt library up from the side panel of ChatGPT, Gemini, Claude, and other chat pages.
 
-✏️ **Custom Prompts**: Create, edit, and manage your own prompts.
+## Advanced features (after signing in)
 
-🗳️ **Community**: Share prompts to the community and participate in voting.
+📂 **My collection**: Drag-and-drop sorting, custom tag categories, plus tag filtering and search.
 
-📤 **Data Export**: One-click export of all prompts as JSON.
+✏️ **Custom prompts**: Create, edit, and manage your own prompts.
 
-🔐 **Multiple Login Methods**: Username & password, Google, and passwordless email links.
+🗳️ **Community**: Share prompts to the community and take part in voting, comments, and discussions.
 
-🏆 **Levels**: Earn levels (L0–L9) as you share prompts with the community.
+📤 **Data export / import**: Export all prompts and favorites as JSON in one click, and restore from a backup.
 
-## Offline Edition
+🔐 **Multiple sign-in methods**: Username and password, Google, and passwordless email links.
 
-The [offline edition](./deploy/offline) is designed for corporate intranets, government networks, and other environments without internet access. It requires no backend server or account, works out of the box after deployment, and retains core features like browsing, searching, favorites, and custom prompts. The data format is compatible with the online version.
+🏆 **Level system**: Share prompts publicly in the community to earn experience and climb from L00 all the way to L09.
 
-## Prompt Sources
+## Offline edition
 
-Prompts are sourced from curated picks, community shares, and [Awesome ChatGPT Prompts](https://github.com/f/awesome-chatgpt-prompts) — continuously updated.
+The [offline edition](./deploy/offline) is designed for corporate intranets, government networks, and other environments with no internet access. It needs no backend server and no account: once deployed it works out of the box, keeps core features such as browsing, search, favorites, and custom prompts, and its data format is interchangeable with the online edition.
 
-> Got more questions? See the [FAQ](./guides/faq) — 13 topics covering free / API Key, cross-model compat, commercial use, and data privacy.
+## Prompt sources
 
-## Join the Community
+Prompts come from curated picks, community shares, and [Awesome ChatGPT Prompts](https://github.com/f/awesome-chatgpt-prompts), and are updated continuously.
 
-Welcome to join our community to exchange ideas and feedback:
+> Still have questions? See the [FAQ](./guides/faq) — 14 answers covering free vs. API keys, cross-model compatibility, commercial licensing, and data privacy.
+
+## Join the community
+
+You're welcome to join our community to share ideas and feedback:
 
 <a href="https://t.me/aishort_top">
-   <img src="https://img.shields.io/badge/Telegram-Group-blue?logo=telegram&style=for-the-badge" alt="join Telegram group" />
+   <img src="https://img.shields.io/badge/Telegram-Group-blue?logo=telegram&style=for-the-badge" alt="join Telegram group" height="28" loading="lazy" decoding="async" />
 </a>
 
 <a href="https://discord.gg/PZTQfJ4GjX">
-   <img src="https://img.shields.io/discord/1048780149899939881?color=%2385c8c8&label=Discord&logo=discord&style=for-the-badge" alt="chat on Discord" />
+   <img src="https://img.shields.io/discord/1048780149899939881?color=%2385c8c8&label=Discord&logo=discord&style=for-the-badge" alt="chat on Discord" height="28" loading="lazy" decoding="async" />
+</a>
+
+<a href="https://qm.qq.com/q/xBIoofc52w">
+   <img src="/img/icons/qq-group-badge.svg" alt="join QQ group" height="28" loading="lazy" decoding="async" />
 </a>

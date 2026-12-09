@@ -54,7 +54,8 @@
 
 1. [aishort.top](https://www.aishort.top/ja/) にアクセス
 2. 必要なプロンプトを検索または閲覧
-3. 「コピー」をクリックして任意の AI ツールに貼り付け——ChatGPT などのチャットページ、Cursor などのコーディングツール、API 呼び出しなど
+3. プロンプトを開き、`[プレースホルダー]` があれば**「変数を入力」**で埋める（変数があるプロンプトでのみ表示されます）
+4. 「コピー」（または「入力済みをコピー」）をクリックして、任意の AI ツールに貼り付け——ChatGPT などのチャットページ、Cursor などのコーディングツール、API 呼び出しなど
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
@@ -70,25 +71,25 @@
 
 ### 基本機能
 
-🚀 **ワンクリックでコピー** — カードをタップするだけでクリップボードに入り、どのチャット欄にもそのまま貼り付けられる。
+🚀 **ワンクリックでコピー** — カードをタップするだけでクリップボードに入り、どのチャット欄にもそのまま貼り付けられる。`[プレースホルダー]` を含むプロンプトは、詳細画面で変数を入力してから、完成した内容をそのままコピーできます。
 
-🔍 **タグ + キーワード検索** — 26 種類のシーンタグで絞り込み、または `Ctrl / ⌘ + K` で直接検索。
+🔍 **タグ + キーワード検索** — 25 種類のシーンタグで絞り込み、または `Ctrl / ⌘ + K` で直接検索。ホームで見つからない場合は、コミュニティのライブラリを自動で検索します。
 
 🌍 **18 言語対応** — UI とプロンプトの翻訳が完備、母国語での返答にも対応。
 
 ### 高度な機能（ログイン後）
 
-📂 **マイコレクション** — ドラッグ＆ドロップで並べ替え、カスタムタグで分類。
+📂 **マイコレクション** — ドラッグ＆ドロップで並べ替え、11 色のカスタムタグで分類。
 
 ✏️ **カスタムプロンプト** — 自分だけのプロンプトを作成・編集・管理。
 
-🗳️ **コミュニティ** — プロンプトをコミュニティで共有し、投票やコメントで議論に参加。
+🗳️ **コミュニティ** — プロンプトをコミュニティで共有し、投票やコメントで議論に参加（絵文字と GIF に対応）。
 
-📤 **データエクスポート** — すべてのプロンプトをワンクリックで JSON エクスポート。
+📤 **インポート / エクスポート** — プロンプト、お気に入り、タグ、並び順を JSON でバックアップ・復元。
 
 🔐 **複数のログイン方法** — パスワード、Google、パスワードレスメールリンク。
 
-🏆 **レベル** — コミュニティへのプロンプト共有でレベル（L0〜L9）を獲得。
+🏆 **レベル** — コミュニティへのプロンプト共有でレベル（L0〜L9）を獲得。進捗はホーム画面とアカウントページに表示されます。
 
 ## 📸 スクリーンショット
 
@@ -102,11 +103,11 @@
     <td align="center"><strong>ブラウザ拡張機能</strong> — ChatGPT、Gemini、Claude のサイドバーに常駐</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="プロンプトカード" /></td>
+    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="プロンプト詳細" /></td>
     <td width="50%"><img src="../static/img/docs/community-page.png" alt="コミュニティ" /></td>
   </tr>
   <tr>
-    <td align="center"><strong>プロンプトカード</strong> — プレビュー + ワンクリックコピー</td>
+    <td align="center"><strong>プロンプト詳細</strong> — 変数を入力 + ワンクリックコピー</td>
     <td align="center"><strong>コミュニティ</strong> — 発見 + 投票</td>
   </tr>
 </table>
@@ -120,12 +121,13 @@
 - [マイコレクション](https://www.aishort.top/ja/docs/guides/my-collection) — 収集、タグ付け、ドラッグで整理
 - [カスタムプロンプト](https://www.aishort.top/ja/docs/guides/user-prompts) — 作成、編集、インポート/エクスポート
 - [コミュニティプロンプト](https://www.aishort.top/ja/docs/guides/community) — 発見、投票、ディスカッション
-- [アカウント](https://www.aishort.top/ja/docs/guides/account) — ログイン方法とデータ管理
+- [アカウント](https://www.aishort.top/ja/docs/guides/account) — ログイン方法、レベル、データ管理
+- [よくある質問](https://www.aishort.top/ja/docs/guides/faq) — 使い方、プライバシー、ライセンス、レベルに関する 14 項目の回答
 - [デプロイ](https://www.aishort.top/ja/docs/deploy) — 自分のインスタンスをセルフホスト
 
 ## 🧩 ブラウザ拡張機能
 
-いつでも AiShort プロンプトにアクセス。Chrome、Edge、Firefox 対応。`Alt + Shift + S` でサイドバーを表示。
+いつでも AiShort のプロンプトにアクセスできるブラウザ拡張機能です。Chrome、Edge、Firefox に対応し、サイドバー・ポップアップ・独立ウィンドウの 3 つの表示モードを提供しています。`Alt + Shift + S` で呼び出せます。プロンプトライブラリは拡張機能にローカル同梱されており、拡張機能が保存するのは設定のみ。閲覧中の Web ページを読み取ったり、変更したりすることはありません。
 
 - **Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge**: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)

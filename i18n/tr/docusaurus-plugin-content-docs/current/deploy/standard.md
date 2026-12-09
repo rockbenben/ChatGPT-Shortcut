@@ -1,16 +1,16 @@
 ---
 sidebar_label: Standart Dağıtım
 title: AI Short Standart Dağıtım | Yerel Derleme, Vercel, Cloudflare, Docker
-description: AI Short standart dağıtım kılavuzu; resmi paylaşımlı backend'i yeniden kullanır ve yerel derleme, tek tıkla Vercel dağıtımı, Cloudflare Pages ve Docker'ı destekler — kutudan çıktığı gibi çalışır.
+description: AiShort standart dağıtım kılavuzu — ortak resmî arka ucu kullanır; yerel derleme, Vercel ile tek tıkla dağıtım, Cloudflare Pages ve Docker desteklenir, kurulumdan sonra hemen çalışır.
 ---
 
 # Standart Dağıtım
 
-Resmi paylaşımlı backend'i yeniden kullanır ve kutudan çıktığı gibi çalışır. Önce projeyi fork edin, ardından aşağıdaki yöntemlerden biriyle dağıtın.
+Ortak resmî arka ucu kullanır ve kurulumdan sonra hemen çalışır. Önce projeyi fork'layın, ardından bir dağıtım yöntemi seçin.
 
-**Gereksinimler**: macOS, Windows (WSL dahil) veya Linux üzerinde [Node.js 20.0](https://nodejs.org/) veya üstü.
+**Gereksinimler**: [Node.js 20.0](https://nodejs.org/) veya üzeri; macOS, Windows (WSL dahil) ve Linux desteklenir. Derleme sırasında ağa erişim de gerekir (topluluk promptlarının anlık görüntüsünü almak için; alınamazsa yerel anlık görüntü kullanılır ve derleme başarısı etkilenmez).
 
-![Standart dağıtım topolojisi: projeyi fork ettikten sonra yerel derleme, Vercel, Cloudflare Pages veya Docker ile dağıtın—hepsi resmi paylaşımlı backend'i (giriş, koleksiyonlar, topluluk, yorumlar, cihazlar arası senkronizasyon) yeniden kullanır](/img/docs/standard-deploy-topology.svg)
+![Standart dağıtım topolojisi: projeyi fork'ladıktan sonra yerel derleme, Vercel, Cloudflare Pages veya Docker ile dağıtın; tüm yöntemler ortak resmî arka ucu kullanır (giriş, favoriler, topluluk, yorumlar, cihazlar arası senkronizasyon)](/img/docs/standard-deploy-topology.svg)
 
 ## Yerel Derleme
 
@@ -21,41 +21,47 @@ yarn
 # yerel geliştirme
 yarn start
 
-# derleme: 18 dilin tamamını parçalar hâlinde derler (tek seferde bellek yetmez); çıktı build/ içine — tek dil için aşağıdaki --locale'a bakın
+# derleme: 18 dilin tamamı bloklar hâlinde derlenir (tek seferde bellek yetmez), çıktı build klasöründe; tek dil için aşağıdaki --locale bölümüne bakın
 yarn build
 ```
 
-> **Yalnızca belirli dilleri derlemek için**: `yarn build --locale <locale>` kullanın (örn. `zh-Hans`, `en`, `ja`… tam locale listesi için `scripts/i18nLocales.mjs` dosyasına bakın).
+> **Yalnızca belirli dilleri derleme**: `yarn build --locale <locale>` kullanın (örneğin `zh-Hans`, `en`, `ja`… tam yerel listesi için `scripts/i18nLocales.mjs`).
 >
-> ⚠ **Tek bir varsayılan olmayan** locale belirtmek o dili sitenin kökü yapar (çıktı doğrudan `build/` içine yazar, URL'lerde `/en/` öneki olmaz). Aynı anda birkaç dil üretmek için tüm locale'leri **tek** komutta sıralayın, varsayılan başta: `yarn build --locale zh-Hans --locale en` (→ `build/` Çince kök olarak artı `build/en/`). 18 dilin tamamı için doğrudan `yarn build` kullanın (otomatik bölme + birleştirilmiş sitemap).
+> ⚠ **Varsayılan olmayan tek** bir yerel belirtirseniz o dil sitenin kökü olur (çıktı doğrudan `build/` içine düşer, URL'de `/en/` öneki olmaz). Birden çok dili tek seferde üretmek için tüm yerelleri **tek komutta** listeleyin, varsayılan dil en önde olsun: `yarn build --locale zh-Hans --locale en` (→ `build/` Çince kök + `build/en/`). 18 dilin tamamı için doğrudan `yarn build` kullanın (otomatik bloklama + birleştirilmiş sitemap).
+
+Derleme bittikten sonra `build/` herhangi bir statik sunucuya dağıtılabilir; yerelde `yarn serve` ile önizleyebilirsiniz.
+
+> Derleme öncesi pre kancası `scripts/generate.mjs` dosyasını otomatik çalıştırır: statik antd stilleri, 5000'den fazla promptun detay sayfası kabukları, topluluk anlık görüntüsü vb. üretilir. İlk derlemenin yavaş olması normaldir.
 
 ## Vercel Dağıtımı
 
-Vercel'e tek tıkla dağıtmak için aşağıdaki düğmeye tıklayın:
+Aşağıdaki düğmeye tıklayarak Vercel'e tek tıkla dağıtın:
 
 [![Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frockbenben%2FChatGPT-Shortcut%2Ftree%2Fmain)
 
-> **Not**: Vercel'in ücretsiz katmanı bellek sınırları nedeniyle başarısız olabilir. Bunun yerine tek bir dil dağıtın — projenin **Settings → Build & Deployment → Build Command** bölümüne gidin, **Override**'a tıklayın ve tek dilli bir komut belirleyin (Çince için `yarn build --locale zh-Hans`, Portekizce için `yarn build --locale pt` vb.).
+> **Not**: Vercel'in ücretsiz planı bellek yetersizliğinden hata verebilir. Tek dil dağıtımına geçin — projede **Settings → Build & Deployment → Build Command** bölümünü açın, **Override**'a tıklayın ve tek dil komutunu girin (Çince için `yarn build --locale zh-Hans`, Portekizce için `yarn build --locale pt`, diğerleri benzer şekilde).
+>
+> İleride üst kaynaktaki güncellemeleri tek tıkla izlemek istiyorsanız yeni depo yerine Fork kullanın; ayrıntılar için [Güncellemeleri eşitlemeyi açma](./sync-updates).
 
 ## Cloudflare Pages Dağıtımı
 
-Önce 👉 [Bu projeyi fork edin](https://github.com/rockbenben/ChatGPT-Shortcut/fork), ardından dağıtın:
+Önce 👉 [projeyi fork'layın](https://github.com/rockbenben/ChatGPT-Shortcut/fork), sonra şu adımları izleyin:
 
-1. [Pages oluşturma sayfasını](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages) açın ve **Connect to Git** seçin. Create a Worker ekranına düşerseniz Pages girişi en alttaki **Get started** bağlantısıdır
-2. Az önce fork ettiğiniz depoyu bağlayın
+1. [Pages oluşturma sayfasını](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages) açın ve **Connect to Git**'i seçin. Create a Worker sayfasına düşerseniz Pages girişi alttaki **Get started** bağlantısıdır
+2. Az önce fork'ladığınız depoyu bağlayın
 3. Derlemeyi yapılandırın:
-   - **Build command**: `yarn build --locale zh-Hans` (dağıtmak istediğiniz dille değiştirin, örn. Portekizce için `yarn build --locale pt`)
+   - **Build command**: `yarn build --locale zh-Hans` (dağıtılacak dile göre değiştirin, Portekizce için `yarn build --locale pt`)
    - **Output directory**: `build`
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
-4. **Deploy**'a tıklayın ve Cloudflare Pages'in derlemeyi tamamlamasını bekleyin
+4. **Dağıt**'a tıklayın ve Cloudflare Pages derlemesinin bitmesini bekleyin
 
-> **`YARN_VERSION` zorunlu**: Cloudflare'in v3 derleme sistemi varsayılan olarak Yarn 4.9.1 kullanır ve sürümü artık v2'deki gibi `yarn.lock` üzerinden çıkarmaz. Bu depo Yarn Classic'in v1 lockfile'ını içerir; sabitlenmezse işi Yarn 4 devralır. Node'u ayarlamaya gerek yok: v3 varsayılanı 22.16.0 ve bu zaten projenin istediği 20'nin üzerinde.
+> **`YARN_VERSION` atlanamaz**: Cloudflare'in v3 derleme sistemi varsayılan olarak Yarn 4.9.1 kullanır ve v2'deki gibi `yarn.lock` üzerinden sürüm çıkarmaz. Bu depo Yarn Classic'in v1 lockfile formatındadır; sürüm sabitlenmezse Yarn 4 devralır. Node ayarlamaya gerek yok — v3 varsayılanı 22.16.0'dır ve gereken 20'nin üzerindedir.
 
-Bundan sonra her push otomatik olarak bir derleme ve dağıtımı tetikler.
+Bundan sonra her yeni kod gönderimi derleme ve dağıtımı otomatik tetikler.
 
 ## Docker Dağıtımı
 
-Tek satırla dağıtım:
+Tek komutla dağıtım:
 
 ```bash
 # ghcr.io
@@ -65,7 +71,7 @@ docker run -d -p 3000:3000 --name chatgpt-shortcut ghcr.io/rockbenben/chatgpt-sh
 docker run -d -p 3000:3000 --name chatgpt-shortcut rockben/chatgpt-shortcut:latest
 ```
 
-Ya da `docker-compose` ile:
+Veya `docker-compose` ile:
 
 ```yml
 services:
@@ -76,3 +82,16 @@ services:
       - "3000:3000"
     restart: unless-stopped
 ```
+
+İmaj GitHub'da sürüm yayımlandığında derlenip gönderilir; amd64 ve arm64 desteklenir; `latest` kararlı sürümlerle güncellenir. Depo kökünde doğrudan da derleyebilirsiniz:
+
+```bash
+docker build -t chatgpt-shortcut .
+docker run -d -p 3000:3000 --name chatgpt-shortcut chatgpt-shortcut
+```
+
+## İlgili Belgeler
+
+- [Yapılandırma ve Özelleştirme](./configuration) — site başlığı, promptlar ve arka uç
+- [Çevrimdışı dağıtım sürümü](./offline) — dış ağa erişilemeyen ortamlar için çözüm
+- [Güncellemeleri eşitlemeyi açma](./sync-updates) — fork'un üst kaynağı izlemesi

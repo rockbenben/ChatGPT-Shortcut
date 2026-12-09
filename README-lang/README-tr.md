@@ -54,7 +54,8 @@ Türkçe |
 
 1. [aishort.top](https://www.aishort.top/tr/) adresini ziyaret edin
 2. İhtiyacınız olan istemi (prompt) arayın veya göz atın
-3. "Kopyala"ya tıklayın ve herhangi bir AI aracına yapıştırın — ChatGPT gibi sohbet sayfaları, Cursor gibi kodlama araçları, API çağrıları vb.
+3. Bir istemi açın ve varsa `[yer tutucu]` alanlarını **Değişkenleri doldur** çubuğuyla doldurun (bu çubuk yalnızca istemde değişken olduğunda görünür)
+4. "Kopyala"ya (veya "Doldurulmuşu kopyala"ya) tıklayın ve herhangi bir AI aracına yapıştırın — ChatGPT gibi sohbet sayfaları, Cursor gibi kodlama araçları, API çağrıları vb.
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
@@ -70,25 +71,25 @@ Kayıt yok. Ücret yok. Kurulum yok. Açın ve kullanın.
 
 ### Temel Özellikler
 
-🚀 **Tek tıkla kopyalama** — Karta dokunun, prompt panoya gelsin; herhangi bir sohbet kutusuna yapıştırın.
+🚀 **Tek tıkla kopyalama** — Karta dokunun, prompt panoya gelsin; herhangi bir sohbet kutusuna yapıştırın. `[yer tutucu]` içeren promptlarda değişkenleri detay görünümünde doldurup hazır metin olarak kopyalayabilirsiniz.
 
-🔍 **Etiket + Anahtar Kelime Araması** — 26 senaryo etiketine göre filtreleyin veya `Ctrl / ⌘ + K` ile arayın.
+🔍 **Etiket + Anahtar Kelime Araması** — 25 senaryo etiketine göre filtreleyin veya `Ctrl / ⌘ + K` ile arayın. Ana sayfada sonuç bulunamazsa arama otomatik olarak topluluk kütüphanesinde devam eder.
 
 🌍 **18 Dil** — Tam arayüz ve prompt çevirisi, ana dilinizde yanıtlar.
 
 ### Gelişmiş Özellikler (Giriş Gerektirir)
 
-📂 **Koleksiyonum** — Sürükle-bırak sıralama, özel etiket sınıflandırması.
+📂 **Koleksiyonum** — Sürükle-bırak sıralama ve 11 renkli özel etiketler.
 
 ✏️ **Özel Prompt'lar** — Kendi prompt'larınızı oluşturun, düzenleyin ve yönetin.
 
-🗳️ **Topluluk** — Prompt'ları toplulukla paylaşın, oylayın ve yorumlarda tartışın.
+🗳️ **Topluluk** — Prompt'ları toplulukla paylaşın, oylayın ve yorumlarda tartışın (emoji ve GIF desteklenir).
 
-📤 **Veri Dışa Aktarma** — Tüm prompt'ları tek tıkla JSON olarak dışa aktarın.
+📤 **İçe / Dışa Aktarma** — Prompt'ları, favorileri, etiketleri ve sıralamayı JSON olarak yedekleyin ve geri yükleyin.
 
 🔐 **Çoklu Giriş Yöntemleri** — Şifre, Google veya şifresiz e-posta bağlantısı.
 
-🏆 **Seviyeler** — Toplulukla prompt paylaştıkça seviye kazanın (L0–L9).
+🏆 **Seviyeler** — Toplulukla prompt paylaştıkça seviye kazanın (L0–L9); ilerlemeniz ana sayfada ve hesap sayfasında gösterilir.
 
 ## 📸 Ekran Görüntüleri
 
@@ -102,11 +103,11 @@ Kayıt yok. Ücret yok. Kurulum yok. Açın ve kullanın.
     <td align="center"><strong>Tarayıcı Eklentisi</strong> — ChatGPT, Gemini, Claude'da kenar çubuğu…</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="İstem Kartı" /></td>
+    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="İstem Detayı" /></td>
     <td width="50%"><img src="../static/img/docs/community-page.png" alt="Topluluk" /></td>
   </tr>
   <tr>
-    <td align="center"><strong>İstem Kartı</strong> — önizleme & tek tıkla kopyalama</td>
+    <td align="center"><strong>İstem Detayı</strong> — değişkenleri doldur & tek tıkla kopyala</td>
     <td align="center"><strong>Topluluk</strong> — keşfedin & oylayın</td>
   </tr>
 </table>
@@ -120,12 +121,13 @@ Tam kılavuzlar için [aishort.top](https://www.aishort.top/tr/docs/):
 - [Koleksiyonum](https://www.aishort.top/tr/docs/guides/my-collection) — topla, etiketle, sürükleyerek düzenle
 - [Özel Prompt'lar](https://www.aishort.top/tr/docs/guides/user-prompts) — oluştur, düzenle, içe/dışa aktar
 - [Topluluk Prompt'ları](https://www.aishort.top/tr/docs/guides/community) — keşfet, oyla, tartış
-- [Hesap](https://www.aishort.top/tr/docs/guides/account) — giriş yöntemleri & veri yönetimi
+- [Hesap](https://www.aishort.top/tr/docs/guides/account) — giriş yöntemleri, seviyeler & veri yönetimi
+- [Sık Sorulan Sorular](https://www.aishort.top/tr/docs/guides/faq) — kullanım, gizlilik, lisans ve seviyeler hakkında 14 yanıt
 - [Dağıtım](https://www.aishort.top/tr/docs/deploy) — kendi örneğinizi barındırın
 
 ## 🧩 Tarayıcı Eklentisi
 
-AiShort istemlerine tarayıcı eklentimizle istediğiniz zaman erişin. Chrome, Edge ve Firefox'u destekler — kenar çubuğunu `Alt + Shift + S` ile açın.
+AiShort istemlerine tarayıcı eklentimizle istediğiniz zaman erişin. Chrome, Edge ve Firefox'u destekler ve kütüphaneyi kenar çubuğu, açılır pencere veya bağımsız pencere olmak üzere üç görünüm modunda sunar; `Alt + Shift + S` ile hemen açılır. İstem kütüphanesi eklentinin içine yerel olarak paketlenmiştir; eklenti yalnızca tercihlerinizi saklar, ziyaret ettiğiniz sayfaları okumaz veya değiştirmez.
 
 - **Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge**: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)

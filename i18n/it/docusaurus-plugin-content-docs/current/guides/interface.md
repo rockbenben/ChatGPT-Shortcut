@@ -1,70 +1,87 @@
 ---
-sidebar_label: Guida Interfaccia
-title: Guida Interfaccia AI Short | Filtro tag e ricerca intelligente
-description: "Scopri come usare l'interfaccia di AI Short: filtri per tag, ricerca per parole chiave, dettagli delle schede e gestione della collezione per trovare subito il prompt giusto."
+sidebar_label: Guida all'interfaccia
+title: Guida all'interfaccia di AI Short | Filtri per tag e ricerca intelligente
+description: "Padroneggia l'interfaccia di AI Short: layout della home, filtri per tag, ricerca per parole chiave, dettagli delle schede e compilazione delle variabili per trovare subito il prompt giusto."
 ---
 
-# Guida Interfaccia
+# Guida all'interfaccia
 
-La home page di AiShort è composta da quattro aree — i **pulsanti di titolo e accesso** in cima, i **filtri tag** subito sotto, la **barra di ricerca** e le **schede prompt** che riempiono il resto della pagina. Questa sezione spiega come usarle insieme per trovare il prompt che cerchi.
+La home page di AiShort è divisa in quattro blocchi, dall'alto verso il basso: **area brand**, **barra dei filtri per categoria**, **casella di ricerca** e **elenco delle schede dei prompt**. Dopo l'accesso compaiono anche il cambio di vista, la creazione di prompt e il menu dell'account. Questa pagina spiega come usarli per trovare rapidamente ciò che cerchi.
 
 ![](/img/docs/interface-home.png)
 
-## Pulsanti di Accesso in Cima
+## Area brand
 
-I pulsanti sotto il titolo della pagina cambiano leggermente prima e dopo l'accesso:
+In cima alla pagina trovi il nome del marchio, uno slogan e i modelli supportati (ChatGPT, DeepSeek, Claude, Gemini e altri); sotto ci sono i pulsanti di accesso:
 
-- **Non autenticato**: "**Accedi gratis**" + "**Esplora la community**"
-- **Autenticato**: uno switcher di vista ("**Esplora**" ⇄ "**La Mia Collezione**"), "**Crea prompt**" e un menu impostazioni a destra ("Il mio account", "Disconnetti")
+- **Non autenticato**: "Prompt della Community" + "Accedi"
+- **Autenticato**: cambio di vista ("Esplora" ⇄ "La Mia Collezione"), "Crea prompt" e il menu impostazioni a destra ("Il mio account", "Disconnetti")
 
-> 💡 Puoi sfogliare, cercare e copiare ogni prompt curato senza accedere. L'accesso aggiunge solo le funzioni di raccolta, creazione e sincronizzazione tra dispositivi.
+> 💡 Su AiShort puoi sfogliare, cercare e copiare tutti i prompt curati anche senza accedere. L'accesso serve solo per preferiti, creazione, sincronizzazione e condivisione.
 
-## Filtro Tag
+## Filtro per categoria
 
-Filtra i prompt per dominio e funzione. Lo switch **OR / AND** in alto a destra determina la regola di combinazione per più tag:
+Filtra i prompt per ambito e funzione. Di default sono mostrate le 8 categorie più usate, le altre sono raccolte in "**Altri (17)**": aprila per vedere tutti i 25 tag.
 
-- **OR** (predefinito): mostra i prompt che corrispondono ad almeno uno dei tag selezionati
-- **AND**: mostra solo i prompt che corrispondono a tutti i tag selezionati
+- Clicca "**Tutto**" per rimuovere il filtro dei tag
+- Dopo aver selezionato un tag, a sinistra compare "**Cancella filtri (n)**" per azzerare tag e parole chiave in un clic
+- Selezionando **2 o più tag** compare in alto a destra l'interruttore **OR / AND**:
+  - **OR** (predefinito): mostra i prompt che corrispondono ad almeno uno dei tag
+  - **AND**: mostra solo i prompt che corrispondono a tutti i tag
 
-Quando sono selezionati dei tag, compare un pulsante "**Cancella filtri**" per azzerarli in un clic. Su mobile i tag sono compressi di default — tocca "**Mostra tag**" per espanderli.
+Su mobile la riga dei tag si può scorrere orizzontalmente; "Altri (17)" una volta espanso va a capo.
 
 ![](/img/docs/interface-filter.png)
 
-## Ricerca per Parole Chiave
+## Ricerca per parole chiave
 
-Cerca nei titoli, nelle descrizioni, nel contenuto e nelle note dei prompt.
+La ricerca copre titolo, descrizione, contenuto e note dei prompt.
 
-- Su desktop, premi **`Ctrl + K`** (`⌘ + K` su macOS) per portare il focus sulla casella di ricerca; `Esc` per uscire
-- La ricerca nella home page riguarda i **prompt curati**. Se sono selezionati dei tag, la ricerca è circoscritta a quei tag
-- Dopo l'accesso, la ricerca si estende alle tue **collezioni** e ai tuoi **prompt personalizzati**
-- Se parole chiave brevi non restituiscono risultati nella home page, AiShort cerca automaticamente anche i [Prompt della Community](./community)
+- Su desktop premi **`Ctrl + K`** (su macOS `⌘ + K`) per portare il focus sulla ricerca; `Esc` per uscire
+- Nella home la ricerca riguarda i **prompt curati**; dopo l'accesso cerca anche nei tuoi **preferiti** e nei **prompt personalizzati**
+- Se sono selezionati dei tag, la ricerca è limitata a quei tag
+- I risultati di ricerca/filtro sono ordinati per **popolarità di copia**
+- Se la home non trova risultati, AiShort cerca automaticamente anche nei [Prompt della Community](./community); i risultati della community sono contrassegnati con la fonte
 
 ![](/img/docs/interface-search.png)
 
-## Schede Prompt
+> Ricerca non riuscita (rete o servizio in errore) e "nessun risultato" sono due stati diversi: in caso di errore vedi "Impossibile caricare i dati" e il pulsante "Riprova", senza fingere che non ci siano risultati.
 
-I prompt curati sono ordinati per numero cumulativo di copie, così i contenuti più usati emergono in cima.
+## Schede dei prompt
 
-### Informazioni sulla Scheda
+I prompt curati sono ordinati per default secondo la selezione editoriale; dopo ricerca e filtri passano a ordinarsi per popolarità di copia.
 
-Ogni scheda mostra il titolo, la descrizione, l'anteprima del contenuto e i tag del prompt. L'icona a fiamma e il numero nell'angolo in alto a destra indicano il conteggio cumulativo delle copie.
+### Informazioni sulla scheda
 
-### Visualizza Dettagli
+Ogni scheda mostra titolo, descrizione, tag e link alla fonte. L'icona a fiamma con il numero in alto a destra è la popolarità cumulativa di copia; i prompt della community mostrano anche autore e numero di voti positivi/negativi.
 
-Clicca su una scheda per aprire il popup dei dettagli — leggi il contenuto completo e le note, poi copia con un clic.
+### Visualizzare i dettagli
+
+- Clicca in un punto qualsiasi della scheda per aprire il **popup dei dettagli**: contenuto completo, traduzione, note, compilazione delle variabili e copia
+- Clicca il titolo per aprire la **pagina di dettaglio**: oltre al contenuto trovi consigli correlati, FAQ, pulsanti di condivisione e la discussione
 
 ![](/img/docs/prompt-card.webp)
 
-### Copia Prompt
+### Copiare un prompt
 
-Clicca sul pulsante "**Copia**" nella scheda o nel popup dei dettagli, poi incolla il testo in qualsiasi strumento IA (pagine di chat, strumenti di coding, chiamate API, ecc.).
+Clicca il pulsante "**Copia**" in fondo alla scheda o nella pagina di dettaglio. Se il prompt contiene `[segnaposto]`, nella pagina di dettaglio puoi prima compilare "Compila variabili" e poi copiare il "contenuto compilato".
 
-### Colleziona Prompt
+### Salvare un prompt nei preferiti
 
-Dopo l'accesso, su ogni scheda compare un pulsante a cuore — cliccalo per aggiungere il prompt a [La Mia Collezione](./my-collection).
+Dopo l'accesso su ogni scheda compare il pulsante a cuore: cliccalo per aggiungere il prompt a [La Mia Collezione](./my-collection).
 
-## Documentazione Correlata
+## Caricamento dell'elenco
 
-- [Avvio Rapido](./getting-started) - Metodi di utilizzo base
-- [La Mia Collezione](./my-collection) - Collezione, tag e ordinamento
+L'elenco dei prompt curati **carica automaticamente altro quando scorri in fondo**, senza paginazione manuale. In caso di errore in fondo all'elenco compaiono "Impossibile caricare i dati" e il pulsante "Riprova".
+
+Il pulsante di condivisione flottante in basso a destra permette di condividere AiShort con gli amici: condivisione di sistema, copia del link e X, Telegram, LinkedIn, WhatsApp, Facebook, Reddit, Weibo.
+
+## Vista La Mia Collezione
+
+Dopo l'accesso passa a "**La Mia Collezione**": il layout è diverso da quello della libreria. In alto ci sono le tue statistiche e il badge di livello, sotto i filtri per tipo, i tag personalizzati e la ricerca. Tutti i dettagli nella pagina [La Mia Collezione](./my-collection).
+
+## Documentazione correlata
+
+- [Per iniziare](./getting-started) - Uso di base
+- [La Mia Collezione](./my-collection) - Preferiti, tag e ordinamento
 - [Prompt della Community](./community) - Scoprire e condividere

@@ -1,87 +1,106 @@
 ---
 sidebar_label: Bộ sưu tập của tôi
-title: Bộ sưu tập của tôi | Tổ chức Prompt AI bằng Thẻ & Sắp xếp
-description: Lưu các prompt AI yêu thích và tổ chức bằng thẻ tùy chỉnh. Kéo thả sắp xếp để xây dựng thư viện prompt cá nhân.
+title: Bộ sưu tập của tôi trên AI Short | Thẻ tùy chỉnh và kéo thả sắp xếp
+description: Lưu những prompt AI bạn yêu thích và quản lý bằng thẻ tùy chỉnh. Hỗ trợ kéo thả sắp xếp, tìm kiếm và lọc để tạo thư viện prompt riêng cho bạn.
 ---
 
 # Bộ sưu tập của tôi
 
-Sau khi đăng nhập, **Bộ sưu tập của tôi** cung cấp không gian lưu dấu trang cho các prompt yêu thích — kéo thả sắp xếp, gắn thẻ để phân loại và lọc theo thẻ khi cần gọi nhanh. Các prompt bạn tạo cũng hiển thị tại đây.
+Sau khi đăng nhập, chế độ xem **Bộ sưu tập của tôi** cho phép bạn tổ chức những prompt yêu thích như quản lý dấu trang — kéo thả sắp xếp, gắn thẻ tùy chỉnh, lọc theo thẻ để gọi ra nhanh chóng. Những prompt bạn tự tạo cũng hiển thị tại đây.
 
-:::tip[Phiên bản trực tuyến và ngoại tuyến]
+:::tip[Phiên bản trực tuyến và phiên bản ngoại tuyến]
 
-Trong phiên bản trực tuyến, dữ liệu bộ sưu tập được lưu trên máy chủ (cần đăng nhập). Trong [phiên bản ngoại tuyến](../deploy/offline), dữ liệu được lưu cục bộ trong trình duyệt (localStorage, không cần đăng nhập). Tính năng của cả hai hoàn toàn giống nhau.
+Ở phiên bản trực tuyến, dữ liệu yêu thích được lưu trên máy chủ (cần đăng nhập); ở [phiên bản triển khai ngoại tuyến](../deploy/offline), dữ liệu yêu thích được lưu ngay trong trình duyệt (localStorage, không cần đăng nhập), với tính năng cơ bản tương đương.
 
 :::
 
-## Chuyển đổi Chế độ xem
+## Chuyển đổi chế độ xem
 
-Nút chuyển đổi chế độ xem ở đầu trang chủ cung cấp hai chế độ:
+Nút chuyển chế độ xem ở đầu trang có hai lựa chọn:
 
-- **Bộ sưu tập của tôi**: Hiển thị prompt đã thu thập và prompt tùy chỉnh của bạn
-- **Khám phá**: Duyệt thư viện tuyển chọn công khai
+- **Khám phá**: duyệt các prompt tuyển chọn công khai
+- **Bộ sưu tập của tôi**: hiển thị mục yêu thích + prompt tùy chỉnh của bạn
 
-Trình duyệt ghi nhớ chế độ xem cuối cùng bạn dùng, giúp bạn tiếp tục ngay từ nơi đã dừng.
+Trình duyệt ghi nhớ lựa chọn của bạn và tự động quay lại chế độ xem lần trước khi truy cập tiếp. Bạn cũng có thể chỉ định trực tiếp bằng liên kết `/?view=explore` và `/?view=collection`.
 
 ![Chế độ xem Bộ sưu tập của tôi](/img/docs/my-collection-view.webp)
 
-## Tổng quan Bộ sưu tập
+## Tổng quan bộ sưu tập
 
-Thẻ tóm tắt ở đầu chế độ xem Bộ sưu tập của tôi cho bạn cái nhìn nhanh:
+Phía trên chế độ xem Bộ sưu tập của tôi có một thẻ tổng quan:
 
-- Bốn chỉ số — **Tổng** / **Prompt của tôi** / **Yêu thích** / **Thẻ tùy chỉnh**
-- **Huy hiệu cấp độ** (L0–L9) tăng lên khi bạn **chia sẻ nhiều prompt hơn cho cộng đồng**
+- Bốn chỉ số: **Tổng** / **Prompt của tôi** / **Yêu thích** / **Thẻ tùy chỉnh**
+- Một **huy hiệu cấp độ** (L0–L9, hiển thị là L00–L09) — tăng theo **số prompt bạn đã chia sẻ công khai**; nhấp vào huy hiệu để mở [Tài khoản của tôi](./account) xem chi tiết cấp độ
 
-## Thêm vào Bộ sưu tập
+## Thêm vào yêu thích
 
-Nhấp nút trái tim "Thu thập" trên thẻ để thêm vào Bộ sưu tập của tôi.
+Nhấp nút hình trái tim "Lưu vào yêu thích" trên thẻ prompt hoặc trong trang chi tiết để thêm vào bộ sưu tập của bạn.
 
-Thu thập prompt cộng đồng sẽ tự động bình chọn lên một phiếu, giúp nội dung chất lượng được nhiều người thấy hơn.
+Lưu prompt cộng đồng vào yêu thích sẽ tự động bỏ một phiếu thuận, giúp nội dung chất lượng có thêm độ phủ.
 
-## Xóa khỏi Bộ sưu tập
+## Lọc và tìm kiếm
 
-Trong chế độ xem Bộ sưu tập của tôi, nhấp biểu tượng trái tim trên thẻ để hủy thu thập.
+Thanh công cụ ở đầu chế độ xem bộ sưu tập giúp nhanh chóng xác định nội dung:
 
-## Lọc và Tìm kiếm
+- Ba mức chuyển đổi **Tất cả / Prompt / Yêu thích** để lọc theo loại
+- Nhấp chip thẻ tùy chỉnh để lọc theo thẻ (mỗi lần chỉ một thẻ có hiệu lực, nhấp lại để bỏ)
+- Ô tìm kiếm theo từ khóa (trên máy tính nhấn **`Ctrl + K`** để đặt con trỏ, **`Esc`** để thoát)
 
-Thanh công cụ ở đầu chế độ xem bộ sưu tập giúp bạn tìm kiếm nhanh:
+Khi cục bộ không có kết quả phù hợp, trang sẽ gợi ý trước **prompt tuyển chọn**, nếu vẫn không có thì gợi ý **prompt cộng đồng** — bạn không bao giờ phải đối diện với một câu "không tìm thấy" lạnh lùng.
 
-- Nút phân đoạn **Tất cả / Prompt / Yêu thích** để lọc theo loại
-- Chip thẻ tùy chỉnh — nhấp để lọc theo thẻ
-- Ô tìm kiếm (`Ctrl + K` để đặt con trỏ) cho tìm kiếm từ khóa
+## Thẻ tùy chỉnh
 
-## Thẻ Tùy chỉnh
+Gắn thẻ cho những prompt đã lưu để phân loại thuận tiện.
 
-Thêm thẻ cho prompt đã thu thập để dễ phân loại hơn:
+### Thêm thẻ
 
-### Thêm Thẻ
+1. Nhấp "**Quản lý thẻ**" trên thanh công cụ
+2. Nhập tên thẻ, nhấp chấm tròn màu để chọn một trong **11 màu có sẵn**
+3. Nhấp "Thêm", sau khi lưu có thể lọc theo thẻ đó trên thanh lọc
 
-1. Nhấp "**Quản lý Thẻ**" trên thanh công cụ
-2. Nhập tên thẻ và chọn một trong **11 màu đặt sẵn**
-3. Lưu — thẻ sẽ xuất hiện ngay trong thanh lọc
+### Quản lý thẻ
 
-### Quản lý Thẻ
-
-Trong hộp thoại "Quản lý Thẻ" bạn có thể:
+Trong cửa sổ "Quản lý thẻ tùy chỉnh" bạn có thể:
 
 - Đổi tên thẻ
-- Đổi màu thẻ (11 màu đặt sẵn)
+- Đổi màu thẻ (11 màu có sẵn)
 - Xóa thẻ
 
-![Popup Quản lý Thẻ](/img/docs/my-collection-tag.png)
+Tên thẻ không được để trống; nếu có thẻ chưa đặt tên, nút "Lưu" sẽ bị vô hiệu hóa. Xóa thẻ chỉ xóa bản thân thẻ, không ảnh hưởng đến prompt và mục yêu thích.
 
-## Kéo thả Sắp xếp
+![Cửa sổ quản lý thẻ](/img/docs/my-collection-tag.png)
 
-Trong chế độ xem Bộ sưu tập của tôi hỗ trợ kéo thả để sắp xếp lại thứ tự:
+### Gán thẻ cho prompt
 
-1. Kéo tay cầm ở cạnh trái của thẻ
-2. Thả vào vị trí mục tiêu
-3. Thứ tự mới tự động được lưu (lên máy chủ trong phiên bản trực tuyến, vào trình duyệt trong phiên bản ngoại tuyến)
+Nhấp biểu tượng thẻ trên thẻ prompt (màu xám khi chưa gắn thẻ), đánh dấu trong danh sách thả xuống những thẻ cần gắn:
 
-![Kéo thả Sắp xếp](/img/docs/my-collection-drag.webp)
+- Có thể chọn nhiều thẻ cùng lúc
+- Tự động lưu khi đóng danh sách thả xuống
+- Khi chưa có thẻ tùy chỉnh nào, nhấp biểu tượng thẻ sẽ mở thẳng cửa sổ "Quản lý thẻ"
 
-## Tài liệu Liên quan
+## Sắp xếp bằng kéo thả
 
-- [Prompt Tùy chỉnh](./user-prompts) - Tạo và quản lý prompt
-- [Hướng dẫn Giao diện](./interface) - Tìm kiếm và lọc
-- [Quản lý Tài khoản](./account) - Đăng nhập và cài đặt
+Trong chế độ xem Bộ sưu tập của tôi, bạn có thể kéo thả để điều chỉnh thứ tự thẻ:
+
+1. Kéo tay cầm ở bên trái thẻ
+2. Thả ra ở vị trí mong muốn
+3. Thứ tự mới được lưu tự động (phiên bản trực tuyến lưu trên máy chủ, phiên bản ngoại tuyến lưu trong trình duyệt)
+
+Khi đang lọc, kéo thả chỉ điều chỉnh thứ tự tương đối giữa các thẻ đang hiển thị. Nếu lưu thất bại, vị trí sẽ tự động quay về trước khi kéo và có thông báo. Người dùng bàn phím cũng có thể dùng Space/Enter để nhấc thẻ, phím mũi tên để di chuyển, rồi Space/Enter để thả.
+
+![Thao tác kéo thả sắp xếp](/img/docs/my-collection-drag.webp)
+
+## Xóa khỏi yêu thích và mục không còn khả dụng
+
+Nhấp biểu tượng hình trái tim trên thẻ để bỏ yêu thích. Khi tác giả của một prompt cộng đồng ngừng chia sẻ, thẻ sẽ hiển thị thông báo:
+
+- **Chuyển thành Riêng tư**: sao chép nội dung prompt đó thành một prompt riêng tư của bạn, rồi xóa khỏi yêu thích
+- **Bỏ khỏi yêu thích**: chỉ xóa mục yêu thích này
+
+Những mục không còn khả dụng và không có bộ nhớ đệm cục bộ chỉ có thể xóa, không thể chuyển thành riêng tư.
+
+## Tài liệu liên quan
+
+- [Prompt tùy chỉnh](./user-prompts) - Tạo và quản lý prompt
+- [Hướng dẫn giao diện](./interface) - Tìm kiếm và lọc
+- [Quản lý tài khoản](./account) - Đăng nhập và cài đặt

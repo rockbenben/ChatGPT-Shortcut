@@ -1,41 +1,48 @@
 ---
 sidebar_label: Installer l'extension de navigateur
 title: Extension AI Short | Barre latérale ChatGPT/Gemini/Claude · Installation Chrome/Edge/Firefox
-description: Accédez aux prompts AiShort depuis la barre latérale, la fenêtre contextuelle ou une fenêtre indépendante du navigateur, à côté de ChatGPT, Gemini et Claude. Installation en un clic sur Chrome, Edge et Firefox.
+description: Appelez les prompts AiShort directement dans la barre latérale du navigateur, à côté des pages de dialogue ChatGPT, Gemini et Claude, sans changer d'onglet pour copier-coller. Installation en un clic sur Chrome, Edge et Firefox.
 ---
 
 # Installer l'extension de navigateur
 
-L'extension AI Short (ChatGPT Shortcut) embarque plus de 5 000 prompts dans l'extension elle-même et les ouvre en **barre latérale, fenêtre contextuelle ou fenêtre indépendante**, à côté de ChatGPT, Gemini, Claude, DeepSeek et autres discussions IA, vous évitant de revenir sur aishort.top pour copier-coller. Compatible avec Chrome, Edge et Firefox, elle s'invoque rapidement avec `Alt + Shift + S`.
+L'extension AI Short (ChatGPT Shortcut) embarque en local les 5 000+ prompts et les met à disposition sous trois formes — **barre latérale, fenêtre contextuelle et fenêtre autonome** — à côté des pages de dialogue ChatGPT, Gemini, Claude, DeepSeek, etc., sans avoir à revenir sur aishort.top pour copier-coller. Compatible Chrome, Edge et Firefox ; appuyez sur `Alt + Shift + S` pour l'appeler rapidement.
 
-## Installation
+## Modes d'installation
 
 ### 1. Boutiques d'extensions (recommandé, installation en un clic)
 
 - **Chrome** : [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge** : [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)
-- **Firefox** : [Firefox Browser ADD-ONS](https://addons.mozilla.org/firefox/addon/aishort/) (alignée sur la version Chrome depuis la v4.4.0 ; voir les [différences](./firefox-extension-setting))
+- **Firefox** : [Firefox Browser ADD-ONS](https://addons.mozilla.org/firefox/addon/aishort/) (aligné sur la version Chrome depuis la v4.4.0, différences décrites dans [Réglages de l'extension Firefox](./firefox-extension-setting))
 
-### 2. La boutique est inaccessible ? Paquet d'installation local
+### 2. Boutique inaccessible ? Installez le paquet local
 
-Téléchargez depuis l'une des sources ci-dessous, puis suivez le tutoriel correspondant :
+Téléchargez depuis les canaux suivants, puis installez selon le tutoriel correspondant :
 
 - **GitHub** : [GitHub Release](https://github.com/rockbenben/ChatGPT-Shortcut/releases/latest)
+- **Miroir en Chine** : [Alist](https://alist.newzone.top:9003/apps/ChatGPT%20Shortcut%20Extension) ; [Lanzou Cloud (mot de passe : 1qow)](https://wwva.lanzouq.com/b01lsc9vi)
 
-> 📖 Guides d'installation : [fichier CRX](./manual-chrome-extension) · [fichier ZIP](./manual-chrome-extension-zip)
+> 📖 Tutoriels d'installation : [fichier CRX](./manual-chrome-extension) · [fichier ZIP](./manual-chrome-extension-zip)
 
-## Une fois installé
+## Une fois installée
 
-Appuyez sur `Alt + Shift + S` pour l'invoquer, ou cliquez sur l'icône dans la barre d'outils. Consultez le [guide d'utilisation](./usage) pour plus de détails.
+Appuyez sur `Alt + Shift + S` pour l'afficher, ou cliquez sur l'icône de la barre d'outils. Pour le mode d'emploi détaillé, voir le [tutoriel d'utilisation](./usage).
 
-## Script Tampermonkey
+## Confidentialité
 
-En plus du format d'extension, nous fournissons également le [**Script Tampermonkey ChatGPT Shortcut Anywhere**](https://greasyfork.org/scripts/482907-chatgpt-shortcut-anywhere).
-Tampermonkey est une extension de navigateur qui permet aux utilisateurs d'exécuter des scripts personnalisés pour améliorer les fonctions des pages web.
+- l'extension embarque la bibliothèque de prompts ; parcourir, rechercher et copier ne nécessite aucun compte, et aucun contenu n'est injecté dans les sites que vous consultez
+- les préférences (langue, thème, mode d'affichage, etc.) sont stockées dans le stockage local de l'extension
+- seules les fonctions nécessitant un compte — connexion, communauté, synchronisation des favoris — appellent l'API AiShort ; l'extension ne lit ni ne modifie le contenu des pages que vous consultez (voir les descriptions de permissions de chaque boutique)
+- pour le détail du traitement des données, voir la [Politique de confidentialité](../privacy-policy)
 
-Avec ce script, vous pouvez invoquer la barre latérale AiShort sur n'importe quel site web.
-Cependant, en raison des restrictions de la page officielle de ChatGPT sur l'injection de scripts, sur cette page, le script s'exécutera sous forme de **fenêtre contextuelle** au lieu d'une barre latérale.
+## Script utilisateur (Tampermonkey)
 
-Une fois la barre latérale AiShort activée, vous verrez une icône verte en bas à droite des pages prises en charge. Cliquez sur cette icône pour ouvrir ou fermer la barre latérale. Les sites pris en charge par défaut incluent actuellement ChatGPT, Gemini, Claude, Doubao, etc.
+En plus de l'extension, nous proposons le [**script utilisateur ChatGPT Shortcut Anywhere**](https://greasyfork.org/scripts/482907-chatgpt-shortcut-anywhere).
+Tampermonkey est une extension de navigateur qui permet d'exécuter des scripts personnalisés pour améliorer le fonctionnement des pages web.
+
+Ce script permet d'appeler la barre latérale AiShort sur n'importe quel site. Attention toutefois : la page officielle de ChatGPT restreignant l'injection de scripts, le script y fonctionne via une **fenêtre contextuelle** plutôt qu'une barre latérale.
+
+Une fois la barre latérale AiShort activée, une icône verte apparaît en bas à droite des pages prises en charge : cliquez dessus pour l'activer ou la désactiver. Sont pris en charge par défaut ChatGPT, Gemini, Claude, Doubao, etc.
 
 ![](/img/docs/extension-sidebar.webp)

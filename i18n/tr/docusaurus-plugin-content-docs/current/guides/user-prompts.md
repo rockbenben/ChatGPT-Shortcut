@@ -1,87 +1,105 @@
 ---
 sidebar_label: Özel Promptlar
-title: AI Short Özel Promptlar | Oluştur, Düzenle ve Paylaş
-description: Kendi AI promptlarınızı oluşturun, hesabınıza kaydedin ve istediğiniz zaman çağırın. Toplulukla paylaşın veya özel tutun; verilerinizi tek tıkla dışa aktararak yedekleyin.
+title: AI Short Özel Promptlar | Oluşturma, Düzenleme ve Paylaşma
+description: Kendi AI promptlarınızı oluşturun ve hesabınıza kaydederek istediğiniz zaman kullanın. Toplulukta paylaşın veya özel tutun, verilerinizi tek tıkla dışa aktarın.
 ---
 
 # Özel Promptlar
 
-Giriş yaptıktan sonra kendi promptlarınızı oluşturabilir, hesabınıza kaydedip istediğiniz zaman hızlıca erişebilirsiniz. Özel promptlar "Koleksiyonum" görünümünde görüntülenir.
+Giriş yaptıktan sonra kendi promptlarınızı oluşturabilir, hesabınıza kaydedebilir ve istediğiniz zaman kullanabilirsiniz. Özel promptlar "Koleksiyonum" görünümünde görünür.
 
-## Prompt Oluştur
+## Prompt Oluşturma
 
 1. Giriş yaptıktan sonra sayfanın üstündeki "**Prompt Oluştur**" düğmesine tıklayın
-2. "Prompt Oluştur" iletişim kutusunu doldurun:
-   - **Prompt Adı** (zorunlu): Prompt için bir ad
-   - **Prompt İçeriği** (zorunlu): Promptun gövdesi; köşeli parantez `[...]` yer tutucuları, görüntülenirken yer tutucu olarak vurgulanır
-   - **İşlev/Kullanım** (isteğe bağlı): Promptun ne yaptığının kısa açıklaması
-   - **Notlar** (isteğe bağlı): Kaynak, diğer dil sürümleri veya ek notlar
-3. Alttaki paylaşım anahtarı varsayılan olarak açıktır — kapatırsanız istem yalnızca size görünür
-4. Göndermek için "Prompt Oluştur"a tıklayın
+2. Açılan "Prompt Oluştur" penceresinde formu doldurun:
+   - **Prompt Adı** (zorunlu): promptunuza bir ad verin
+   - **Prompt İçeriği** (zorunlu): prompt metni; köşeli parantezler `[...]` değişken olarak tanınır
+   - **İşlev/Kullanım** (isteğe bağlı): promptun ne yaptığını kısaca açıklayın, en fazla 100 karakter
+   - **Notlar** (isteğe bağlı): kaynak, diğer dil sürümleri veya ek açıklamalar, en fazla 2000 karakter
+3. İçerik alanının altında **değişken etiketleri**, karakter sayısı ve token tahmini anlık gösterilir; metin çok uzunsa kısaltma veya bölme uyarısı çıkar
+4. Alttaki paylaşma anahtarı varsayılan olarak açıktır — kapatırsanız prompt yalnızca size görünür
+5. Göndermek için "Prompt Oluştur"a tıklayın
 
-![Prompt Oluştur penceresi](/img/docs/user-prompts-create.png)
+![Prompt oluşturma penceresi](/img/docs/user-prompts-create.png)
 
-> 💡 **Örnek** — bir "Standup Güncelleme Oluşturucu" promptu:
-> - **Prompt Adı**: Standup Güncelleme Oluşturucu
-> - **Prompt İçeriği**: Sen özlü bir iletişim asistanısın. Aşağıdaki notları üç bölümlü günlük standup güncellemesine dönüştür — Dün, Bugün, Engeller. Her maddeyi kısa ve sonuç odaklı tut: [ham notlarım]
-> - **İşlev/Kullanım**: Dağınık notları temiz bir standup güncellemesine dönüştürür
-> - **Notlar**: Sabah standup'ından önce çalıştırın
+> 💡 **Doldurma örneği** — "Haftalık rapor yardımcısı" promptu:
+> - **Prompt Adı**: Haftalık rapor yardımcısı
+> - **Prompt İçeriği**: Sen profesyonel bir iş yazışması asistanısın. Aşağıdaki malzemelere dayanarak bu haftanın iş raporunu yaz; düzenli ve önemli noktaları öne çıkaran bir yapıda olsun: [bu hafta tamamlananlar]
+> - **İşlev/Kullanım**: yapılacaklar listesini düzenli bir haftalık rapora dönüştürmek
+> - **Notlar**: her pazartesi sabahı bir kez kullanıyorum
 
-## Promptu Düzenle
+## Promptu Düzenleme
 
-Koleksiyonum görünümünde, oluşturduğunuz prompt kartındaki düzenle (kalem) düğmesine tıklayarak "Prompt Düzenle" iletişim kutusunu açın. Şunları yapabilirsiniz:
+"Koleksiyonum" görünümünde oluşturduğunuz promptun kartındaki düzenleme (kalem) düğmesine tıklayarak "Promptu düzenle" penceresini açın; burada şunları yapabilirsiniz:
 
-- Ad, içerik, kullanım ve notları değiştirin
-- Paylaşım durumunu değiştirin (genel / özel)
-- Güncellemek için "Kaydet"e tıklayın
+- adı, içeriği, işlevi ve notları değiştirme
+- paylaşma durumunu değiştirme (herkese açık/özel)
+- güncellemek için "Kaydet"e tıklama
 
-![Prompt düzenleme arayüzü](/img/docs/user-prompts-edit.png)
+Prompt toplulukta herkese açık paylaşılmışsa, değişiklikler topluluktaki sürümüne de yansır.
 
-## Promptu Sil
+![Prompt düzenleme penceresi](/img/docs/user-prompts-edit.png)
 
-"Koleksiyonum" görünümünde kendi istem kartınızdaki sil (çöp kutusu) düğmesine basıp onaylayın. Silme geri alınamaz, dikkatli ilerleyin.
+## Promptu Silme
 
-## Topluluğa Paylaş
+"Koleksiyonum" görünümünde oluşturduğunuz promptun kartındaki silme (çöp kutusu) düğmesine tıklayın ve onaylayın. Silinen prompt geri alınamaz, dikkatli olun.
 
-Oluştururken veya düzenlerken alttaki paylaşım anahtarı görünürlüğü belirler:
+## Toplulukta Paylaşma
 
-- **Açık (varsayılan)**: Prompt [Topluluk Promptları](./community) sayfasında görünür; diğer kullanıcılar görebilir ve toplayabilir
-- **Kapalı**: Özel — yalnızca size görünür
+Oluşturma veya düzenleme sırasında görünürlük, alttaki paylaşma anahtarıyla yönetilir:
 
-Paylaşım durumu istediğiniz zaman değiştirilebilir.
+- **Açık (varsayılan)**: prompt [Topluluk Promptları](./community) sayfasında görünür; diğer kullanıcılar görebilir, oy verebilir ve favorilere ekleyebilir
+- **Kapalı**: özel prompt, yalnızca size görünür; kart başlığının yanında kilit simgesi çıkar
 
-## Promptları Dışa Aktar
+Paylaşma durumu her zaman değiştirilebilir. Herkese açık promptlar beğenileri biriktirir ve [seviyenize](./account#seviyem) yansır.
 
-1. "Hesabım" sayfasına gidin ve "Veri Yönetimi → Promptları Dışa Aktar" bölümünü bulun
-2. "Verileri Dışa Aktar" düğmesine tıklayın
+## Prompttaki Değişkenler
+
+Kullanıcının tamamlaması gereken kısmı köşeli parantez içine alın; örneğin `[konu]` veya `[hedef kitle]`:
+
+- oluşturma ve düzenlemede giriş alanının altında "değişken etiketleri" olarak listelenir
+- prompt sayfasında "Değişkenleri doldur" alanlarına dönüşür; doldurduktan sonra nihai metni doğrudan kopyalayabilirsiniz
+- değişken adlarını mümkün olduğunca kısa ve açık tutun ki kullanıcılar anlayabilsin
+
+## Dışa Aktarma ve Yedekleme
+
+1. "Hesabım" → "Veri Yönetimi" bölümüne gidin
+2. "**Verileri Dışa Aktar**" düğmesine tıklayın
 3. Sistem bir JSON dosyası oluşturur ve otomatik olarak indirir
 
-Dışa aktarılan içerik şunları kapsar:
+Dışa aktarma şunları içerir:
 
-- Prompt adı, içeriği, kullanımı ve notları
-- Paylaşım durumu
-- Koleksiyonlarınız, koleksiyon sıralamanız ve özel etiketleriniz
+- promptların adı, içeriği, işlevi, notları ve paylaşma durumu
+- favorileriniz (seçilmiş + topluluk)
+- favori sıralaması ve özel etiketler (yedek alanları olarak saklanır)
 
-Veri kaybını önlemek için düzenli dışa aktarma önerilir.
+Veri kaybını önlemek için düzenli olarak yedek almanız önerilir.
 
-## Promptları İçe Aktar
+## Promptları içe aktarma
 
-Bir JSON dosyasından promptları ve koleksiyonları içe aktarın:
+JSON dosyasından prompt ve favori içe aktarma:
 
-1. "Hesabım" sayfasına gidin ve "Veri Yönetimi → Promptları İçe Aktar" bölümünü bulun
-2. "Verileri İçe Aktar" düğmesine tıklayın
-3. Bir JSON dosyası seçin
-4. Veriler otomatik birleştirilir (ID eşleşmesiyle: sizinkiyle aynı ID'ye sahip istemler güncellenir, içerik aynıysa atlanır; ID'si olmayan veya başka bir hesaba ait ID taşıyanlar yeni kayıt olarak eklenir ve bunlar zorunlu olarak gizli yapılır)
+1. "Hesabım" → "Veri Yönetimi" bölümüne gidin
+2. "Verileri İçe Aktar" düğmesine tıklayıp bir dosya seçin veya JSON dosyasını doğrudan bu satıra sürükleyin
+3. Sistem verileri otomatik birleştirir:
+   - **Mevcut bir promptla aynı ID**: içerik değişmişse güncellenir, birebir aynıysa atlanır
+   - **ID yok**: yeni prompt olarak içe aktarılır (dosyadaki paylaşma durumuna göre, varsayılan herkese açık)
+   - **ID başkasına ait**: yeni prompt olarak içe aktarılır ve zorunlu olarak özel yapılır
+   - Favoriler: yalnızca eklenir, mevcut favorilerin üzerine yazılmaz
+4. İçe aktarma bitince veriler otomatik yenilenir
 
-### Takım İşbirliği
+> Çevrimiçi sürümde içe aktarma yalnızca promptları ve favorileri geri yükler; dosyadaki sıralama ve özel etiket alanları yalnızca yedek amaçlıdır, mevcut sıralamanızı ve etiket sisteminizi geçersiz kılmaz.
 
-Takım içinde prompt paylaşımı için önerilen iş akışı:
+### Ekip İş Birliği
 
-1. **Filtreleme ve paylaşım**: Dışa aktardıktan sonra koleksiyon listenizi elle silin veya paylaşmak istediğiniz promptları filtreleyin, ardından dosyayı takım üyelerine içe aktarmaları için gönderin
-2. **Gizlilik koruması**: Başkasına ait (ID mevcut hesaba ait olmayan) içe aktarılan promptlar otomatik olarak **özel** olarak ayarlanır; böylece her üyenin verileri ayrı kalır
+Ekip içinde prompt paylaşımı için önerilen akış:
+
+1. **Seçme ve paylaşma**: dışa aktardıktan sonra gereksiz favorileri elle silin veya yalnızca paylaşılacak promptları bırakıp dosyayı ekip üyelerine gönderin
+2. **İçe aktarma**: üyeler dosyayı "Hesabım → Veri Yönetimi" bölümünden içe aktarır; başka ID'lere ait promptlar otomatik olarak özel yapılır, her üyenin verisi birbirine karışmaz
+3. **Gizlilik**: içe aktarma hiçbir içeriği herkese açık yapmaz; herkese açık hâle getirmek isteyen üye paylaşma anahtarını kendisi açar
 
 ## İlgili Belgeler
 
-- [Koleksiyonum](./my-collection) - Koleksiyon ve etiket yönetimi
-- [Topluluk Promptları](./community) - Paylaşım ve oylama
-- [Hesap Yönetimi](./account) - Giriş ve ayarlar
+- [Koleksiyonum](./my-collection) — favoriler ve etiket yönetimi
+- [Topluluk Promptları](./community) — paylaşma ve oylama
+- [Hesap Yönetimi](./account) — giriş, seviyeler ve veri yönetimi

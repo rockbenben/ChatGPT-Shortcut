@@ -1,75 +1,97 @@
 ---
-sidebar_label: Tài khoản
-title: Tài khoản AI Short | Hướng dẫn Đăng nhập Google & Không mật khẩu
-description: Đăng nhập bằng Google hoặc liên kết email không cần mật khẩu để truy cập bộ sưu tập cá nhân trên AiShort. Đặt lại mật khẩu một cú nhấp và khôi phục dữ liệu tài khoản dễ dàng.
+sidebar_label: Quản lý tài khoản
+title: Quản lý tài khoản AI Short | Đăng nhập Google và không cần mật khẩu
+description: Đăng nhập bằng Google hoặc liên kết email không cần mật khẩu để truy cập bộ sưu tập cá nhân. Cấp độ, quản lý dữ liệu và cài đặt bảo mật ngay trong trang tài khoản.
 ---
 
-# Quản lý Tài khoản
+# Quản lý tài khoản
 
-AiShort dùng được mà không cần tài khoản — nhưng **đăng nhập** cho phép bạn thu thập prompt yêu thích, tạo prompt của riêng mình, chia sẻ lên cộng đồng và đồng bộ trên nhiều thiết bị. Trang này hướng dẫn đăng nhập, đăng ký, mật khẩu và dữ liệu.
+AiShort dùng được ngay cả khi không đăng nhập — nhưng **sau khi đăng nhập** bạn có thể lưu những prompt yêu thích, tạo prompt của riêng mình, chia sẻ lên cộng đồng và đồng bộ giữa các thiết bị. Trang này hướng dẫn đăng nhập, đăng ký, trang tài khoản và quản lý dữ liệu.
 
-## Phương thức Đăng nhập
+## Phương thức đăng nhập
 
-Hộp thoại đăng nhập có hai tab "**Đăng nhập Mật khẩu**" và "**Đăng nhập không Mật khẩu**", cùng nút đăng nhập Google một cú nhấp.
+Nhấp "**Đăng nhập**" ở góc trên bên phải trang chủ để mở cửa sổ đăng nhập: có hai phương thức cùng với đăng nhập Google một cú nhấp.
 
-### Đăng nhập Mật khẩu
+### Đăng nhập bằng mật khẩu
 
-Đăng nhập bằng tên người dùng hoặc email đã đăng ký cùng với mật khẩu.
+Đăng nhập bằng **tên người dùng hoặc email đã đăng ký** + mật khẩu. Nếu quên mật khẩu, nhấp "Quên mật khẩu" bên dưới ô nhập.
 
-### Đăng nhập không Mật khẩu
+### Đăng nhập không cần mật khẩu
 
-1. Chuyển sang tab "Đăng nhập không Mật khẩu" và nhập email đã đăng ký
-2. Nhấp "**Nhận Liên kết Đăng nhập**" — một liên kết đăng nhập sẽ được gửi vào hộp thư của bạn
-3. Mở liên kết để đăng nhập
+1. Chuyển sang "**Đăng nhập không cần mật khẩu**", nhập email đã đăng ký (cũng hỗ trợ tên người dùng)
+2. Nhấp "**Nhận Liên kết Đăng nhập**": liên kết đăng nhập sẽ được gửi đến hộp thư của bạn
+3. Mở liên kết trong email là có thể đăng nhập
 
-Không cần ghi nhớ mật khẩu — rất tiện khi bạn không đăng nhập thường xuyên.
+Không cần nhớ mật khẩu, rất phù hợp khi bạn không đăng nhập thường xuyên. Liên kết có thời hạn, hãy mở càng sớm càng tốt sau khi nhận.
 
-### Đăng nhập Google
+### Đăng nhập bằng Google
 
-Nhấp nút Google trong hộp thoại đăng nhập để đăng nhập chỉ với một cú nhấp. Lần đầu sử dụng, chúng tôi sẽ tự động tạo tài khoản cho bạn — không cần đăng ký riêng.
+Nhấp nút Google ở cuối cửa sổ đăng nhập và hoàn tất cấp quyền trong cửa sổ hiện ra. Lần đăng nhập đầu tiên, tài khoản sẽ được tạo tự động.
 
 ![](/img/docs/account-login.png)
 
-## Đăng ký Tài khoản
+## Đăng ký tài khoản
 
-1. Trong hộp thoại đăng nhập, nhấp "**Đăng ký ngay**" để chuyển sang đăng ký
-2. Điền email, tên người dùng và mật khẩu, đồng ý với Chính sách Bảo mật và Điều khoản Dịch vụ
-3. Bạn sẽ được tự động đăng nhập sau khi gửi
+1. Trong cửa sổ đăng nhập, nhấp "**Đăng ký ngay**" để chuyển sang đăng ký
+2. Điền tên người dùng, email, mật khẩu và đánh dấu đồng ý "Điều khoản dịch vụ" cùng "Chính sách bảo mật"
+3. Nhấp "Đăng ký", sau khi thành công hệ thống tự động đăng nhập
 
 ![](/img/docs/account-register.png)
 
-## Tài khoản của tôi
+## Trang Tài khoản của tôi
 
-Sau khi đăng nhập, mở trang "**Tài khoản của tôi**" để quản lý hồ sơ, mật khẩu, cấp độ và dữ liệu.
+Sau khi đăng nhập, nhấp menu cài đặt góc trên bên phải → "**Tài khoản của tôi**" để vào trang tài khoản (cũng có thể mở trực tiếp `/user`). Trang được chia thành ba phần:
+
+- **Thẻ tài khoản**: ảnh đại diện (chữ cái đầu của tên người dùng), tên người dùng, email và loại tài khoản (Tài khoản Google / Tài khoản email)
+- **Thẻ cấp độ**: cấp độ hiện tại, tiến độ thăng cấp và gợi ý cho cấp tiếp theo
+- **Thống kê dữ liệu**: prompt của tôi, đã chia sẻ, yêu thích, thẻ tùy chỉnh và lối tắt vào "Bộ sưu tập của tôi"
+
+Bên dưới là hai thẻ "Quản lý dữ liệu" và "Cài đặt bảo mật".
 
 ![Trang Tài khoản của tôi](/img/docs/account-profile.png)
 
-### Đổi Tên người dùng
+### Đổi tên người dùng
 
-Nhấp biểu tượng chỉnh sửa bên cạnh tên người dùng, rồi lưu.
-
-### Đổi Mật khẩu
-
-1. Nhập mật khẩu hiện tại
-2. Nhập mật khẩu mới và xác nhận
-3. Nhấp "Đổi Mật khẩu" để gửi
-
-Quên mật khẩu? Trong hộp thoại đăng nhập, nhấp "Quên mật khẩu?", nhập email đã đăng ký, nhấp "Gửi Email Đặt lại" và làm theo liên kết.
+Nhấp biểu tượng chỉnh sửa bên cạnh tên người dùng, nhập tên mới rồi nhấn Enter hoặc nhấp nút lưu; nhấn `Esc` để hủy.
 
 ### Cấp độ của tôi
 
-Trang tài khoản hiển thị **cấp độ (L0–L9)** và tiến độ đến bậc tiếp theo — cấp độ được xác định bởi **số prompt bạn đã chia sẻ lên cộng đồng**.
+Cấp độ được tính tự động dựa trên **số prompt bạn đã chia sẻ công khai**, gồm 10 cấp (L0–L9, hiển thị trên trang là L00–L09):
 
-## Quản lý Dữ liệu
+| Cấp độ | Tên                | Số prompt đã chia sẻ công khai |
+| ------ | ------------------ | ----------------------------- |
+| L0     | Người mới khám phá | 0                             |
+| L1     | Đồng               | 1                             |
+| L2     | Bạc                | 3                             |
+| L3     | Vàng               | 8                             |
+| L4     | Bạch kim           | 18                            |
+| L5     | Kim cương          | 35                            |
+| L6     | Lam ngọc           | 60                            |
+| L7     | Hồng ngọc          | 100                           |
+| L8     | Ngọc lục bảo       | 160                           |
+| L9     | Bụi sao            | 260                           |
 
-Mục "Tài khoản của tôi → Quản lý dữ liệu" cung cấp ba thao tác:
+Thẻ cấp độ hiển thị cấp hiện tại và tiến độ "chia sẻ thêm N để đạt ...". Nhấp vào thẻ cấp độ để mở cửa sổ "Xem tất cả cấp bậc", xem trước tên của 10 cấp, điều kiện mở khóa và tiến độ hiện tại.
 
-- **Xóa Cache** — làm mới dữ liệu được lưu trong bộ nhớ cục bộ; dùng khi dữ liệu không đồng bộ hoặc hiển thị bất thường. Bộ sưu tập và prompt tùy chỉnh của bạn không bị mất, thao tác này chỉ buộc đồng bộ lại từ đầu
-- **Xuất Prompt** — xuất tệp JSON để sao lưu (xem [Prompt Tùy chỉnh](./user-prompts#xuất-prompt))
-- **Nhập Prompt** — nhập prompt và bộ sưu tập từ tệp JSON
+### Quản lý dữ liệu
 
-## Tài liệu Liên quan
+- **Xuất Prompt** — xuất prompt, mục yêu thích, thứ tự sắp xếp và thẻ tùy chỉnh ra tệp JSON (phía trên nút hiển thị có bao nhiêu prompt và mục yêu thích trong bản xuất)
+- **Nhập Prompt** — nhấp nút và chọn tệp JSON, hoặc kéo thả trực tiếp tệp vào hàng này; hệ thống tự động hợp nhất dữ liệu (quy tắc xem tại [Prompt tùy chỉnh → Nhập prompt](./user-prompts#nhập-prompt))
+- **Xóa Cache** — xóa bộ nhớ đệm cục bộ trong trình duyệt và đồng bộ lại từ máy chủ. Mục yêu thích và prompt tùy chỉnh không bị mất; dùng khi dữ liệu không đồng bộ hoặc hiển thị bất thường
 
-- [Bắt đầu](./getting-started) - Phương pháp sử dụng cơ bản
-- [Bộ sưu tập của tôi](./my-collection) - Quản lý bộ sưu tập
-- [Prompt Tùy chỉnh](./user-prompts) - Tạo và quản lý
+### Cài đặt bảo mật
+
+- **Đổi mật khẩu** — mở cửa sổ đổi mật khẩu; tài khoản email cần nhập mật khẩu hiện tại trước, tài khoản Google thì đặt mật khẩu mới trực tiếp
+- **Quên mật khẩu** — nhập email đã đăng ký, nhấp "Gửi Email Đặt lại" và làm theo liên kết trong email
+- **Đăng xuất** — thoát trạng thái đăng nhập trên thiết bị này và xóa bộ nhớ đệm phiên cục bộ
+
+
+## Mở trang tài khoản khi chưa đăng nhập
+
+Khi truy cập trực tiếp `/user` mà chưa đăng nhập, trang sẽ hiển thị "Đăng nhập để xem tài khoản", kèm nút đăng nhập và lối về trang chủ. Nếu tải thất bại sẽ hiển thị "Thử lại", không giả vờ lỗi thành trang trống.
+
+## Tài liệu liên quan
+
+- [Bắt đầu](./getting-started) - Cách sử dụng cơ bản
+- [Bộ sưu tập của tôi](./my-collection) - Quản lý yêu thích
+- [Prompt tùy chỉnh](./user-prompts) - Tạo và quản lý

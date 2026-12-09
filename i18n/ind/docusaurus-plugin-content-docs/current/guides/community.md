@@ -1,47 +1,75 @@
 ---
 sidebar_label: Prompt Komunitas
-title: Komunitas AI Short | Temukan & Bagikan Prompt AI Pilihan
-description: Jelajahi prompt AI pilihan komunitas — sistem voting menyaring konten berkualitas, bagikan kreasi Anda agar lebih banyak dilihat, atau simpan sebagai prompt pribadi.
+title: Komunitas AI Short | Temukan dan Bagikan Prompt AI Berkualitas
+description: Temukan prompt AI pilihan dari komunitas! Saring konten berkualitas lewat pemberian suara, bagikan ide Anda untuk mendapat eksposur, atau jadikan pribadi.
 ---
 
 # Prompt Komunitas
 
-Prompt Komunitas berasal dari pengguna lain — telusuri untuk inspirasi, lalu bagikan apa yang telah Anda buat. **Voting** menjaga konten terbaik di atas: prompt yang berguna naik peringkat, sedangkan yang kurang bermanfaat perlahan menghilang.
+Prompt komunitas dibagikan oleh pengguna — di sini Anda dapat menemukan inspirasi sekaligus membagikan ide Anda. **Mekanisme pemberian suara** membantu konten berkualitas muncul ke permukaan: prompt yang dianggap berguna oleh banyak orang akan dilihat lebih banyak orang, sedangkan yang kualitasnya rendah perlahan tenggelam.
 
 ![](/img/docs/community-page.png)
 
-## Pengurutan dan Penyaringan
+## Masuk ke Komunitas
 
-- **Terbaru**: Lihat berbagi terbaru (default)
-- **Paling banyak disukai**: Lihat prompt dengan upvote terbanyak
-- **Pencarian Kata Kunci**: Cari topik tertentu
+- Klik "**Prompt Komunitas**" di area merek beranda
+- Klik "Prompt Komunitas" di bilah navigasi atas
+- Buka langsung `/community-prompts`
 
-## Cara Kerja Voting
+## Menjelajah dan Urutan
 
-Upvote dan downvote menentukan seberapa terlihat sebuah prompt:
+Daftar menampilkan 16 prompt per halaman, dengan dua pilihan urutan:
 
-- **Upvote**: Mendorong konten berkualitas agar dilihat lebih banyak orang
-- **Downvote**: Begitu sebuah prompt mendapatkan cukup downvote, prompt tersebut disembunyikan dari feed
+- **Terbaru**: melihat prompt yang paling baru dibagikan (default)
+- **Paling disukai**: melihat prompt dengan suka terbanyak
 
-**Kumpulkan = Upvote**: Menambahkan prompt komunitas ke koleksi Anda secara otomatis memberikan satu upvote.
+Paginasi di bagian bawah memungkinkan memasukkan nomor halaman langsung. Pencarian tidak memerlukan login dan mencakup semua prompt publik di komunitas.
 
-![Status Tombol Voting](/img/docs/community-vote.png)
+## Kartu Prompt
 
-> Voting hanya tersedia bagi pengguna yang sudah login; untuk setiap prompt, hanya vote terakhir Anda yang dihitung.
+Kartu komunitas menampilkan penulis, jumlah suka/tidak suka, tag, dan pratinjau isi. Klik judul untuk masuk ke halaman detail, klik kartu untuk melihat pratinjau popup terlebih dahulu; setelah login Anda dapat menyimpannya ke favorit atau memberikan suara.
+
+## Mekanisme Pemberian Suara
+
+Suka/tidak suka menentukan eksposur prompt:
+
+- **Suka**: membuat konten berkualitas dilihat lebih banyak orang
+- **Tidak suka**: jika jumlah tidak suka mencapai ambang, prompt disembunyikan
+
+**Kaitan dengan koleksi**: menyimpan prompt komunitas ke favorit otomatis memberi satu suara suka.
+
+![Status tombol suara](/img/docs/community-vote.png)
+
+> Pemberian suara hanya terbuka untuk pengguna yang login; untuk prompt yang sama, suara terakhir yang dihitung. Jika belum login lalu menekan tombol suara, popup login langsung muncul.
+
+## Halaman Detail
+
+Alamat halaman detail berbentuk `/community-prompt?id=123` dan berisi:
+
+- Judul, penulis, jumlah karakter, dan estimasi token
+- Catatan penulis dan isi prompt lengkap
+- "**Isi variabel**": jika prompt memiliki `[placeholder]`, Anda dapat mengisinya langsung dan menyalin teks yang sudah terisi
+- Tombol suka / tidak suka, koleksi, dan berbagi
+- Area diskusi
+
+Di antarmuka bahasa Mandarin, prompt berbahasa Mandarin di komunitas otomatis disesuaikan tampilannya antara aksara sederhana dan tradisional.
+
+## Area Diskusi
+
+Di bagian bawah halaman detail ada area diskusi; setelah login Anda dapat berkomentar dan membalas orang lain (mendukung emoji dan GIF). Komentar ditampilkan per halaman, dan draf disimpan otomatis di browser sehingga tidak hilang jika halaman tertutup tak sengaja.
+
+Setelah berkomentar, asisten AI AiShort mungkin membalas secara otomatis; halaman menampilkan indikator progres "**AI sedang membalas**".
 
 ## Prompt Pribadi
 
-Ide yang ingin Anda simpan sendiri dapat diatur sebagai pribadi:
+Ide yang tidak ingin dipublikasikan dapat dijadikan pribadi:
 
-- Matikan "Bagikan ke Komunitas" saat membuat atau mengedit
-- Prompt pribadi hanya terlihat oleh Anda
-- Anda dapat beralih antara publik dan pribadi kapan saja
-
-## Diskusi
-
-Buka halaman detail prompt komunitas mana pun dan, di samping konten lengkapnya, setelah login Anda dapat menulis komentar dan bergabung dalam diskusi (mendukung emoji dan GIF).
+- Saat membuat atau mengedit, matikan "Bagikan ke halaman komunitas"
+- Prompt pribadi hanya dapat dilihat oleh Anda
+- Status publik/pribadi dapat diganti kapan saja; setelah berbagi dibatalkan, item yang disimpan orang lain menampilkan "Penulis asli telah membatalkan berbagi"
 
 ## Dokumentasi Terkait
 
-- [Prompt Kustom](./user-prompts) - Buat dan kelola prompt
-- [Koleksi Saya](./my-collection) - Manajemen koleksi
+- [Prompt kustom](./user-prompts) - Membuat dan mengelola prompt
+- [Koleksi Saya](./my-collection) - Manajemen koleksi dan tag
+- [Panduan antarmuka](./interface) - Pencarian dan filter beranda

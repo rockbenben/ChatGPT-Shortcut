@@ -1,37 +1,48 @@
 ---
 sidebar_label: Memulai
 title: Panduan Memulai AI Short | Salin Prompt ke ChatGPT/DeepSeek
-description: Mulai cepat dalam 30 detik! Salin prompt ke model AI seperti ChatGPT, Gemini, dan DeepSeek untuk langsung meningkatkan kualitas percakapan dan produktivitas kerja.
+description: Mulai dalam 30 detik! Salin prompt ke model AI seperti ChatGPT, Gemini, dan DeepSeek, isi variabel prompt, lalu tingkatkan kualitas jawaban dan efisiensi kerja Anda segera.
 ---
 
 # Memulai
 
-Prompt yang baik menentukan kualitas output AI. AiShort mengumpulkan banyak prompt pilihan, siap salin tempel.
+Prompt yang baik menentukan kualitas keluaran AI. AiShort mengumpulkan banyak prompt pilihan — cukup salin-tempel dan langsung gunakan.
 
-> 📋 **Sebelum memulai, Anda perlu**: Sebuah browser + sebuah alat AI yang dapat diakses — halaman chat (ChatGPT, Gemini, Claude, DeepSeek), alat coding (Cursor), panggilan API, agen, atau lainnya. Versi web AiShort tidak memerlukan registrasi.
+> 📋 **Yang Anda butuhkan sebelum mulai**: satu browser + satu alat AI yang berfungsi (halaman chat seperti ChatGPT atau Claude / alat coding seperti Cursor / panggilan API sendiri — pilih salah satu). Versi web AiShort tidak memerlukan pendaftaran.
 
 ## Penggunaan Dasar
 
-1. Cari atau jelajahi prompt yang Anda minati di halaman utama
-2. Setelah menemukan prompt yang sesuai, klik tombol "Salin" (atau klik kartu untuk melihat konten lengkapnya)
-3. Tempel ke alat AI apa pun — halaman chat seperti ChatGPT, alat coding seperti Cursor, panggilan API, dll.
-4. Sesuai dengan **placeholder** dalam prompt (seperti `[konten]`, `[topik]`), lengkapi kebutuhan spesifik Anda, lalu kirim ke AI
+1. Cari atau jelajahi prompt yang menarik di beranda
+2. Klik kartu untuk membuka pratinjau (atau klik judul untuk masuk ke halaman detail) dan lihat isi lengkapnya
+3. Jika prompt memiliki `[placeholder]` dalam kurung siku, isi detail Anda di bilah "**Isi variabel**"
+4. Klik tombol "**Salin**", lalu tempel ke alat AI mana pun — halaman chat seperti ChatGPT, alat coding seperti Cursor, panggilan API, dan sebagainya
 
 ![](/img/docs/how-to-use-aishort.webp)
 
-> 💡 **Tips**: Sebagian besar prompt menggunakan tanda kurung siku `[...]` untuk menandai konten yang perlu Anda lengkapi — ganti teks placeholder di dalam kurung siku dengan konten spesifik Anda.
+> 💡 **Tips kecil**: Sebagian besar prompt menandai bagian yang perlu Anda isi dengan kurung siku `[...]`. Ganti teks placeholder di dalam kurung dengan kebutuhan spesifik Anda — hasilnya akan jauh lebih baik.
+
+## Mengisi Variabel Prompt
+
+Prompt yang memiliki `[placeholder]` menampilkan bilah "**Isi variabel**" di atas isinya:
+
+- Setiap placeholder punya satu kolom isian; isi sesuai kebutuhan
+- Klik placeholder yang disorot di dalam teks untuk memfokuskan kolom isian terkait
+- Setelah ada isinya, tombol salin berubah menjadi "**Salin yang terisi**" — yang disalin adalah teks jadi yang sudah terisi
+- Klik "**Hapus**" untuk menghapus semua isian sekaligus dan kembali ke templat asli
+
+Variabel hanya berlaku di halaman saat ini; tidak disimpan ke akun dan tidak disinkronkan bersama prompt.
 
 ## Akses Cepat
 
-| Saya ingin...                       | Pergi ke                                |
-| ----------------------------------- | --------------------------------------- |
-| Salin & gunakan prompt              | Cari atau jelajahi langsung di [Beranda](/) |
-| Panggil kapan saja di halaman AI    | [Ekstensi Browser](../extension/)       |
-| Kumpulkan & kelola prompt           | [Koleksi Saya](./my-collection)         |
-| Buat prompt sendiri                 | [Prompt Kustom](./user-prompts)         |
-| Daftar atau Masuk                   | [Manajemen Akun](./account)             |
-| Temukan berbagi komunitas           | [Prompt Komunitas](./community)         |
-| Deploy offline/intranet             | [Versi Deploy Offline](../deploy/offline)       |
+| Saya ingin…                   | Ke mana                                     |
+| ----------------------------- | ------------------------------------------- |
+| Menyalin dan memakai prompt    | Cari atau jelajahi langsung di [beranda](/)  |
+| Memakai kapan saja di halaman chat AI | [Ekstensi browser](../extension/)      |
+| Menyimpan dan mengelola prompt | [Koleksi Saya](./my-collection)             |
+| Membuat prompt sendiri         | [Prompt kustom](./user-prompts)             |
+| Mendaftar atau login           | [Manajemen akun](./account)                 |
+| Menemukan prompt dari komunitas | [Prompt komunitas](./community)            |
+| Deploy offline/intranet        | [Versi deploy offline](../deploy/offline)   |
 
 ## Model AI Populer
 
@@ -42,14 +53,7 @@ Prompt yang baik menentukan kualitas output AI. AiShort mengumpulkan banyak prom
 - [Claude](https://claude.ai/chats)
 - [Grok](https://grok.com/)
 
-> 💡 Model internasional di atas sudah menangani Bahasa Indonesia dengan baik untuk hampir semua kebutuhan harian — dari penulisan, terjemahan, hingga pemrograman.
-
-### Model Lokal Indonesia
-
-- [Sahabat AI](https://sahabat-ai.com/) — LLM hasil kolaborasi GoTo Group dan Indosat dengan dukungan Pemerintah Indonesia, dioptimalkan untuk Bahasa Indonesia dan bahasa daerah (Jawa, Sunda, Bali, Batak)
-- [Kata.ai](https://kata.ai/) — Platform AI percakapan asal Indonesia, fokus pada chatbot bisnis berbahasa Indonesia
-
-### Model Tiongkok Daratan
+### Model Tiongkok
 
 - [DeepSeek](https://chat.deepseek.com)
 - [Tongyi Qianwen](https://www.qianwen.com/)
@@ -57,7 +61,7 @@ Prompt yang baik menentukan kualitas output AI. AiShort mengumpulkan banyak prom
 - [Doubao](https://www.doubao.com/chat/)
 - [Kimi](https://www.kimi.com/)
 - [ChatGLM](https://chatglm.cn/detail)
-- [Xinghuo](https://xinghuo.xfyun.cn/)
+- [iFlytek Spark](https://xinghuo.xfyun.cn/)
 - [Tencent Yuanbao](https://yuanbao.tencent.com/chat)
 
 ### Platform API
@@ -68,6 +72,6 @@ Prompt yang baik menentukan kualitas output AI. AiShort mengumpulkan banyak prom
 
 ## Dokumentasi Terkait
 
-- [Panduan Antarmuka](./interface) - Fungsi pencarian dan filter
-- [Koleksi Saya](./my-collection) - Koleksi, tag, dan pengurutan
-- [Manajemen Akun](./account) - Login dan registrasi
+- [Panduan antarmuka](./interface) - Tata letak beranda, pencarian, dan filter
+- [Koleksi Saya](./my-collection) - Koleksi, tag, dan urutan
+- [Manajemen akun](./account) - Login dan pendaftaran

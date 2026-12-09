@@ -1,29 +1,49 @@
 ---
-sidebar_label: Mantenere il Fork Sincronizzato
-title: AI Short Sincronizzazione | Fork che segue automaticamente l'upstream
-description: Fai seguire al tuo fork di AI Short gli aggiornamenti upstream automaticamente — risolvi il problema del deploy Vercel che non rileva gli aggiornamenti e attiva la sincronizzazione automatica con GitHub Actions.
+sidebar_label: Attivare gli aggiornamenti sincronizzati
+title: Aggiornamenti sincronizzati di AI Short | Il fork segue l'upstream
+description: Mantieni il tuo fork di AI Short aggiornato rispetto all'upstream, risolvi il problema per cui Vercel non segnala gli aggiornamenti e sincronizza con Sync fork di GitHub o un merge manuale.
 ---
 
-# Mantenere il Fork Sincronizzato
+# Attivare gli aggiornamenti sincronizzati
 
-Una distribuzione Vercel con un clic potrebbe continuare a mostrare un messaggio di "aggiornamento disponibile" — perché Vercel crea un nuovo progetto anziché un fork, quindi non riesce a rilevare gli aggiornamenti upstream. Per risolvere:
+Quando usi il deploy con un clic di Vercel, Vercel **crea un nuovo repository** invece di fare il fork: per questo non percepisce gli aggiornamenti upstream e il progetto resta fermo alla versione vecchia. La soluzione è fare prima il fork e poi importare il fork in Vercel:
 
-1. Elimina il repository originale
-2. Usa il pulsante **Fork** in alto a destra della pagina per fare il fork di questo progetto
-3. Nella [pagina nuovo progetto Vercel](https://vercel.com/new), reimporta il repository forkato in Import Git Repository e distribuisci
+1. Nella pagina GitHub del progetto clicca il pulsante **Fork** in alto a destra
+2. Apri la [pagina di creazione progetto di Vercel](https://vercel.com/new), scegli nella sezione Import Git Repository il repository appena forkato e distribuisci
+3. Da quel momento, a ogni sincronizzazione dell'upstream Vercel ricostruisce automaticamente
 
-## Attivare l'Aggiornamento Automatico
+## Sincronizzare il codice upstream
 
-> Se riscontri un errore di Upstream Sync, esegui Sync Fork manualmente una volta!
+### Metodo 1: sincronizzazione dalla pagina GitHub (consigliato)
 
-Dopo il fork, abilita manualmente i Workflow nella pagina Actions e avvia l'azione Upstream Sync una volta. Una volta attivato, il progetto si sincronizza automaticamente ogni giorno:
+1. Apri la pagina del repository che hai forkato
+2. Sopra il selettore di branch clicca **Sync fork**
+3. Clicca **Update branch**
 
-![Aggiornamento Automatico](https://img.newzone.top/2023-05-19-11-57-59.png?imageMogr2/format/webp)
+Dopo la sincronizzazione Vercel avvia automaticamente un nuovo deploy. È una funzione nativa di GitHub: non serve configurare Actions aggiuntive.
 
-![Abilitare Aggiornamento Automatico](https://img.newzone.top/2023-05-19-11-59-26.png?imageMogr2/format/webp)
+### Metodo 2: merge manuale locale
 
-## Aggiornamento Manuale
+```bash
+# aggiungi il repository upstream (una sola volta)
+git remote add upstream https://github.com/rockbenben/ChatGPT-Shortcut.git
 
-Vuoi aggiornare subito a mano? Consulta la [documentazione di GitHub sulla sincronizzazione dei fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork).
+# scarica gli aggiornamenti upstream
+git fetch upstream
 
-Puoi anche mettere una stella / seguire questo progetto per ricevere notifiche sulle nuove funzionalità.
+# unisci al tuo branch (scegli main o speedup/data-retrieval in base al branch di deploy)
+git checkout main
+git merge upstream/main
+
+# ripubblica sul tuo fork
+git push origin main
+```
+
+Puoi anche consultare la [documentazione GitHub sulla sincronizzazione dei fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork).
+
+## Note
+
+- **Scelta del branch**: `main` è la base open source (senza pubblicità né statistica), `speedup/data-retrieval` è il branch di deploy online, la versione offline usa `offline`. Sincronizza il branch corrispondente al tuo metodo di deploy.
+- **Concentra le personalizzazioni**: dopo aver modificato titolo del sito, prompt o configurazione, la sincronizzazione upstream può generare conflitti. Metti le modifiche personalizzate in commit separati e, in caso di conflitto, conserva le tue.
+- **Non sincronizzare `gh-pages`**: è il branch dei prodotti di deploy, aggiornato automaticamente dalle Actions.
+- Metti una Star / Watch al progetto per ricevere in tempo le notifiche sulle nuove funzionalità.

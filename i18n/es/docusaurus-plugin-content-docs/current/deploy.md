@@ -1,30 +1,30 @@
 ---
-sidebar_label: Despliegue
-title: Despliegue AI Short - Vercel/Docker Fácil
-description: Despliega tu propia biblioteca de prompts AI. Guía para Vercel/Docker y actualizaciones automáticas.
+sidebar_label: Despliegue del proyecto
+title: Guía de despliegue de AI Short | Configuración de Vercel/Docker en un clic
+description: Despliega rápido el proyecto de prompts AI Short. Compatible con Vercel, Cloudflare y Docker, con configuración personalizada y actualización automática.
 ---
 
-# Despliegue del Proyecto
+# Despliegue del proyecto
 
-> **Para quién es esto**: desarrolladores que quieren autoalojar o personalizar AiShort. Los usuarios habituales pueden simplemente usar [aishort.top](https://www.aishort.top) — no es necesario leer esto.
+> **A quién va dirigido**: desarrolladores que quieren autodesplegar o personalizar AiShort. Para el uso normal basta con [aishort.top](https://www.aishort.top); no hace falta leer este artículo.
 
-## Elige un Modelo de Despliegue
+## Elige la forma de despliegue
 
-Elige el modelo que se adapte a tus necesidades:
+Primero elige una forma de despliegue según tus necesidades:
 
-| Modelo                              | Backend                                          | Notas                                                                                                                                                                                         |
-| ----------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Estándar** (predeterminado)       | Reutiliza el backend compartido oficial          | Tras hacer un fork puedes personalizar el nombre del sitio, descripción, prompts, etc. (ver [Configuración](./deploy/configuration)); el inicio de sesión, favoritos, comunidad y sincronización funcionan de inmediato |
-| **Edición Sin Conexión**            | Sin backend, datos almacenados localmente en el navegador | Redes empresariales o gubernamentales sin acceso a internet; no se necesita cuenta                                                                                                           |
-| **Backend completamente autoalojado** | Tu propio backend independiente               | Cuando necesitas un sistema de cuentas independiente, propiedad total de los datos y una comunidad privada                                                                                    |
+| Forma                                      | Backend                        | Descripción                                                                                                                                                      |
+| ------------------------------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Despliegue estándar** (predeterminado)   | Reutiliza el backend compartido oficial | Tras hacer fork puedes personalizar el nombre, la descripción y los prompts del sitio (ver [Configuración y personalización](./deploy/configuration)); inicio de sesión, favoritos, comunidad y sincronización listos de fábrica |
+| **Versión de despliegue offline**          | Sin backend; datos en el navegador | Intranets corporativas, redes gubernamentales y otros entornos sin internet; no requiere cuenta                                                                |
+| **Autodespliegue completo con backend**    | Backend propio independiente   | Necesita un sistema de cuentas propio, control total de los datos y una comunidad privada                                                                       |
 
-Los dos primeros están cubiertos en esta guía. Para el tercero, dado que el servicio backend no es de código abierto, por favor [envía un correo al desarrollador](mailto:qingwhat@gmail.com) con una breve descripción de tu caso de uso y escala para obtener un plan de despliegue y soporte.
+Para las dos primeras basta con seguir este artículo. Para la tercera, como el servicio backend no es de código abierto, [escribe al desarrollador](mailto:qingwhat@gmail.com) explicando brevemente tu caso de uso y su escala para obtener un plan de despliegue y soporte.
 
-## Documentación de Despliegue
+## Documentación de despliegue
 
-Dividida en las siguientes secciones según el flujo de despliegue, consulta según necesites:
+Dividida según el flujo de despliegue; consulta la que necesites:
 
-- **[Despliegue Estándar](./deploy/standard)** — Reutiliza el backend compartido oficial; admite construcción local, Vercel, Cloudflare Pages y Docker.
-- **[Edición Sin Conexión](./deploy/offline)** — Solución sin conexión para intranets empresariales, redes gubernamentales y otros entornos sin acceso a internet, sin backend ni cuentas.
-- **[Configuración y Personalización](./deploy/configuration)** — Modifica el título del sitio, la descripción y los prompts, y conecta un backend personalizado.
-- **[Mantener tu Fork Actualizado](./deploy/sync-updates)** — Haz que tu fork siga automáticamente las actualizaciones del repositorio original para no quedarte atrás.
+- **[Despliegue estándar](./deploy/standard)** — reutiliza el backend compartido oficial y admite construcción local, Vercel, Cloudflare Pages y Docker.
+- **[Versión de despliegue offline](./deploy/offline)** — solución offline para intranets corporativas, redes gubernamentales y otros entornos sin acceso a internet; sin backend ni cuenta.
+- **[Configuración y personalización](./deploy/configuration)** — cambia el título, la descripción y los prompts del sitio, y conecta un backend propio.
+- **[Activar la sincronización de actualizaciones](./deploy/sync-updates)** — haz que tu fork siga automáticamente al proyecto original para no quedarte atrás en funciones.

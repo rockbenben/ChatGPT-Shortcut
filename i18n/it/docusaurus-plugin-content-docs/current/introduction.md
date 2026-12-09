@@ -1,66 +1,75 @@
 ---
 slug: /
-sidebar_label: Introduzione a AI Short
-title: Libreria di prompt IA curata | Copia con un clic
-description: AI Short è una libreria curata di prompt IA in italiano, compatibile con ChatGPT, Mistral Le Chat, Claude, Gemini e DeepSeek. Copia con un clic, gestione preferiti, condivisione community e versione offline per uso aziendale conforme al GDPR — senza registrazione.
+sidebar_label: Introduzione ad AI Short
+title: Libreria curata di prompt IA | Copia con un clic e lavora meglio
+description: AI Short è una libreria curata di prompt IA per ChatGPT, DeepSeek e i principali modelli. Copia con un clic, gestisci i preferiti, condividi nella community e traduci in 18 lingue.
 ---
 
-# Introduzione a AI Short
+# Introduzione ad AI Short
 
-AI Short (ChatGPT Shortcut) è una libreria di prompt IA classificata per scenario, pronta per essere copiata e usata.
+AI Short (ChatGPT Shortcut) è una libreria di prompt IA organizzata per scenario, pronta da copiare e usare.
 
-> **Che cos'è un "prompt"?** Un prompt è l'istruzione che fornisci all'IA, e determina la qualità della sua risposta. Un buon prompt fa generare all'IA risposte professionali e precise; un prompt vago può ottenere solo risposte mediocri. AiShort organizza prompt di alta qualità per vari scenari (scrittura, programmazione, lavoro d'ufficio, studio...), risparmiandoti il tempo di capire come formulare le domande.
+> **Che cos'è un "prompt"?** Il prompt è l'istruzione che dai all'IA e determina la qualità di ciò che ottieni. Un buon prompt porta l'IA a rispondere in modo professionale e preciso; un prompt vago produce solo risposte mediocri. AiShort raccoglie prompt di qualità per i più diversi scenari (scrittura, programmazione, lavoro d'ufficio, studio...) e ti risparmia il tempo di capire come formulare la domanda.
 
-## Avvio Rapido in 30 Secondi
+## Avvio rapido in 30 secondi
 
 1. Apri AI Short
-2. Cerca o sfoglia il prompt di cui hai bisogno
-3. Clicca su "Copia" e incollalo in qualsiasi strumento IA — pagine di chat come ChatGPT, strumenti di programmazione come Cursor, chiamate API, ecc.
+2. Cerca o sfoglia il prompt che ti serve
+3. Apri il prompt e completa il tuo contenuto in "Compila variabili" (compare solo se il prompt contiene `[parentesi quadre]`)
+4. Clicca "Copia" e incolla in qualsiasi strumento IA — pagine di chat come ChatGPT, strumenti di programmazione come Cursor, chiamate API e così via
 
-È così semplice. Per scoprire altre funzionalità, consulta il [Manuale Utente](./guides/getting-started).
+È così semplice: per scoprire tutte le altre funzionalità, leggi la [guida introduttiva](./guides/getting-started).
 
-## Funzionalità Principali
+## Funzionalità principali
 
-🚀 **Prompt Curati**: Coprono scenari di scrittura, programmazione, lavoro d'ufficio e altro, pronti per essere copiati e usati.
+🚀 **Prompt curati**: coprono scrittura, programmazione, lavoro d'ufficio e altro, pronti da copiare e usare.
 
-🔍 **Ricerca per Tag e Parole Chiave**: Filtra per tag di scenario o cerca direttamente per parole chiave.
+✍️ **Variabili compilabili direttamente**: i `[segnaposto]` del prompt diventano campi di input; una volta compilati, copi l'intero contenuto con un clic.
 
-🌍 **18 Lingue**: Traduzioni complete dell'interfaccia e dei prompt, con possibilità di specificare risposte nella lingua madre.
+🔍 **Ricerca per tag e parole chiave**: filtra per tag di scenario o cerca direttamente per parola chiave; se la home non trova nulla, AiShort cerca automaticamente anche nella community.
 
-📦 **Pronto all'Uso**: Nessuna registrazione richiesta, basta aprire il sito.
+🌍 **18 lingue**: interfaccia e prompt tradotti completamente; puoi chiedere risposte nella tua lingua madre.
 
-## Funzionalità Avanzate (Dopo il Login)
+📦 **Pronto all'uso**: nessuna registrazione, apri e usa.
 
-📂 **La Mia Collezione**: Ordinamento drag-and-drop, classificazione con tag personalizzati.
+🧩 **Estensione per browser**: richiama la libreria dalla barra laterale delle pagine di ChatGPT, Gemini, Claude e altri.
 
-✏️ **Prompt Personalizzati**: Crea, modifica e gestisci i tuoi prompt.
+## Funzionalità avanzate (dopo l'accesso)
 
-🗳️ **Interazione Community**: Condividi prompt nella sezione community e partecipa al voto.
+📂 **La Mia Collezione**: riordina con il trascinamento, organizza con tag personalizzati, filtra e cerca.
 
-📤 **Esportazione Dati**: Esporta tutti i prompt come file JSON con un clic.
+✏️ **Prompt personalizzati**: crea, modifica e gestisci i tuoi prompt.
 
-🔐 **Metodi di Accesso Multipli**: Account con password, Google e link email senza password.
+🗳️ **Interazione con la community**: condividi i prompt nella community e partecipa a votazioni e discussioni.
 
-🏆 **Livelli**: Guadagna livelli (L0–L9) condividendo prompt con la community.
+📤 **Esportazione / importazione dei dati**: esporta tutti i prompt e i preferiti in JSON e ripristinali da un backup.
 
-## Versione Deploy Offline
+🔐 **Più metodi di accesso**: nome utente e password, Google, link via email senza password.
 
-La [versione deploy offline](./deploy/offline) è progettata appositamente per scenari come reti aziendali interne o reti governative che non possono accedere a Internet. Non richiede server back-end né account, è pronta all'uso dopo il deploy, mantiene le funzionalità principali di navigazione, ricerca, collezione e personalizzazione, e il formato dati è compatibile con la versione online.
+🏆 **Sistema di livelli**: condividi pubblicamente i prompt per guadagnare esperienza e salire da L00 a L09.
 
-## Fonti dei Prompt
+## Versione con deploy offline
 
-I prompt provengono da selezioni internet, condivisioni della community e [Awesome ChatGPT Prompts](https://github.com/f/awesome-chatgpt-prompts), aggiornati continuamente.
+La [versione con deploy offline](./deploy/offline) è pensata per reti aziendali interne, reti governative e in generale ambienti in cui non è possibile accedere a Internet. Non richiede backend né account, dopo il deploy è pronta all'uso e mantiene le funzioni principali di navigazione, ricerca, preferiti e personalizzazione; il formato dei dati è compatibile con la versione online.
 
-> Altre domande? Consulta le [FAQ](./guides/faq) — 13 argomenti su gratuito/API Key, compatibilità multi-modello, uso commerciale e privacy dei dati.
+## Fonti dei prompt
 
-## Unisciti alla Community
+I prompt provengono da selezioni dal web, da condivisioni della community e da [Awesome ChatGPT Prompts](https://github.com/f/awesome-chatgpt-prompts), con aggiornamenti continui.
 
-Benvenuto nella nostra community per scambiare idee e feedback:
+> Altre domande? Consulta le [domande frequenti](./guides/faq): 14 risposte chiarissime su uso gratuito/API Key, compatibilità tra modelli, licenza commerciale e privacy dei dati.
+
+## Unisciti alla community
+
+Ti invitiamo a unirti alla nostra community per scambiare idee e feedback:
 
 <a href="https://t.me/aishort_top">
-   <img src="https://img.shields.io/badge/Telegram-Group-blue?logo=telegram&style=for-the-badge" alt="join Telegram group" />
+   <img src="https://img.shields.io/badge/Telegram-Group-blue?logo=telegram&style=for-the-badge" alt="join Telegram group" height="28" loading="lazy" decoding="async" />
 </a>
 
 <a href="https://discord.gg/PZTQfJ4GjX">
-   <img src="https://img.shields.io/discord/1048780149899939881?color=%2385c8c8&label=Discord&logo=discord&style=for-the-badge" alt="chat on Discord" />
+   <img src="https://img.shields.io/discord/1048780149899939881?color=%2385c8c8&label=Discord&logo=discord&style=for-the-badge" alt="chat on Discord" height="28" loading="lazy" decoding="async" />
+</a>
+
+<a href="https://qm.qq.com/q/xBIoofc52w">
+   <img src="/img/icons/qq-group-badge.svg" alt="join QQ group" height="28" loading="lazy" decoding="async" />
 </a>

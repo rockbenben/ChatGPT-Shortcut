@@ -29,6 +29,13 @@ AI Short (ChatGPT Shortcut) 扩展把 5000+ 提示词随扩展本地打包，以
 
 按 `Alt + Shift + S` 唤出，或点击工具栏图标。详细用法见[使用教程](./usage)。
 
+## 隐私说明
+
+- 扩展内置提示词库，浏览、搜索、复制不需要账户，也不会向你访问的网站注入内容
+- 语言、主题、显示模式等偏好保存在浏览器扩展本地存储
+- 只有登录、社区、收藏同步等需要账号的功能才会请求 AiShort API；不读取或修改你访问的网页内容（以各应用商店的权限说明为准）
+- 详细的数据处理说明见[隐私政策](../privacy-policy)
+
 ## 油猴脚本（Tampermonkey）
 
 除了插件形式，我们还提供了 [**ChatGPT Shortcut Anywhere 油猴脚本**](https://greasyfork.org/scripts/482907-chatgpt-shortcut-anywhere)。

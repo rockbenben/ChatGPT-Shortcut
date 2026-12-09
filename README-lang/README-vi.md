@@ -49,11 +49,13 @@ Tiếng Việt |
 <a href="./README-hi.md">हिन्दी</a> |
 <a href="./README-bn.md">বাংলা</a>
 </p>
+
 ## ⚡ Bắt đầu nhanh
 
 1. Truy cập [aishort.top](https://www.aishort.top/vi/)
 2. Tìm kiếm hoặc duyệt các prompt bạn cần
-3. Nhấn "Copy" và dán vào bất kỳ công cụ AI nào — trang chat như ChatGPT, công cụ lập trình như Cursor, gọi API, v.v.
+3. Mở một prompt và điền các `[placeholder]` bằng **"Điền biến số"** (chỉ hiển thị khi prompt có biến)
+4. Nhấn "Sao chép" (hoặc "Sao chép đã điền") và dán vào bất kỳ công cụ AI nào — trang chat như ChatGPT, công cụ lập trình như Cursor, gọi API, v.v.
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
@@ -69,25 +71,25 @@ Không cần đăng ký. Không thu phí. Không cài đặt. Mở ra và dùng 
 
 ### Tính năng cốt lõi
 
-🚀 **Sao chép một chạm** — Chạm vào thẻ là prompt vào clipboard, dán thẳng vào bất kỳ khung chat nào.
+🚀 **Sao chép một chạm** — Chạm vào thẻ là prompt vào clipboard, dán thẳng vào bất kỳ khung chat nào. Với prompt có `[placeholder]`, bạn có thể điền biến số ngay trong trang chi tiết rồi sao chép thành nội dung hoàn chỉnh.
 
-🔍 **Tìm kiếm theo thẻ + từ khóa** — Lọc theo 26 thẻ tình huống, hoặc nhấn `Ctrl / ⌘ + K` để tìm.
+🔍 **Tìm kiếm theo thẻ + từ khóa** — Lọc theo 25 thẻ tình huống, hoặc nhấn `Ctrl / ⌘ + K` để tìm. Khi trang chủ không tìm thấy kết quả, hệ thống sẽ tự động tìm tiếp trong thư viện cộng đồng.
 
 🌍 **18 ngôn ngữ** — Giao diện và prompt được dịch đầy đủ, với phản hồi bằng ngôn ngữ bản địa.
 
 ### Tính năng nâng cao (Cần đăng nhập)
 
-📂 **Bộ sưu tập của tôi** — Sắp xếp kéo thả, phân loại thẻ tùy chỉnh.
+📂 **Bộ sưu tập của tôi** — Sắp xếp kéo thả, phân loại bằng thẻ tùy chỉnh 11 màu.
 
 ✏️ **Prompt tùy chỉnh** — Tạo, chỉnh sửa và quản lý prompt của riêng bạn.
 
-🗳️ **Cộng đồng** — Chia sẻ prompt lên cộng đồng, bình chọn và thảo luận trong phần bình luận.
+🗳️ **Cộng đồng** — Chia sẻ prompt lên cộng đồng, bình chọn và thảo luận trong phần bình luận (hỗ trợ emoji & GIF).
 
-📤 **Xuất dữ liệu** — Xuất tất cả prompt dưới dạng JSON chỉ với một cú nhấp.
+📤 **Nhập / Xuất** — Sao lưu và khôi phục prompt, mục yêu thích, thẻ và thứ tự dưới dạng JSON.
 
 🔐 **Nhiều phương thức đăng nhập** — Mật khẩu, Google, hoặc liên kết email không cần mật khẩu.
 
-🏆 **Cấp độ** — Kiếm cấp độ (L0–L9) khi bạn chia sẻ prompt với cộng đồng.
+🏆 **Cấp độ** — Kiếm cấp độ (L0–L9) khi bạn chia sẻ prompt với cộng đồng; tiến độ hiển thị trên trang chủ và trang tài khoản.
 
 ## 📸 Ảnh chụp màn hình
 
@@ -101,11 +103,11 @@ Không cần đăng ký. Không thu phí. Không cài đặt. Mở ra và dùng 
     <td align="center"><strong>Tiện ích trình duyệt</strong> — thanh bên trong ChatGPT, Gemini, Claude…</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="Thẻ Prompt" /></td>
+    <td width="50%"><img src="../static/img/docs/prompt-card.webp" alt="Chi tiết prompt" /></td>
     <td width="50%"><img src="../static/img/docs/community-page.png" alt="Cộng đồng" /></td>
   </tr>
   <tr>
-    <td align="center"><strong>Thẻ Prompt</strong> — xem trước & sao chép một cú nhấp</td>
+    <td align="center"><strong>Chi tiết prompt</strong> — điền biến số & sao chép một chạm</td>
     <td align="center"><strong>Cộng đồng</strong> — khám phá & bình chọn</td>
   </tr>
 </table>
@@ -119,12 +121,13 @@ Hướng dẫn đầy đủ trên [aishort.top](https://www.aishort.top/vi/docs/
 - [Bộ sưu tập của tôi](https://www.aishort.top/vi/docs/guides/my-collection) — thu thập, gắn thẻ, kéo thả sắp xếp
 - [Prompt tùy chỉnh](https://www.aishort.top/vi/docs/guides/user-prompts) — tạo, chỉnh sửa, nhập/xuất
 - [Prompt cộng đồng](https://www.aishort.top/vi/docs/guides/community) — khám phá, bình chọn, thảo luận
-- [Tài khoản](https://www.aishort.top/vi/docs/guides/account) — phương thức đăng nhập & quản lý dữ liệu
+- [Tài khoản](https://www.aishort.top/vi/docs/guides/account) — phương thức đăng nhập, cấp độ & quản lý dữ liệu
+- [Câu hỏi thường gặp](https://www.aishort.top/vi/docs/guides/faq) — 14 câu trả lời về cách dùng, quyền riêng tư, cấp phép và cấp độ
 - [Triển khai](https://www.aishort.top/vi/docs/deploy) — tự host instance của riêng bạn
 
 ## 🧩 Tiện ích trình duyệt
 
-Truy cập AiShort prompt mọi lúc với tiện ích mở rộng trình duyệt của chúng tôi. Hỗ trợ Chrome, Edge, và Firefox — mở thanh bên bằng `Alt + Shift + S`.
+Truy cập prompt AiShort mọi lúc với tiện ích mở rộng trình duyệt của chúng tôi. Hỗ trợ Chrome, Edge và Firefox, với ba chế độ hiển thị: thanh bên, cửa sổ bật lên và cửa sổ độc lập — mở bằng `Alt + Shift + S`. Thư viện prompt được đóng gói cục bộ cùng tiện ích; tiện ích chỉ lưu tùy chọn của bạn và không đọc hay sửa đổi các trang bạn truy cập.
 
 - **Chrome**: [Chrome Web Store](https://chromewebstore.google.com/detail/ai-short-ai-prompt-shortc/blcgeoojgdpodnmnhfpohphdhfncblnj)
 - **Edge**: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ai-short-ai-prompt-shor/hnggpalhfjmdhhmgfjpmhlfilnbmjoin)

@@ -1,64 +1,67 @@
 ---
 sidebar_label: Bắt đầu
-title: AI Short Khởi động Nhanh | Sao chép Prompt vào ChatGPT/DeepSeek
-description: Bắt đầu nhanh trong 30 giây! Sao chép prompt vào ChatGPT, Gemini, DeepSeek và các mô hình AI khác để nâng chất lượng hội thoại và hiệu quả công việc ngay lập tức.
+title: Hướng dẫn nhập môn AI Short | Sao chép prompt vào ChatGPT/DeepSeek
+description: Bắt đầu trong 30 giây! Sao chép prompt vào ChatGPT, Gemini, DeepSeek và các mô hình AI khác, điền biến số và nâng ngay chất lượng hội thoại cùng hiệu suất làm việc.
 ---
 
 # Bắt đầu
 
-Prompt tốt quyết định chất lượng đầu ra của AI. AiShort tuyển chọn một lượng lớn prompt thực dụng, sao chép-dán là dùng được.
+Prompt tốt quyết định chất lượng đầu ra của AI. AiShort tổng hợp rất nhiều prompt tuyển chọn, sao chép và dán là dùng được.
 
-> 📋 **Trước khi bắt đầu, bạn cần**: Một trình duyệt + bất kỳ công cụ AI nào để dán prompt vào — trang chat (ChatGPT, Gemini, Claude...), công cụ lập trình (Cursor, Copilot), agent, hoặc gọi API. Phiên bản web AiShort không cần đăng ký.
+> 📋 **Bạn cần chuẩn bị**: một trình duyệt và một công cụ AI dùng được (trang hội thoại như ChatGPT, Claude / công cụ lập trình như Cursor / lệnh gọi API của riêng bạn — chọn một). Bản web của AiShort không cần đăng ký.
 
-## Cách sử dụng cơ bản
+## Sử dụng cơ bản
 
-1. Tìm kiếm hoặc duyệt prompt bạn quan tâm trên trang chủ
-2. Khi tìm được prompt phù hợp, nhấp nút "Sao chép" (hoặc mở thẻ để xem nội dung đầy đủ)
-3. Dán vào bất kỳ công cụ AI nào — trang chat như ChatGPT, công cụ lập trình như Cursor, gọi API, v.v.
-4. Theo các **placeholder** trong prompt (như `[nội dung]`, `[chủ đề]`) bổ sung nhu cầu cụ thể của bạn, rồi gửi cho AI
+1. Tìm kiếm hoặc duyệt những prompt bạn quan tâm ngay trên trang chủ
+2. Nhấp vào thẻ để mở bản xem trước (hoặc nhấp tiêu đề để vào trang chi tiết), xem toàn bộ nội dung
+3. Nếu prompt có placeholder trong ngoặc vuông `[placeholder]`, hãy điền nội dung cụ thể của bạn vào thanh "Điền biến số"
+4. Nhấp nút "Sao chép" và dán vào bất kỳ công cụ AI nào — trang hội thoại như ChatGPT, công cụ lập trình như Cursor, gọi API…
 
 ![](/img/docs/how-to-use-aishort.webp)
 
-> 💡 **Mẹo nhỏ**: Hầu hết prompt dùng dấu ngoặc vuông `[...]` để đánh dấu nội dung bạn cần bổ sung — chỉ cần thay phần văn bản trong ngoặc vuông bằng nội dung cụ thể của bạn.
+> 💡 **Mẹo nhỏ**: phần lớn prompt dùng ngoặc vuông `[...]` để đánh dấu nội dung bạn cần bổ sung. Hãy thay đoạn placeholder trong ngoặc bằng nhu cầu cụ thể của bạn, hiệu quả sẽ tốt hơn rõ rệt.
 
-## Truy cập nhanh
+## Điền biến số cho prompt
 
-| Tôi muốn...                | Đi đến                                            |
-| -------------------------- | ------------------------------------------------- |
-| Sao chép & sử dụng prompt  | Tìm hoặc duyệt trực tiếp trên [Trang chủ](/)      |
-| Gọi prompt trong trang AI  | [Tiện ích trình duyệt](../extension/)             |
-| Thu thập & quản lý prompt  | [Bộ sưu tập của tôi](./my-collection)             |
-| Tạo prompt riêng           | [Prompt Tùy chỉnh](./user-prompts)                |
-| Đăng ký hoặc Đăng nhập     | [Quản lý Tài khoản](./account)                    |
-| Khám phá chia sẻ cộng đồng | [Prompt Cộng đồng](./community)                   |
-| Triển khai ngoại tuyến/nội bộ | [Phiên bản ngoại tuyến](../deploy/offline)             |
+Những prompt chứa `[placeholder]` sẽ hiển thị thanh "**Điền biến số**" phía trên nội dung:
 
-## Các Mô hình AI Phổ biến
+- Mỗi placeholder tương ứng một ô nhập, điền theo nhu cầu là được
+- Nhấp trực tiếp vào placeholder được tô sáng trong nội dung để chuyển con trỏ đến ô tương ứng
+- Sau khi đã điền, nút sao chép đổi thành "**Sao chép đã điền**" — nội dung sao chép ra là bản đã thay thế hoàn chỉnh
+- Nhấp "**Xóa**" để xóa toàn bộ nội dung đã điền và trở về mẫu gốc
 
-### Mô hình Quốc tế
+Biến số chỉ có hiệu lực trên trang hiện tại, không lưu vào tài khoản và không được đồng bộ cùng prompt.
+
+## Lối tắt nhanh
+
+| Tôi muốn...                     | Đi đâu                                                    |
+| ------------------------------- | --------------------------------------------------------- |
+| Sao chép và dùng prompt         | Tìm kiếm hoặc duyệt ngay tại [trang chủ](/)               |
+| Gọi mọi lúc trên trang hội thoại AI | [Tiện ích trình duyệt](../extension/)                 |
+| Lưu và quản lý prompt           | [Bộ sưu tập của tôi](./my-collection)                     |
+| Tạo prompt của riêng mình       | [Prompt tùy chỉnh](./user-prompts)                        |
+| Đăng ký hoặc đăng nhập          | [Quản lý tài khoản](./account)                            |
+| Khám phá nội dung cộng đồng     | [Prompt Cộng đồng](./community)                           |
+| Triển khai ngoại tuyến/nội bộ   | [Phiên bản triển khai ngoại tuyến](../deploy/offline)     |
+
+## Các mô hình AI phổ biến
+
+### Mô hình quốc tế
 
 - [ChatGPT](https://chatgpt.com)
 - [Gemini](https://gemini.google.com/app)
 - [Claude](https://claude.ai/chats)
 - [Grok](https://grok.com/)
 
-> 💡 Cả bốn mô hình trên đều hiểu và trả lời tiếng Việt khá tốt. Chỉ cần thêm `respond in Vietnamese` (hoặc `trả lời bằng tiếng Việt`) ở cuối prompt là có ngay câu trả lời tiếng Việt tự nhiên.
-
-### Mô hình tiếng Việt
-
-- [PhoGPT](https://github.com/VinAIResearch/PhoGPT) — LLM mã nguồn mở do VinAI Research huấn luyện chuyên cho tiếng Việt, phù hợp khi cần tinh chỉnh hoặc triển khai nội bộ.
-
-### Mô hình Trung Quốc đại lục
-
-> Phần lớn các mô hình bên dưới giao diện chính bằng tiếng Trung. Bạn vẫn có thể dùng tiếng Việt khi trò chuyện, nhưng chất lượng phản hồi tiếng Việt không ổn định bằng nhóm quốc tế ở trên.
+### Mô hình Trung Quốc
 
 - [DeepSeek](https://chat.deepseek.com)
-- [Tongyi Qianwen](https://www.qianwen.com/)
-- [Ernie Bot](https://yiyan.baidu.com)
+- [Qwen](https://www.qianwen.com/)
+- [ERNIE Bot](https://yiyan.baidu.com)
 - [Doubao](https://www.doubao.com/chat/)
 - [Kimi](https://www.kimi.com/)
-- [Zhipu Qingyan](https://chatglm.cn/detail)
-- [Xinghuo](https://xinghuo.xfyun.cn/)
+- [ChatGLM](https://chatglm.cn/detail)
+- [iFlytek Spark](https://xinghuo.xfyun.cn/)
 - [Tencent Yuanbao](https://yuanbao.tencent.com/chat)
 
 ### Nền tảng API
@@ -67,8 +70,8 @@ Prompt tốt quyết định chất lượng đầu ra của AI. AiShort tuyển
 - [SiliconFlow](https://cloud.siliconflow.cn/playground/chat)
 - [Groq](https://groq.com/)
 
-## Tài liệu Liên quan
+## Tài liệu liên quan
 
-- [Hướng dẫn Giao diện](./interface) - Chức năng tìm kiếm và lọc
-- [Bộ sưu tập của tôi](./my-collection) - Bộ sưu tập, thẻ và sắp xếp
-- [Quản lý Tài khoản](./account) - Đăng nhập và đăng ký
+- [Hướng dẫn giao diện](./interface) - Bố cục trang chủ, tìm kiếm và lọc
+- [Bộ sưu tập của tôi](./my-collection) - Yêu thích, thẻ và sắp xếp
+- [Quản lý tài khoản](./account) - Đăng nhập và đăng ký

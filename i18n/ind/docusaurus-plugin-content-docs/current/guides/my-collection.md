@@ -1,87 +1,106 @@
 ---
 sidebar_label: Koleksi Saya
-title: Koleksi Saya AI Short | Tag Kustom & Pengurutan Seret-Lepas
-description: Simpan prompt AI favorit Anda dan kelola dengan tag kustom. Atur urutan via seret-lepas dan bangun pustaka prompt pribadi sesuai gaya kerja Anda.
+title: Koleksi Saya AI Short | Klasifikasi Tag dan Urutan Seret-Lepas
+description: Simpan prompt AI favorit dan kelola dengan tag kustom. Didukung urutan seret-lepas dan pencarian untuk membangun perpustakaan prompt pribadi Anda.
 ---
 
 # Koleksi Saya
 
-Setelah login, **Koleksi Saya** memberikan ruang seperti bookmark untuk prompt favorit Anda — seret untuk mengubah urutan, beri tag sebagai konteks, dan filter berdasarkan tag saat Anda perlu menemukan sesuatu dengan cepat. Prompt yang Anda buat juga akan muncul di sini.
+Setelah login, tampilan **Koleksi Saya** memungkinkan Anda mengelola prompt favorit seperti bookmark — ubah urutan dengan seret-lepas, beri tag kustom, saring berdasarkan tag, agar mudah dipanggil kembali. Prompt yang Anda buat juga muncul di sini.
 
-:::tip[Online vs. Offline]
+:::tip[Versi online dan offline]
 
-Pada edisi online, data koleksi tersimpan di server (butuh login). Pada [edisi offline](../deploy/offline), data koleksi tersimpan secara lokal di browser (localStorage, tanpa login). Fungsinya sama persis.
+Di versi online, data koleksi disimpan di server (perlu login); pada [versi deploy offline](../deploy/offline), data koleksi disimpan di penyimpanan lokal browser (localStorage, tanpa login), dengan fitur yang hampir sama.
 
 :::
 
-## Beralih Tampilan
+## Pengalih Tampilan
 
-Tombol beralih tampilan di bagian atas halaman utama menyediakan dua mode:
+Tombol pengalih tampilan di atas halaman menawarkan dua mode:
 
-- **Koleksi Saya**: Menampilkan koleksi dan prompt kustom Anda
-- **Jelajahi**: Menelusuri perpustakaan prompt pilihan publik
+- **Jelajahi**: menjelajahi prompt pilihan publik
+- **Koleksi Saya**: menampilkan koleksi + prompt kustom Anda
 
-Browser akan mengingat tampilan terakhir yang Anda gunakan, sehingga Anda dapat langsung melanjutkan dari titik terakhir.
+Browser mengingat pilihan Anda, dan kunjungan berikutnya otomatis membuka tampilan terakhir. Anda juga dapat menentukan lewat tautan `/?view=explore` dan `/?view=collection`.
 
 ![Tampilan Koleksi Saya](/img/docs/my-collection-view.webp)
 
 ## Ringkasan Koleksi
 
-Kartu ringkasan di bagian atas tampilan Koleksi Saya menampilkan gambaran sekilas:
+Di atas tampilan Koleksi Saya ada kartu ringkasan:
 
-- Empat statistik — **Total** / **Prompt Saya** / **Favorit** / **Tag Kustom**
-- **Lencana level** (L0–L9) yang naik seiring **semakin banyak prompt yang Anda bagikan ke komunitas**
+- **Total** / **Prompt Saya** / **Favorit** / **Tag Kustom** — empat statistik
+- Satu **lencana level** (L0–L9, ditampilkan sebagai L00–L09) — naik berdasarkan **jumlah prompt yang Anda bagikan secara publik**; klik lencana untuk melihat detail level di [Akun Saya](./account)
 
-## Tambah ke Koleksi
+## Menambah ke Favorit
 
-Klik tombol hati "Kumpulkan" di kartu untuk menambahkannya ke Koleksi Saya.
+Klik tombol hati "Favorit" pada kartu prompt atau halaman detail untuk menambahkannya ke Koleksi Saya.
 
-Menyimpan prompt komunitas secara otomatis memberikan satu upvote, membantu konten berkualitas mendapatkan lebih banyak visibilitas.
-
-## Hapus dari Koleksi
-
-Di tampilan Koleksi Saya, klik ikon hati pada kartu untuk menghapusnya.
+Menyimpan prompt komunitas ke favorit otomatis memberi satu suka, sehingga konten berkualitas mendapat lebih banyak eksposur.
 
 ## Filter dan Pencarian
 
-Bilah alat di bagian atas tampilan koleksi membantu Anda menemukan sesuatu dengan cepat:
+Bilah alat di atas tampilan koleksi membantu menemukan konten dengan cepat:
 
-- Tombol segmen **Semua / Prompt / Favorit** untuk filter berdasarkan jenis
-- Chip tag kustom — klik untuk filter berdasarkan tag
-- Kotak pencarian (`Ctrl + K` untuk fokus) untuk pencarian kata kunci
+- **Semua / Prompt / Favorit** — tiga pilihan untuk menyaring berdasarkan jenis
+- Klik chip tag kustom untuk menyaring berdasarkan tag (hanya satu tag berlaku pada satu waktu; klik lagi untuk melepas)
+- Cari kata kunci di kotak pencarian (di desktop tekan **`Ctrl + K`** untuk fokus, `Esc` untuk keluar)
+
+Jika tidak ada hasil yang cocok secara lokal, halaman lebih dulu merekomendasikan **prompt pilihan**, lalu **prompt komunitas** jika tetap tidak ada — Anda tidak akan dihadapkan pada pesan "tidak ditemukan" yang dingin.
 
 ## Tag Kustom
 
-Tambahkan tag pada prompt yang dikumpulkan untuk memudahkan klasifikasi:
+Beri tag pada prompt yang disimpan agar mudah diklasifikasikan.
 
-### Tambah Tag
+### Menambah Tag
 
 1. Klik "**Kelola Tag**" di bilah alat
-2. Masukkan nama tag dan pilih salah satu dari **11 warna preset**
-3. Simpan — tag kini tersedia di bilah filter
+2. Masukkan nama tag, klik lingkaran warna untuk memilih salah satu dari **11 warna prasetel**
+3. Klik "Tambah"; setelah disimpan Anda dapat menyaring berdasarkan tag tersebut di bilah filter
 
-### Kelola Tag
+### Mengelola Tag
 
-Di dialog "Kelola Tag" Anda dapat:
+Di popup "Kelola Tag" Anda dapat:
 
-- Mengubah nama tag
-- Mengubah warna tag (11 warna preset)
-- Menghapus tag
+- mengubah nama tag
+- mengganti warna tag (11 warna prasetel)
+- menghapus tag
 
-![Popup Manajemen Tag](/img/docs/my-collection-tag.png)
+Nama tag tidak boleh kosong; jika ada tag kosong, tombol "Simpan" dinonaktifkan. Menghapus tag hanya menghapus tag itu sendiri; prompt dan koleksi tidak terpengaruh.
 
-## Pengurutan Seret-Lepas
+![Popup kelola tag](/img/docs/my-collection-tag.png)
 
-Pengurutan seret-lepas didukung di tampilan Koleksi Saya:
+### Memberi Tag pada Prompt
 
-1. Pegang gagang seret di tepi kiri kartu
-2. Lepaskan di posisi target
-3. Urutan baru tersimpan otomatis (ke server pada edisi online, ke browser pada edisi offline)
+Klik ikon tag pada kartu (berwarna abu-abu jika belum ada tag), lalu centang tag yang ingin dipasang di daftar dropdown:
 
-![Pengurutan Seret-Lepas](/img/docs/my-collection-drag.webp)
+- Anda dapat memilih beberapa tag sekaligus
+- Menutup dropdown menyimpan otomatis
+- Jika belum ada tag kustom, mengklik ikon tag langsung membuka popup "Kelola Tag"
+
+## Urutan Seret-Lepas
+
+Di tampilan Koleksi Saya, urutan kartu dapat diubah dengan seret-lepas:
+
+1. Tarik gagang seret di sisi kiri kartu
+2. Lepaskan di posisi tujuan
+3. Urutan baru disimpan otomatis (versi online di server, versi offline di penyimpanan lokal browser)
+
+Saat filter aktif, seret-lepas hanya mengubah urutan relatif kartu yang terlihat. Jika penyimpanan gagal, kartu otomatis kembali ke posisi sebelum ditarik dan muncul pemberitahuan. Pengguna keyboard juga dapat mengangkat kartu dengan Spasi/Enter, memindahkannya dengan tombol panah, lalu meletakkannya dengan Spasi/Enter.
+
+![Mengubah urutan dengan seret](/img/docs/my-collection-drag.webp)
+
+## Menghapus Favorit dan Item Tidak Valid
+
+Klik ikon hati pada kartu untuk menghapus dari favorit. Jika penulis asli sebuah prompt komunitas berhenti membagikannya, kartu menampilkan bilah informasi:
+
+- **Konversi ke Pribadi**: salin isi prompt tersebut menjadi prompt pribadi milik Anda, lalu hapus dari favorit
+- **Hapus dari favorit**: hapus hanya favorit ini
+
+Item tidak valid yang tidak memiliki cache lokal hanya dapat dihapus, tidak dapat dikonversi ke pribadi.
 
 ## Dokumentasi Terkait
 
-- [Prompt Kustom](./user-prompts) - Buat dan kelola prompt
-- [Panduan Antarmuka](./interface) - Pencarian dan filter
-- [Manajemen Akun](./account) - Login dan pengaturan
+- [Prompt kustom](./user-prompts) - Membuat dan mengelola prompt
+- [Panduan antarmuka](./interface) - Pencarian dan filter
+- [Manajemen akun](./account) - Login dan pengaturan
