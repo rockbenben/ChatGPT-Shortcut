@@ -4,24 +4,24 @@
 
 ## ドキュメント
 
-- [厳選 AI プロンプト集｜ワンクリックコピーで効率アップ](https://www.aishort.top/ja/docs/): AI Short は ChatGPT 日本語対応をはじめ Gemini・Claude・DeepSeek など主要モデルで使える、シーン別 AI プロンプトライブラリです。ワンクリックコピーで即利用でき、多言語翻訳・コレクション管理・コミュニティ共有によりビジネスや学習のワークフローを効率化いたします。
-- [AI Short デプロイ：Vercel/Docker構築ガイド](https://www.aishort.top/ja/docs/deploy): 自分だけのAIプロンプトライブラリを構築！Vercel、DockerでAI Shortを簡単デプロイ。自動更新設定も解説。
-- [AI Short 設定とカスタマイズ｜タイトル・プロンプトの変更、カスタムバックエンド](https://www.aishort.top/ja/docs/deploy/configuration): AI Short をカスタマイズ。サイトタイトルと説明の変更、ホームページプロンプトの追加、カスタムバックエンドの接続。API モジュール構造とキャッシュ機構の解説付き。
-- [AI Short オフラインデプロイ｜社内イントラネット向け、外部サーバー不要](https://www.aishort.top/ja/docs/deploy/offline): AI Short オフライン版は、外部ネットワークにアクセスできない企業やチーム向けに設計されています。バックエンドサーバー不要、アカウント登録不要、データはブラウザのローカルに保存され、すぐに利用を開始できます。
-- [AI Short スタンダードデプロイ｜ローカルビルド、Vercel、Cloudflare、Docker](https://www.aishort.top/ja/docs/deploy/standard): AI Short のスタンダードデプロイガイド。公式共有バックエンドを再利用し、ローカルビルド、Vercel ワンクリックデプロイ、Cloudflare Pages、Docker に対応。そのまますぐに利用できます。
-- [AI Short 同期更新｜フォークをアップストリームに自動追従](https://www.aishort.top/ja/docs/deploy/sync-updates): AI Short のフォークをアップストリームの更新に自動追従させます。Vercel デプロイで更新が通知されない問題を解決し、GitHub Actions の自動同期をオンにします。
-- [AI Short 拡張機能 | ChatGPT/Gemini/Claude サイドバー · Chrome/Edge/Firefox インストール](https://www.aishort.top/ja/docs/extension): ブラウザのサイドバー・ポップアップ・独立ウィンドウから AiShort プロンプトを直接呼び出し、ChatGPT や Gemini、Claude の横に並べて使えます。Chrome、Edge、Firefox にワンクリックでインストール。
+- [厳選 AI プロンプト集｜ワンクリックコピーで効率アップ](https://www.aishort.top/ja/docs/): AI Short は ChatGPT・DeepSeek など主要モデルに対応した厳選 AI プロンプト集。ワンクリックでコピーするだけで使え、多言語翻訳・コレクション管理・コミュニティ共有で日々のワークフローを効率化します。
+- [AI Short デプロイガイド｜Vercel/Docker でのワンクリック構築](https://www.aishort.top/ja/docs/deploy): AI Short プロンプトプロジェクトをすばやくデプロイ！Vercel、Cloudflare、Docker など複数の方式に対応し、カスタム設定と自動更新のチュートリアルも掲載しています。
+- [AI Short 設定とカスタマイズ｜タイトル・プロンプト・カスタムバックエンド](https://www.aishort.top/ja/docs/deploy/configuration): AI Short をカスタマイズ——サイトのタイトルと説明の変更、ホームページのプロンプト追加、カスタムバックエンドの接続。ビルド生成物と API モジュール構造の説明も掲載。
+- [AI Short オフラインデプロイ｜社内イントラネットで外部サーバー不要](https://www.aishort.top/ja/docs/deploy/offline): AI Short のオフライン版は、外部ネットワークにアクセスできない企業やチーム向けに設計されています。バックエンドサーバーもアカウント登録も不要、データはブラウザのローカルに保存され、すぐに使い始められます。
+- [AI Short 標準デプロイ｜ローカルビルド、Vercel、Cloudflare、Docker](https://www.aishort.top/ja/docs/deploy/standard): AI Short の標準デプロイチュートリアル。公式の共有バックエンドを再利用し、ローカルビルド、Vercel ワンクリックデプロイ、Cloudflare Pages、Docker に対応。すぐに使い始められます。
+- [AI Short 同期更新｜fork をアップストリームに自動追従](https://www.aishort.top/ja/docs/deploy/sync-updates): あなたの AI Short fork をアップストリームの更新に追従させます。Vercel デプロイで更新が通知されない問題を解決し、GitHub の Sync fork または手動マージで同期します。
+- [AI Short 拡張機能 | ChatGPT/Gemini/Claude サイドバー · Chrome/Edge/Firefox インストール](https://www.aishort.top/ja/docs/extension): ブラウザのサイドバーから AiShort プロンプトを直接呼び出し、ChatGPT、Gemini、Claude のチャットページと並べて使えます。タブを切り替えてコピー＆ペーストする必要はもうありません。Chrome、Edge、Firefox にワンクリックでインストール。
 - [AI Short Firefox 設定｜ネイティブサイドバーとショートカット](https://www.aishort.top/ja/docs/extension/firefox-extension-setting): Firefox 版 AI Short の設定ガイド：v4.4.0 以降は Chrome 版と同等、ネイティブサイドバーはサイトごとの許可が不要、Alt+Shift+D で開閉。
 - [AI Short Chrome CRX インストール｜デベロッパーモードで手動インストール](https://www.aishort.top/ja/docs/extension/manual-chrome-extension): CRX ファイルを使って AI Short 拡張機能を手動インストール。デベロッパーモードを有効にしてドラッグでインストール。よくある問題の解決策も解説。
 - [AI Short Chrome ZIP インストール｜解凍フォルダで拡張機能を読み込み](https://www.aishort.top/ja/docs/extension/manual-chrome-extension-zip): ZIP ファイルから Chrome に AI Short 拡張機能をインストール。解凍後、拡張機能ページにドラッグするだけ。CRX がインストールできない場合に最適。
 - [AI Short 拡張機能の使い方｜サイドバーとショートカット Alt+Shift+S](https://www.aishort.top/ja/docs/extension/usage): AI Short ブラウザ拡張機能をマスター！サイドバーを有効化、Alt+Shift+S ショートカットでプロンプトライブラリをワンキー呼び出し。
-- [AI Short アカウント管理｜Google ログインとパスワードレスログイン](https://www.aishort.top/ja/docs/guides/account): Google アカウントでのログインとメールリンクによるパスワードレスログインに対応。お気に入りのプロンプトへすぐにアクセスでき、パスワードのリセットやアカウントデータの復元も簡単に行えます。
-- [AI Short コミュニティ｜優れた AI プロンプトを発見・共有](https://www.aishort.top/ja/docs/guides/community): コミュニティで共有された AI プロンプトを発見できます。投票の仕組みにより優れたコンテンツが上位に表示され、ご自身のアイデアを共有することも、非公開設定で個人ライブラリとして活用することも可能です。
-- [AI Short よくある質問 | 使い方・最適化・商用・プライバシー](https://www.aishort.top/ja/docs/guides/faq): AiShort は無料？モデル横断利用は可能？商用利用は？本ガイドでは 13 項目で使い方・最適化・商用利用・データプライバシーを解説します。
-- [AI Short 入門ガイド｜ChatGPT/DeepSeek へプロンプトをコピー](https://www.aishort.top/ja/docs/guides/getting-started): 30 秒で使い始められる！ChatGPT、Gemini、DeepSeek などの AI モデルにプロンプトをコピーし、対話品質と作業効率を即座にアップさせましょう。
-- [AI Short インターフェースガイド｜タグフィルタリングとスマート検索](https://www.aishort.top/ja/docs/guides/interface): AI Short のインターフェース機能の使い方をご紹介します。タグフィルタリングやキーワード検索で目的のプロンプトを素早く見つけ、カードの詳細表示やコレクション操作の手順も詳しく解説します。
-- [AI Short マイコレクション｜タグ分類とドラッグ並び替え](https://www.aishort.top/ja/docs/guides/my-collection): お気に入りの AI プロンプトを保存し、カスタムタグで分類して管理できます。ドラッグ＆ドロップによる並べ替えにも対応し、自分専用のプロンプトライブラリを構築できます。
-- [AI Short カスタムプロンプト｜作成・編集・共有](https://www.aishort.top/ja/docs/guides/user-prompts): 専用の AI プロンプトを作成し、個人アカウントに保存していつでも呼び出し可能。コミュニティに共有も非公開設定も自由自在、ワンクリックでデータをエクスポート＆バックアップ。
+- [AI Short アカウント管理｜Google ログインとパスワードレスログイン](https://www.aishort.top/ja/docs/guides/account): Google ワンクリックログイン、メールのパスワードレスログインに対応し、コレクションへすぐアクセス。アカウントページのレベル進捗、データ管理、セキュリティ設定も解説します。
+- [AI Short コミュニティ｜優れた AI プロンプトの発見と共有](https://www.aishort.top/ja/docs/guides/community): コミュニティで厳選された AI プロンプトを発見！投票で優れたコンテンツを選び抜き、あなたのアイデアを共有して露出を得ることも、非公開にして自分だけのものにすることもできます。
+- [AI Short よくある質問｜使い方、最適化、商用利用、データプライバシー](https://www.aishort.top/ja/docs/guides/faq): AiShort は無料？モデルをまたいで使える？商用利用は可能？本ガイドでは 14 項目のよくある質問を、使い方、最適化、レベル、商用ライセンス、データプライバシーまで網羅して解説します。
+- [AI Short 入門ガイド｜プロンプトを ChatGPT/DeepSeek で使う](https://www.aishort.top/ja/docs/guides/getting-started): 30 秒ですぐ始められる！プロンプトを ChatGPT、Gemini、DeepSeek などの AI モデルにコピーし、変数を埋めるだけで回答の質と作業効率がすぐに上がります。
+- [AI Short インターフェースガイド｜タグ絞り込みとスマート検索](https://www.aishort.top/ja/docs/guides/interface): AI Short のホーム画面を隅々まで使いこなす！エリア構成、タグ絞り込み、キーワード検索、カード詳細と変数の入力方法をわかりやすく解説し、目的のプロンプトをすぐに見つけられるようにします。
+- [AI Short マイコレクション｜タグ分類とドラッグ並べ替え](https://www.aishort.top/ja/docs/guides/my-collection): お気に入りの AI プロンプトをコレクションし、カスタムタグで分類・管理。ドラッグ並べ替えと検索に対応し、自分だけのプロンプトライブラリを作れます。
+- [AI Short カスタムプロンプト｜作成・編集・共有](https://www.aishort.top/ja/docs/guides/user-prompts): 自分だけの AI プロンプトを作成し、アカウントに保存していつでも呼び出し。コミュニティへの共有や非公開設定、ワンクリックのデータ書き出しによるバックアップにも対応します。
 - [AI Short Privacy Policy](https://www.aishort.top/ja/docs/privacy-policy): AI Short Privacy Policy Last updated December 4, 2026 This privacy notice for aishort.top ("we," "us," or "our") describes how and why we might collect, store, use,...
 - [Terms of Service](https://www.aishort.top/ja/docs/terms-of-service): Terms of Service Last updated May 25, 2023 1. Introduction These Terms of Service ("Terms") govern your access to and use of the website, products, and services (collectively,...
 
