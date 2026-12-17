@@ -127,7 +127,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     resetLocalAuth();
   }, [resetLocalAuth]);
 
-  const fetchUser = useCallback(async (forceRefresh = false, stillIdle?: () => boolean, onUnchanged?: () => void): Promise<void> => {
+  const fetchUser = useCallback(async (forceRefresh = false, stillIdle?: () => boolean): Promise<void> => {
     // 非 forceRefresh：如已有 fetch 在飞，共享 promise
     if (!forceRefresh && inFlightFetchRef.current) {
       return inFlightFetchRef.current;
@@ -175,10 +175,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (!result.data) return;
 
         result.commit();
-        if (stillIdle && result.unchanged) {
-          if (result.validated) onUnchanged?.();
-          return;
-        }
+        if (stillIdle && result.unchanged) return;
         const enrichedData = enrichMySpaceData(result.data);
 
         // 先更新 UI，再后台预取 —— 预取仅为填充二级缓存，不应阻塞登录态呈现
@@ -265,7 +262,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signedIn = !!userAuth?.data;
   useEffect(() => {
-    if (signedIn) return watchSpaceResume((stillIdle, onUnchanged) => fetchUser(false, stillIdle, onUnchanged));
+    if (signedIn) return watchSpaceResume((stillIdle) => fetchUser(false, stillIdle));
   }, [signedIn, fetchUser]);
 
   // 跨标签页同步：另一标签页登出或写入新 user_auth 快照时，当前标签实时跟进

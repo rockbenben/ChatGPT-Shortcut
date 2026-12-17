@@ -26,9 +26,9 @@ function setup(t, refresh = async () => {}) {
     });
   }
   t.mock.method(Date, "now", () => now);
-  const stop = activity.watchSpaceResume((idle, unchanged) => {
+  const stop = activity.watchSpaceResume((idle) => {
     calls.push(now);
-    return refresh(idle, unchanged);
+    return refresh(idle);
   });
   return {
     calls, stop, edit: activity.beginSpaceEdit, capture: activity.captureDeferredResume,
@@ -78,10 +78,10 @@ test("冷却期间再次离开并返回只补一次校验", (t) => {
   emit("focus");
   visible(true);
   emit("focus");
-  advance(13_999);
+  advance(58_999);
   assert.deepEqual(calls, [0]);
-  advance(60_000);
-  assert.deepEqual(calls, [0, 15_000]);
+  advance(1);
+  assert.deepEqual(calls, [0, 60_000]);
 });
 
 test("后台、断网不发请求，网络恢复和 BFCache 返回时校验", (t) => {
@@ -91,8 +91,8 @@ test("后台、断网不发请求，网络恢复和 BFCache 返回时校验", (t
   emit("focus");
   advance(1000);
   online(true);
-  advance(14_000);
-  assert.deepEqual(calls, [0, 15_000]);
+  advance(59_000);
+  assert.deepEqual(calls, [0, 60_000]);
   emit("pagehide");
   emit("pageshow", { persisted: true });
   visible(false);
@@ -101,7 +101,7 @@ test("后台、断网不发请求，网络恢复和 BFCache 返回时校验", (t
   visible(true);
   advance(60_000);
   emit("pageshow", { persisted: true });
-  assert.deepEqual(calls, [0, 15_000, 75_000, 135_000]);
+  assert.deepEqual(calls, [0, 60_000, 120_000, 180_000]);
 });
 
 test("校验期间开始编辑则丢弃旧响应，全部提交后补一次", async (t) => {
@@ -116,7 +116,9 @@ test("校验期间开始编辑则丢弃旧响应，全部提交后补一次", as
   advance(20_000);
   assert.equal(calls.length, 1);
   finishLast();
-  assert.deepEqual(calls, [0, 20_000]);
+  assert.deepEqual(calls, [0]);
+  advance(40_000);
+  assert.deepEqual(calls, [0, 60_000]);
 });
 
 test("登出后撤销未完成的校验、计时和监听", async (t) => {
@@ -151,26 +153,21 @@ test("保存校验消费旧唤醒，不吞掉校验期间的新唤醒", (t) => {
   assert.deepEqual(calls, [0]);
 });
 
-test("连续 304 延长间隔，重连、失败和数据变化恢复短间隔", (t) => {
-  const responses = [304, 304, 304, 304, 503, 304, 200, 304];
-  const { emit, online, advance, calls } = setup(t, async (_, unchanged) => {
-    if (responses.shift() === 304) unchanged();
-  });
-  const resume = () => { emit("blur"); emit("focus"); };
-  resume();
-  for (let i = 0; i < 3; i++) {
-    resume();
-    advance(15_000);
+test("频繁返回按首次请求计时，跨过冷却边界仍在编辑则等到结束", (t) => {
+  const { emit, edit, advance, calls } = setup(t);
+  emit("focus");
+  for (let i = 0; i < 11; i++) {
+    advance(5_000);
+    emit("blur");
+    emit("focus");
   }
-  assert.deepEqual(calls, [0, 15_000, 45_000]);
-  online(false);
-  online(true);
-  advance(15_000);
-  for (let i = 0; i < 4; i++) {
-    resume();
-    advance(15_000);
-  }
-  assert.deepEqual(calls, [0, 15_000, 45_000, 60_000, 75_000, 90_000, 105_000, 120_000]);
+  const finish = edit();
+  advance(10_000);
+  assert.deepEqual(calls, [0]);
+  finish();
+  assert.deepEqual(calls, [0, 65_000]);
+  advance(120_000);
+  assert.equal(calls.length, 2);
 });
 
 test("没有 Web Locks 时收藏与标签串行，失败不阻塞后续写入和导出", async () => {

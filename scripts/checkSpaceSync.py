@@ -190,19 +190,38 @@ class SpaceSync(unittest.TestCase):
 
     def test_return_budget(self):
         page = self.a.page
-        for _ in range(12):
-            page.evaluate("window.dispatchEvent(new Event('blur'));window.dispatchEvent(new Event('focus'))")
-            page.wait_for_timeout(100)
+        with page.expect_response("**/api/myspace") as first:
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
+        self.assertEqual(first.value.status, 304)
+        for _ in range(11):
             page.clock.fast_forward(5000)
-            page.wait_for_timeout(80)
-        self.assertEqual(self.reads[2:], ['"v0"'] * 3)
+            page.evaluate("window.dispatchEvent(new Event('blur'));window.dispatchEvent(new Event('focus'))")
+        self.assertEqual(self.reads[2:], ['"v0"'])
         self.ids.remove(2)
         self.writes.append("remote-remove")
-        page.clock.fast_forward(60000)
+        with page.expect_response("**/api/myspace") as trailing:
+            page.clock.fast_forward(5000)
+        self.assertEqual(trailing.value.status, 200)
         self.a.assert_collection([209, 197])
-        self.assertEqual(len(self.reads), 6)
-        page.clock.fast_forward(60000)
-        self.assertEqual(len(self.reads), 6)
+        page.clock.fast_forward(120000)
+        self.assertEqual(self.reads[2:], ['"v0"', '"v0"'])
+
+    def test_cooldown_does_not_skip_save_validation(self):
+        page = self.a.page
+        self.ids.remove(2)
+        self.writes.append("remote-remove")
+        with page.expect_response("**/api/myspace") as first:
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
+        self.assertEqual(first.value.status, 200)
+        self.a.assert_collection([209, 197])
+        self.assignments["favorite_card_197"] = ["tag1"]
+        self.writes.append("remote-tag")
+        page.clock.fast_forward(30000)
+        page.evaluate("window.dispatchEvent(new Event('focus'))")
+        self.tag(page, 0)
+        self.assertEqual(self.reads[2:], ['"v0"', '"v1"'])
+        self.assertEqual(self.assignments, {"favorite_card_197": ["tag1"], "favorite_card_209": ["tag1"]})
+        self.assertEqual(self.writes, ["remote-remove", "remote-tag", "custom-tags"])
 
     def test_favorite_pair(self):
         for first, second in [(503, 503), (503, 200), (200, 200), (200, 503)]:
@@ -379,7 +398,9 @@ class SpaceSync(unittest.TestCase):
         page.context.set_offline(False)
         page.wait_for_function("navigator.onLine")
         self.assertEqual(len(self.reads), 4)
-        page.clock.fast_forward(16000)
+        page.clock.fast_forward(30000)
+        self.assertEqual(len(self.reads), 4)
+        page.clock.fast_forward(30000)
         expect(page.locator("[class*=dragHandle]")).to_have_count(2, timeout=3000)
         mobile.assert_collection([209, 197])
         page.clock.fast_forward(60000)
