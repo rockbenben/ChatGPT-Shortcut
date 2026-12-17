@@ -10,7 +10,7 @@ import type { PromptCardProps } from "@site/src/components/PromptCard/types";
  * 静态 import 会把 ~20 KB gz 的 dnd-kit 塞进每个渲染卡片的页面，而拖拽只存在于这里的
  * SortableContext 内。本文件只在懒加载的 MySpace chunk 里。
  */
-export default function SortableCard({ sortableId, ...props }: Omit<PromptCardProps, "sortable"> & { sortableId: string | number }) {
+export default function SortableCard({ sortableId, ...props }: Extract<PromptCardProps, { type: "user" | "favorite" }> & { sortableId: string | number }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: sortableId });
   const sortable = {
     setNodeRef,

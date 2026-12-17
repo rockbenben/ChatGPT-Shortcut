@@ -1,16 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
-import ts from "typescript";
-
-function load(path, imports = {}) {
-  const { outputText } = ts.transpileModule(readFileSync(path, "utf8"), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  });
-  const exports = {};
-  new Function("exports", "require", outputText)(exports, (name) => imports[name]);
-  return exports;
-}
+import { load } from "./loadTestModule.mjs";
 
 function fixture() {
   const posts = [];

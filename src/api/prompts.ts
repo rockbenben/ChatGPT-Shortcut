@@ -19,34 +19,30 @@ import {
   needsCacheExtension,
 } from "@site/src/utils/cache";
 import { clearMySpaceCache } from "./sessionCache";
-import { fetchCardsByIds } from "./homepage";
+import { fetchCardsByIds, type CardData } from "./homepage";
+import type { MySpaceShape } from "@site/src/utils/myspaceUtils";
+import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
 import { dedupe } from "@site/src/utils/dedupe";
 
 /**
  * Batch fetch prompts by IDs with ETag conditional request support
  * Note: For "cards" type, uses local JSON data instead of API
  */
-export async function getPrompts(type: "cards" | "commus" | "userprompts", ids: number[] | { id: number }[], lang?: string) {
-  if (!ids || ids.length === 0) {
-    return [];
-  }
-
-  // If type is "userprompts", extract id values
-  let normalizedInputIds: number[] = ids as number[];
-  if (type === "userprompts" && ids.length > 0 && typeof ids[0] === "object") {
-    normalizedInputIds = (ids as { id: number }[]).map((prompt) => prompt.id);
-  }
+export function getPrompts(type: "cards", ids: number[], lang?: string): Promise<CardData[]>;
+export function getPrompts(type: "commus", ids: number[]): Promise<CommunityPrompt[]>;
+export function getPrompts(type: "userprompts", ids: number[] | { id: number }[]): Promise<CommunityPrompt[]>;
+export async function getPrompts(type: "cards" | "commus" | "userprompts", ids: number[] | { id: number }[], lang?: string): Promise<CardData[] | CommunityPrompt[]> {
+  if (!ids?.length) return [];
 
   const normalizedType = typeof type === "string" ? type.trim() : "";
-  const allowedTypes = new Set(["cards", "commus", "userprompts"]);
-  const safeType = allowedTypes.has(normalizedType) ? normalizedType : "commus";
+  const safeType = normalizedType === "cards" || normalizedType === "userprompts" ? normalizedType : "commus";
   const sanitizedLang = typeof lang === "string" && lang.trim() ? lang.trim() : "zh-Hans";
 
   // Deduplicate and validate IDs
   const idsSeen = new Set<number>();
   const normalizedIds: number[] = [];
-  normalizedInputIds.forEach((value) => {
-    const numericId = Number(value);
+  ids.forEach((value) => {
+    const numericId = Number(type === "userprompts" && typeof value === "object" ? value?.id : value);
     if (Number.isInteger(numericId) && numericId > 0 && !idsSeen.has(numericId)) {
       idsSeen.add(numericId);
       normalizedIds.push(numericId);
@@ -57,7 +53,6 @@ export async function getPrompts(type: "cards" | "commus" | "userprompts", ids: 
     return [];
   }
 
-  // === Cards: Use local JSON data with lscache caching ===
   // This avoids API calls and uses the same cached prompt_*.json as search/filter
   if (safeType === "cards") {
     return fetchCardsByIds(normalizedIds, sanitizedLang);
@@ -75,8 +70,8 @@ export async function getPrompts(type: "cards" | "commus" | "userprompts", ids: 
 // safeType 只可能是 "commus" / "userprompts" —— cards 在 getPrompts 里已短路到 fetchCardsByIds。
 // 两者的缓存键都与语言无关（`${prefix}${id}`），故一律不传 lang：曾经这里按语言传过 key，
 // 导致 needsCacheExtension 恒为 true、每次页面加载都白打一发 check-updates。
-async function fetchPromptsInner(safeType: string, normalizedIds: number[], force = false) {
-  const cachedPrompts = new Map();
+async function fetchPromptsInner(safeType: "commus" | "userprompts", normalizedIds: number[], force = false) {
+  const cachedPrompts = new Map<number, CommunityPrompt>();
   const idsToFetch: number[] = [];
 
   // Check cache for each id
@@ -101,8 +96,8 @@ async function fetchPromptsInner(safeType: string, normalizedIds: number[], forc
 
     if (safeType === "commus") {
       // Get favorited commu IDs from MySpace cache
-      const myspace = getCache("myspace");
-      const favoredCommIds = new Set(myspace?.items?.filter((item: any) => item.type === "favorite" && item.source === "community")?.map((item: any) => item.id) || []);
+      const myspace: MySpaceShape | null = getCache("myspace");
+      const favoredCommIds = new Set(myspace?.items?.filter((item) => item.type === "favorite" && item.source === "community")?.map((item) => item.id) || []);
 
       // Separate favorited and non-favorited
       const favoredToValidate: number[] = [];
@@ -176,6 +171,8 @@ async function fetchPromptsInner(safeType: string, normalizedIds: number[], forc
                 // No cache → Mark for frontend handling (will be fetched via favorBulk)
                 const placeholderPrompt = {
                   id,
+                  title: "",
+                  description: "",
                   _unavailable: true,
                   _unavailableReason: "unshared",
                   _noCache: true,
@@ -207,11 +204,11 @@ async function fetchPromptsInner(safeType: string, normalizedIds: number[], forc
 
   const apiEndpoint = safeType === "userprompts" ? "/userprompts/favorbulk" : "/userprompts/bulk";
 
-  const response = await apiClient.post(apiEndpoint, { ids: idsToFetch });
+  const response = await apiClient.post<CommunityPrompt[]>(apiEndpoint, { ids: idsToFetch });
   const ttl = getPromptTTL(safeType);
 
   // Save fetched data to cache
-  response.data.forEach((item: { id: number }) => {
+  response.data.forEach((item) => {
     setCache(getPromptCacheKey(safeType, item.id), item, ttl);
     cachedPrompts.set(item.id, item);
   });
@@ -288,10 +285,9 @@ export async function deletePrompt(id: number) {
 // 最多 1 小时内不重试、直接吃缓存，代价是这段时间拿不到新数据（可接受）。
 const FAILED_FETCH_TTL_MIN = 60;
 
-/**
- * Get community prompts with pagination
- */
-export async function getCommPrompts(page: number, pageSize: number, sortField: string, sortOrder: string, searchTerm?: string, options?: { force?: boolean }) {
+type CommunityPage = [CommunityPrompt[], { pagination: { total: number } }];
+
+export async function getCommPrompts(page: number, pageSize: number, sortField: string, sortOrder: string, searchTerm?: string, options?: { force?: boolean }): Promise<CommunityPage> {
   const trimmedSearchTerm = typeof searchTerm === "string" ? searchTerm.trim() : "";
   // 按 Unicode 码点截断，避免在代理对中间切断导致 encodeURIComponent 抛错。
   const limitedSearchTerm = trimmedSearchTerm.length > 100 ? Array.from(trimmedSearchTerm).slice(0, 100).join("") : trimmedSearchTerm;
@@ -382,7 +378,7 @@ export async function getCommPrompts(page: number, pageSize: number, sortField: 
       const ids = listItems.map((item: { id: number }) => item.id);
       const responseIds = await getPrompts("commus", ids);
 
-      const result = [responseIds, { pagination: response.data.meta.pagination }];
+      const result: CommunityPage = [responseIds, { pagination: response.data.meta.pagination }];
 
       // Save with ETag
       setCacheWithETag(cacheKey, result, CACHE_TTL.COMM_PROMPT_LISTS, newEtag);
@@ -487,7 +483,7 @@ export async function updateCopyCount(cardId: number) {
  * Get a single community prompt by ID
  * Used for community prompt detail page
  */
-export async function getSingleCommPrompt(id: number, options?: { force?: boolean }) {
+export async function getSingleCommPrompt(id: number, options?: { force?: boolean }): Promise<CommunityPrompt | null> {
   if (!id || !Number.isInteger(id) || id <= 0) {
     return null;
   }

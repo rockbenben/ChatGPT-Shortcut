@@ -1,77 +1,137 @@
-/**
- * MySpace 数据工具函数
- * 从 items 数组推导 loves, commLoves, userprompts
- */
+import type { FavoriteDeltaResponse } from "../api/favorites";
 
-interface MySpaceItem {
+export interface CustomTag {
+  id: string;
+  name: string;
+  color: string;
+  order: number;
+}
+
+export type FavoriteSource = "card" | "community";
+export type MySpaceItem = {
   id: number;
-  type: "favorite" | "prompt";
-  source: "card" | "community" | "userprompt";
   updatedAt?: string;
-  share?: boolean;
   tags?: string[];
+} & ({ type: "favorite"; source: FavoriteSource } | { type: "prompt"; source: "userprompt"; share?: boolean });
+
+export interface TagAssignments {
+  definitions: CustomTag[];
+  itemTags: Record<string, string[]>;
 }
 
-/**
- * 从 items 推导出 loves（收藏的卡片ID列表）
- */
-export function deriveLoves(items: MySpaceItem[]): number[] {
-  return items.filter((item) => item.type === "favorite" && item.source === "card").map((item) => item.id);
+export interface MySpaceShape {
+  id?: number;
+  favoriteId: number | null;
+  items: MySpaceItem[];
+  customTags: CustomTag[] | TagAssignments;
 }
 
-/**
- * 从 items 推导出 commLoves（收藏的社区提示词ID列表）
- */
-export function deriveCommLoves(items: MySpaceItem[]): number[] {
-  return items.filter((item) => item.type === "favorite" && item.source === "community").map((item) => item.id);
+export type MySpaceState = Omit<MySpaceShape, "customTags"> & { customTags: CustomTag[] };
+export type MySpaceStatePatch = Partial<Omit<MySpaceState, "id">>;
+export type MySpaceData = ReturnType<typeof enrichMySpaceData>;
+export type UserAuth = null | { pending: true; data: null } | { pending?: false; data: MySpaceData };
+
+type OrderItem = Pick<MySpaceItem, "type" | "source" | "id">;
+
+export function itemKey(item: OrderItem) {
+  return `${item.type}_${item.source}_${item.id}`;
 }
 
-/**
- * 从 items 推导出 userprompts（用户提示词）
- */
-function deriveUserprompts(items: MySpaceItem[]): Array<{ id: number; share: boolean; updatedAt?: string }> {
-  return items
-    .filter((item) => item.type === "prompt" && item.source === "userprompt")
-    .map((item) => ({
-      id: item.id,
-      share: item.share ?? false,
-      updatedAt: item.updatedAt,
-    }));
+export function tagAssignments(items: MySpaceItem[], definitions: CustomTag[]): TagAssignments {
+  const itemTags: Record<string, string[]> = {};
+  for (const item of items) {
+    if (item.tags?.length) itemTags[itemKey(item)] = item.tags;
+  }
+  return { definitions, itemTags };
 }
 
-/**
- * 将 /myspace 形态的 server 响应 enrich 成 userAuth.data 形态。
- * AuthContext.fetchUser 与 useFavorite 的 server-reconcile 共用此逻辑，保持 shape 一致。
- */
-export function enrichMySpaceData(myspaceData: {
-  favoriteId?: number | null;
-  items?: any[];
-  customTags?: any;
-  [k: string]: any;
-}): any {
-  const customTagsArray = Array.isArray(myspaceData.customTags) ? myspaceData.customTags : myspaceData.customTags?.definitions || [];
-
-  const validItems: MySpaceItem[] = (myspaceData.items || []).filter((item: any) => {
-    if (item.id == null || item.id === undefined) {
-      console.warn("[enrichMySpaceData] Filtered out invalid item with null ID:", item);
-      return false;
-    }
-    return true;
+// 旧响应将分配放在 customTags.itemTags，新响应直接放在条目上。
+export function normalizeMySpace(raw: MySpaceShape): MySpaceState {
+  const tags = raw.customTags ?? [];
+  const legacy = Array.isArray(tags) ? undefined : tags.itemTags;
+  const items = (raw.items ?? []).filter((item) => item?.id != null).map((item) => {
+    const assigned = legacy?.[itemKey(item)];
+    return !item.tags && assigned ? { ...item, tags: assigned } : item;
   });
+  return { id: raw.id, favoriteId: raw.favoriteId, items, customTags: Array.isArray(tags) ? tags : tags.definitions ?? [] };
+}
 
+export function enrichMySpaceData(raw: MySpaceShape) {
+  const state = normalizeMySpace(raw);
+  const { items, customTags } = state;
+  const loves: number[] = [];
+  const commLoves: number[] = [];
+  const userprompts: { id: number; share: boolean; updatedAt?: string }[] = [];
+  for (const item of items) {
+    if (item.type === "prompt") {
+      userprompts.push({ id: item.id, share: item.share ?? false, updatedAt: item.updatedAt });
+    } else {
+      (item.source === "card" ? loves : commLoves).push(item.id);
+    }
+  }
   return {
-    ...myspaceData,
-    customTags: customTagsArray,
-    items: validItems,
-    favorites: {
-      id: myspaceData.favoriteId,
-      loves: deriveLoves(validItems),
-      commLoves: deriveCommLoves(validItems),
-      customTags: {
-        definitions: customTagsArray,
-        itemTags: myspaceData.customTags?.itemTags || {},
-      },
-    },
-    userprompts: deriveUserprompts(validItems),
+    ...state,
+    favorites: { id: state.favoriteId, loves, commLoves, customTags: tagAssignments(items, customTags) },
+    userprompts,
   };
+}
+
+export function reorderItems(items: MySpaceItem[], order: OrderItem[]) {
+  const positions = new Map(order.map((item, index) => [itemKey(item), index]));
+  const rank = (item: MySpaceItem) => positions.get(itemKey(item)) ?? order.length;
+  return [...items].sort((a, b) => rank(a) - rank(b));
+}
+
+// 删除标签定义时同时移除条目上的孤儿分配，避免导出后重新出现。
+export function pruneTags(items: MySpaceItem[], definitions: CustomTag[]) {
+  const ids = new Set(definitions.map((tag) => tag.id));
+  return items.map((item) => {
+    if (!item.tags?.length) return item;
+    const tags = item.tags.filter((id) => ids.has(id));
+    return tags.length === item.tags.length ? item : { ...item, tags };
+  });
+}
+
+export function changeFavorite(items: MySpaceItem[], id: number, source: FavoriteSource, action: "add" | "remove") {
+  const matches = (item: MySpaceItem) => item.id === id && item.source === source;
+  const index = items.findIndex(matches);
+  if ((index >= 0) === (action === "add")) return null;
+  const added: MySpaceItem = { id, source, type: "favorite", updatedAt: new Date().toISOString() };
+  return {
+    items: action === "add" ? [added, ...items] : items.filter((item) => !matches(item)),
+    rollback(current: MySpaceItem[]) {
+      if (action === "add") return current.filter((item) => !matches(item));
+      if (current.some(matches)) return current;
+      const positions = new Map(current.map((item, i) => [itemKey(item), i]));
+      const next = items.slice(index + 1).find((item) => positions.has(itemKey(item)));
+      const restored = current.slice();
+      const position = next && positions.get(itemKey(next));
+      restored.splice(position ?? current.length, 0, items[index]);
+      return restored;
+    },
+  };
+}
+
+// PATCH 只带新增条目的详情。保留已有条目的顺序和标签，为其他设备新增的 ID 补齐条目。
+export function reconcileFavorites(items: MySpaceItem[], delta: FavoriteDeltaResponse, pending: ReadonlyMap<string, number> = new Map()): MySpaceItem[] {
+  const missing = { card: new Set(delta.loves), community: new Set(delta.commLoves) };
+  const added = new Map(delta.added.map((item) => [itemKey(item), item]));
+  const kept: MySpaceItem[] = [];
+  for (const item of items) {
+    if (item.type === "prompt") {
+      kept.push(item);
+    } else if (missing[item.source].delete(item.id) || pending.has(`${item.source}_${item.id}`)) {
+      const confirmed = added.get(itemKey(item));
+      kept.push(confirmed ? { ...item, ...confirmed } : item);
+    }
+  }
+  const extra: MySpaceItem[] = [];
+  for (const source of ["card", "community"] as const) {
+    for (const id of missing[source]) {
+      if (pending.has(`${source}_${id}`)) continue;
+      const item: MySpaceItem = { id, source, type: "favorite" };
+      extra.push(added.get(itemKey(item)) ?? item);
+    }
+  }
+  return [...extra, ...kept];
 }

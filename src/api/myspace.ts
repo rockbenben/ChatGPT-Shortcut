@@ -1,8 +1,8 @@
+import type { MySpaceShape, TagAssignments } from "../utils/myspaceUtils";
 /**
  * MySpace APIs - 我的空间数据管理
  */
 import { apiClient } from "./client";
-import { clearMySpaceCache } from "./sessionCache";
 import { getCache, removeCache, getPromptCacheKey, getETag, CACHE_PREFIX, CACHE_TTL, extendCache, setCacheWithETag } from "@site/src/utils/cache";
 
 /**
@@ -12,12 +12,12 @@ import { getCache, removeCache, getPromptCacheKey, getETag, CACHE_PREFIX, CACHE_
 export async function getMySpace(signal: AbortSignal) {
   const cacheKey = CACHE_PREFIX.MYSPACE;
   const cachedEtag = getETag(cacheKey);
-  const cachedData = getCache(cacheKey);
+  const cachedData: MySpaceShape | null = getCache(cacheKey);
 
   const unchanged = { data: cachedData, commit: () => extendCache(cacheKey, CACHE_TTL.MYSPACE) };
 
   try {
-    const response = await apiClient.get("/myspace", {
+    const response = await apiClient.get<MySpaceShape>("/myspace", {
       signal,
       headers: {
         // 使用标准 If-None-Match header
@@ -52,10 +52,10 @@ export async function getMySpace(signal: AbortSignal) {
   }
 }
 
-function cacheMySpace(newData: any, newEtag?: string) {
+function cacheMySpace(newData: MySpaceShape, newEtag?: string) {
   setCacheWithETag(CACHE_PREFIX.MYSPACE, newData, CACHE_TTL.MYSPACE, newEtag);
   if (newData?.items) {
-    newData.items.forEach((item: any) => {
+    newData.items.forEach((item) => {
       if (item.type === "prompt" && item.source === "userprompt") {
         const promptCacheKey = getPromptCacheKey("userprompts", item.id);
         const cachedPrompt = getCache(promptCacheKey);
@@ -74,14 +74,12 @@ function cacheMySpace(newData: any, newEtag?: string) {
  */
 export async function updateMySpaceOrder(order: Array<{ id: number; type: string; source: string }>) {
   await apiClient.patch("/favorites/myspace-order", { order });
-  clearMySpaceCache();
 }
 
 /**
  * 更新自定义标签
  * @param customTags - 完整的 customTags 对象
  */
-export async function updateCustomTags(customTags: { definitions: Array<{ id: string; name: string; color: string; order: number }>; itemTags: Record<string, string[]> }) {
+export async function updateCustomTags(customTags: TagAssignments) {
   await apiClient.patch("/favorites/custom-tags", { customTags });
-  clearMySpaceCache();
 }

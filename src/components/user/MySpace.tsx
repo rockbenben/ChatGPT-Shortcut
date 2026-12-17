@@ -13,6 +13,9 @@ import { getWeight } from "@site/src/utils/formatters";
 
 import { updateMySpaceOrder, updateCustomTags } from "@site/src/api";
 import { SUPPORTED_LANGUAGES } from "@site/src/api/homepage";
+import { getAuthToken } from "@site/src/api/token";
+import { pruneTags, reorderItems, tagAssignments } from "@site/src/utils/myspaceUtils";
+import { saveTags } from "./myspace/tagSaves";
 import { AuthContext } from "../AuthContext";
 import { useViewMode } from "@site/src/contexts/ViewModeContext";
 import { useFavorite } from "@site/src/hooks/useFavorite";
@@ -26,10 +29,12 @@ import SpaceItemRow from "./myspace/SpaceItemRow";
 import { useSpaceItems } from "./myspace/useSpaceItems";
 import { useTagAssignment } from "./myspace/useTagAssignment";
 import { useFallbackSearch } from "./myspace/useFallbackSearch";
-import type { CustomTag, FilterType, MySpaceStats } from "./myspace/types";
+import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
+import type { OpenPrompt } from "@site/src/components/PromptCard/types";
+import type { CustomTag, FilterType, MySpaceStats, FavoriteData } from "./myspace/types";
 
 interface MySpaceProps {
-  onOpenModal?: (data: any) => void;
+  onOpenModal?: OpenPrompt;
   onDataLoaded?: (data: MySpaceStats) => void;
 }
 
@@ -50,10 +55,11 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
 
   // 编辑提示词弹窗
   const [editModalOpen, setEditModalOpen] = useState(false);
-  const [editingPrompt, setEditingPrompt] = useState<any>(null);
+  const [editingPrompt, setEditingPrompt] = useState<CommunityPrompt | null>(null);
 
   // 数据加载 + 模块级缓存（跨挂载即时显示）
-  const { spaceItems, setSpaceItems, customTags, setCustomTags, dataProcessing, syncSpaceCache, fetchFailed, retry } = useSpaceItems({ userAuth, currentLanguage, onDataLoaded, messageApi });
+  const customTags = userAuth?.data?.customTags ?? [];
+  const { spaceItems, setSpaceItems, dataProcessing, fetchFailed, retry } = useSpaceItems({ userAuth, currentLanguage, onDataLoaded, messageApi });
 
   // 删掉正在筛选的标签时同步清理 selectedTags，避免列表锁死在空筛选态
   useEffect(() => {
@@ -65,13 +71,11 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
   }, [customTags]);
 
   // 标签分配编辑会话（dropdown 关闭即提交）
-  const { openTagDropdownItemId, setOpenTagDropdownItemId, dropdownEditRef, saveTagAssignment, handleToggleTag, spaceItemsRef } = useTagAssignment({
+  const { openTagDropdownItemId, setOpenTagDropdownItemId, dropdownEditRef, saveTagAssignment, handleToggleTag } = useTagAssignment({
     spaceItems,
-    customTags,
     setSpaceItems,
     getUserAuth,
     syncMySpaceState,
-    syncSpaceCache,
     messageApi,
   });
 
@@ -141,35 +145,13 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
         return;
       }
 
-      const oldIndex = filteredItems.findIndex((item) => item.id === active.id);
-      const newIndex = filteredItems.findIndex((item) => item.id === over.id);
-
-      if (oldIndex === -1 || newIndex === -1) {
-        return;
-      }
-
-      // 当有筛选条件时，需要在完整的 spaceItems 中调整顺序
-      // 而不是用 filteredItems 覆盖 spaceItems
-      let newSpaceItems: typeof spaceItems;
-
-      if (filter === "all" && selectedTags.length === 0 && !searchQuery.trim()) {
-        // 无筛选条件时，直接使用 filteredItems（等于 spaceItems）
-        newSpaceItems = arrayMove(spaceItems, oldIndex, newIndex);
-      } else {
-        // 有筛选条件时，需要在完整列表中找到对应位置并调整
-        const activeItem = filteredItems[oldIndex];
-        const overItem = filteredItems[newIndex];
-
-        // 在完整列表中找到实际位置
-        const activeFullIndex = spaceItems.findIndex((item) => item.id === activeItem.id);
-        const overFullIndex = spaceItems.findIndex((item) => item.id === overItem.id);
-
-        if (activeFullIndex === -1 || overFullIndex === -1) {
-          return;
-        }
-
-        newSpaceItems = arrayMove(spaceItems, activeFullIndex, overFullIndex);
-      }
+      // 用组合 ID 在完整列表定位，筛选时也保留隐藏的条目。
+      const oldIndex = spaceItems.findIndex((item) => item.id === active.id);
+      const newIndex = spaceItems.findIndex((item) => item.id === over.id);
+      if (oldIndex < 0 || newIndex < 0) return;
+      const token = getAuthToken();
+      if (!token || !getUserAuth()?.data) return;
+      const newSpaceItems = arrayMove(spaceItems, oldIndex, newIndex);
 
       // 乐观更新前快照旧顺序：保存失败时回滚，避免「保存失败」toast 与界面（卡片停在新位）自相矛盾。
       // 与本仓其余乐观路径（useFavorite / 投票）一致。
@@ -185,46 +167,30 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
         }));
         await updateMySpaceOrder(newOrder);
 
-        // 本地同步 userAuth.data.items 顺序（不走 GET /myspace）：
-        // server controller 不重排，直接写入 newOrder + 加 updatedAt，前端 reorder
-        // 现有 items 即与 server 状态一致。useFavorite 用 items 做 reconcile base，
-        // 不同步会导致拖完后点 ❤️ 时拖动顺序丢失。
-        // await 之后重新读权威值：闭包里的渲染期快照可能早于并发的收藏操作，
-        // 用它重排会把刚收藏的条目丢掉
-        const auth = getUserAuth();
-        if (auth?.data?.items) {
-          const orderMap = new Map<string, number>();
-          newOrder.forEach((it, i) => orderMap.set(`${it.type}_${it.source}_${it.id}`, i));
-          const oldItems: any[] = auth.data.items;
-          // 不在 newOrder 里的条目（并发收藏刚加进来的）统一取 oldItems.length，排在已知条目之后。
-          // 它们之间的相对次序由 Array.sort 的稳定性保证（ES2019 起规范强制），无需额外处理。
-          const reordered = [...oldItems].sort((a, b) => {
-            const aKey = `${a.type}_${a.source}_${a.id}`;
-            const bKey = `${b.type}_${b.source}_${b.id}`;
-            return (orderMap.get(aKey) ?? oldItems.length) - (orderMap.get(bKey) ?? oldItems.length);
-          });
-          syncMySpaceState({ items: reordered });
-        }
+        const current = getUserAuth()?.data;
+        if (!current || getAuthToken() !== token) return;
+        syncMySpaceState({ items: reorderItems(current.items, newOrder) });
 
         messageApi.success(<Translate id="message.orderSaved">排列已保存</Translate>);
       } catch (error) {
         console.error("Failed to save order:", error);
         // 回滚乐观更新：保存失败 → 卡片回到拖动前的位置，与 toast 一致
+        if (getAuthToken() !== token) return;
         setSpaceItems(previousSpaceItems);
         messageApi.error(<Translate id="message.orderSaveFailed">排列保存失败，请稍后重试</Translate>);
       }
     },
-    [spaceItems, setSpaceItems, filteredItems, filter, selectedTags, searchQuery, messageApi, userAuth, syncMySpaceState],
+    [spaceItems, setSpaceItems, messageApi, getUserAuth, syncMySpaceState],
   );
 
   // 编辑提示词
-  const handleEditPrompt = useCallback((prompt: any) => {
+  const handleEditPrompt = useCallback((prompt: CommunityPrompt) => {
     setEditingPrompt(prompt);
     setEditModalOpen(true);
   }, []);
 
   const handleUpdatePrompt = useCallback(
-    async (values: any) => {
+    async (values: Pick<CommunityPrompt, "title" | "description" | "remark" | "notes" | "share">) => {
       if (!editingPrompt) return;
       const success = await updateUserPrompt(editingPrompt.id, values);
       if (success) {
@@ -239,29 +205,14 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
   const handleManageTagsSave = async (tags: CustomTag[]): Promise<boolean> => {
     try {
       await saveTagAssignment();
-      // 管理定义时保留最新权威分配，避免旧视图覆盖另一标签页的修改。
-      const newItemTags: Record<string, string[]> = {};
-
-      (getUserAuth()?.data?.items || []).forEach((item) => {
-        if (item.tags?.length > 0) {
-          newItemTags[`${item.type}_${item.source}_${item.id}`] = item.tags;
-        }
+      await saveTags(async (isCurrent) => {
+        const data = getUserAuth()?.data;
+        if (!data) return;
+        await updateCustomTags(tagAssignments(pruneTags(data.items, tags), tags));
+        const current = getUserAuth()?.data;
+        if (!isCurrent() || !current || current.id !== data.id) return;
+        syncMySpaceState({ customTags: tags, items: pruneTags(current.items, tags) });
       });
-
-      // 更新完整的 customTags 对象
-      await updateCustomTags({
-        definitions: tags,
-        itemTags: newItemTags,
-      });
-
-      // 立即更新本地状态
-      setCustomTags(tags);
-      // 本地同步 userAuth.data.customTags：让 user/index.tsx 导出、useFavorite 拼 lscache 时读到最新 definitions。
-      // items[i].tags 可能含已删除标签的孤儿 id，server 端会清理，本地短暂保留无视觉影响
-      //（消费者从 customTags definitions 查显示信息，孤儿 id 查不到自然不显示）。
-      syncMySpaceState({ customTags: tags });
-      // 镜像进模块缓存：item 分配未变（spaceItemsRef）、definitions 变为 tags
-      syncSpaceCache(spaceItemsRef.current, tags);
 
       setTagManagerOpen(false);
       messageApi.success(<Translate id="message.tagsUpdated">标签已更新</Translate>);
@@ -282,7 +233,7 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
 
   // 转换不可用的收藏提示词为私有提示词
   const handleConvertToPrivate = useCallback(
-    async (data: any) => {
+    async (data: FavoriteData) => {
       try {
         const currentLanguage = i18n.currentLocale;
         const itemData = data[currentLanguage] || data["zh-Hans"] || data["en"];

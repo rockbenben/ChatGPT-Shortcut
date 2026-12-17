@@ -7,20 +7,24 @@ import Translate, { translate } from "@docusaurus/Translate";
 import { IconAction } from "@site/src/components/IconAction";
 import { CopyButton } from "@site/src/components/CopyButton";
 import { HeartFilled, UserOutlined, FireOutlined, LikeFilled, HolderOutlined, ExclamationCircleOutlined, StopOutlined } from "@ant-design/icons";
+import { isCardLocale, type CardData } from "@site/src/api/homepage";
 import styles from "./styles.module.css";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
-import type { SortableCardProps } from "./types";
+import type { OpenPrompt, SortableCardProps } from "./types";
 import { PromptRemark } from "./PromptRemark";
 import { PromptCardTag } from "./PromptCardTag";
 import { getWeight, formatCompactNumber } from "@site/src/utils/formatters";
+import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
+
+type FavoriteData = CardData & Partial<CommunityPrompt>;
 
 interface FavoriteCardProps {
-  data: any;
+  data: FavoriteData;
   sortable?: SortableCardProps;
 
   onRemoveFavorite?: (id: number, isComm?: boolean) => void;
-  onOpenModal?: (data: any) => void;
-  onConvertToPrivate?: (data: any) => void;
+  onOpenModal?: OpenPrompt;
+  onConvertToPrivate?: (data: FavoriteData) => void;
   extraActions?: ReactNode;
 }
 
@@ -30,7 +34,7 @@ const FavoriteCardComponent = ({ data: user, sortable, onRemoveFavorite, onOpenM
   const isUnavailable = user._unavailable === true;
   const hasCache = !user._noCache;
 
-  const currentLanguage = i18n.currentLocale;
+  const currentLanguage = isCardLocale(i18n.currentLocale) ? i18n.currentLocale : "zh-Hans";
   const itemData = user[currentLanguage] || user["zh-Hans"] || user["en"];
   const isDataCard = !!(itemData && itemData.title);
 

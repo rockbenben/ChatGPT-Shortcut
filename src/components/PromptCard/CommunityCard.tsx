@@ -10,9 +10,11 @@ import { HeartOutlined, HeartFilled, UserOutlined, DownOutlined, UpOutlined } fr
 import { PromptRemark } from "./PromptRemark";
 import { PromptCardTag } from "./PromptCardTag";
 import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
+import type { OpenPrompt } from "./types";
 import styles from "./styles.module.css";
 
 interface CommunityCardProps {
+  onOpenModal?: OpenPrompt;
   data: CommunityPrompt;
   isFavorite?: boolean;
   isLoggedIn?: boolean;
@@ -20,7 +22,7 @@ interface CommunityCardProps {
   onVote?: (id: number, action: "upvote" | "downvote") => void;
 }
 
-const CommunityCardComponent = ({ data: user, isFavorite, isLoggedIn, onToggleFavorite, onVote, onOpenModal }: CommunityCardProps & { onOpenModal?: (data: any) => void }) => {
+const CommunityCardComponent = ({ data: user, isFavorite, isLoggedIn, onToggleFavorite, onVote, onOpenModal }: CommunityCardProps) => {
   const handleToggleFavorite = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation();
