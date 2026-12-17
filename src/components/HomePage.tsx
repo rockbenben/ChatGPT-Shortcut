@@ -20,7 +20,7 @@ import { voteLoginRequiredText, voteAlreadyVotedText, voteSuccessText, voteFaile
 import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
 
-import { Button, Typography, Flex, Row, Col, Card, Tooltip } from "antd";
+import { Button, Typography, Flex, Row, Col, Tooltip } from "antd";
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
 import { DownOutlined, UpOutlined, AppstoreOutlined, HeartOutlined, HeartFilled, EditOutlined, TagOutlined, CloseOutlined, WarningOutlined, StarFilled } from "@ant-design/icons";
 
@@ -47,6 +47,7 @@ import { SLOGAN, SUPPORTED_AI_TOOLS, TITLE, DESCRIPTION, DEFAULT_FAVORITE_IDS, A
 import { toBcp47 } from "@site/src/utils/i18n";
 import { toJsonLd } from "@site/src/utils/jsonLd";
 import PromptCard from "@site/src/components/PromptCard";
+import { preloadDetail } from "@site/src/components/PromptCard/preloadDetail";
 import { useFavorite } from "@site/src/hooks/useFavorite";
 import { PromptCardSkeleton } from "@site/src/components/PromptCardSkeleton";
 import { lazyWithRetry, lazyOptional } from "@site/src/utils/lazyRetry";
@@ -250,6 +251,29 @@ interface HomeData {
 interface ShowcaseCardsProps extends HomeData {
   onOpenModal: (data: any) => void;
 }
+
+interface OfficialCardColumnProps {
+  card: HomepageCard;
+  deferred: boolean;
+  enterIndex?: number;
+  isFavorite: boolean;
+  isLoggedIn: boolean;
+  onToggleFavorite: (id: number, isComm: boolean) => void;
+  onOpenModal: ShowcaseCardsProps["onOpenModal"];
+}
+
+const OfficialCardColumn = React.memo(({ card, deferred, enterIndex, ...actions }: OfficialCardColumnProps) => (
+  <Col
+    xs={24}
+    sm={12}
+    md={8}
+    lg={6}
+    xl={6}
+    className={clsx(enterIndex !== undefined && styles.cardEnter, deferred && styles.cardDeferred)}
+    style={enterIndex !== undefined ? { animationDelay: `${enterIndex * 0.05}s` } : undefined}>
+    <PromptCard type="data" data={card} copyCount={getWeight(card)} {...actions} />
+  </Col>
+));
 
 const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, defaultFavorData, defaultOtherData }) => {
   const { userAuth, getUserAuth, authLoading } = useContext(AuthContext);
@@ -518,6 +542,19 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
     prevOtherCountRef.current = otherPrompts.length;
   }, [otherPrompts.length]);
 
+  const renderOfficialCard = (card: HomepageCard, index: number, enterIndex?: number) => (
+    <OfficialCardColumn
+      key={card.id}
+      card={card}
+      deferred={index >= 4}
+      enterIndex={enterIndex}
+      isFavorite={favoriteIdSet.has(card.id)}
+      isLoggedIn={isLoggedIn}
+      onToggleFavorite={handleToggleFavorite}
+      onOpenModal={onOpenModal}
+    />
+  );
+
   if (isFiltered && filteredCards.length === 0 && filteredCommus.length === 0) {
     return (
       <section className="margin-top--sm margin-bottom--sm">
@@ -572,19 +609,7 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
                   <SearchBar />
                 </div>
                 <Row gutter={[16, 16]}>
-                  {favoritePrompts.map((user, index) => (
-                    <Col key={user.id} xs={24} sm={12} md={8} lg={6} xl={6} className={index >= 4 ? styles.cardDeferred : undefined}>
-                      <PromptCard
-                        type="data"
-                        data={user}
-                        copyCount={getWeight(user)}
-                        isFavorite={favoriteIdSet.has(user.id)}
-                        isLoggedIn={isLoggedIn}
-                        onToggleFavorite={handleToggleFavorite}
-                        onOpenModal={onOpenModal}
-                      />
-                    </Col>
-                  ))}
+                  {favoritePrompts.map((user, index) => renderOfficialCard(user, index))}
                 </Row>
               </div>
             </div>
@@ -604,28 +629,10 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
             </div>
             <Row gutter={[16, 16]}>
               {otherPrompts.map((user, index) => {
-                const isNew = index >= prevOtherCountRef.current;
-                const isBelowFold = index >= 4;
+                const enterIndex = index - prevOtherCountRef.current;
                 return (
                   <React.Fragment key={user.id}>
-                    <Col
-                      xs={24}
-                      sm={12}
-                      md={8}
-                      lg={6}
-                      xl={6}
-                      className={clsx(isNew && styles.cardEnter, isBelowFold && styles.cardDeferred)}
-                      style={isNew ? { animationDelay: `${(index - prevOtherCountRef.current) * 0.05}s` } : undefined}>
-                      <PromptCard
-                        type="data"
-                        data={user}
-                        copyCount={getWeight(user)}
-                        isFavorite={favoriteIdSet.has(user.id)}
-                        isLoggedIn={isLoggedIn}
-                        onToggleFavorite={handleToggleFavorite}
-                        onOpenModal={onOpenModal}
-                      />
-                    </Col>
+                    {renderOfficialCard(user, index, enterIndex >= 0 ? enterIndex : undefined)}
                     {(index + 1) % 24 === 0 && index + 1 < otherPrompts.length && <AdCardSlot />}
                   </React.Fragment>
                 );
@@ -697,17 +704,7 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
               })}
               {visibleFilteredCards.map((user, index) => (
                 <React.Fragment key={user.id}>
-                  <Col xs={24} sm={12} md={8} lg={6} xl={6} className={(filteredCommus.length + index) >= 4 ? styles.cardDeferred : undefined}>
-                    <PromptCard
-                      type="data"
-                      data={user}
-                      copyCount={getWeight(user)}
-                      isFavorite={favoriteIdSet.has(user.id)}
-                      isLoggedIn={isLoggedIn}
-                      onToggleFavorite={handleToggleFavorite}
-                      onOpenModal={onOpenModal}
-                    />
-                  </Col>
+                  {renderOfficialCard(user, filteredCommus.length + index)}
                   {(filteredCommus.length + index + 1) % 24 === 0 && index + 1 < visibleFilteredCards.length && <AdCardSlot />}
                 </React.Fragment>
               ))}
@@ -842,24 +839,29 @@ const PageHeader: React.FC<MySpaceStats & {
       </Flex>
 
       {userAuth && (
-        <Card
+        <Flex
+          justify="space-around"
+          align="center"
+          wrap="wrap"
+          gap={16}
           style={{
+            padding: "16px 24px",
+            color: "var(--ant-color-text)",
+            fontSize: "var(--ant-font-size)",
+            lineHeight: "var(--ant-line-height)",
             borderRadius: 12,
             border: "1px solid var(--site-color-hairline)",
             background: "var(--ifm-background-surface-color)",
             boxShadow: "var(--site-shadow-xs)",
-          }}
-          styles={{ body: { padding: "16px 24px" } }}>
-          <Flex justify="space-around" align="center" wrap="wrap" gap={16}>
-            <StatItem icon={<AppstoreOutlined />} label={<Translate id="myCollection.stats.total">总计</Translate>} value={totalItems} />
-            <StatDivider />
-            <StatItem icon={<EditOutlined />} label={<Translate id="myCollection.stats.prompts">我的提示词</Translate>} value={totalPrompts} />
-            <StatDivider />
-            <StatItem icon={<HeartOutlined />} label={<Translate id="myCollection.stats.favorites">收藏</Translate>} value={totalFavorites} />
-            <StatDivider />
-            <StatItem icon={<TagOutlined />} label={<Translate id="myCollection.stats.tags">自定义标签</Translate>} value={totalTags} />
-          </Flex>
-        </Card>
+          }}>
+          <StatItem icon={<AppstoreOutlined />} label={<Translate id="myCollection.stats.total">总计</Translate>} value={totalItems} />
+          <StatDivider />
+          <StatItem icon={<EditOutlined />} label={<Translate id="myCollection.stats.prompts">我的提示词</Translate>} value={totalPrompts} />
+          <StatDivider />
+          <StatItem icon={<HeartOutlined />} label={<Translate id="myCollection.stats.favorites">收藏</Translate>} value={totalFavorites} />
+          <StatDivider />
+          <StatItem icon={<TagOutlined />} label={<Translate id="myCollection.stats.tags">自定义标签</Translate>} value={totalTags} />
+        </Flex>
       )}
     </div>
   );
@@ -1016,7 +1018,7 @@ export default function HomePage({ defaultFavorData, defaultOtherData }: HomeDat
     if (!ExecutionEnvironment.canUseDOM) return;
     const idleTask = () => {
       cleanupLegacyCache();
-      import("@site/src/components/PromptDetailModal");
+      preloadDetail();
     };
     if ("requestIdleCallback" in window) {
       const handle = (window as any).requestIdleCallback(idleTask, { timeout: 3000 });

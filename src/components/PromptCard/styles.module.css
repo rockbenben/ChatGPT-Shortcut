@@ -1,5 +1,10 @@
 /* Prompt Card — 柔和工作台卡片体系 */
 .showcaseCard {
+  height: 100%;
+  color: var(--ant-color-text, var(--ifm-color-content));
+  font-family: var(--ant-font-family, inherit);
+  font-size: var(--ant-font-size, 14px);
+  line-height: var(--ant-line-height, 1.57143);
   border-radius: 12px;
   border: 1px solid var(--site-color-hairline);
   background-color: var(--ifm-background-surface-color);
@@ -15,10 +20,13 @@
     box-shadow 0.16s var(--site-motion-emphasized);
 }
 
+.showcaseCard[role="button"] {
+  cursor: pointer;
+}
+
 @media (hover: hover) {
   .showcaseCard:hover {
     transform: translateY(-2px);
-    border-color: rgba(var(--ifm-color-primary-rgb), 0.45);
     box-shadow: var(--site-shadow-md);
   }
 }

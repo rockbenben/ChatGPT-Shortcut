@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { Card, Skeleton, Row, Col } from "antd";
+import { Skeleton, Row, Col } from "antd";
 import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
 
 interface PromptCardSkeletonProps {
@@ -41,22 +41,16 @@ export const PromptCardSkeleton: React.FC<PromptCardSkeletonProps> = ({ count = 
           style={{
             minHeight: 250,
           }}>
-          <Card
-            variant="borderless"
+          <div
             style={{
               borderRadius: 12,
               border: "1px solid var(--site-color-hairline)",
               backgroundColor: "var(--ifm-background-surface-color)",
               boxShadow: "var(--site-shadow-xs)",
               height: "100%",
-            }}
-            styles={{
-              body: {
-                display: "flex",
-                flexDirection: "column",
-                height: "100%",
-                padding: 0,
-              },
+              display: "flex",
+              flexDirection: "column",
+              lineHeight: "var(--ant-line-height, 1.57143)",
             }}>
             <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "16px 16px 14px", gap: 10 }}>
               <Skeleton.Input active size="small" style={{ width: "68%" }} />
@@ -69,7 +63,7 @@ export const PromptCardSkeleton: React.FC<PromptCardSkeletonProps> = ({ count = 
               <Skeleton.Button active size="small" style={{ width: 52, minWidth: 52 }} />
               <Skeleton.Avatar active size="small" />
             </div>
-          </Card>
+          </div>
         </Col>
       ))}
     </Row>

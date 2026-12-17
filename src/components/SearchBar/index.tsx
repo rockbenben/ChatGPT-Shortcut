@@ -85,7 +85,7 @@ export function useFilteredPrompts(searchMode: "default" | "myfavor" | "myprompt
     // 将多次初始 setState 合并到一次低优更新，避免 hydration 尚未完全时触发高优刷新
     startTransition(() => {
       const validTags = tags.filter((tag) => TagList.includes(tag as TagType)) as TagType[];
-      setSelectedTags(validTags);
+      setSelectedTags((prev) => !search && !validTags.length && !prev.length ? prev : validTags);
       // 空串归一成 null：`?name=` 是空查询而不是"查一个空词"，留着 "" 会让 isFiltered 为真
       // 却搜不到任何东西，页面谎报「没有找到匹配的提示词」。
       setSearchName(search || null);

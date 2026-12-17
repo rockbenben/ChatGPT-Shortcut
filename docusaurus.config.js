@@ -171,6 +171,24 @@ const config = {
         },
       };
     },
+    // 默认 common 只抽取至少一半页面使用的模块。首页与社区列表还共用卡片、搜索等代码。
+    function sharedPageModules() {
+      return {
+        name: "shared-page-modules",
+        configureWebpack(_config, isServer) {
+          if (isServer) return {};
+          return {
+            optimization: {
+              splitChunks: {
+                cacheGroups: {
+                  sharedApp: { test: /[\\/]src[\\/]/, minChunks: 2, minSize: 30000, priority: 10, reuseExistingChunk: true },
+                },
+              },
+            },
+          };
+        },
+      };
+    },
     // Docusaurus 对 **server 编译**关死了 splitChunks（node_modules/@docusaurus/core/lib/
     // webpack/base.js: `splitChunks: isServer ? false : {...}`），于是每个异步路由 chunk
     // 都要把 antd / @ant-design/icons / react 这些共享依赖各复制一份。

@@ -1,9 +1,10 @@
 import React, { ReactNode } from "react";
-import { Card, Flex } from "antd";
+import { Flex } from "antd";
 import { LinkOutlined } from "@ant-design/icons";
 import { translate } from "@docusaurus/Translate";
 import clsx from "clsx";
 import styles from "./styles.module.css";
+import { preloadDetail } from "./preloadDetail";
 
 /**
  * antd 多行省略靠 `display:-webkit-box` + `-webkit-line-clamp`，而 flex 子项的 display
@@ -29,18 +30,16 @@ export const PromptSourceLink: React.FC<{ href?: string }> = ({ href }) =>
 interface BasePromptCardProps {
   title?: ReactNode;
   titleExtra?: ReactNode;
-  actions?: ReactNode[];
   footer?: ReactNode;
   children?: ReactNode;
   className?: string;
   style?: React.CSSProperties;
-  loading?: boolean;
   id?: string;
   onCardClick?: () => void;
 }
 
 export const BasePromptCard = React.forwardRef<HTMLDivElement, BasePromptCardProps>(
-  ({ title, titleExtra, actions, footer, children, className, style, loading, id, onCardClick, ...rest }, ref) => {
+  ({ title, titleExtra, footer, children, className, style, id, onCardClick, ...rest }, ref) => {
     const handleCardKeyDown = onCardClick
       ? (e: React.KeyboardEvent<HTMLDivElement>) => {
           if (e.target !== e.currentTarget) return;
@@ -51,46 +50,19 @@ export const BasePromptCard = React.forwardRef<HTMLDivElement, BasePromptCardPro
         }
       : undefined;
 
-    const handlePreload = onCardClick
-      ? () => {
-          import("@site/src/components/PromptDetailModal");
-        }
-      : undefined;
+    const handlePreload = onCardClick ? preloadDetail : undefined;
 
     return (
-      <Card
+      <div
         ref={ref}
         id={id}
-        hoverable
-        loading={loading}
         className={clsx(styles.showcaseCard, className)}
         role={onCardClick ? "button" : undefined}
         tabIndex={onCardClick ? 0 : undefined}
         onKeyDown={handleCardKeyDown}
         onPointerEnter={handlePreload}
         onTouchStart={handlePreload}
-        style={{
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          borderColor: "var(--site-color-hairline)",
-          cursor: onCardClick ? "pointer" : undefined,
-          ...style,
-        }}
-        styles={{
-          body: {
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            padding: 0,
-          },
-          actions: {
-            borderTop: "1px solid var(--site-color-hairline)",
-            backgroundColor: "transparent",
-            padding: "8px 12px",
-          },
-        }}
-        actions={actions}
+        style={style}
         onClick={onCardClick}
         {...rest}>
         <div className={styles.cardContent}>
@@ -107,7 +79,7 @@ export const BasePromptCard = React.forwardRef<HTMLDivElement, BasePromptCardPro
             {footer}
           </div>
         )}
-      </Card>
+      </div>
     );
   },
 );
