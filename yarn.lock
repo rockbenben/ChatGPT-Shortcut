@@ -190,10 +190,10 @@
   dependencies:
     "@ant-design/fast-color" "^3.0.0"
 
-"@ant-design/cssinjs-utils@^2.1.2":
-  version "2.1.2"
-  resolved "https://registry.npmjs.org/@ant-design/cssinjs-utils/-/cssinjs-utils-2.1.2.tgz#a4a57e02dd7e7c3732ab7f1df406df98b5542d12"
-  integrity sha512-5fTHQ158jJJ5dC/ECeyIdZUzKxE/mpEMRZxthyG1sw/AKRHKgJBg00Yi6ACVXgycdje7KahRNvNET/uBccwCnA==
+"@ant-design/cssinjs-utils@^2.1.3":
+  version "2.1.3"
+  resolved "https://registry.npmjs.org/@ant-design/cssinjs-utils/-/cssinjs-utils-2.1.3.tgz#9b41895919fd5df38a71435df303fe617adabdfe"
+  integrity sha512-WD/40OgZ+r4GdOwk9G3jZMfZwZFvYLA1JaWCfZ+u7EjprK8Qih5r/SxCI4hCDwx+wOulsc8JyptuNYNYx1EajA==
   dependencies:
     "@ant-design/cssinjs" "^2.1.2"
     "@babel/runtime" "^7.23.2"
@@ -2195,10 +2195,10 @@
     "@giphy/js-types" "*"
     uuid "^11.1.1"
 
-"@giphy/react-components@^10.2.0":
-  version "10.2.0"
-  resolved "https://registry.npmjs.org/@giphy/react-components/-/react-components-10.2.0.tgz#b395cb855f59027abef60ede369812d31654801b"
-  integrity sha512-CHxh71ACRMBkNCJ+eeAtVWbN3vcdZD5ck07EnWOUJte1QBvVgZmUrUPa6CdbsGeI8QZ8W7NZb74XpEbkZSxG6Q==
+"@giphy/react-components@^10.2.1":
+  version "10.2.1"
+  resolved "https://registry.npmjs.org/@giphy/react-components/-/react-components-10.2.1.tgz#934c45068f5abee9cd54392e67dd9730dedf930b"
+  integrity sha512-5E6P/DLJOWFxT86lO3+8eM77XQofX6e1WrurM/pTcRsYPqdt9FrmgLeqaON53gJ/86akPysntQ9MfghO0oXb/A==
   dependencies:
     "@giphy/colors" "*"
     "@giphy/js-analytics" "*"
@@ -2781,20 +2781,29 @@
     "@rc-component/util" "^1.9.0"
     clsx "^2.1.1"
 
-"@rc-component/drawer@~1.4.3":
-  version "1.4.3"
-  resolved "https://registry.npmjs.org/@rc-component/drawer/-/drawer-1.4.3.tgz#b196f9e46f5de1eb9d1c36b1449430c73cbb3d1c"
-  integrity sha512-7gqhmv9K4VQnpOR8JQfwBU2QxgjeRP/1MroKqXg7CDvrt8dghIpQ9ungD9JlrAlpyYmV4ziwRZeyc2ks++9L4g==
+"@rc-component/drawer@~1.4.4":
+  version "1.4.4"
+  resolved "https://registry.npmjs.org/@rc-component/drawer/-/drawer-1.4.4.tgz#426fa3f99552122ca0786c53e117571d1e479e3d"
+  integrity sha512-UbFpM1rZu8a6dEFoCJrNg4gF+9QBTErie0Uggm/CEK6EfsCfFFvgKK/6VEE8b0jF+3iGKG9TqC8pXBfAYFmmgQ==
   dependencies:
     "@rc-component/motion" "^1.1.4"
     "@rc-component/portal" "^2.1.3"
     "@rc-component/util" "^1.11.1"
     clsx "^2.1.1"
 
-"@rc-component/dropdown@~2.0.0", "@rc-component/dropdown@~2.0.1":
+"@rc-component/dropdown@~2.0.0":
   version "2.0.1"
   resolved "https://registry.npmjs.org/@rc-component/dropdown/-/dropdown-2.0.1.tgz#7736f5d7cffe1e4996f71065205d9fb3fb02d6d3"
   integrity sha512-ZZncN8mWNbC5U+YAUQUNXT/R5gOF7HxplEnK979CGjVVLvfp/ULb8IqE8sLU8bKVk7oWqv8cAt4DL0iGoGvNrA==
+  dependencies:
+    "@rc-component/trigger" "^3.0.0"
+    "@rc-component/util" "^1.11.1"
+    clsx "^2.1.1"
+
+"@rc-component/dropdown@~2.0.2":
+  version "2.0.2"
+  resolved "https://registry.npmjs.org/@rc-component/dropdown/-/dropdown-2.0.2.tgz#467b6d3c4477e036a977dda0481d19fb22d73954"
+  integrity sha512-4qdxObernGD8+TVA87f3N0TrsQJXvogzCBlqVxKwnO6YBcavx10V4AOBe6EDyI/X+cTfLnSuDzLQOKoxgIepmQ==
   dependencies:
     "@rc-component/trigger" "^3.0.0"
     "@rc-component/util" "^1.11.1"
@@ -2809,7 +2818,7 @@
     "@rc-component/util" "^1.11.1"
     clsx "^2.1.1"
 
-"@rc-component/image@~1.10.0":
+"@rc-component/image@~1.10.1":
   version "1.10.1"
   resolved "https://registry.npmjs.org/@rc-component/image/-/image-1.10.1.tgz#f49cb658bb874d85cbf1dc14d32cea6cd591f3ad"
   integrity sha512-7sTn7OPKersX02jCp+iLyE4rjz1A6OS2UJKBJLAL+bdFPSC3wP9DC546ZMVroCeG8n2p2dq8/Jt4latiA1xF9g==
@@ -2819,16 +2828,16 @@
     "@rc-component/util" "^1.13.0"
     clsx "^2.1.1"
 
-"@rc-component/input-number@~1.8.0":
-  version "1.8.0"
-  resolved "https://registry.npmjs.org/@rc-component/input-number/-/input-number-1.8.0.tgz#b6d5de886f7bfca6cd67a6ed27e9d133a37a4c1e"
-  integrity sha512-6hyI17JGZ/P3LXEqDZ3fRmcdNVTAS6aBbZ/cvKu0xCz3v3IF5t8OxCddjy/oSCSBcu+iLh878BbHEgeqKBHQ3A==
+"@rc-component/input-number@~1.8.1":
+  version "1.8.1"
+  resolved "https://registry.npmjs.org/@rc-component/input-number/-/input-number-1.8.1.tgz#2b29ab03099ecaf066f31a6e810a0c2d9e6dedef"
+  integrity sha512-Tol6NOgw3gdMaquUv1KHid3SQl9SXpZLMsTl6ZoP1ZlftOxhC9Tv6wnd+oqOIfWGYNtRRfbzYwQDDfbjAwBHCw==
   dependencies:
     "@rc-component/mini-decimal" "^1.1.1"
     "@rc-component/util" "^1.14.0"
     clsx "^2.1.1"
 
-"@rc-component/input@~1.4.1":
+"@rc-component/input@~1.4.1", "@rc-component/input@~1.4.2":
   version "1.4.2"
   resolved "https://registry.npmjs.org/@rc-component/input/-/input-1.4.2.tgz#34184f1dc123a1b0808c3ca6be05102277362bac"
   integrity sha512-aB6sGF9uWqSi+C9us/Fk5KG5dOiQbA+5xqGHIO7bDF/FuwZjOa3/P1Xyk255dRnzEJS3qYXa/LJV8ARvgJmNHw==
@@ -2837,10 +2846,10 @@
     "@rc-component/util" "^1.14.0"
     clsx "^2.1.1"
 
-"@rc-component/listy@~1.4.0":
-  version "1.4.0"
-  resolved "https://registry.npmjs.org/@rc-component/listy/-/listy-1.4.0.tgz#9650402465cdd5577286c5eb8d7ad2cd4f8a0e3b"
-  integrity sha512-enNtH2D3nU00qqP+YFxG3V3rnaXpN6HecFUIc/Q5SjxFmg8Ab20os1odn90Bam5y+ZIiOh52HUqvu4HwZv8pkQ==
+"@rc-component/listy@~1.5.0":
+  version "1.5.0"
+  resolved "https://registry.npmjs.org/@rc-component/listy/-/listy-1.5.0.tgz#69d57a1e14fbc211f4e97926d99b5962857c9428"
+  integrity sha512-CaasGzuolTQ7GtE8iA8vDXh5DESb3AsA+3SsxOj1P24q4vRwl83r5aNfa8gEduwfmLnxsOm74MxGhC15Bk1MkA==
   dependencies:
     "@rc-component/motion" "^1.1.4"
     "@rc-component/portal" "^2.0.0"
@@ -2860,7 +2869,7 @@
     "@rc-component/util" "^1.14.0"
     clsx "^2.1.1"
 
-"@rc-component/menu@~1.6.0", "@rc-component/menu@~1.6.2":
+"@rc-component/menu@~1.6.0", "@rc-component/menu@~1.6.3":
   version "1.6.3"
   resolved "https://registry.npmjs.org/@rc-component/menu/-/menu-1.6.3.tgz#5e1186fbecef7dbeec3740f88c49bf68210d9d70"
   integrity sha512-EIwGzPgJqIPx4J5FQLGVgP0iKDzatddIb8gOxvUmGzGptB0XPEQ3svGGTLUv107nhBbaHxxhhASWlt2IVXCi7w==
@@ -2886,7 +2895,7 @@
     "@rc-component/util" "^1.11.1"
     clsx "^2.1.1"
 
-"@rc-component/mutate-observer@^2.0.1":
+"@rc-component/mutate-observer@^2.0.2":
   version "2.0.2"
   resolved "https://registry.npmjs.org/@rc-component/mutate-observer/-/mutate-observer-2.0.2.tgz#3afe298a6523a8cf6bd4a704b6958acc3568b2cb"
   integrity sha512-j1pZl4KViPS7pRbCj7fKf65H+SyiaE+5i1V7H+YwrF4wK3uTaxo/6PwOoOq1Qgcr0gyyyIR43f2SVyNw3eDHZQ==
@@ -2954,12 +2963,12 @@
   dependencies:
     "@babel/runtime" "^7.24.7"
 
-"@rc-component/rate@~1.0.1":
-  version "1.0.1"
-  resolved "https://registry.npmjs.org/@rc-component/rate/-/rate-1.0.1.tgz#836c3c0bea69047f4234383e2ce6ab83a02ee26a"
-  integrity sha512-bkXxeBqDpl5IOC7yL7GcSYjQx9G8H+6kLYQnNZWeBYq2OYIv1MONd6mqKTjnnJYpV0cQIU2z3atdW0j1kttpTw==
+"@rc-component/rate@~1.0.2":
+  version "1.0.2"
+  resolved "https://registry.npmjs.org/@rc-component/rate/-/rate-1.0.2.tgz#358d09208a788ed0b0c484d51255375d08cbe009"
+  integrity sha512-teUQ02Irg6Ho20JdnN7vstX+bPHwSBdVP/63lpGVJVuJPEfbK5sEjJ/rz8Rgfa7FYO2fRPKMUcKMrPcdQakzeQ==
   dependencies:
-    "@rc-component/util" "^1.3.0"
+    "@rc-component/util" "^1.11.1"
     clsx "^2.1.1"
 
 "@rc-component/resize-observer@^1.0.0", "@rc-component/resize-observer@^1.0.1", "@rc-component/resize-observer@^1.1.1", "@rc-component/resize-observer@^1.1.2":
@@ -2979,7 +2988,7 @@
     "@rc-component/util" "^1.11.1"
     clsx "^2.1.1"
 
-"@rc-component/select@~1.12.0":
+"@rc-component/select@~1.12.0", "@rc-component/select@~1.12.1":
   version "1.12.1"
   resolved "https://registry.npmjs.org/@rc-component/select/-/select-1.12.1.tgz#9ffc03945d3f07fdb04f643c89d1d6410fe89ea7"
   integrity sha512-zI4wio/kg2PKonD2LZXlKX5grdAjU3ThpReuq3bseMUsEo2XXAAurGUNaXh5GYpoquGf8fJbQlNeB/ewXyQStQ==
@@ -2990,7 +2999,7 @@
     "@rc-component/virtual-list" "^1.2.0"
     clsx "^2.1.1"
 
-"@rc-component/slider@~1.2.1":
+"@rc-component/slider@~1.2.2":
   version "1.2.2"
   resolved "https://registry.npmjs.org/@rc-component/slider/-/slider-1.2.2.tgz#867f7cd6bc59dc1e43f2b275f6a6688e3a5bef95"
   integrity sha512-DrzJRjZVGK6N/zYKAsi6k1g1IwTxVSDUA7SzgzQ5IOJz1nY3kLtq70t0T0Pw5yOYi1LNlt0rzCWaFvZmYsX6Gw==
@@ -2998,7 +3007,7 @@
     "@rc-component/util" "^1.13.0"
     clsx "^2.1.1"
 
-"@rc-component/steps@~1.2.3":
+"@rc-component/steps@~1.2.5":
   version "1.2.5"
   resolved "https://registry.npmjs.org/@rc-component/steps/-/steps-1.2.5.tgz#40ce9e46f578228e40db18b693210c5b0e71f388"
   integrity sha512-f0K114h0K2V7WaETEAPjwyo+ycL4+8OIz1x8WgqJCymeUJti4yT9eoFU8HMB0VVcvyoJ/iAHyYc9jMs/HtJeaw==
@@ -3006,22 +3015,22 @@
     "@rc-component/util" "^1.13.0"
     clsx "^2.1.1"
 
-"@rc-component/switch@~1.0.3":
-  version "1.0.3"
-  resolved "https://registry.npmjs.org/@rc-component/switch/-/switch-1.0.3.tgz#d6efa8a17ca9c35f0838321c1cfe0b9adb954523"
-  integrity sha512-Jgi+EbOBquje/XNdofr7xbJQZPYJP+BlPfR0h+WN4zFkdtB2EWqEfvkXJWeipflwjWip0/17rNbxEAqs8hVHfw==
+"@rc-component/switch@~1.0.4":
+  version "1.0.4"
+  resolved "https://registry.npmjs.org/@rc-component/switch/-/switch-1.0.4.tgz#029b6247717bb895f38f426f5b137ba7f2567732"
+  integrity sha512-tjs5udQJ9VIS379J0SETrZWCfQd+Y0jPVu04Th5x70iQj0xo1VlqM8+fXGV3Ska/0odK172fOhj4OhtF3ho3hg==
   dependencies:
-    "@rc-component/util" "^1.3.0"
+    "@rc-component/util" "^1.11.1"
     clsx "^2.1.1"
 
-"@rc-component/table@~1.12.0":
-  version "1.12.0"
-  resolved "https://registry.npmjs.org/@rc-component/table/-/table-1.12.0.tgz#d4a8aa0a14f01764755c94a9c5b04ce203ba834a"
-  integrity sha512-uyrnUDucOKR7BeXRtw3v2CM/LkuXjbvFhM1+HFdUc11Vkfc4aEXgHjPXvi6jKK8NuS3Yt4wMgBuLVIRTPJoqwQ==
+"@rc-component/table@~1.12.1":
+  version "1.12.1"
+  resolved "https://registry.npmjs.org/@rc-component/table/-/table-1.12.1.tgz#8276b6314012a658c60561898cf6b547cff721b8"
+  integrity sha512-+Y81jY5LJ0y1YJuyWoEVl7OrvllDyZlJVTU13eDefXeVWf4XHo9ZlLCNYlu2Lj5CWr3Xh5Dw2MA+tBT+chNahQ==
   dependencies:
     "@rc-component/context" "^2.0.1"
     "@rc-component/resize-observer" "^1.0.0"
-    "@rc-component/util" "^1.11.1"
+    "@rc-component/util" "^1.13.0"
     "@rc-component/virtual-list" "^1.0.1"
     clsx "^2.1.1"
 
@@ -3037,16 +3046,16 @@
     "@rc-component/util" "^1.13.0"
     clsx "^2.1.1"
 
-"@rc-component/tooltip@~1.5.2":
-  version "1.5.2"
-  resolved "https://registry.npmjs.org/@rc-component/tooltip/-/tooltip-1.5.2.tgz#616366cd797626b08fb134458468dd489d4949da"
-  integrity sha512-VLq4BclU3LgRe46g2hTr2bdsM8tFYs7dVwpuD88rPNNg4lCGe8mBSS4FiRzYzS+ffnZ46y4SI8KYKo9K7qBnhw==
+"@rc-component/tooltip@~1.5.3":
+  version "1.5.3"
+  resolved "https://registry.npmjs.org/@rc-component/tooltip/-/tooltip-1.5.3.tgz#bf287ce9506d8e4f6fccf92f71aefbdcc6498b68"
+  integrity sha512-d9vatWsuB5QVLKIZ63xKXRJJluaqSyJF/Ui752k1XEalXExKDCJvKOyoetg7dRssAmiSNoo9DeNjyaz/WlYAtA==
   dependencies:
     "@rc-component/trigger" "^3.10.0"
     "@rc-component/util" "^1.11.1"
     clsx "^2.1.1"
 
-"@rc-component/tour@~2.4.0":
+"@rc-component/tour@~2.4.1":
   version "2.4.1"
   resolved "https://registry.npmjs.org/@rc-component/tour/-/tour-2.4.1.tgz#c437bf5eb0fe60e0c06f0a2bfa8cbe66bb8eaf26"
   integrity sha512-E+4eLtT48an4wZaBHftLx277z4GHAyKn+XsfkEmSD2nFKk4lJdQBayYlsxwCpj4RAIbOx9BBikEI5Bf+K4LlCw==
@@ -3755,10 +3764,10 @@
     "@types/history" "^4.7.11"
     "@types/react" "*"
 
-"@types/react@*", "@types/react@^19.3.3":
-  version "19.3.3"
-  resolved "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz#eba04bdeb1862d66507c2b49ee23ab71d554cb04"
-  integrity sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==
+"@types/react@*", "@types/react@^19.3.4":
+  version "19.3.4"
+  resolved "https://registry.npmjs.org/@types/react/-/react-19.3.4.tgz#882a2b342cabbe05d451dad63be6d55bce579c2f"
+  integrity sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==
   dependencies:
     csstype "^3.2.2"
 
@@ -4145,14 +4154,14 @@ ansis@^3.2.0:
   resolved "https://registry.npmjs.org/ansis/-/ansis-3.17.0.tgz#fa8d9c2a93fe7d1177e0c17f9eeb562a58a832d7"
   integrity sha512-0qWUglt9JEqLFr3w1I1pbrChn1grhaiAR2ocX1PP/flRmxgtwTzPFFFnfIlD6aMOLQZgSuCRlidD70lvx8yhzg==
 
-antd@^6.7.2:
-  version "6.7.2"
-  resolved "https://registry.npmjs.org/antd/-/antd-6.7.2.tgz#517f668d25330bb729d2c7f1ed46e82e3b0330f0"
-  integrity sha512-pOYblXwhVNTUMpRcp2765YYW4i8aq8s3SOZYlP0I/ALI7l9zynXCfofLn+oaEezQeZlvFQFJXXmzK4qr0dXHLw==
+antd@^6.7.4:
+  version "6.7.4"
+  resolved "https://registry.npmjs.org/antd/-/antd-6.7.4.tgz#fbd6769dbdcee1ddd7366fb192da874847f21946"
+  integrity sha512-M0NVtaZBAweChBV8425omB+2paBnLHE0n/T8ONzVUKEtdz1EZHnWRV2WCH1tIv1GbR6GSOt6xt/cFrG7kJA6MA==
   dependencies:
     "@ant-design/colors" "^8.0.1"
     "@ant-design/cssinjs" "~2.1.2"
-    "@ant-design/cssinjs-utils" "^2.1.2"
+    "@ant-design/cssinjs-utils" "^2.1.3"
     "@ant-design/fast-color" "^3.0.1"
     "@ant-design/icons" "^6.3.4"
     "@ant-design/react-slick" "~2.0.0"
@@ -4162,33 +4171,33 @@ antd@^6.7.2:
     "@rc-component/collapse" "~1.3.0"
     "@rc-component/color-picker" "~3.1.1"
     "@rc-component/dialog" "~1.10.0"
-    "@rc-component/drawer" "~1.4.3"
-    "@rc-component/dropdown" "~2.0.1"
+    "@rc-component/drawer" "~1.4.4"
+    "@rc-component/dropdown" "~2.0.2"
     "@rc-component/form" "~1.8.6"
-    "@rc-component/image" "~1.10.0"
-    "@rc-component/input" "~1.4.1"
-    "@rc-component/input-number" "~1.8.0"
-    "@rc-component/listy" "~1.4.0"
+    "@rc-component/image" "~1.10.1"
+    "@rc-component/input" "~1.4.2"
+    "@rc-component/input-number" "~1.8.1"
+    "@rc-component/listy" "~1.5.0"
     "@rc-component/mentions" "~1.14.1"
-    "@rc-component/menu" "~1.6.2"
+    "@rc-component/menu" "~1.6.3"
     "@rc-component/motion" "^1.4.0"
-    "@rc-component/mutate-observer" "^2.0.1"
+    "@rc-component/mutate-observer" "^2.0.2"
     "@rc-component/notification" "~2.1.1"
     "@rc-component/pagination" "~1.7.0"
     "@rc-component/picker" "~1.17.0"
     "@rc-component/progress" "~1.1.0"
     "@rc-component/qrcode" "~2.0.0"
-    "@rc-component/rate" "~1.0.1"
+    "@rc-component/rate" "~1.0.2"
     "@rc-component/resize-observer" "^1.1.2"
     "@rc-component/segmented" "~1.4.0"
-    "@rc-component/select" "~1.12.0"
-    "@rc-component/slider" "~1.2.1"
-    "@rc-component/steps" "~1.2.3"
-    "@rc-component/switch" "~1.0.3"
-    "@rc-component/table" "~1.12.0"
+    "@rc-component/select" "~1.12.1"
+    "@rc-component/slider" "~1.2.2"
+    "@rc-component/steps" "~1.2.5"
+    "@rc-component/switch" "~1.0.4"
+    "@rc-component/table" "~1.12.1"
     "@rc-component/tabs" "~2.0.0"
-    "@rc-component/tooltip" "~1.5.2"
-    "@rc-component/tour" "~2.4.0"
+    "@rc-component/tooltip" "~1.5.3"
+    "@rc-component/tour" "~2.4.1"
     "@rc-component/tree" "~1.5.3"
     "@rc-component/tree-select" "~1.19.0"
     "@rc-component/trigger" "^3.10.1"
@@ -4197,7 +4206,6 @@ antd@^6.7.2:
     clsx "^2.1.1"
     dayjs "^1.11.11"
     scroll-into-view-if-needed "^3.2.1"
-    throttle-debounce "^5.0.2"
 
 anymatch@~3.1.2:
   version "3.1.3"
@@ -4264,15 +4272,14 @@ autoprefixer@^10.4.19, autoprefixer@^10.4.23:
     picocolors "^1.1.1"
     postcss-value-parser "^4.2.0"
 
-axios@^1.21.1:
-  version "1.21.1"
-  resolved "https://registry.npmjs.org/axios/-/axios-1.21.1.tgz#e15d57924d677aea9adb9f06b112b13b9ea0b9dd"
-  integrity sha512-6eI5Q/Y4u/Um9dDlsRoq5pY2rxnUTv+L4PpLitnbk/i4jb3MxLZ5CsN5Ih3IysbeRYK4pR+P7qfMsOQl9fwwFQ==
+axios@^1.22.0:
+  version "1.22.0"
+  resolved "https://registry.npmjs.org/axios/-/axios-1.22.0.tgz#eeeb6dac0acfb33ad66680b68ab443f7a9b47f47"
+  integrity sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==
   dependencies:
     follow-redirects "^1.16.2"
     form-data "^4.0.6"
     https-proxy-agent "^5.0.1"
-    proxy-from-env "^2.1.0"
 
 babel-loader@^9.2.1:
   version "9.2.1"
@@ -4906,9 +4913,9 @@ cosmiconfig@^8.1.3, cosmiconfig@^8.3.5:
     path-type "^4.0.0"
 
 cross-spawn@^7.0.3:
-  version "7.0.6"
-  resolved "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
-  integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
+  version "7.1.2"
+  resolved "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
+  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
   dependencies:
     path-key "^3.1.0"
     shebang-command "^2.0.0"
@@ -5040,10 +5047,10 @@ css-tree@~2.2.0:
     mdn-data "2.0.28"
     source-map-js "^1.0.1"
 
-css-what@^6.0.1, css-what@^6.1.0:
-  version "6.2.2"
-  resolved "https://registry.npmjs.org/css-what/-/css-what-6.2.2.tgz#cdcc8f9b6977719fdfbd1de7aec24abf756b9dea"
-  integrity sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==
+css-what@8.1.0, css-what@^6.0.1, css-what@^6.1.0:
+  version "8.1.0"
+  resolved "https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz#375bd359f9210646abc778dded43e5e15deaee3e"
+  integrity sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==
 
 cssdb@^8.6.0:
   version "8.12.1"
@@ -6711,10 +6718,10 @@ joi@^17.9.2:
     "@sideway/formula" "^3.0.1"
     "@sideway/pinpoint" "^2.0.0"
 
-js-cookie@^2.2.1:
-  version "2.2.1"
-  resolved "https://registry.npmjs.org/js-cookie/-/js-cookie-2.2.1.tgz#69e106dc5d5806894562902aa5baec3744e9b2b8"
-  integrity sha512-HvdH2LzI/EAZcUwA8+0nKNtWHqS+ZmijLA30RwZA0bo7ToCckjK5MkGhjED9KoRcXO6BaGI3I9UIzSA1FKFPOQ==
+js-cookie@3.0.8, js-cookie@^2.2.1:
+  version "3.0.8"
+  resolved "https://registry.npmjs.org/js-cookie/-/js-cookie-3.0.8.tgz#444e6f4b27a5d844594fef61c9d6bca5f0787688"
+  integrity sha512-yeJd4aNAdYZQjaon2bpD/Gb0B/omw7HQOsynXXcOiWVCacbBcPlgn8S/d1X6blFSaHao7ozqtW7NZW19xpCtIw==
 
 "js-tokens@^3.0.0 || ^4.0.0", js-tokens@^4.0.0:
   version "4.0.0"
@@ -8816,11 +8823,6 @@ proxy-addr@~2.0.7:
     forwarded "0.2.0"
     ipaddr.js "1.9.1"
 
-proxy-from-env@^2.1.0:
-  version "2.1.0"
-  resolved "https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-2.1.0.tgz#a7487568adad577cfaaa7e88c49cab3ab3081aba"
-  integrity sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==
-
 punycode@^2.1.0:
   version "2.3.1"
   resolved "https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz#027422e2faec0b25e1549c3e1bd8309b9133b6e5"
@@ -8862,13 +8864,6 @@ quick-lru@^5.1.1:
   version "5.1.1"
   resolved "https://registry.npmjs.org/quick-lru/-/quick-lru-5.1.1.tgz#366493e6b3e42a3a6885e2e99d18f80fb7a8c932"
   integrity sha512-WuyALRjWPDGtt/wzJiadO5AXY+8hZ80hVpe6MyivgraREW751X3SbhRvG3eLKOYN+8VEvqLcf3wdnt44Z4S4SA==
-
-randombytes@^2.1.0:
-  version "2.1.0"
-  resolved "https://registry.npmjs.org/randombytes/-/randombytes-2.1.0.tgz#df6f84372f0270dc65cdf6291349ab7a473d4f2a"
-  integrity sha512-vYl3iOX+4CKUWuxGi9Ukhie6fsqXqS9FE2Zaic4tNFD2N2QQaXOMFbuKK4QmDHC0JO6B1Zp41J0LpT0oR68amQ==
-  dependencies:
-    safe-buffer "^5.1.0"
 
 range-parser@1.2.0:
   version "1.2.0"
@@ -9369,7 +9364,7 @@ run-parallel@^1.1.9:
   dependencies:
     queue-microtask "^1.2.2"
 
-safe-buffer@5.2.1, safe-buffer@>=5.1.0, safe-buffer@^5.1.0, safe-buffer@~5.2.0:
+safe-buffer@5.2.1, safe-buffer@>=5.1.0, safe-buffer@~5.2.0:
   version "5.2.1"
   resolved "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz#1eaf9fa9bdb1fdd4ec75f58f9cdb4e6b7827eec6"
   integrity sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==
@@ -9487,12 +9482,10 @@ send@~0.19.0, send@~0.19.1:
     range-parser "~1.2.1"
     statuses "~2.0.2"
 
-serialize-javascript@^6.0.0, serialize-javascript@^6.0.1:
-  version "6.0.2"
-  resolved "https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-6.0.2.tgz#defa1e055c83bf6d59ea805d8da862254eb6a6c2"
-  integrity sha512-Saa1xPByTTq2gdeFZYLLo+RFE35NHZkAbqZeWNd3BpzppeVisAqpDjcp8dyf6uIvEqJRd46jemmyA4iFIeVk8g==
-  dependencies:
-    randombytes "^2.1.0"
+serialize-javascript@7.1.5, serialize-javascript@^6.0.0, serialize-javascript@^6.0.1:
+  version "7.1.5"
+  resolved "https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-7.1.5.tgz#705b6c784c53c6012390b0698f9f874baafd65d3"
+  integrity sha512-8YxzXvpSvNitephSjF3hUd6xaNJJx8IPXFldxorGn38OqGkRzzSjtzoa2R5BD54jZrZ7kIb3df+oeOzWXEQ+bw==
 
 serve-handler@^6.1.7:
   version "6.1.8"
@@ -10011,7 +10004,7 @@ throttle-debounce@^3.0.1:
   resolved "https://registry.npmjs.org/throttle-debounce/-/throttle-debounce-3.0.1.tgz#32f94d84dfa894f786c9a1f290e7a645b6a19abb"
   integrity sha512-dTEWWNu6JmeVXY0ZYoPuH5cRIwc0MeGbJwah9KUNYSJwommQpCzTySTpEe8Gs1J23aeWEuAobe4Ag7EHVt/LOg==
 
-throttle-debounce@^5.0.0, throttle-debounce@^5.0.2:
+throttle-debounce@^5.0.0:
   version "5.0.2"
   resolved "https://registry.npmjs.org/throttle-debounce/-/throttle-debounce-5.0.2.tgz#ec5549d84e053f043c9fd0f2a6dd892ff84456b1"
   integrity sha512-B71/4oyj61iNH0KeCamLuE2rmKuTO5byTOSVwECM5FA7TiAiAW+UqTKZ9ERueC4qvgSttUhdmq1mXC3kJqGX7A==
@@ -10031,10 +10024,10 @@ tiny-warning@^1.0.0:
   resolved "https://registry.npmjs.org/tiny-warning/-/tiny-warning-1.0.3.tgz#94a30db453df4c643d0fd566060d60a875d84754"
   integrity sha512-lBN9zLN/oAf68o3zNXYrdCt1kP8WsiGW8Oo2ka41b2IM5JL/S1CTyX1rW0mb/zSuJun0ZUrDxx4sqvYS2FWzPA==
 
-tinypool@^1.0.2:
-  version "1.1.1"
-  resolved "https://registry.npmjs.org/tinypool/-/tinypool-1.1.1.tgz#059f2d042bd37567fbc017d3d426bdd2a2612591"
-  integrity sha512-Zba82s87IFq9A9XmjiX5uZA/ARWDrB03OHlq+Vw1fSdt0I+4/Kutwy8BP4Y/y/aORMo61FQ0vIb5j44vSo5Pkg==
+tinypool@2.2.0, tinypool@^1.0.2:
+  version "2.2.0"
+  resolved "https://registry.npmjs.org/tinypool/-/tinypool-2.2.0.tgz#cbd3f850b02f132ad288546bbc14c42cd93b32e5"
+  integrity sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==
 
 to-regex-range@^5.0.1:
   version "5.0.1"
@@ -10297,15 +10290,10 @@ utils-merge@1.0.1:
   resolved "https://registry.npmjs.org/utils-merge/-/utils-merge-1.0.1.tgz#9f95710f50a267947b2ccc124741c1028427e713"
   integrity sha512-pMZTvIkT1d+TFGvDOqodOclx0QWkkgi6Tdoa8gC8ffGAAqz9pzPTZWAybbsHHoED/ztMtkv/VoYTYyShUn81hA==
 
-uuid@^11.1.1:
+uuid@11.1.1, uuid@^11.1.1, uuid@^8.3.2:
   version "11.1.1"
   resolved "https://registry.npmjs.org/uuid/-/uuid-11.1.1.tgz#f6d81d2e1c65d00762e5e29b16c5d2d995e208ad"
   integrity sha512-vIYxrBCC/N/K+Js3qSN88go7kIfNPssr/hHCesKCQNAjmgvYS2oqr69kIufEG+O4+PfezOH4EbIeHCfFov8ZgQ==
-
-uuid@^8.3.2:
-  version "8.3.2"
-  resolved "https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz#80d5b5ced271bb9af6c445f21a1a04c606cefbe2"
-  integrity sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==
 
 value-equal@^1.0.1:
   version "1.0.1"
@@ -10479,25 +10467,16 @@ webpackbar@^7.0.0:
     pretty-time "^1.1.0"
     std-env "^3.7.0"
 
-websocket-driver@>=0.5.1:
-  version "0.8.0"
-  resolved "https://registry.npmjs.org/websocket-driver/-/websocket-driver-0.8.0.tgz#6701084cbf675d1d052bee12e5a7bdfa10dbb3f6"
-  integrity sha512-upjjWCo/1ZysdZ3rMvXXUDk9PmbYne+wSD1t78HAvIvjmR+avda0MsLWhtkn5PW8Ht34EXhhWF6OseWJ8nTGlg==
+websocket-driver@0.8.3, websocket-driver@>=0.5.1, websocket-driver@^0.7.4:
+  version "0.8.3"
+  resolved "https://registry.npmjs.org/websocket-driver/-/websocket-driver-0.8.3.tgz#02a073a346347514bfe977e95c5aaed6ca322fa5"
+  integrity sha512-p8+UX0d2H+gKfbaHOhr201sNQ/+vmkCULSGqRJp5pOxzOG8KKGnbuzqDuhoPqnKNC/vgM1c0COdMKSTjasDNpA==
   dependencies:
     http-parser-js ">=0.5.1"
     safe-buffer ">=5.1.0"
     websocket-extensions ">=0.2.0"
 
-websocket-driver@^0.7.4:
-  version "0.7.5"
-  resolved "https://registry.npmjs.org/websocket-driver/-/websocket-driver-0.7.5.tgz#569d22764ab21f2de20af0e74b411e8ae5a0fa46"
-  integrity sha512-ZL2+3c7kMBdIRCMz6l8jQMHyGVxj+UL+xVk74Ombiciboca8rHa15L86B19E5oh1pL9Ii/uj54gtsIrZGMo6zA==
-  dependencies:
-    http-parser-js ">=0.5.1"
-    safe-buffer ">=5.1.0"
-    websocket-extensions ">=0.1.1"
-
-websocket-extensions@>=0.1.1, websocket-extensions@>=0.2.0:
+websocket-extensions@>=0.2.0:
   version "0.3.0"
   resolved "https://registry.npmjs.org/websocket-extensions/-/websocket-extensions-0.3.0.tgz#c91b2cf99bacff7cc520819673b660f138d5647b"
   integrity sha512-BPYQfFy0QTIibncavBZWTnHn1SpJzq1f+2u6qPN6SnoaTwKNV5U/PKhgddcmGdPZuPnXXw41AYi0u8BqOkbEbA==

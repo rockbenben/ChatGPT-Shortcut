@@ -8,7 +8,7 @@ description: Hướng dẫn triển khai tiêu chuẩn AI Short, dùng chung bac
 
 Dùng chung backend chính thức, dùng được ngay. Trước tiên hãy fork dự án, sau đó chọn một cách triển khai.
 
-**Yêu cầu môi trường**: [Node.js 20.0](https://nodejs.org/) trở lên, hỗ trợ macOS, Windows (bao gồm WSL) và Linux. Khi build còn cần truy cập mạng (để lấy ảnh chụp nhanh prompt cộng đồng; nếu không lấy được sẽ dùng ảnh chụp cục bộ, không ảnh hưởng đến việc build thành công).
+**Yêu cầu môi trường**: [Node.js 20.19.x / 22.12.0](https://nodejs.org/) trở lên, hỗ trợ macOS, Windows (bao gồm WSL) và Linux. Khi build còn cần truy cập mạng (để lấy ảnh chụp nhanh prompt cộng đồng; nếu không lấy được sẽ dùng ảnh chụp cục bộ, không ảnh hưởng đến việc build thành công).
 
 ![Sơ đồ triển khai tiêu chuẩn: sau khi fork dự án, triển khai bằng build cục bộ, Vercel, Cloudflare Pages hoặc Docker, dùng ngay backend chính thức dùng chung (đăng nhập, yêu thích, cộng đồng, bình luận, đồng bộ giữa thiết bị)](/img/docs/standard-deploy-topology.svg)
 
@@ -55,7 +55,7 @@ Trước tiên 👉 [fork dự án](https://github.com/rockbenben/ChatGPT-Shortc
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
 4. Nhấp **Triển khai** và chờ Cloudflare Pages build xong
 
-> **Không thể bỏ qua `YARN_VERSION`**: hệ thống build v3 của Cloudflare mặc định dùng Yarn 4.9.1 và không còn suy ra phiên bản từ `yarn.lock` như v2. Kho này dùng lockfile của Yarn Classic v1, nếu không khóa phiên bản sẽ bị Yarn 4 tiếp quản. Không cần đặt Node — v3 mặc định dùng 22.16.0, đã vượt yêu cầu 20 trở lên của dự án.
+> **Không thể bỏ qua `YARN_VERSION`**: hệ thống build v3 của Cloudflare mặc định dùng Yarn 4.9.1 và không còn suy ra phiên bản từ `yarn.lock` như v2. Kho này dùng lockfile của Yarn Classic v1, nếu không khóa phiên bản sẽ bị Yarn 4 tiếp quản. Không cần đặt Node — v3 mặc định dùng 22.16.0, đã vượt yêu cầu 22.12 trở lên của dự án.
 
 Từ đó, mỗi lần đẩy mã mới sẽ tự động kích hoạt build và triển khai.
 
