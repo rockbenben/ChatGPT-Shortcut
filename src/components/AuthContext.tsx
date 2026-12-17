@@ -46,10 +46,13 @@ export const AuthContext = createContext<{
   authLoading: false,
 });
 
-function withTimeout<T>(promise: Promise<T>, ms: number, label = "operation"): Promise<T> {
+function withTimeout<T>(promise: Promise<T>, ms: number, label = "operation", controller?: AbortController): Promise<T> {
   let timer: ReturnType<typeof setTimeout>;
   const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`[AuthProvider] ${label} timed out after ${ms}ms`)), ms);
+    timer = setTimeout(() => {
+      controller?.abort();
+      reject(new Error(`[AuthProvider] ${label} timed out after ${ms}ms`));
+    }, ms);
   });
   // race 结束后弃用的 timeout 仍挂着未触发的句柄（每次 SWR 刷新攒一个，最长 12s）。
   // 只是占位的 timer entry、不耗 CPU，但 settle 后 clearTimeout 让句柄即时回收，
@@ -120,6 +123,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // mutation 代际计数：每次 syncMySpaceState（客户端 mutation 的唯一本地同步入口）递增。
   // 后台 GET /myspace 在飞期间若 gen 变化，说明本地已发生更新，GET 不应覆盖（见 fetchOnce 竞态保护）。
   const mutationGenRef = useRef(0);
+  const fetchGenRef = useRef(0);
 
   // 登录态的**权威**当前值。注意这里刻意没有 `userAuthRef.current = userAuth` 那样的
   // 渲染期镜像——镜像会在 React 19 并发渲染下被一次仍带旧 state 的渲染退回去，
@@ -146,11 +150,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   /**
    * 本地登出：清会话缓存 + 降为登出态。在飞的 fetchUser 写回前会比对 token（见 fetchOnce），
-   * 各登出路径都已先清 token，失配的旧响应会被丢弃——无需额外的世代作废协议。
+   * 同时作废在飞请求和等待中的重试。
    * 供三条「token 已失效」路径共用：本地过期、服务端吊销（AUTH_EXPIRED_EVENT）、
    * 另一标签登出。不发任何请求，也不碰 token（调用方已清或本就没有）。
    */
   const clearAuth = useCallback(() => {
+    fetchGenRef.current += 1;
+    inFlightFetchRef.current = null;
+    setAuthLoading(false);
     clearUserSessionCaches();
     applyAuth(null);
   }, [applyAuth]);
@@ -161,11 +168,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return inFlightFetchRef.current;
     }
 
+    const fetchGen = ++fetchGenRef.current;
     const work = (async () => {
       // 快速检查：无 token 或本地已判定过期，直接登出态并返回
       const token = readValidToken();
       if (!token) {
-        setAuthLoading(false);
         // 无 token 是确定性的登出（readValidToken 已清掉过期 token），
         // 必须连缓存快照一起清：否则 initialAuthRef 下次挂载又从 lscache-user_auth
         // 恢复出登录态 UI，用户看着像登录着、每次交互都发注定 401 的请求，
@@ -178,58 +185,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         startTransition(() => setAuthLoading(true));
       }
 
+      const genAtStart = mutationGenRef.current;
+      const isCurrent = () => fetchGen === fetchGenRef.current && genAtStart === mutationGenRef.current;
       const fetchOnce = async () => {
         // chunk 也可能加载失败，和请求一起走重试及缓存回退。
         const { getMySpace } = await withTimeout(import("@site/src/api/myspace"), 12_000, "import myspace");
+        if (!isCurrent()) return;
         const requestToken = readValidToken();
         if (requestToken !== token) {
           if (!requestToken) clearAuth();
-          return null;
+          return;
         }
         if (forceRefresh) clearMySpaceCache();
 
-        // 记录发起时刻的 mutation 代际，用于下方竞态保护
-        const genAtStart = mutationGenRef.current;
-        // 记录发起时刻的 token 本身。写回前比对的是**同一个 token 吗**，
-        // 而不只是"还有 token 吗"——后者漏掉"换号"：A 的请求在飞时 B 登录成功，
-        // token 非空于是守卫放行，A 的 items 被写进 B 的会话缓存（串号）。
-        const tokenAtStart = requestToken;
+        const controller = new AbortController();
+        const result = await withTimeout(getMySpace(controller.signal), 12_000, "getMySpace", controller);
 
-        // Avoid being stuck in loading forever if the request stalls.
-        // getMySpace() itself catches and may return cache/null, but it cannot resolve if the underlying request never completes.
-        const myspaceData = await withTimeout(getMySpace(), 12_000, "getMySpace");
-
-        // If request returned nothing (and no cache), stop loading and keep current state.
-        if (!myspaceData) {
-          return null;
-        }
-
-        // GET 在飞期间 token 变了——被清空（401 吊销 / 手动登出 / 本地过期）或被换成
-        // 另一个账号的。这份属于旧 token 的响应绝不能写回去：前者会让登录态连同 30 天
-        // TTL 的缓存快照一起复活，后者会把 A 的数据写进 B 的会话（串号）。
-        // getMySpace() 已把响应连同 ETag 落进 lscache，只丢弃返回值不够，必须连缓存一起清。
-        // 已知残余窗口（有意不堵）：比对的若是「还有 token 吗」而不是「同一串 token 吗」，
-        // 换号就会被放行；现在只剩一种情况认不出来 —— 在飞的这发等到**字节完全相同**的
-        // token 被重新写回时才通过。UI 手动登出的那个标签自己 reload、请求随之作废；
-        // 跨标签登出/换号都不 reload，但重新登录必然换发新 JWT（Strapi 的 iat 精确到秒，
-        // 只有同秒重发才可能撞成同一串）。真撞上，下一次 SWR 刷新即自愈；
-        // 为它引入请求级 abort 协议不划算。
+        if (!isCurrent()) return;
         const tokenNow = readValidToken();
-        if (tokenNow !== tokenAtStart) {
-          if (!tokenNow) {
-            clearAuth();
-          } else {
-            // 已是另一个账号：只清掉这份旧数据，别动新会话的登录态
-            clearUserSessionCaches();
-          }
-          return myspaceData;
+        if (tokenNow !== token) {
+          if (!tokenNow) clearAuth();
+          return;
         }
+        if (!result.data) return;
 
-        if (!forceRefresh && mutationGenRef.current !== genAtStart) {
-          return myspaceData;
-        }
-
-        const enrichedData = enrichMySpaceData(myspaceData);
+        const enrichedData = enrichMySpaceData(result.data);
+        result.commit();
         const validItems = enrichedData.items;
 
         // 先更新 UI，再后台预取 —— 预取仅为填充二级缓存，不应阻塞登录态呈现
@@ -243,7 +224,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (promptIds.length > 0 || commuIds.length > 0) {
           withTimeout(
             import("@site/src/api/prompts").then(({ getPrompts }) => {
-              if (readValidToken() !== tokenAtStart) return;
+              if (readValidToken() !== token) return;
               return Promise.all([promptIds.length > 0 ? getPrompts("userprompts", promptIds) : null, commuIds.length > 0 ? getPrompts("commus", commuIds) : null]);
             }),
             8_000,
@@ -252,18 +233,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             // 预取超时或失败不阻塞，MySpace 挂载时会重新获取
           });
         }
-
-        return myspaceData;
       };
 
       try {
         await fetchOnce();
       } catch (error) {
+        if (!isCurrent()) return;
         // One bounded retry for transient failures on the initial/background refresh.
         // Don't retry force refresh to keep user-triggered actions responsive.
         if (!forceRefresh) {
           try {
             await delay(800);
+            if (!isCurrent()) return;
             // 重试前复查 token：首次失败若是 401，拦截器已清掉 token，
             // 此时重试只会无 Authorization 头再打一发注定 401 的请求，白白压后端。
             if (!readValidToken()) {
@@ -286,6 +267,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // token 已没了（401 吊销 / 本地过期）才是确定性登出，此时必须连缓存一起清。
         // 反之只是网络抖动 / 5xx：保留缓存与登录态，绝不能因为一次瞬时失败就把
         // 用户的 MySpace 缓存销毁——那会逼出一次完整的重新拉取。
+        if (!isCurrent()) return;
         const currentToken = readValidToken();
         if (!currentToken) {
           clearAuth();
@@ -296,23 +278,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           applyAuth(null);
         }
       } finally {
-        startTransition(() => setAuthLoading(false));
+        if (fetchGen === fetchGenRef.current) startTransition(() => setAuthLoading(false));
       }
     })();
 
-    // 只对非 force 注册 in-flight ref；force 始终独立跑（不踩 ref）
-    if (!forceRefresh) {
-      inFlightFetchRef.current = work;
-      work.finally(() => {
-        // 只在 ref 仍指向自己时清——避免误清后续 fetch 的 ref
-        if (inFlightFetchRef.current === work) inFlightFetchRef.current = null;
-      });
-    }
+    inFlightFetchRef.current = work;
+    work.finally(() => {
+      if (inFlightFetchRef.current === work) inFlightFetchRef.current = null;
+    });
 
     return work;
-    // writeAuthCache 自身 deps 为空、引用恒定，列出它不会破坏 fetchUser 的稳定性
-    // （多处 effect 依赖 fetchUser 不变）
-  }, [writeAuthCache]);
+  }, [applyAuth, clearAuth, writeAuthCache]);
 
   useEffect(() => {
     fetchUser();

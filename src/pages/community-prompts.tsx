@@ -98,6 +98,7 @@ const CommunityPrompts = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [total, setTotal] = useState(initialSnapshot?.total ?? 0);
   const [sortField, setSortField] = useState<CommunitySortField>("id");
+  const urlSearchTerm = new URLSearchParams(location.search).get("name") ?? "";
   const [searchTerm, setSearchTerm] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalData, setModalData] = useState<any>(null);
@@ -155,20 +156,18 @@ const CommunityPrompts = () => {
     primeCacheFromSnapshot();
   }, []);
 
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const name = params.get("name");
-    if (name !== searchTerm) {
-      setSearchTerm(name || "");
-      setCurrentPage(1);
-    }
-  }, [location.search]);
-
   // cancelled flag 防止过期请求在新 effect 触发后覆盖 state。
   // 失败按 queryKey 归属：屏幕上没有本次查询的内容 → 错误面板（带重试，强制绕过 api 层的失败抑制窗口）；
   // 已有本次查询的内容（同查询的后台刷新失败）→ 保留内容 + 一条 key 去重的 toast。
   // 快照命中时（首页 + 默认排序 + 无搜索词）走 SWR：立即用快照填充，后台静默刷新。
   useEffect(() => {
+    // 静态页和水合首帧共用快照。直达搜索链接或前进/后退时，等关键词和页码
+    // 一起同步后再请求，避免额外拉取默认列表或用旧页码搜索。
+    if (urlSearchTerm !== searchTerm) {
+      setSearchTerm(urlSearchTerm);
+      setCurrentPage(1);
+      return;
+    }
     let cancelled = false;
     // 本轮是否由「重试」触发：显式重试要真发一次请求，绕过 api 层的失败抑制窗口。
     const force = retryForceRef.current;
@@ -230,7 +229,7 @@ const CommunityPrompts = () => {
     return () => {
       cancelled = true;
     };
-  }, [currentPage, sortField, searchTerm, messageApi, retryNonce, queryKey]);
+  }, [currentPage, sortField, searchTerm, urlSearchTerm, messageApi, retryNonce, queryKey]);
 
   // 公开搜索：community prompts 是用户主动分享的公开内容，搜索无需登录
   // 投票/收藏仍需登录（在 vote / addFavorite 内部检查）
@@ -444,9 +443,11 @@ const CommunityPrompts = () => {
               </Row>
             )}
 
-            <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
-              <Pagination current={currentPage} pageSize={COMMUNITY_PAGE_SIZE} total={total} showQuickJumper align="center" showSizeChanger={false} onChange={onChangePage} />
-            </div>
+            {contentBelongsToQuery && (
+              <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
+                <Pagination current={currentPage} pageSize={COMMUNITY_PAGE_SIZE} total={total} showQuickJumper align="center" showSizeChanger={false} onChange={onChangePage} />
+              </div>
+            )}
 
             {/* 广告 — speedup 分支专属（disclaimer 已挪到 site footer） */}
             <TransverseAdSlot style={{ marginTop: 24 }} />

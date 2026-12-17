@@ -3,19 +3,22 @@
  */
 import { apiClient } from "./client";
 import { clearMySpaceCache } from "./sessionCache";
-import { getCache, setCache, removeCache, getPromptCacheKey, getETag, CACHE_PREFIX, CACHE_TTL, extendCache, setCacheWithETag } from "@site/src/utils/cache";
+import { getCache, removeCache, getPromptCacheKey, getETag, CACHE_PREFIX, CACHE_TTL, extendCache, setCacheWithETag } from "@site/src/utils/cache";
 
 /**
  * 获取 MySpace 完整数据（带 ETag 优化）
  * 包含：favorites（收藏、排序、标签）、userprompts、updatedAt
  */
-export async function getMySpace() {
+export async function getMySpace(signal: AbortSignal) {
   const cacheKey = CACHE_PREFIX.MYSPACE;
   const cachedEtag = getETag(cacheKey);
   const cachedData = getCache(cacheKey);
 
+  const unchanged = { data: cachedData, commit: () => extendCache(cacheKey, CACHE_TTL.MYSPACE) };
+
   try {
     const response = await apiClient.get("/myspace", {
+      signal,
       headers: {
         // 使用标准 If-None-Match header
         ...(cachedEtag && cachedData && { "If-None-Match": cachedEtag }),
@@ -25,36 +28,15 @@ export async function getMySpace() {
 
     // 处理 304 Not Modified
     if (response.status === 304) {
-      extendCache(cacheKey, CACHE_TTL.MYSPACE);
-      return cachedData;
+      return unchanged;
     }
 
-    // 提取新 ETag 并更新缓存
-    const newEtag = response.headers["etag"];
-    const newData = response.data;
-
-    setCacheWithETag(cacheKey, newData, CACHE_TTL.MYSPACE, newEtag);
-    // Clear stale userprompt caches by comparing updatedAt
-    if (newData?.items) {
-      newData.items.forEach((item: any) => {
-        if (item.type === "prompt" && item.source === "userprompt") {
-          const promptCacheKey = getPromptCacheKey("userprompts", item.id);
-          const cachedPrompt = getCache(promptCacheKey);
-
-          // If cached updatedAt differs from latest, clear the cache
-          if (cachedPrompt && cachedPrompt.updatedAt !== item.updatedAt) {
-            removeCache(promptCacheKey);
-          }
-        }
-      });
-    }
-
-    return newData;
+    return { data: response.data, commit: () => cacheMySpace(response.data, response.headers["etag"]) };
   } catch (error) {
+    if (signal.aborted) throw error;
     // 处理 304 在某些配置下被当作错误（与 try 内 304 路径保持一致：续期缓存）
     if (error.response?.status === 304 && cachedData) {
-      extendCache(cacheKey, CACHE_TTL.MYSPACE);
-      return cachedData;
+      return unchanged;
     }
 
     console.error("[MySpace] Error fetching data:", error);
@@ -64,9 +46,25 @@ export async function getMySpace() {
     // 例外：401（token 已失效，如服务端密钥轮换）绝不返回缓存——否则 AuthContext 误判为登录成功，
     // 当前会话变成"僵尸登录"（UI 显示已登录但所有写操作都 401）。与 getUserAllInfo 的 401 行为一致。
     if (error.response?.status !== 401 && cachedData) {
-      return cachedData;
+      return { data: cachedData, commit: () => {} };
     }
     throw error;
+  }
+}
+
+function cacheMySpace(newData: any, newEtag?: string) {
+  setCacheWithETag(CACHE_PREFIX.MYSPACE, newData, CACHE_TTL.MYSPACE, newEtag);
+  if (newData?.items) {
+    newData.items.forEach((item: any) => {
+      if (item.type === "prompt" && item.source === "userprompt") {
+        const promptCacheKey = getPromptCacheKey("userprompts", item.id);
+        const cachedPrompt = getCache(promptCacheKey);
+        // If cached updatedAt differs from latest, clear the cache
+        if (cachedPrompt && cachedPrompt.updatedAt !== item.updatedAt) {
+          removeCache(promptCacheKey);
+        }
+      }
+    });
   }
 }
 

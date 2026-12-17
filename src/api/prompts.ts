@@ -68,7 +68,8 @@ export async function getPrompts(type: "cards" | "commus" | "userprompts", ids: 
   // Without dedup, each call independently runs cache validation → multiple
   // /userprompts/check-updates requests for the same ids. Sorted key for deterministic match.
   const dedupKey = `getPrompts_${safeType}_${[...normalizedIds].sort((a, b) => a - b).join(",")}`;
-  return dedupe(dedupKey, () => fetchPromptsInner(safeType, normalizedIds));
+  const byId = await dedupe(dedupKey, () => fetchPromptsInner(safeType, normalizedIds));
+  return normalizedIds.map((id) => byId.get(id)).filter(Boolean);
 }
 
 // safeType 只可能是 "commus" / "userprompts" —— cards 在 getPrompts 里已短路到 fetchCardsByIds。
@@ -201,7 +202,7 @@ async function fetchPromptsInner(safeType: string, normalizedIds: number[], forc
 
   // Return cached data if all present
   if (idsToFetch.length === 0) {
-    return normalizedIds.map((id) => cachedPrompts.get(id)).filter(Boolean);
+    return cachedPrompts;
   }
 
   const apiEndpoint = safeType === "userprompts" ? "/userprompts/favorbulk" : "/userprompts/bulk";
@@ -212,15 +213,10 @@ async function fetchPromptsInner(safeType: string, normalizedIds: number[], forc
   // Save fetched data to cache
   response.data.forEach((item: { id: number }) => {
     setCache(getPromptCacheKey(safeType, item.id), item, ttl);
+    cachedPrompts.set(item.id, item);
   });
 
-  // Merge cached and fetched data
-  const allData = new Map(cachedPrompts);
-  response.data.forEach((item: { id: number }) => {
-    allData.set(item.id, item);
-  });
-
-  return normalizedIds.map((id) => allData.get(id)).filter(Boolean);
+  return cachedPrompts;
 }
 
 /**
@@ -297,7 +293,8 @@ const FAILED_FETCH_TTL_MIN = 60;
  */
 export async function getCommPrompts(page: number, pageSize: number, sortField: string, sortOrder: string, searchTerm?: string, options?: { force?: boolean }) {
   const trimmedSearchTerm = typeof searchTerm === "string" ? searchTerm.trim() : "";
-  const limitedSearchTerm = trimmedSearchTerm.length > 100 ? trimmedSearchTerm.substring(0, 100) : trimmedSearchTerm;
+  // 按 Unicode 码点截断，避免在代理对中间切断导致 encodeURIComponent 抛错。
+  const limitedSearchTerm = trimmedSearchTerm.length > 100 ? Array.from(trimmedSearchTerm).slice(0, 100).join("") : trimmedSearchTerm;
   const encodedSearchKey = trimmedSearchTerm ? encodeURIComponent(limitedSearchTerm) : "noTerm";
 
   // 缓存键的搜索段不能与"无搜索"哨兵 "noTerm" 碰撞：搜索词恰为 "noTerm" 时
@@ -496,7 +493,7 @@ export async function getSingleCommPrompt(id: number, options?: { force?: boolea
   }
   if (options?.force) {
     const prompts = await dedupe(`getSingleCommPrompt_force_${id}`, () => fetchPromptsInner("commus", [id], true));
-    return prompts[0] ?? null;
+    return prompts.get(id) ?? null;
   }
 
   return (await getPrompts("commus", [id]))[0] ?? null;

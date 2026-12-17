@@ -5,6 +5,7 @@
  */
 import { ALL_IDS } from "@site/src/data/constants";
 import { dedupe } from "@site/src/utils/dedupe";
+import { retryImport } from "@site/src/utils/lazyRetry";
 
 export interface CardData {
   id: number;
@@ -54,20 +55,9 @@ async function getPromptData(lang: string): Promise<CardData[]> {
 
     // 模板字面量动态导入：打包器为 src/data/prompt_*.json 建 context module，
     // 每个语言仍是独立 chunk（与此前 18 条显式 import 表等价）
-    try {
-      const data = await import(`@site/src/data/prompt_${safeLang}.json`);
-      const promptData = data.default;
-
-      promptDataCache[safeLang] = promptData;
-      return promptData;
-    } catch (error) {
-      console.error(`[getPromptData] Failed to load prompt_${safeLang}.json:`, error);
-      // Fallback to zh-Hans
-      if (safeLang !== "zh-Hans") {
-        return getPromptData("zh-Hans");
-      }
-      throw error;
-    }
+    const data = await retryImport(() => import(`@site/src/data/prompt_${safeLang}.json`));
+    promptDataCache[safeLang] = data.default;
+    return data.default;
   });
 }
 
@@ -81,7 +71,12 @@ export async function fetchCardsByIds(ids: number[], lang: string = "zh-Hans"): 
     return [];
   }
 
-  const allData = await getPromptData(lang);
+  // 仅按 ID 展示时允许中文降级。搜索也会复用同一请求，必须让它收到真实错误并提供重试。
+  const allData = await getPromptData(lang).catch((error) => {
+    if (lang === "zh-Hans" || !SUPPORTED_LANGUAGES.includes(lang)) throw error;
+    console.error(`[fetchCardsByIds] Failed to load prompt_${lang}.json:`, error);
+    return getPromptData("zh-Hans");
+  });
   const idSet = new Set(ids);
 
   // Filter cards by IDs and maintain order
