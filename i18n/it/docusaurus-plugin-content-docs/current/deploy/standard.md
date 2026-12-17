@@ -8,7 +8,7 @@ description: "Tutorial per il deploy standard di AI Short: backend ufficiale con
 
 Riutilizza il backend ufficiale condiviso, pronto all'uso. Prima fai il fork del progetto, poi scegli uno dei metodi di deploy.
 
-**Requisiti**: [Node.js 20.0](https://nodejs.org/) o versione successiva, con supporto a macOS, Windows (incluso WSL) e Linux. La build richiede anche l'accesso alla rete (per scaricare lo snapshot dei prompt della community; se non è raggiungibile si usa lo snapshot locale e la build riesce comunque).
+**Requisiti**: [Node.js 20.19.x / 22.12.0](https://nodejs.org/) o versione successiva, con supporto a macOS, Windows (incluso WSL) e Linux. La build richiede anche l'accesso alla rete (per scaricare lo snapshot dei prompt della community; se non è raggiungibile si usa lo snapshot locale e la build riesce comunque).
 
 ![Topologia del deploy standard: dopo il fork del progetto, distribuisci con build locale, Vercel, Cloudflare Pages o Docker e riutilizzi subito il backend ufficiale condiviso (accesso, preferiti, community, commenti, sincronizzazione tra dispositivi)](/img/docs/standard-deploy-topology.svg)
 
@@ -55,7 +55,7 @@ Prima 👉 [fai il fork del progetto](https://github.com/rockbenben/ChatGPT-Shor
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
 4. Clicca **Deploy** e attendi il completamento della build di Cloudflare Pages
 
-> **`YARN_VERSION` non è opzionale**: il sistema di build v3 di Cloudflare usa di default Yarn 4.9.1 e non deduce più la versione da `yarn.lock` come faceva la v2. Questo repository ha un lockfile di Yarn Classic v1: senza bloccare la versione, il progetto viene preso in carico da Yarn 4. Node non va impostato — la v3 usa di default la 22.16.0, già superiore al minimo di 20 richiesto dal progetto.
+> **`YARN_VERSION` non è opzionale**: il sistema di build v3 di Cloudflare usa di default Yarn 4.9.1 e non deduce più la versione da `yarn.lock` come faceva la v2. Questo repository ha un lockfile di Yarn Classic v1: senza bloccare la versione, il progetto viene preso in carico da Yarn 4. Node non va impostato — la v3 usa di default la 22.16.0, già superiore al minimo di 22.12 richiesto dal progetto.
 
 Da quel momento ogni push di nuovo codice attiva automaticamente build e deploy.
 

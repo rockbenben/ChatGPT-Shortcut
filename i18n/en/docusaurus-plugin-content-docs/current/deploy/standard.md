@@ -8,7 +8,7 @@ description: AI Short standard deployment guide — reuse the official shared ba
 
 Reuses the official shared backend and works out of the box. Fork this project first, then deploy one of the ways below.
 
-**Requirements**: [Node.js 20.0](https://nodejs.org/) or later, on macOS, Windows (including WSL), or Linux. Building also needs network access (to fetch the community prompt snapshot; if it can't, the local snapshot is used and the build still succeeds).
+**Requirements**: [Node.js 20.19.x / 22.12.0](https://nodejs.org/) or later, on macOS, Windows (including WSL), or Linux. Building also needs network access (to fetch the community prompt snapshot; if it can't, the local snapshot is used and the build still succeeds).
 
 ![Standard deployment topology: after forking the project, deploy via a local build, Vercel, Cloudflare Pages, or Docker, reusing the official shared backend (sign-in, favorites, community, comments, cross-device sync)](/img/docs/standard-deploy-topology.svg)
 
@@ -55,7 +55,7 @@ First 👉 [Fork this project](https://github.com/rockbenben/ChatGPT-Shortcut/fo
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
 4. Click **Deploy** and wait for Cloudflare Pages to finish building
 
-> **`YARN_VERSION` is not optional**: Cloudflare's v3 build system defaults to Yarn 4.9.1 and no longer infers the version from `yarn.lock` the way v2 did. This repository ships a Yarn Classic v1 lockfile, so without pinning it, Yarn 4 takes over. Node needs no setting — v3 defaults to 22.16.0, already above the 20 this project requires.
+> **`YARN_VERSION` is not optional**: Cloudflare's v3 build system defaults to Yarn 4.9.1 and no longer infers the version from `yarn.lock` the way v2 did. This repository ships a Yarn Classic v1 lockfile, so without pinning it, Yarn 4 takes over. Node needs no setting — v3 defaults to 22.16.0, already above the 22.12 this project requires.
 
 Every push afterwards triggers a build and deploy automatically.
 

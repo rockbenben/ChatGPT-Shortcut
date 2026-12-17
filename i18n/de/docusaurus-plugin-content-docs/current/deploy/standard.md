@@ -8,7 +8,7 @@ description: "Anleitung zur Standardbereitstellung von AI Short mit dem offiziel
 
 Nutzt das offizielle gemeinsam genutzte Backend und ist sofort einsatzbereit. Forken Sie zuerst das Projekt und wählen Sie dann eine der folgenden Bereitstellungsarten.
 
-**Voraussetzungen**: [Node.js 20.0](https://nodejs.org/) oder neuer, unterstützt macOS, Windows (einschließlich WSL) und Linux. Für den Build ist außerdem Netzwerkzugriff erforderlich (zum Abrufen des Community-Prompt-Snapshots; schlägt er fehl, wird der lokale Snapshot weiterverwendet, ohne den Build zu verhindern).
+**Voraussetzungen**: [Node.js 20.19.x / 22.12.0](https://nodejs.org/) oder neuer, unterstützt macOS, Windows (einschließlich WSL) und Linux. Für den Build ist außerdem Netzwerkzugriff erforderlich (zum Abrufen des Community-Prompt-Snapshots; schlägt er fehl, wird der lokale Snapshot weiterverwendet, ohne den Build zu verhindern).
 
 ![Topologie der Standardbereitstellung: Nach dem Forken des Projekts über lokalen Build, Vercel, Cloudflare Pages oder Docker in einem Klick bereitstellen und das offizielle gemeinsam genutzte Backend nutzen (Anmeldung, Favoriten, Community, Kommentare, geräteübergreifende Synchronisierung)](/img/docs/standard-deploy-topology.svg)
 
@@ -55,7 +55,7 @@ Forken Sie zuerst 👉 [dieses Projekt](https://github.com/rockbenben/ChatGPT-Sh
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
 4. Klicken Sie auf **Bereitstellen** und warten Sie, bis der Cloudflare Pages-Build abgeschlossen ist
 
-> **`YARN_VERSION` ist zwingend erforderlich**: Das v3-Build-System von Cloudflare verwendet standardmäßig Yarn 4.9.1 und leitet die Version nicht mehr wie v2 aus `yarn.lock` ab. Dieses Repository nutzt eine v1-Lockfile von Yarn Classic: Ohne feste Version übernimmt Yarn 4. Node muss nicht konfiguriert werden — v3 verwendet standardmäßig 22.16.0, was bereits über den erforderlichen 20 liegt.
+> **`YARN_VERSION` ist zwingend erforderlich**: Das v3-Build-System von Cloudflare verwendet standardmäßig Yarn 4.9.1 und leitet die Version nicht mehr wie v2 aus `yarn.lock` ab. Dieses Repository nutzt eine v1-Lockfile von Yarn Classic: Ohne feste Version übernimmt Yarn 4. Node muss nicht konfiguriert werden — v3 verwendet standardmäßig 22.16.0, was bereits über den erforderlichen 22.12 liegt.
 
 Danach löst jeder Push neuen Codes automatisch einen Build und eine Bereitstellung aus.
 

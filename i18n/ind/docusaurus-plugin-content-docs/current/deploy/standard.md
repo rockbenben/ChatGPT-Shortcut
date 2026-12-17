@@ -8,7 +8,7 @@ description: Tutorial deployment standar AI Short — memakai backend bersama re
 
 Memakai backend bersama resmi, siap pakai. Fork proyek ini terlebih dahulu, lalu pilih salah satu cara deployment.
 
-**Kebutuhan lingkungan**: [Node.js 20.0](https://nodejs.org/) atau lebih baru; mendukung macOS, Windows (termasuk WSL), dan Linux. Saat build juga diperlukan akses jaringan (untuk mengambil snapshot prompt komunitas; jika gagal, snapshot lokal dipakai dan build tetap berhasil).
+**Kebutuhan lingkungan**: [Node.js 20.19.x / 22.12.0](https://nodejs.org/) atau lebih baru; mendukung macOS, Windows (termasuk WSL), dan Linux. Saat build juga diperlukan akses jaringan (untuk mengambil snapshot prompt komunitas; jika gagal, snapshot lokal dipakai dan build tetap berhasil).
 
 ![Topologi deployment standar: setelah fork proyek, pilih build lokal, Vercel, Cloudflare Pages, atau Docker; backend bersama resmi (login, koleksi, komunitas, komentar, sinkronisasi antar perangkat) langsung dipakai](/img/docs/standard-deploy-topology.svg)
 
@@ -55,7 +55,7 @@ Pertama 👉 [Fork proyek ini](https://github.com/rockbenben/ChatGPT-Shortcut/fo
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
 4. Klik **Deploy** dan tunggu build Cloudflare Pages selesai
 
-> **`YARN_VERSION` tidak boleh dihilangkan**: sistem build v3 Cloudflare secara default memakai Yarn 4.9.1 dan tidak lagi menyimpulkan versi dari `yarn.lock` seperti v2. Repositori ini memakai lockfile Yarn Classic v1; jika versi tidak dikunci, Yarn 4 akan mengambil alih. Node tidak perlu diatur — v3 default ke 22.16.0, sudah memenuhi kebutuhan proyek ini (20+).
+> **`YARN_VERSION` tidak boleh dihilangkan**: sistem build v3 Cloudflare secara default memakai Yarn 4.9.1 dan tidak lagi menyimpulkan versi dari `yarn.lock` seperti v2. Repositori ini memakai lockfile Yarn Classic v1; jika versi tidak dikunci, Yarn 4 akan mengambil alih. Node tidak perlu diatur — v3 default ke 22.16.0, sudah memenuhi kebutuhan proyek ini (22.12+).
 
 Setelah itu, setiap kali kode baru di-push, build dan deploy otomatis berjalan.
 

@@ -8,7 +8,7 @@ description: AI Short 표준 배포 튜토리얼. 공식 공유 백엔드를 재
 
 공식 공유 백엔드를 재사용하므로 바로 사용할 수 있습니다. 먼저 이 프로젝트를 fork한 뒤 한 가지 방식을 골라 배포하세요.
 
-**환경 요구 사항**: [Node.js 20.0](https://nodejs.org/) 이상, macOS, Windows(WSL 포함), Linux를 지원합니다. 빌드 시 네트워크에 접속할 수 있어야 합니다(커뮤니티 프롬프트 스냅샷을 가져오기 위한 것. 가져오지 못하면 로컬 스냅샷을 사용하며 빌드 성공에는 영향을 주지 않습니다).
+**환경 요구 사항**: [Node.js 20.19.x / 22.12.0](https://nodejs.org/) 이상, macOS, Windows(WSL 포함), Linux를 지원합니다. 빌드 시 네트워크에 접속할 수 있어야 합니다(커뮤니티 프롬프트 스냅샷을 가져오기 위한 것. 가져오지 못하면 로컬 스냅샷을 사용하며 빌드 성공에는 영향을 주지 않습니다).
 
 ![표준 배포 구성: 프로젝트를 fork한 뒤 로컬 빌드, Vercel, Cloudflare Pages, Docker 중 하나로 배포하면 공식 공유 백엔드(로그인, 즐겨찾기, 커뮤니티, 댓글, 기기 간 동기화)를 그대로 사용할 수 있습니다](/img/docs/standard-deploy-topology.svg)
 
@@ -55,7 +55,7 @@ yarn build
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
 4. **배포**를 클릭하고 Cloudflare Pages 빌드가 끝날 때까지 기다립니다
 
-> **`YARN_VERSION`은 생략할 수 없습니다**: Cloudflare의 v3 빌드 시스템은 기본으로 Yarn 4.9.1을 사용하며 v2처럼 `yarn.lock`에서 버전을 추론하지 않습니다. 이 저장소는 Yarn Classic v1 lockfile이므로 버전을 고정하지 않으면 Yarn 4가 넘겨받습니다. Node는 설정하지 않아도 됩니다 — v3 기본값은 22.16.0이며 이 프로젝트가 요구하는 20 이상을 충족합니다.
+> **`YARN_VERSION`은 생략할 수 없습니다**: Cloudflare의 v3 빌드 시스템은 기본으로 Yarn 4.9.1을 사용하며 v2처럼 `yarn.lock`에서 버전을 추론하지 않습니다. 이 저장소는 Yarn Classic v1 lockfile이므로 버전을 고정하지 않으면 Yarn 4가 넘겨받습니다. Node는 설정하지 않아도 됩니다 — v3 기본값은 22.16.0이며 이 프로젝트가 요구하는 22.12 이상을 충족합니다.
 
 이후 새 코드를 push할 때마다 자동으로 빌드와 배포가 실행됩니다.
 

@@ -8,7 +8,7 @@ description: "Tutoriel de déploiement standard d'AI Short, réutilisant le back
 
 Réutilise le back-end partagé officiel et fonctionne immédiatement. Commencez par forker le projet, puis déployez avec l'une des méthodes ci-dessous.
 
-**Prérequis** : [Node.js 20.0](https://nodejs.org/) ou version supérieure, sous macOS, Windows (y compris WSL) ou Linux. Le build nécessite également un accès réseau (pour récupérer l'instantané des prompts communautaires ; s'il échoue, l'instantané local est réutilisé sans empêcher le build).
+**Prérequis** : [Node.js 20.19.x / 22.12.0](https://nodejs.org/) ou version supérieure, sous macOS, Windows (y compris WSL) ou Linux. Le build nécessite également un accès réseau (pour récupérer l'instantané des prompts communautaires ; s'il échoue, l'instantané local est réutilisé sans empêcher le build).
 
 ![Topologie du déploiement standard : après avoir forké le projet, déployez via build local, Vercel, Cloudflare Pages ou Docker en un clic, et réutilisez le back-end partagé officiel (connexion, favoris, communauté, commentaires, synchronisation entre appareils)](/img/docs/standard-deploy-topology.svg)
 
@@ -55,7 +55,7 @@ Commencez par 👉 [forker ce projet](https://github.com/rockbenben/ChatGPT-Shor
    - **Environment variables** : `YARN_VERSION` = `1.22.22`
 4. Cliquez sur **Déployer** et attendez que le build Cloudflare Pages se termine
 
-> **`YARN_VERSION` est indispensable** : le système de build v3 de Cloudflare utilise Yarn 4.9.1 par défaut et ne déduit plus la version depuis `yarn.lock` comme le faisait v2. Ce dépôt utilise un lockfile v1 de Yarn Classic : sans épingler la version, Yarn 4 prend la main. Inutile de configurer Node — v3 utilise 22.16.0 par défaut, déjà au-dessus des 20 requis par le projet.
+> **`YARN_VERSION` est indispensable** : le système de build v3 de Cloudflare utilise Yarn 4.9.1 par défaut et ne déduit plus la version depuis `yarn.lock` comme le faisait v2. Ce dépôt utilise un lockfile v1 de Yarn Classic : sans épingler la version, Yarn 4 prend la main. Inutile de configurer Node — v3 utilise 22.16.0 par défaut, déjà au-dessus des 22.12 requis par le projet.
 
 Ensuite, chaque push de nouveau code déclenche automatiquement un build et un déploiement.
 

@@ -7,7 +7,7 @@
  * ⚠ 坑：一块里若只有一个「非默认」locale，docusaurus 会把它当站点根写进 build/、覆盖默认
  * 语言。planChunks() 保证这种块不出现，别绕过它。
  */
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import fs from "node:fs";
@@ -39,13 +39,20 @@ function planChunks(chunkSize) {
   return chunks;
 }
 
+function buildLocales(args) {
+  // Docusaurus 的 eval 会枚举全局属性，触发 Node 26 的 localStorage 警告。
+  // 仅在静态渲染进程禁用 Web Storage，兼容尚无此选项的 Node 20。
+  const flag = "--no-experimental-webstorage";
+  const flags = process.allowedNodeEnvironmentFlags.has(flag) ? [flag] : [];
+  execFileSync(process.execPath, [...flags, docusaurusBin, "build", ...args], { stdio: "inherit" });
+}
+
 /** 逐块调 docusaurus build。stdio: inherit 让进度与错误直接透传；任一块失败即抛错中断。 */
 function buildChunks(chunks) {
   chunks.forEach((chunk, i) => {
-    const localeArgs = chunk.map((l) => `--locale ${l}`).join(" ");
     console.log(`\n[build] chunk ${i + 1}/${chunks.length}: ${chunk.join(", ")}`);
     const start = performance.now();
-    execSync(`node "${docusaurusBin}" build ${localeArgs}`, { stdio: "inherit" });
+    buildLocales(chunk.flatMap((locale) => ["--locale", locale]));
     console.log(`[build] chunk ${i + 1} finished in ${((performance.now() - start) / 1000).toFixed(2)}s`);
   });
 }
@@ -140,7 +147,7 @@ function main() {
   const passthrough = process.argv.slice(2);
   if (passthrough.length > 0) {
     console.log(`[build] passthrough → docusaurus build ${passthrough.join(" ")}`);
-    execSync(`node "${docusaurusBin}" build ${passthrough.join(" ")}`, { stdio: "inherit" });
+    buildLocales(passthrough);
     return;
   }
 

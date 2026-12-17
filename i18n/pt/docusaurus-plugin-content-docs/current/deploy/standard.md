@@ -8,7 +8,7 @@ description: Tutorial de implantação padrão do AI Short que reutiliza o backe
 
 Reutiliza o backend compartilhado oficial e funciona imediatamente. Primeiro faça fork do projeto e depois escolha uma forma de implantação.
 
-**Requisitos de ambiente**: [Node.js 20.0](https://nodejs.org/) ou superior; compatível com macOS, Windows (incluindo WSL) e Linux. Durante o build também é necessário acesso à internet (para buscar o snapshot dos prompts da comunidade; se não for possível, usa-se o snapshot local e o build conclui do mesmo jeito).
+**Requisitos de ambiente**: [Node.js 20.19.x / 22.12.0](https://nodejs.org/) ou superior; compatível com macOS, Windows (incluindo WSL) e Linux. Durante o build também é necessário acesso à internet (para buscar o snapshot dos prompts da comunidade; se não for possível, usa-se o snapshot local e o build conclui do mesmo jeito).
 
 ![Topologia da implantação padrão: após fazer fork do projeto, implante via build local, Vercel, Cloudflare Pages ou Docker e reutilize o backend compartilhado oficial pronto para uso (login, favoritos, comunidade, comentários e sincronização entre dispositivos)](/img/docs/standard-deploy-topology.svg)
 
@@ -55,7 +55,7 @@ Primeiro 👉 [faça fork deste projeto](https://github.com/rockbenben/ChatGPT-S
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
 4. Clique em **Deploy** e aguarde o Cloudflare Pages concluir o build
 
-> **O `YARN_VERSION` não é opcional**: o sistema de build v3 da Cloudflare usa Yarn 4.9.1 por padrão e não infere mais a versão a partir do `yarn.lock` como na v2. Este repositório tem um lockfile do Yarn Classic v1; sem fixar a versão, o Yarn 4 assume o controle. Não é preciso configurar o Node: a v3 usa 22.16.0 por padrão, que já atende ao mínimo de 20 exigido pelo projeto.
+> **O `YARN_VERSION` não é opcional**: o sistema de build v3 da Cloudflare usa Yarn 4.9.1 por padrão e não infere mais a versão a partir do `yarn.lock` como na v2. Este repositório tem um lockfile do Yarn Classic v1; sem fixar a versão, o Yarn 4 assume o controle. Não é preciso configurar o Node: a v3 usa 22.16.0 por padrão, que já atende ao mínimo de 22.12 exigido pelo projeto.
 
 A partir daí, cada novo push de código dispara automaticamente o build e a implantação.
 
