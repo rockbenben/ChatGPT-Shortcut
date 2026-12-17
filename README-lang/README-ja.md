@@ -1,13 +1,13 @@
 <h1 align="center">
-    <a href="https://www.aishort.top/">
-        <img src="../static/img/logo.png" alt="AiShort Logo" width="120" height="120" />
+    <a href="https://www.aishort.top/ja/">
+        <img src="../static/img/logo.png" alt="AiShort Logo" width="88" height="88" />
     </a>
     <br>
-    AiShort (ChatGPT Shortcut) - 使いやすいAIプロンプト管理ツール
+    AiShort (ChatGPT Shortcut) — AIプロンプト管理ツール
 </h1>
 
 <p align="center">
-    <em>すぐに使える AI プロンプト 5000 以上——ChatGPT、Cursor、あらゆる AI ツールの出力を凡庸から専門家レベルへ。</em>
+    プロンプトを毎回ゼロから書く必要はありません。目的に合うものを見つけてアレンジし、気に入ったら保存して次回も使えます。
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
     <a href="https://www.aishort.top/ja/docs/extension/">⬇ ブラウザ拡張機能</a> ·
     <a href="https://www.aishort.top/ja/docs/guides/getting-started">📖 ドキュメント</a>
 </p>
+
+<p align="center">検索とコピーは無料。登録もインストールも不要です。</p>
 
 <p align="center">
     <a href="https://github.com/rockbenben/ChatGPT-Shortcut/blob/main/LICENSE">
@@ -31,6 +33,9 @@
     </a>
 </p>
 
+<details>
+<summary>🌐 English · 简体中文 · 繁體中文 · 18 言語対応</summary>
+
 <p align="center">
     <a href="../README.md">English</a> | <a href="../README-zh.md">简体中文</a> | <a href="./README-zh-hant.md">繁體中文</a> |
 日本語 |
@@ -41,7 +46,7 @@
 <a href="./README-it.md">Italiano</a> |
 <a href="./README-ru.md">Русский</a> |
 <a href="./README-pt.md">Português</a> |
-<a href="./README-ind.md">Indonesia</a> |
+<a href="./README-ind.md">Bahasa Indonesia</a> |
 <a href="./README-ar.md">العربية</a> |
 <a href="./README-tr.md">Türkçe</a> |
 <a href="./README-vi.md">Tiếng Việt</a> |
@@ -50,32 +55,25 @@
 <a href="./README-bn.md">বাংলা</a>
 </p>
 
-## ⚡ クイックスタート
-
-1. [aishort.top](https://www.aishort.top/ja/) にアクセス
-2. 必要なプロンプトを検索または閲覧
-3. プロンプトを開き、`[プレースホルダー]` があれば**「変数を入力」**で埋める（変数があるプロンプトでのみ表示されます）
-4. 「コピー」（または「入力済みをコピー」）をクリックして、任意の AI ツールに貼り付け——ChatGPT などのチャットページ、Cursor などのコーディングツール、API 呼び出しなど
+</details>
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
-これだけです！詳細は[ユーザーガイド](https://www.aishort.top/ja/docs/guides/getting-started)をご覧ください。
+## ⚡ クイックスタート
+
+1. [ライティングタイトルジェネレーター](https://www.aishort.top/ja/prompt/8)を開きます。
+2. 記事のテーマとキーワードを入力し、「入力済みをコピー」を選びます。
+3. ChatGPT や Claude に貼り付けて、タイトルを 5 つ提案してもらいましょう。
 
 ## 💎 なぜ AiShort?
 
-**AI を使うことと、AI を使いこなすことの差は、たった一つの良いプロンプトです。**
-
-同じ質問でも、聞き方ひとつで AI の出力はまるで別物になります。専門家レベルのプロンプトを書けるようになるには何年もの試行錯誤が必要——でも、その時間は誰にもありません。AiShort は執筆、プログラミング、業務、学習、デザイン、マーケティングなどあらゆるシーンで、コミュニティが検証してきた実戦級のプロンプトライブラリをそのまま使える形で提供します。**コピー → 貼り付け → 即座に専門家レベルの出力。**
-
-登録不要、課金なし、インストール不要——開いてすぐ使えます。
-
-### 基本機能
+🔍 **タグ + キーワード検索** — 厳選したプロンプトとコミュニティの投稿を合わせて 5,000 件以上から検索できます。25 種類のシーンタグで絞り込み、または `Ctrl / ⌘ + K` で直接検索。ホームで見つからない場合は、コミュニティのライブラリを自動で検索します。
 
 🚀 **ワンクリックでコピー** — カードをタップするだけでクリップボードに入り、どのチャット欄にもそのまま貼り付けられる。`[プレースホルダー]` を含むプロンプトは、詳細画面で変数を入力してから、完成した内容をそのままコピーできます。
 
-🔍 **タグ + キーワード検索** — 25 種類のシーンタグで絞り込み、または `Ctrl / ⌘ + K` で直接検索。ホームで見つからない場合は、コミュニティのライブラリを自動で検索します。
+🧩 **[ブラウザ拡張機能](https://www.aishort.top/ja/docs/extension/)** — タブを切り替えずにサイドバーからプロンプトを呼び出せます。
 
-🌍 **18 言語対応** — UI とプロンプトの翻訳が完備、母国語での返答にも対応。
+🌍 AiShort は 18 言語で利用できます。
 
 ### 高度な機能（ログイン後）
 

@@ -1,8 +1,11 @@
-import React, { useCallback, useContext, useRef } from "react";
+import React, { useCallback, useContext } from "react";
 import { useAppFeedback } from "../contexts/AppFeedbackContext";
 import Translate from "@docusaurus/Translate";
 import { AuthContext } from "../components/AuthContext";
-import type { FavoriteDeltaResponse, FavoriteDeltaOps } from "../api/favorites";
+import { beginSpaceEdit, withSpaceWriteLock } from "../utils/spaceActivity";
+import { projectFavorites, reconcileFavorites, type FavoriteEdit } from "../utils/myspaceUtils";
+import { getAuthToken } from "../api/token";
+import type { FavoriteDeltaOps } from "../api/favorites";
 
 interface UseFavoriteReturn {
   addFavorite: (id: number, isComm?: boolean) => Promise<void>;
@@ -16,139 +19,78 @@ interface UseFavoriteReturn {
   toggleFavorite: (id: number, isComm?: boolean) => void;
 }
 
+// 同一会话的所有卡片共享写入队列。界面叠加未完成操作，缓存只保存服务端确认的结果。
+let pending: { sameSession: () => boolean; edits: Set<FavoriteEdit> } | undefined;
+
+// 刷新会丢弃尚未发出的操作，只在当前会话仍有收藏待确认时提示。
+function guardPendingFavorites(event: BeforeUnloadEvent) {
+  if (!pending?.edits.size || !pending.sameSession()) return;
+  event.preventDefault();
+  event.returnValue = true;
+}
+
 export const useFavorite = (): UseFavoriteReturn => {
-  const { getUserAuth, refreshUserAuth, syncMySpaceState } = useContext(AuthContext);
+  const { getUserAuth, refreshUserAuth, previewFavorites, confirmFavorites, getConfirmedItems } = useContext(AuthContext);
   const { message, modal } = useAppFeedback();
 
-  // 读 userAuth 一律走 context 的 getUserAuth()，不再自己 useRef(userAuth) 存渲染期快照。
-  // 两个原因：① 回调保持稳定引用，避免每次后台 SWR 刷新都重建、级联 re-render 所有卡片；
-  // ② 渲染期快照在 `await refreshUserAuth()` 之后仍是旧值（setUserAuth 走 startTransition，
-  //    promise resolve 时尚未 commit），applyOptimistic 拿它算出的整份 items 写回去
-  //    会把刚拉到的数据整个覆盖掉——转为私有后新建的提示词就是这样消失的。
+  const mutate = useCallback(async (id: number, isComm: boolean, action: "add" | "remove") => {
+    const data = getUserAuth()?.data;
+    const token = getAuthToken();
+    if (!data || !token) return false;
+    const source = isComm ? "community" : "card";
+    const field = isComm ? "commLoves" : "loves";
+    if (data.favorites[field].includes(id) === (action === "add")) return action === "remove";
 
-  // 收藏 PATCH 的单调序号：快速切换同一收藏会发出多个 patchFavorites，其响应可能乱序到达。
-  // applyDeltaResponse 用 delta.loves（该请求时刻的权威列表）覆盖本地，旧响应后到会盖掉新状态
-  // （心形错位、与服务端不一致，刷新才自愈）。只应用最新一次操作的协调。
-  const patchSeqRef = useRef(0);
+    if (!pending?.sameSession()) {
+      const owner = data.id;
+      pending = { sameSession: () => token === getAuthToken() && getUserAuth()?.data?.id === owner, edits: new Set() };
+      window.addEventListener("beforeunload", guardPendingFavorites);
+    }
+    const queue = pending;
+    const { sameSession } = queue;
+    const finish = beginSpaceEdit();
+    const edit: FavoriteEdit = { id, source, action, updatedAt: new Date().toISOString() };
+    queue.edits.add(edit);
+    previewFavorites(projectFavorites(queue.edits));
 
-  // Optimistic local toggle — instant UI feedback before the server PATCH lands.
-  // Server-side merge handles concurrent-edit safety; this is just for UX latency.
-  // 走 syncMySpaceState 统一入口（writes lscache-user_auth + lscache-myspace）。
-  // 回滚走"逆操作"而非快照恢复：并发多次点击时，回滚 op A 不会回到 op B 之前的 state，
-  // 而是基于 *当前* state 把 op A 撤掉，B 的乐观更新保留。
-  const applyOptimistic = useCallback(
-    (id: number, isComm: boolean, action: "add" | "remove"): (() => void) | null => {
-      const auth = getUserAuth();
-      if (!auth?.data) return null;
-
-      const source = isComm ? "community" : "card";
-      const lovesKey = isComm ? "commLoves" : "loves";
-      const items: any[] = auth.data.items || [];
-      // "是否已收藏"必须读 loves，与 UI 同源（所有卡片的心形都由 favorites.loves/commLoves 决定）。
-      // 不能读 items：applyDeltaResponse 有意让两者可以分叉（loves 用服务端权威值覆盖，
-      // items 本地重建，跨设备时可能多/少几条）。一旦分叉，"心是空的但 items 里有"会让这里
-      // 判定 exists=true 直接放弃，用户点心形永远没反应——而发出 PATCH 正是修复分叉的唯一途径。
-      const loves: number[] = auth.data.favorites?.[lovesKey] || [];
-      const exists = loves.includes(id);
-      const matchesItem = (item: any) => item.id === id && item.type === "favorite" && item.source === source;
-      const originalIndex = items.findIndex(matchesItem);
-      const originalItem = items[originalIndex];
-      const originalLoveIndex = loves.indexOf(id);
-
-      // 状态已与目标一致 → 无需发请求
-      if (action === "add" && exists) return null;
-      if (action === "remove" && !exists) return null;
-
-      const applyForward = (curAuth: any, op: "add" | "remove") => {
-        const curItems: any[] = curAuth.data.items || [];
-        const curLoves: number[] = curAuth.data.favorites?.[lovesKey] || [];
-        if (op === "add") {
-          return {
-            items: [{ id, type: "favorite", source, updatedAt: new Date().toISOString() }, ...curItems.filter((it) => !(it.id === id && it.type === "favorite" && it.source === source))],
-            loves: [id, ...curLoves.filter((x) => x !== id)],
-          };
-        }
-        return {
-          items: curItems.filter((it) => !(it.id === id && it.type === "favorite" && it.source === source)),
-          loves: curLoves.filter((x) => x !== id),
-        };
+    const rollback = () => {
+      if (queue.edits.delete(edit) && sameSession()) previewFavorites(projectFavorites(queue.edits));
+    };
+    const run = async () => {
+      const { patchFavorites } = await import("../api/favorites");
+      if (!sameSession()) return false;
+      const ops: FavoriteDeltaOps = {
+        [field]: { add: action === "add" ? [id] : [], remove: action === "remove" ? [id] : [] },
       };
+      const delta = await patchFavorites(ops);
+      const current = getConfirmedItems();
+      if (!sameSession() || !current) return false;
+      queue.edits.delete(edit);
+      confirmFavorites({ items: reconcileFavorites(current, delta), favoriteId: delta.favoriteId }, projectFavorites(queue.edits));
+      return ![...queue.edits].some((other) => other.id === id && other.source === source);
+    };
 
-      const forward = applyForward(auth, action);
-      syncMySpaceState({
-        items: forward.items,
-        favorites: { [lovesKey]: forward.loves } as any,
-      });
-
-      // Inverse-op rollback against CURRENT state at rollback time
-      return () => {
-        const cur = getUserAuth();
-        if (!cur?.data) return;
-        const inverse = applyForward(cur, action === "add" ? "remove" : "add");
-        if (action === "remove") {
-          // 只恢复本条及其原位置，保留期间新增的收藏和其他条目的修改。
-          const currentItems = cur.data.items || [];
-          if (currentItems.some(matchesItem)) return;
-          inverse.items = [...currentItems];
-          if (originalItem) {
-            const nextItem = items.slice(originalIndex + 1).find((item) =>
-              inverse.items.some((current) => current.id === item.id && current.type === item.type && current.source === item.source),
-            );
-            const nextIndex = nextItem
-              ? inverse.items.findIndex((item) => item.id === nextItem.id && item.type === nextItem.type && item.source === nextItem.source)
-              : inverse.items.length;
-            inverse.items.splice(nextIndex, 0, originalItem);
-          }
-          inverse.loves = (cur.data.favorites?.[lovesKey] || []).filter((value: number) => value !== id);
-          const nextLove = loves.slice(originalLoveIndex + 1).find((value) => inverse.loves.includes(value));
-          const loveIndex = nextLove === undefined ? inverse.loves.length : inverse.loves.indexOf(nextLove);
-          inverse.loves.splice(loveIndex, 0, id);
-        }
-        syncMySpaceState({
-          items: inverse.items,
-          favorites: { [lovesKey]: inverse.loves } as any,
-        });
-      };
-    },
-    [getUserAuth, syncMySpaceState]
-  );
-
-  // Reconcile with server delta response.
-  //  - favorites.loves/commLoves: 用 server 权威值覆盖（处理跨设备并发）
-  //  - items: 基于 ops 和 server 的 `added` 重建（去掉 op 触及的项，再 prepend server 的 added）
-  // 已知 trade-off：跨设备并发场景下本地 items 可能缺其他设备加的项，
-  // 但 favorites.loves/commLoves 包含完整 truth；下次 /myspace 刷新自愈。
-  const applyDeltaResponse = useCallback(
-    (delta: FavoriteDeltaResponse, ops: FavoriteDeltaOps) => {
-      const auth = getUserAuth();
-      if (!auth?.data) {
-        // 极少：在 patch 期间用户登出。直接放弃 reconcile。
-        return;
+    try {
+      const saved = await withSpaceWriteLock(() => run().finally(rollback));
+      if (!sameSession() || !saved) return false;
+      if (isComm && action === "add") {
+        import("../api/prompts").then(({ voteOnUserPrompt }) => {
+          if (sameSession()) return voteOnUserPrompt(id, "upvote");
+        }).catch(() => {});
       }
-
-      const removedKeys = new Set<string>();
-      (ops.loves?.remove || []).forEach((id) => removedKeys.add(`card_${id}`));
-      (ops.commLoves?.remove || []).forEach((id) => removedKeys.add(`community_${id}`));
-
-      const addedKeys = new Set<string>();
-      delta.added.forEach((it) => addedKeys.add(`${it.source}_${it.id}`));
-
-      const currentItems: any[] = auth.data.items || [];
-      const kept = currentItems.filter((it: any) => {
-        if (it.type !== "favorite") return true; // 用户自己的 prompts 不动
-        const k = `${it.source}_${it.id}`;
-        return !removedKeys.has(k) && !addedKeys.has(k);
-      });
-      const newItems = [...delta.added, ...kept];
-
-      syncMySpaceState({
-        items: newItems,
-        favoriteId: delta.favoriteId,
-        favorites: { loves: delta.loves, commLoves: delta.commLoves },
-      });
-    },
-    [getUserAuth, syncMySpaceState]
-  );
+      return true;
+    } catch (error) {
+      if (!sameSession()) return false;
+      rollback(); // 浏览器拒绝加锁时 run 未执行。
+      throw error;
+    } finally {
+      finish();
+      if (pending === queue && (!queue.edits.size || !sameSession())) {
+        window.removeEventListener("beforeunload", guardPendingFavorites);
+        pending = undefined;
+      }
+    }
+  }, [getUserAuth, previewFavorites, confirmFavorites, getConfirmedItems]);
 
   // pending 窗口（登录/刷新后 AuthProvider 首轮 fetchUser 还在飞行中）：
   // 等 fetchUser 完成再 PATCH，避免 race（GET 响应晚到时会覆盖掉 PATCH 后的本地 state）。
@@ -162,85 +104,41 @@ export const useFavorite = (): UseFavoriteReturn => {
     async (id: number, isComm: boolean = false) => {
       await ensureAuthReady();
 
-      // 预校验：收藏社区 prompt 时，本地直接拦截"收藏自己 prompt"的情况，
-      // 省一次注定 403 的 PATCH，且提示语走前端 i18n（后端只能返回英文）。
-      // pending/无数据时 owned 为空 → 跳过本地校验，由 server 端兜底。
-      if (isComm) {
-        const owned: number[] = (getUserAuth()?.data?.userprompts || []).map((p: any) => p.id);
-        if (owned.includes(id)) {
-          message.error(<Translate id="message.cannotFavorOwn">不能收藏自己的提示词</Translate>);
-          return;
-        }
+      if (isComm && getUserAuth()?.data?.userprompts.some((p) => p.id === id)) {
+        message.error(<Translate id="message.cannotFavorOwn">不能收藏自己的提示词</Translate>);
+        return;
       }
 
-      // 无 auth 数据、或已经收藏过 → 不必发 PATCH（社区条目还会顺带多投一票，票数被重复计数）
-      const rollback = applyOptimistic(id, isComm, "add");
-      if (!rollback) return;
-      const ops: FavoriteDeltaOps = {
-        [isComm ? "commLoves" : "loves"]: { add: [id], remove: [] },
-      };
-      const seq = ++patchSeqRef.current;
-
       try {
-        const { patchFavorites } = await import("../api/favorites");
-        const delta = await patchFavorites(ops);
-        // 仅最新一次操作的响应可写本地：避免乱序的旧响应覆盖更新的收藏态
-        if (patchSeqRef.current === seq) {
-          applyDeltaResponse(delta, ops);
-        }
-
-        // 社区提示词：异步投赞成票（不阻塞）
-        if (isComm) {
-          import("../api/prompts").then(({ voteOnUserPrompt }) => voteOnUserPrompt(id, "upvote")).catch(() => {});
-        }
-
+        if (!(await mutate(id, isComm, "add"))) return;
         message.success(<Translate id="message.addFavorite.success">已添加到收藏</Translate>);
       } catch (err) {
-        rollback?.();
         console.error(err);
-        const errorMessage = (err as any)?.strapiMessage;
-        if (errorMessage) {
+        const errorMessage = err instanceof Error && "strapiMessage" in err ? err.strapiMessage : null;
+        if (typeof errorMessage === "string" && errorMessage) {
           message.error(errorMessage);
         } else {
           message.error(<Translate id="message.addFavorite.error">收藏失败，请稍后重试</Translate>);
         }
       }
     },
-    [ensureAuthReady, applyOptimistic, applyDeltaResponse, getUserAuth, message]
+    [ensureAuthReady, mutate, getUserAuth, message]
   );
 
   const removeFavorite = useCallback(
     async (id: number, isComm: boolean = false) => {
       await ensureAuthReady();
-      // 无 auth 数据 → 什么都没做成，必须回报失败：否则 convertToPrivate 会以为收藏已移除，
-      // 吞掉"请手动删除以免重复"的提示，用户再点一次就多出一份私有副本。
-      if (!getUserAuth()?.data) return false;
-      const rollback = applyOptimistic(id, isComm, "remove");
-      // 走到这里 auth 数据存在，rollback 为空只可能是"本来就不在收藏里" → 目标已达成
-      if (!rollback) return true;
-      const ops: FavoriteDeltaOps = {
-        [isComm ? "commLoves" : "loves"]: { add: [], remove: [id] },
-      };
-      const seq = ++patchSeqRef.current;
-
       try {
-        const { patchFavorites } = await import("../api/favorites");
-        const delta = await patchFavorites(ops);
-        // 仅最新一次操作的响应可写本地：避免乱序的旧响应覆盖更新的收藏态
-        if (patchSeqRef.current === seq) {
-          applyDeltaResponse(delta, ops);
-        }
-
+        if (!(await mutate(id, isComm, "remove"))) return false;
         message.success(<Translate id="message.removeFavorite.success">已取消收藏</Translate>);
         return true;
       } catch (err) {
-        rollback?.();
         console.error(err);
         message.error(<Translate id="message.removeFavorite.error">移除收藏失败，请稍后重试</Translate>);
         return false;
       }
     },
-    [ensureAuthReady, applyOptimistic, applyDeltaResponse, getUserAuth, message]
+    [ensureAuthReady, mutate, getUserAuth, message]
   );
 
   const confirmRemoveFavorite = useCallback(

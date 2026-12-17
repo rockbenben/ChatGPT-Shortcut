@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "Ancora niente qui: crea un prompt o aggiungine ai preferiti"
   },
+  "message.spaceConflict": {
+    "message": "Sono state caricate le modifiche apportate su un altro dispositivo. Riprova."
+  },
   "message.orderSaveFailed": {
     "message": "Salvataggio della disposizione fallito, riprova più tardi"
   },

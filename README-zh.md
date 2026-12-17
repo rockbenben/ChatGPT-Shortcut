@@ -1,13 +1,13 @@
 <h1 align="center">
     <a href="https://www.aishort.top/">
-        <img src="static/img/logo.png" alt="AiShort Logo" width="120" height="120" />
+        <img src="static/img/logo.png" alt="AiShort Logo" width="88" height="88" />
     </a>
     <br>
-    AiShort (ChatGPT Shortcut) - 简单好用的 AI 提示词管理工具
+    AiShort (ChatGPT Shortcut) — AI 提示词管理工具
 </h1>
 
 <p align="center">
-    <em>5000+ 即用 AI 提示词库——让 ChatGPT、Cursor 等任意 AI 工具的输出从平庸变专业。</em>
+    别再从头写提示词。找到合适的，改一改就能用，好用的收进自己的提示词库。
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
     <a href="https://www.aishort.top/docs/extension/">⬇ 浏览器扩展</a> ·
     <a href="https://www.aishort.top/docs/guides/getting-started">📖 使用手册</a>
 </p>
+
+<p align="center">免费搜索和复制，无需注册或安装。</p>
 
 <p align="center">
     <a href="https://github.com/rockbenben/ChatGPT-Shortcut/blob/main/LICENSE">
@@ -31,6 +33,9 @@
     </a>
 </p>
 
+<details>
+<summary>🌐 English · 简体中文 · 繁體中文 · 18 种语言</summary>
+
 <p align="center">
     <a href="./README.md">English</a> | 简体中文 | <a href="./README-lang/README-zh-hant.md">繁體中文</a> |
 <a href="./README-lang/README-ja.md">日本語</a> |
@@ -41,7 +46,7 @@
 <a href="./README-lang/README-it.md">Italiano</a> |
 <a href="./README-lang/README-ru.md">Русский</a> |
 <a href="./README-lang/README-pt.md">Português</a> |
-<a href="./README-lang/README-ind.md">Indonesia</a> |
+<a href="./README-lang/README-ind.md">Bahasa Indonesia</a> |
 <a href="./README-lang/README-ar.md">العربية</a> |
 <a href="./README-lang/README-tr.md">Türkçe</a> |
 <a href="./README-lang/README-vi.md">Tiếng Việt</a> |
@@ -50,32 +55,25 @@
 <a href="./README-lang/README-bn.md">বাংলা</a>
 </p>
 
-## ⚡ 30 秒快速开始
-
-1. 打开 [aishort.top](https://www.aishort.top/)
-2. 搜索或浏览你需要的提示词
-3. 点开提示词，如有 `[方括号占位符]`，在「快速填写变量」里补齐（没有变量时不会出现）
-4. 点击「复制」（或「复制已填内容」），粘贴到任意 AI 工具——ChatGPT 等对话页、Cursor 等编程工具、API 调用等场景都适用
+</details>
 
 ![AiShort Interface](static/img/docs/zh/interface-home.png)
 
-就这么简单！更多功能请查看[使用手册](https://www.aishort.top/docs/guides/getting-started)。
+## ⚡ 30 秒快速开始
+
+1. 打开[写作标题生成器](https://www.aishort.top/prompt/8)。
+2. 填入文章主题和关键词，点击「复制已填内容」。
+3. 把提示词粘贴到 ChatGPT 或 Claude，让它为你拟出 5 个标题。
 
 ## 💎 为什么选择 AiShort？
 
-**会用 AI，和会用好 AI，差的是一段好提示词。**
+🔍 **标签 + 关键词搜索** — 从精选库和社区投稿中搜索 5,000 多条提示词。用 25 个场景标签筛选，或 `Ctrl / ⌘ + K` 直接搜关键词；首页没搜到会自动到社区库再搜一次。
 
-同样的问题，专业的提示词能让 AI 输出从泛泛而谈变得精准专业——但自己写出这种提示词，往往要长期实践与迭代。AiShort 收录 5000+ 条提示词，人工精选 + 社区投稿，覆盖写作、编程、办公、学习、设计、营销等场景。**复制 → 粘贴 → 立刻获得专业级输出。**
+🚀 **一键复制** — 点击卡片即可复制。遇到带 `[占位符]` 的提示词，可以先在详情页填好内容再复制。
 
-无需注册、无需付费、无需安装——打开就用。
+🧩 **[浏览器扩展](https://www.aishort.top/docs/extension/)** — 在侧边栏打开提示词，无需切换标签页。
 
-### 核心功能
-
-🚀 **一键复制** — 卡片上点一下就进剪贴板，粘进任意对话框直接用；带 `[占位符]` 的提示词可以在详情里填好变量，复制成品。
-
-🔍 **标签 + 关键词搜索** — 25 个场景标签筛选，或 `Ctrl / ⌘ + K` 直接搜关键词；首页没搜到会自动到社区库再搜一次。
-
-🌍 **18 种语言** — 界面与提示词翻译完整，可指定母语回复。
+🌍 可用 18 种语言浏览 AiShort。
 
 ### 高级功能（登录后）
 

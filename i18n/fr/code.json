@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "Rien ici pour l'instant — créez un prompt ou ajoutez aux favoris"
   },
+  "message.spaceConflict": {
+    "message": "Les modifications effectuées sur un autre appareil ont été chargées. Veuillez réessayer."
+  },
   "message.orderSaveFailed": {
     "message": "Échec de l'enregistrement de la disposition, veuillez réessayer plus tard"
   },

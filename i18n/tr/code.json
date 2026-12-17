@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "Henüz bir şey yok — bir prompt oluştur veya favorilere ekle"
   },
+  "message.spaceConflict": {
+    "message": "Diğer cihazdaki değişiklikler yüklendi. Lütfen tekrar deneyin."
+  },
   "message.orderSaveFailed": {
     "message": "Sıralama kaydedilemedi, lütfen daha sonra tekrar deneyin"
   },

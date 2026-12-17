@@ -135,6 +135,9 @@ const sharedComponents = {
  */
 const componentsFor = (mode) => ({
   ...sharedComponents,
+  Switch: {
+    handleBg: mode === "dark" ? darkOnlyToken.colorText : lightOnlyToken.colorBgContainer,
+  },
   Pagination: {
     itemActiveColor: mode === "dark" ? "#57c2a3" : "#2d6454",
     itemActiveColorHover: mode === "dark" ? "#57c2a3" : "#2d6454",
@@ -152,7 +155,7 @@ const componentsFor = (mode) => ({
         }
       : {
           trackBg: "#e6e8df",
-          itemSelectedBg: "#ffffff",
+          itemSelectedBg: lightOnlyToken.colorBgContainer,
           itemColor: "rgba(0,0,0,0.6)",
           itemHoverColor: "#1c1e21",
           itemHoverBg: "rgba(0,0,0,0.04)",

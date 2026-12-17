@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState, useCallback, useMemo, useRef, Suspense, startTransition } from "react";
+import React, { useContext, useEffect, useState, useReducer, useCallback, useMemo, useRef, Suspense, startTransition } from "react";
 import clsx from "clsx";
 import Translate, { translate } from "@docusaurus/Translate";
 import { voteAlreadyVotedText, voteSuccessText, voteFailedText } from "@site/src/utils/voteMessages";
@@ -6,9 +6,10 @@ import { useFavorite } from "@site/src/hooks/useFavorite";
 
 import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
 import { useLocation } from "@docusaurus/router";
+import { initialCommunityQuery, communityQuery, readSearchName } from "@site/src/components/SearchBar/searchState";
 import SearchBar from "@site/src/components/SearchBar";
 import { NoResults } from "@site/src/components/SearchBar/NoResults";
-import { getCommPrompts, voteOnUserPrompt } from "@site/src/api";
+import { getCommPrompts, voteOnUserPrompt } from "@site/src/api/prompts";
 import { AuthContext } from "@site/src/components/AuthContext";
 import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
@@ -22,7 +23,9 @@ import { toBcp47 } from "@site/src/utils/i18n";
 import { toJsonLd } from "@site/src/utils/jsonLd";
 import { EmptyState } from "@site/src/components/EmptyState";
 import { Pagination } from "@site/src/components/Pagination";
+import type { PromptDetail } from "@site/src/components/PromptCard/types";
 import PromptCard from "@site/src/components/PromptCard";
+import { preloadDetail } from "@site/src/components/PromptCard/preloadDetail";
 import { PromptCardSkeleton } from "@site/src/components/PromptCardSkeleton";
 import styles from "@site/src/pages/styles.module.css";
 import { COMMUNITY_PAGE_SIZE } from "@site/src/utils/communityPagination.mjs";
@@ -73,20 +76,13 @@ const CommunityPrompts = () => {
     };
     return { pageUrl: url, collectionSchemaJson: toJsonLd(schema), localePrefix: pfx };
   }, [i18n.currentLocale, i18n.defaultLocale, i18n.localeConfigs, siteConfig.url]);
-  // 默认视图（page=1, sort=id, 无搜索）从构建期快照初始化，让 SSG HTML 里就含真实卡片，
-  // 把 LCP 元素从「等 API 后渲染的 PromptCard」前移到 HTML 解析阶段
-  // useMemo 保证仅初始计算一次：仅 useState 默认值用，subsequent render 不重建 12 项数组
-  // 空闲期预加载详情弹窗组件，大幅消除用户点击卡片时的网络延迟与 INP 交互卡顿
   useEffect(() => {
     if (ExecutionEnvironment.canUseDOM) {
-      const preload = () => {
-        import("@site/src/components/PromptDetailModal");
-      };
       if ("requestIdleCallback" in window) {
-        const handle = (window as any).requestIdleCallback(preload, { timeout: 3000 });
-        return () => (window as any).cancelIdleCallback(handle);
+        const handle = window.requestIdleCallback(preloadDetail, { timeout: 3000 });
+        return () => window.cancelIdleCallback(handle);
       } else {
-        const timer = setTimeout(preload, 1500);
+        const timer = setTimeout(preloadDetail, 1500);
         return () => clearTimeout(timer);
       }
     }
@@ -95,12 +91,11 @@ const CommunityPrompts = () => {
   const initialSnapshot = useMemo(() => getCommunitySnapshotPage("id"), []);
   const [open, setOpen] = useState(false);
   const [userprompts, setUserPrompts] = useState<CommunityPrompt[]>(initialSnapshot?.items ?? []);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [{ currentPage, searchTerm, sortField }, changeQuery] = useReducer(communityQuery, initialCommunityQuery);
   const [total, setTotal] = useState(initialSnapshot?.total ?? 0);
-  const [sortField, setSortField] = useState<CommunitySortField>("id");
-  const [searchTerm, setSearchTerm] = useState("");
+  const urlSearchTerm = readSearchName(location.search) ?? "";
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalData, setModalData] = useState<any>(null);
+  const [modalData, setModalData] = useState<PromptDetail>(null);
   // 手动重试：改这个计数器触发上面的数据 effect 重跑
   const [retryNonce, setRetryNonce] = useState(0);
   // 重试是否在飞：重试期间禁用按钮，避免连点发出多次绕过节流的请求
@@ -116,7 +111,7 @@ const CommunityPrompts = () => {
   // ref 给 async 回调读（闭包里的 state 可能是上一轮的旧值），state 给渲染读。
   // 初始值用同一个 queryKey 模板算，不要手写 "1|id|"：模板一改，手写那份就会静默对不上，
   // 快照内容会被当成「别的查询」清掉。
-  const [contentQueryKey, setContentQueryKey] = useState<string>(() => (initialSnapshot ? `${currentPage}|${sortField}|${searchTerm}` : ""));
+  const [contentQueryKey, setContentQueryKey] = useState<string>(() => (initialSnapshot ? queryKey : ""));
   const contentQueryKeyRef = useRef<string>(contentQueryKey);
   // 请求失败归属的查询键：失败的是哪一次查询，就只对那一次查询成立。
   // 记键而不是记布尔：换了查询之后，上一次查询的失败不能再让新查询显示错误面板。
@@ -155,20 +150,17 @@ const CommunityPrompts = () => {
     primeCacheFromSnapshot();
   }, []);
 
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const name = params.get("name");
-    if (name !== searchTerm) {
-      setSearchTerm(name || "");
-      setCurrentPage(1);
-    }
-  }, [location.search]);
-
   // cancelled flag 防止过期请求在新 effect 触发后覆盖 state。
   // 失败按 queryKey 归属：屏幕上没有本次查询的内容 → 错误面板（带重试，强制绕过 api 层的失败抑制窗口）；
   // 已有本次查询的内容（同查询的后台刷新失败）→ 保留内容 + 一条 key 去重的 toast。
   // 快照命中时（首页 + 默认排序 + 无搜索词）走 SWR：立即用快照填充，后台静默刷新。
   useEffect(() => {
+    // 静态页和水合首帧共用快照。直达搜索链接或前进/后退时，等关键词和页码
+    // 一起同步后再请求，避免额外拉取默认列表或用旧页码搜索。
+    if (urlSearchTerm !== searchTerm) {
+      changeQuery({ searchTerm: urlSearchTerm });
+      return;
+    }
     let cancelled = false;
     // 本轮是否由「重试」触发：显式重试要真发一次请求，绕过 api 层的失败抑制窗口。
     const force = retryForceRef.current;
@@ -230,11 +222,7 @@ const CommunityPrompts = () => {
     return () => {
       cancelled = true;
     };
-  }, [currentPage, sortField, searchTerm, messageApi, retryNonce, queryKey]);
-
-  // 公开搜索：community prompts 是用户主动分享的公开内容，搜索无需登录
-  // 投票/收藏仍需登录（在 vote / addFavorite 内部检查）
-  const handleBeforeSearch = useCallback(() => true, []);
+  }, [currentPage, sortField, searchTerm, urlSearchTerm, messageApi, retryNonce, queryKey]);
 
   const vote = useCallback(
     async (promptId: number, action: "upvote" | "downvote") => {
@@ -280,7 +268,7 @@ const CommunityPrompts = () => {
         }
 
         messageApi.success(voteSuccessText(action));
-      } catch (err: any) {
+      } catch (err: unknown) {
         // 回滚到原始数据并移除会话标记
         sessionVotedIdsRef.current.delete(voteKey);
         if (originalPrompt) {
@@ -297,23 +285,23 @@ const CommunityPrompts = () => {
             ),
           );
         }
-        const errorMessage = err?.strapiMessage || voteFailedText(action);
-        messageApi.error(errorMessage);
+        const reason = err instanceof Object && "strapiMessage" in err ? err.strapiMessage : null;
+        messageApi.error(typeof reason === "string" && reason ? reason : voteFailedText(action));
       }
     },
     [messageApi],
   );
 
   // add/remove 的判定在 useFavorite 内部用权威值完成，调用点不再自行分支
-  const bookmark = useCallback(async (promptId) => toggleFavorite(promptId, true), [toggleFavorite]);
+  const bookmark = useCallback(async (promptId: number) => toggleFavorite(promptId, true), [toggleFavorite]);
 
-  const onChangePage = useCallback((page) => {
+  const onChangePage = useCallback((page: number) => {
     startTransition(() => {
-      setCurrentPage(page);
+      changeQuery({ currentPage: page });
     });
   }, []);
 
-  const onOpenModal = useCallback((data: any) => {
+  const onOpenModal = useCallback((data: PromptDetail) => {
     setModalData(data);
     setModalOpen(true);
   }, []);
@@ -369,7 +357,7 @@ const CommunityPrompts = () => {
 
             {/* Sort + Search — same row; search fills remaining space via flex: 1 */}
             <Flex wrap="wrap" gap={12} align="center" className={styles.communityToolbar}>
-              <Segmented
+              <Segmented<CommunitySortField>
                 options={[
                   { value: "id", label: translate({ id: "sort.newest", message: "最新发布" }) },
                   { value: "upvoteDifference", label: translate({ id: "sort.mostUpvoted", message: "最多赞" }) },
@@ -377,13 +365,12 @@ const CommunityPrompts = () => {
                 value={sortField}
                 onChange={(value) => {
                   startTransition(() => {
-                    setSortField(value as CommunitySortField);
-                    setCurrentPage(1);
+                    changeQuery({ sortField: value });
                   });
                 }}
               />
               <div className={styles.communitySearchWrap}>
-                <SearchBar beforeSearch={handleBeforeSearch} />
+                <SearchBar />
               </div>
             </Flex>
 
@@ -444,9 +431,11 @@ const CommunityPrompts = () => {
               </Row>
             )}
 
-            <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
-              <Pagination current={currentPage} pageSize={COMMUNITY_PAGE_SIZE} total={total} showQuickJumper align="center" showSizeChanger={false} onChange={onChangePage} />
-            </div>
+            {contentBelongsToQuery && (
+              <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
+                <Pagination current={currentPage} pageSize={COMMUNITY_PAGE_SIZE} total={total} showQuickJumper align="center" showSizeChanger={false} onChange={onChangePage} />
+              </div>
+            )}
 
             {open && (
               <Suspense fallback={null}>

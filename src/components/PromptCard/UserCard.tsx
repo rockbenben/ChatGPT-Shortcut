@@ -7,7 +7,7 @@ import { translate } from "@docusaurus/Translate";
 import { IconAction } from "@site/src/components/IconAction";
 import { CopyButton } from "@site/src/components/CopyButton";
 import { EditOutlined, DeleteOutlined, HolderOutlined, LikeFilled, LockOutlined } from "@ant-design/icons";
-import type { SortableCardProps } from "./types";
+import type { OpenPrompt, SortableCardProps } from "./types";
 import { PromptRemark } from "./PromptRemark";
 import { PromptCardTag } from "./PromptCardTag";
 import { formatCompactNumber } from "@site/src/utils/formatters";
@@ -19,7 +19,7 @@ interface UserCardProps {
   sortable?: SortableCardProps;
   onEdit?: (data: CommunityPrompt) => void;
   onDelete?: (id: number) => void;
-  onOpenModal?: (data: any) => void;
+  onOpenModal?: OpenPrompt;
   extraActions?: ReactNode;
 }
 

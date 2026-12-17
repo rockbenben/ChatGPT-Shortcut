@@ -31,6 +31,7 @@
      改双主题后由 Docusaurus 自己的浅色默认值接管，脚手架整块删除。 */
   --ifm-background-color: #f0f1ea;
   --ifm-background-surface-color: #f8f9f3;
+  --ifm-code-background: var(--ifm-background-surface-color);
   --site-color-background: #f8f9f3;
   --site-color-card-background: #f8f9f3;
   --site-color-card-border: transparent; /* 浅色不描硬边，靠阴影 + 底色区分卡片 */
@@ -194,6 +195,10 @@ html[data-theme="dark"] {
     var(--site-primary-hue-saturation-light) 64%
   );
   --ifm-color-primary-rgb: 57, 126, 106; /* #397e6a — rgba() companion for --ifm-color-primary */
+}
+
+kbd {
+  background-color: var(--ifm-background-color);
 }
 
 /*

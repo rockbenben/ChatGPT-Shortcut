@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "لا يوجد شيء بعد — أنشئ موجه أو أضف إلى المفضلة"
   },
+  "message.spaceConflict": {
+    "message": "تم تحميل التغييرات من جهاز آخر. يُرجى إعادة المحاولة."
+  },
   "message.orderSaveFailed": {
     "message": "فشل في حفظ الترتيب، يرجى المحاولة مرة أخرى لاحقًا"
   },

@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "Nada aquí aún — crea un prompt o marca alguno como favorito"
   },
+  "message.spaceConflict": {
+    "message": "Se cargaron los cambios de otro dispositivo. Vuelve a intentarlo."
+  },
   "message.orderSaveFailed": {
     "message": "Error al guardar el orden, por favor inténtalo de nuevo más tarde"
   },

@@ -20,6 +20,8 @@ export { getAuthToken, persistAuthToken };
  */
 const handleApiError = (error: any): never => {
   if (error?.response?.status === 401) {
+    const sentAuth = error.config?.headers?.Authorization;
+    if (sentAuth && sentAuth !== `Bearer ${getAuthToken()}`) throw error;
     persistAuthToken(null);
     // 清除所有与该会话绑定的缓存（同步，无 dynamic import）
     clearUserSessionCaches();

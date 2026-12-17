@@ -102,6 +102,7 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
       }}
       styles={{
         container: {
+          backgroundColor: "var(--site-color-card-background)",
           padding: 0,
           overflow: "hidden",
           display: "flex",

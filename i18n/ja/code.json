@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "コンテンツがありません。 プロンプトを作成するか、お気に入り登録しましょう"
   },
+  "message.spaceConflict": {
+    "message": "他の端末での変更を読み込みました。もう一度操作してください。"
+  },
   "message.orderSaveFailed": {
     "message": "並び順の保存に失敗しました。後でもう一度お試しください"
   },

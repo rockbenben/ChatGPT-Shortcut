@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "Belum ada — buat prompt atau tandai favorit"
   },
+  "message.spaceConflict": {
+    "message": "Perubahan dari perangkat lain telah dimuat. Coba lagi."
+  },
   "message.orderSaveFailed": {
     "message": "Gagal menyimpan urutan, silakan coba lagi nanti"
   },

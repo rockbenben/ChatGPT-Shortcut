@@ -12,7 +12,7 @@
     "dev": "docusaurus start",
     "prebuild": "node scripts/generate.mjs --prod",
     "build": "node scripts/buildPhased.mjs",
-    "checks": "node scripts/checkClipboardFallback.mjs && node scripts/checkChunkReloadGuard.mjs && node scripts/checkAntdStyleWiring.mjs",
+    "checks": "node scripts/checkClipboardFallback.mjs && node scripts/checkChunkReloadGuard.mjs && node scripts/checkAntdStyleWiring.mjs && node scripts/checkPromptRequests.mjs && node scripts/checkMySpace.mjs && node scripts/checkSpaceActivity.mjs && node scripts/checkSearchState.mjs && node scripts/checkHomeState.mjs",
     "pretypecheck": "node scripts/generate.mjs && yarn checks",
     "typecheck": "tsc",
     "swizzle": "docusaurus swizzle",

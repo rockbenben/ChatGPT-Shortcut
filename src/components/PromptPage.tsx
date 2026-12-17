@@ -87,13 +87,16 @@ function PromptPage({ prompt, currentLanguage }) {
   const seoTitle = prompt.metaTitle?.trim() || `${title}-${remark}`;
   const seoDescription = prompt.metaDescription?.trim() || `${promptInfo.description || ""} ${promptInfo.prompt || ""}`.trim();
 
-  // SSR 安全的绝对 URL（不依赖 window）
-  const localePrefix = currentLanguage === i18n.defaultLocale ? "" : `/${currentLanguage}`;
+  // 单语言构建在根目录发布，只有 Docusaurus 解析后的 baseUrl 能反映实际路径。
+  const localeHome = (locale: string) => {
+    const { url, baseUrl } = i18n.localeConfigs[locale];
+    return url + baseUrl;
+  };
+  const homeUrl = localeHome(currentLanguage);
+  const promptPath = `prompt/${prompt.id}`;
+  const canonicalUrl = homeUrl + promptPath;
   // schema.org 要 BCP-47：读 docusaurus.config.js localeConfigs[locale].htmlLang（覆盖 ind→id 这种历史命名）
   const bcp47Locale = toBcp47(currentLanguage, i18n.localeConfigs);
-  const canonicalUrl = `${siteConfig.url}${localePrefix}/prompt/${prompt.id}`;
-
-  const homeUrl = `${siteConfig.url}${localePrefix}/`;
   // CodeUpdateHandler.py 给每张卡片注入 (id, lang) 维度的 git 历史；新增 prompt 尚未提交时回退 buildDate
   const buildDate = (siteConfig.customFields?.buildDate as string) || new Date().toISOString();
   const datePublished = (prompt as any).datePublished || buildDate;
@@ -102,12 +105,10 @@ function PromptPage({ prompt, currentLanguage }) {
   const orgId = `${siteConfig.url}/#organization`;
   const websiteId = `${siteConfig.url}/#website`;
 
-  // hreflang × 18 locales 互为翻译，给 LLM 与搜索引擎用；
-  // toBcp47 内部读 localeConfigs.htmlLang，覆盖 ind→id 这种历史命名
-  const hreflangAlternates = i18n.locales.map((loc) => {
-    const pfx = loc === i18n.defaultLocale ? "" : `/${loc}`;
-    return { hreflang: toBcp47(loc, i18n.localeConfigs), href: `${siteConfig.url}${pfx}/prompt/${prompt.id}` };
-  });
+  // 单语言构建的所有 locale 可能共用根路径，只标注实际呈现的语言。
+  const hreflangAlternates = i18n.locales
+    .filter((loc) => loc === currentLanguage || localeHome(loc) !== homeUrl)
+    .map((loc) => ({ hreflang: toBcp47(loc, i18n.localeConfigs), href: localeHome(loc) + promptPath }));
 
   // FAQ 结构：
   //   前 2 条：prompt-specific 定制内容，源自 build-time 嵌入到 card 的 `prompt.faq`
@@ -205,7 +206,7 @@ function PromptPage({ prompt, currentLanguage }) {
             ? tags.map((t) => ({
                 "@type": "Thing",
                 name: t,
-                url: `${siteConfig.url}${localePrefix}/?tags=${encodeURIComponent(t)}`,
+                url: `${homeUrl}?tags=${encodeURIComponent(t)}`,
               }))
             : undefined,
         },
@@ -229,7 +230,7 @@ function PromptPage({ prompt, currentLanguage }) {
       ],
     };
     return toJsonLd(articleSchema);
-  }, [seoTitle, seoDescription, canonicalUrl, bcp47Locale, datePublished, dateModified, siteConfig.url, tags, orgId, websiteId, currentLanguage, promptInfo.prompt, title, localePrefix, faqList, homeUrl]);
+  }, [seoTitle, seoDescription, canonicalUrl, bcp47Locale, datePublished, dateModified, siteConfig.url, tags, orgId, websiteId, currentLanguage, promptInfo.prompt, title, faqList, homeUrl]);
 
   return (
     <Layout title={seoTitle} description={seoDescription}>
@@ -246,7 +247,7 @@ function PromptPage({ prompt, currentLanguage }) {
         {hreflangAlternates.map((h) => (
           <link key={h.hreflang} rel="alternate" hrefLang={h.hreflang} href={h.href} />
         ))}
-        <link rel="alternate" hrefLang="x-default" href={`${siteConfig.url}/prompt/${prompt.id}`} />
+        <link rel="alternate" hrefLang="x-default" href={localeHome(i18n.defaultLocale) + promptPath} />
         <script type="application/ld+json">{articleSchemaJson}</script>
       </Head>
       {/* .container 的水平内边距抵消 Row gutter 的负 margin，避免窄屏整页横向滚动。 */}

@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "Chưa có gì — tạo prompt hoặc đánh dấu yêu thích"
   },
+  "message.spaceConflict": {
+    "message": "Đã tải các thay đổi từ thiết bị khác. Vui lòng thử lại."
+  },
   "message.orderSaveFailed": {
     "message": "Không thể lưu bố cục, vui lòng thử lại sau"
   },

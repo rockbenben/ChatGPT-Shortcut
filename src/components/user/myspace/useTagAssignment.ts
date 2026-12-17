@@ -1,73 +1,39 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { translate } from "@docusaurus/Translate";
-import { updateCustomTags } from "@site/src/api";
-import type { CustomTag } from "./types";
+import { itemKey } from "@site/src/utils/myspaceUtils";
+import type { SpaceItem } from "./types";
+import { saveSpaceEdit, waitForSpaceSaves, type SpaceSession } from "./spaceSaves";
 
 interface UseTagAssignmentParams {
-  spaceItems: any[];
-  customTags: CustomTag[];
-  setSpaceItems: React.Dispatch<React.SetStateAction<any[]>>;
-  getUserAuth: () => any;
-  syncMySpaceState: (partial: any) => void;
-  syncSpaceCache: (items: any[], tags: CustomTag[]) => void;
-  messageApi: any;
+  spaceItems: SpaceItem[];
+  setSpaceItems: React.Dispatch<React.SetStateAction<SpaceItem[]>>;
+  session: SpaceSession;
+  messageApi: { error(text: string): void };
 }
 
 // 浅比较两个 string[]（无序）
-const tagsEqual = (a: string[], b: string[]) => a.length === b.length && a.every((t) => b.includes(t));
+const tagsEqual = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((t) => b.includes(t));
 
 /**
  * 标签分配：save on dropdown close
  * 心理模型：dropdown 是一次"编辑会话"，关闭即提交。
  * 点 tag = 纯本地 toggle，关闭 dropdown = 一次 API 提交（无变化跳过）。
  */
-export function useTagAssignment({ spaceItems, customTags, setSpaceItems, getUserAuth, syncMySpaceState, syncSpaceCache, messageApi }: UseTagAssignmentParams) {
+export function useTagAssignment({ spaceItems, setSpaceItems, session, messageApi }: UseTagAssignmentParams) {
   // 受控管理"哪张卡片的 tag dropdown 当前展开"——为了 multi-select：点 menu item 不关闭，点外面或 manage 才关
   const [openTagDropdownItemId, setOpenTagDropdownItemId] = useState<string | null>(null);
 
   const spaceItemsRef = useRef(spaceItems);
   spaceItemsRef.current = spaceItems;
-  const customTagsRef = useRef(customTags);
-  customTagsRef.current = customTags;
   // 当前打开的 dropdown：itemId + 打开那一刻的 tag 状态（失败回滚 + diff 判断用）
   const dropdownEditRef = useRef<{ itemId: string; originalTags: string[] } | null>(null);
-  const pendingSaveRef = useRef<Promise<void>>(Promise.resolve());
-
-  // 在最新权威分配上只替换本次编辑的条目。
-  const buildItemTags = useCallback((itemId: string, tags: string[]): Record<string, string[]> => {
-    const itemTags: Record<string, string[]> = {};
-    (getUserAuth()?.data?.items || []).forEach((item) => {
-      if (item.tags?.length > 0) {
-        itemTags[`${item.type}_${item.source}_${item.id}`] = item.tags;
-      }
-    });
-    if (tags.length > 0) itemTags[itemId] = tags;
-    else delete itemTags[itemId];
-    return itemTags;
-  }, [getUserAuth]);
-
-  // 接口写入整份分配，串行提交才能让后一笔合并前一笔的保存结果。
-  const persistAssignment = useCallback((itemId: string, tags: string[]) => {
-    const save = pendingSaveRef.current.catch(() => {}).then(async () => {
-      const itemTags = buildItemTags(itemId, tags);
-      await updateCustomTags({ definitions: getUserAuth()?.data?.customTags || customTagsRef.current, itemTags });
-      const items = getUserAuth()?.data?.items;
-      if (!items) return;
-      const updated = items.map((item) => {
-        if (`${item.type}_${item.source}_${item.id}` !== itemId) return item;
-        const { tags: _tags, ...rest } = item;
-        return tags.length ? { ...rest, tags } : rest;
-      });
-      syncMySpaceState({ items: updated });
-    });
-    pendingSaveRef.current = save;
-    return save;
-  }, [buildItemTags, getUserAuth, syncMySpaceState]);
+  const persistAssignment = useCallback((edit: { itemId: string; originalTags: string[] }, tags: string[]) =>
+    saveSpaceEdit({ kind: "assignment", key: edit.itemId, before: edit.originalTags, after: tags }, session), [session]);
 
   // 提交当前编辑会话——dropdown 关闭、点"管理标签"、卸载时调用
   const saveTagAssignment = useCallback(async () => {
     const editing = dropdownEditRef.current;
-    if (!editing) return pendingSaveRef.current.catch(() => {});
+    if (!editing) return waitForSpaceSaves();
     dropdownEditRef.current = null;
 
     const currentItem = spaceItemsRef.current.find((i) => i.id === editing.itemId);
@@ -75,19 +41,17 @@ export function useTagAssignment({ spaceItems, customTags, setSpaceItems, getUse
     const currentTags = currentItem.customTags || [];
 
     // 无变化（开了 dropdown 但什么都没改）→ 跳过 API
-    if (tagsEqual(currentTags, editing.originalTags)) return pendingSaveRef.current.catch(() => {});
+    if (tagsEqual(currentTags, editing.originalTags)) return waitForSpaceSaves();
 
     try {
-      await persistAssignment(editing.itemId, [...currentTags]);
-      // 镜像进模块缓存：spaceItemsRef 已含本次 toggle 结果，definitions 未变
-      syncSpaceCache(spaceItemsRef.current, customTagsRef.current);
+      await persistAssignment(editing, [...currentTags]);
     } catch (error) {
       console.error("Failed to update item tags:", error);
       messageApi.error(translate({ id: "message.tagsUpdateFailed", message: "标签更新失败，请稍后重试" }));
-      // 回滚到打开 dropdown 那一刻的 originalTags（中间的 toggle 全部撤销）
-      setSpaceItems((items) => items.map((i) => (i.id === editing.itemId ? { ...i, customTags: editing.originalTags } : i)));
+      const latest = session.getUserAuth()?.data?.items.find((item) => itemKey(item) === editing.itemId);
+      setSpaceItems((items) => items.map((i) => (i.id === editing.itemId ? { ...i, customTags: latest?.tags ?? [] } : i)));
     }
-  }, [persistAssignment, messageApi, syncSpaceCache, setSpaceItems]);
+  }, [persistAssignment, messageApi, setSpaceItems, session]);
 
   // 切换项目标签——纯本地 toggle，不发 API
   // functional updater 防 stale state（rapid click 安全）
@@ -114,11 +78,9 @@ export function useTagAssignment({ spaceItems, customTags, setSpaceItems, getUse
       dropdownEditRef.current = null;
       const currentItem = spaceItemsRef.current.find((i) => i.id === editing.itemId);
       if (!currentItem || tagsEqual(currentItem.customTags || [], editing.originalTags)) return;
-      persistAssignment(editing.itemId, [...(currentItem.customTags || [])]).catch(() => {});
-      // 卸载时也镜像本地最新状态进模块缓存，避免下次 remount 读到旧 tags 并触发全量覆盖
-      syncSpaceCache(spaceItemsRef.current, customTagsRef.current);
+      persistAssignment(editing, [...(currentItem.customTags || [])]).catch(() => {});
     };
-  }, [persistAssignment, syncSpaceCache]);
+  }, [persistAssignment]);
 
-  return { openTagDropdownItemId, setOpenTagDropdownItemId, dropdownEditRef, saveTagAssignment, handleToggleTag, spaceItemsRef, customTagsRef };
+  return { openTagDropdownItemId, setOpenTagDropdownItemId, dropdownEditRef, saveTagAssignment, handleToggleTag };
 }

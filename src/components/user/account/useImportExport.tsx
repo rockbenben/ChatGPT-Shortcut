@@ -2,43 +2,44 @@ import React, { useCallback, useRef, useState } from "react";
 import Translate, { translate } from "@docusaurus/Translate";
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
 import { submitPrompt, updatePrompt, patchFavorites, getPrompts } from "@site/src/api";
-import { deriveLoves, deriveCommLoves } from "@site/src/utils/myspaceUtils";
+import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
+import type { UserAuth } from "@site/src/utils/myspaceUtils";
+import { waitForSpaceSaves } from "../myspace/spaceSaves";
+import { withSpaceWriteLock } from "@site/src/utils/spaceActivity";
+import { getAuthToken } from "@site/src/api/token";
 
 interface UseImportExportParams {
-  userAuth: any;
-  getUserAuth: () => any;
+  getUserAuth: () => UserAuth;
   currentLanguage: string;
-  refreshUserAuth: () => Promise<any>;
+  refreshUserAuth: () => Promise<void>;
 }
 
 /** 用户中心的提示词导出（JSON 下载）与导入（更新/新建/合并收藏）流程 */
-export function useImportExport({ userAuth, getUserAuth, currentLanguage, refreshUserAuth }: UseImportExportParams) {
+export function useImportExport({ getUserAuth, currentLanguage, refreshUserAuth }: UseImportExportParams) {
   const { message } = useAppFeedback();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [importing, setImporting] = useState(false);
 
   const handleExportPrompts = useCallback(async () => {
     try {
-      // 从 userAuth.data.items 获取用户提示词和收藏
-      const userPromptItems = userAuth?.data?.items?.filter((item) => item.type === "prompt") || [];
-      const favoriteItems = userAuth?.data?.items?.filter((item) => item.type === "favorite") || [];
-
-      if (userPromptItems.length === 0 && favoriteItems.length === 0) {
+      const token = getAuthToken();
+      await waitForSpaceSaves();
+      const data = getUserAuth()?.data;
+      if (!token || token !== getAuthToken() || !data) return;
+      if (!data.items.length) {
         message.warning(<Translate id="message.export.noPrompts">暂无可导出的提示词，先创建或收藏一些吧</Translate>);
         return;
       }
 
-      // 获取提示词和收藏的详细数据
-      const promptIds = userPromptItems.map((item) => item.id);
-      const cardFavoriteIds = favoriteItems.filter((item) => item.source === "card").map((item) => item.id);
-      const commFavoriteIds = favoriteItems.filter((item) => item.source === "community").map((item) => item.id);
-
+      const promptIds = data.userprompts.map((item) => item.id);
+      const { loves: cardFavoriteIds, commLoves: commFavoriteIds } = data.favorites;
       const [userPromptsData, cardFavoritesData, commFavoritesData] = await Promise.all([
         promptIds.length > 0 ? getPrompts("userprompts", promptIds) : [],
         cardFavoriteIds.length > 0 ? getPrompts("cards", cardFavoriteIds, currentLanguage) : [],
         commFavoriteIds.length > 0 ? getPrompts("commus", commFavoriteIds) : [],
       ]);
 
+      if (token !== getAuthToken()) return;
       // favorites: 只包含 ID 数组（用于导入）
       const favorites = {
         card: cardFavoriteIds,
@@ -47,7 +48,7 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
 
       // favoriteDetails: 详细内容供用户查看（导入时忽略）
       const favoriteDetails = [
-        ...cardFavoritesData.map((p: any) => {
+        ...cardFavoritesData.map((p) => {
           const langData = p[currentLanguage] || p["zh-Hans"] || p["en"] || {};
           return {
             id: p.id,
@@ -57,7 +58,7 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
             ...(langData.remark && { remark: langData.remark }),
           };
         }),
-        ...commFavoritesData.map((p: any) => ({
+        ...commFavoritesData.map((p) => ({
           id: p.id,
           source: "community" as const,
           ...(p.title && { title: p.title }),
@@ -67,18 +68,17 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
       ];
 
       // 备份排序和标签归属；联网版导入只合并提示词及收藏。
-      const items = userAuth?.data?.items || [];
-      const myspaceOrder = items.map((item: any) => ({
+      const { items, customTags } = data;
+      const myspaceOrder = items.map((item) => ({
         id: item.id,
         type: item.type,
         source: item.source,
         ...(item.tags?.length > 0 && { tags: item.tags }),
       }));
-      const customTags = userAuth?.data?.customTags || [];
 
       const exportData = {
         exportTime: new Date().toISOString(),
-        prompts: userPromptsData.map((prompt: any) => ({
+        prompts: userPromptsData.map((prompt) => ({
           id: prompt.id,
           title: prompt.title,
           prompt: prompt.description,
@@ -109,7 +109,7 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
       console.error("Export error:", error);
       message.error(<Translate id="message.export.error">导出失败，请稍后重试</Translate>);
     }
-  }, [userAuth, message, currentLanguage]);
+  }, [getUserAuth, message, currentLanguage]);
 
   // 导入单个 JSON 文件处理（文件选择与拖放共用）
   const handleImportFile = useCallback(
@@ -120,6 +120,7 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
       }
 
       try {
+        const token = getAuthToken();
         const content = await file.text();
         const parsed = JSON.parse(content);
 
@@ -157,24 +158,21 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
         if (!getUserAuth()?.data) {
           await refreshUserAuth();
         }
-        if (!getUserAuth()?.data) {
+        if (!token || token !== getAuthToken() || !getUserAuth()?.data) {
           setImporting(false);
           message.error(<Translate id="message.loadFailed">加载数据失败，请稍后重试</Translate>);
           return;
         }
         // 读权威即时值（refreshUserAuth 走 startTransition，await 后 state 未必已 commit，但 ref 已更新）
-        const userPromptIds = getUserAuth()?.data?.userprompts?.map((p: any) => p.id) || [];
+        const userPromptIds = getUserAuth()?.data?.userprompts?.map((p) => p.id) || [];
 
         // 获取现有提示词详情（用于对比内容）
         const conflictIds = prompts.filter((p) => p.id && userPromptIds.includes(p.id)).map((p) => p.id);
-        let existingPromptsMap: Record<number, any> = {};
+        const existingPromptsMap = new Map<number, CommunityPrompt>();
         if (conflictIds.length > 0) {
           try {
             const existingPrompts = await getPrompts("userprompts", conflictIds);
-            existingPromptsMap = existingPrompts.reduce((acc: Record<number, any>, p: any) => {
-              acc[p.id] = p;
-              return acc;
-            }, {});
+            for (const prompt of existingPrompts) existingPromptsMap.set(prompt.id, prompt);
           } catch {
             // 获取失败时继续导入，只是无法跳过相同内容
           }
@@ -187,7 +185,7 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
         const importPrompt = async (prompt: any) => {
           if (prompt.id && userPromptIds.includes(prompt.id)) {
             // 检查内容是否相同，相同则跳过
-            const existing = existingPromptsMap[prompt.id];
+            const existing = existingPromptsMap.get(prompt.id);
             if (existing) {
               const isSame =
                 existing.title === prompt.title &&
@@ -249,18 +247,21 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
         if (hasFavorites) {
           // 读权威值：上面导入提示词的循环里已 await 过多次，闭包里的渲染期快照已经过时。
           // 用旧快照去重会把服务端已有的 id 重新塞进 PATCH，白白加大请求体。
-          const items = getUserAuth()?.data?.items || [];
-          const existingLoves = new Set(deriveLoves(items));
-          const existingCommLoves = new Set(deriveCommLoves(items));
+          const current = getUserAuth()?.data?.favorites;
+          const existingLoves = new Set(current?.loves);
+          const existingCommLoves = new Set(current?.commLoves);
 
           const cardAdds = (favorites.card || []).map(Number).filter((id) => !existingLoves.has(id));
           const commAdds = (favorites.community || []).map(Number).filter((id) => !existingCommLoves.has(id));
 
           if (cardAdds.length > 0 || commAdds.length > 0) {
             try {
-              await patchFavorites({
-                loves: { add: cardAdds, remove: [] },
-                commLoves: { add: commAdds, remove: [] },
+              await withSpaceWriteLock(async () => {
+                if (!token || token !== getAuthToken()) throw new Error("Session changed");
+                await patchFavorites({
+                  loves: { add: cardAdds, remove: [] },
+                  commLoves: { add: commAdds, remove: [] },
+                });
               });
               if (cardAdds.length > 0) successCount++;
               if (commAdds.length > 0) successCount++;

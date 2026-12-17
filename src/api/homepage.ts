@@ -5,28 +5,30 @@
  */
 import { ALL_IDS } from "@site/src/data/constants";
 import { dedupe } from "@site/src/utils/dedupe";
-
-export interface CardData {
-  id: number;
-  title: string;
-  description: string;
-  remark?: string;
-  tags?: string[];
-  // count / weight = 热度的两个来源。必须显式声明：getWeight 的入参是「全可选」的弱类型，
-  // TS 要求实参至少有一个同名属性，否则报 TS2559（has no properties in common）——
-  // 下面的索引签名 [key: string]: any 不满足弱类型检查。别当成冗余声明删掉。
-  count?: number;
-  weight?: number;
-  [key: string]: any;
-}
-
-// 内存缓存（会话级别，快速访问）
-const promptDataCache: Record<string, CardData[]> = {};
+import { retryImport } from "@site/src/utils/lazyRetry";
+import type { LanguageData, TagType } from "@site/src/data/User.d";
 
 // 支持的语言 = 我们拥有 prompt 数据文件（prompt_<lang>.json）的语言集合。
 // 这是「数据维度」，与 i18n 构建 locale（docusaurus.config.js 的 locales，可因构建内存裁剪）
 // 是不同的轴：构建 locale 变了，数据语言不随之变。lang 不在此列时回退 zh-Hans 数据。
-export const SUPPORTED_LANGUAGES = ["zh-Hans", "zh-Hant", "en", "ja", "ko", "de", "fr", "es", "it", "pt", "ru", "ar", "hi", "bn", "vi", "th", "tr", "ind"];
+export const SUPPORTED_LANGUAGES = ["zh-Hans", "zh-Hant", "en", "ja", "ko", "de", "fr", "es", "it", "pt", "ru", "ar", "hi", "bn", "vi", "th", "tr", "ind"] as const;
+
+type CardLocale = (typeof SUPPORTED_LANGUAGES)[number];
+
+export type CardData = Partial<Record<CardLocale, LanguageData>> & Partial<LanguageData> & {
+  id: number;
+  tags?: TagType[];
+  website?: string;
+  count?: number;
+  weight?: number;
+};
+
+export function isCardLocale(lang: string): lang is CardLocale {
+  return SUPPORTED_LANGUAGES.some((locale) => locale === lang);
+}
+
+// 内存缓存（会话级别，快速访问）
+const promptDataCache: Record<string, CardData[]> = {};
 
 /**
  * Load all prompt data for a specific language
@@ -39,7 +41,7 @@ export const SUPPORTED_LANGUAGES = ["zh-Hans", "zh-Hant", "en", "ja", "ko", "de"
  */
 async function getPromptData(lang: string): Promise<CardData[]> {
   // Fallback to zh-Hans if language not supported
-  const safeLang = SUPPORTED_LANGUAGES.includes(lang) ? lang : "zh-Hans";
+  const safeLang = isCardLocale(lang) ? lang : "zh-Hans";
 
   // 内存缓存命中（会话级）—— 命中走快路径，跳过 dedupe 开销
   if (promptDataCache[safeLang]) {
@@ -52,22 +54,10 @@ async function getPromptData(lang: string): Promise<CardData[]> {
       return promptDataCache[safeLang];
     }
 
-    // 模板字面量动态导入：打包器为 src/data/prompt_*.json 建 context module，
-    // 每个语言仍是独立 chunk（与此前 18 条显式 import 表等价）
-    try {
-      const data = await import(`@site/src/data/prompt_${safeLang}.json`);
-      const promptData = data.default;
-
-      promptDataCache[safeLang] = promptData;
-      return promptData;
-    } catch (error) {
-      console.error(`[getPromptData] Failed to load prompt_${safeLang}.json:`, error);
-      // Fallback to zh-Hans
-      if (safeLang !== "zh-Hans") {
-        return getPromptData("zh-Hans");
-      }
-      throw error;
-    }
+    // docusaurus.config.js 的 localePromptData 将此动态导入限制为当前语言和简中。
+    const data = await retryImport(() => import(`@site/src/data/prompt_${safeLang}.json`));
+    promptDataCache[safeLang] = data.default;
+    return data.default;
   });
 }
 
@@ -81,7 +71,12 @@ export async function fetchCardsByIds(ids: number[], lang: string = "zh-Hans"): 
     return [];
   }
 
-  const allData = await getPromptData(lang);
+  // 仅按 ID 展示时允许中文降级。搜索也会复用同一请求，必须让它收到真实错误并提供重试。
+  const allData = await getPromptData(lang).catch((error) => {
+    if (lang === "zh-Hans" || !isCardLocale(lang)) throw error;
+    console.error(`[fetchCardsByIds] Failed to load prompt_${lang}.json:`, error);
+    return getPromptData("zh-Hans");
+  });
   const idSet = new Set(ids);
 
   // Filter cards by IDs and maintain order
@@ -93,7 +88,7 @@ export async function fetchCardsByIds(ids: number[], lang: string = "zh-Hans"): 
   });
 
   // Return in the requested order
-  return ids.map((id) => cardMap.get(id)).filter(Boolean) as CardData[];
+  return ids.map((id) => cardMap.get(id)).filter((card) => card !== undefined);
 }
 
 /**
@@ -137,7 +132,7 @@ function getTagIndex(lang: string, allData: CardData[]): Map<string, Set<number>
 export async function searchCardsLocally(tags: string[], searchName: string | null, lang: string = "zh-Hans", operator: "AND" | "OR" = "OR"): Promise<CardData[]> {
   const allData = await getPromptData(lang);
   const searchLower = searchName ? searchName.toLowerCase().trim() : "";
-  const safeLang = SUPPORTED_LANGUAGES.includes(lang) ? lang : "zh-Hans";
+  const safeLang = isCardLocale(lang) ? lang : "zh-Hans";
 
   // 使用倒排索引快速获取候选卡片
   let candidateIndices: Set<number> | null = null;
@@ -178,7 +173,7 @@ export async function searchCardsLocally(tags: string[], searchName: string | nu
   if (!searchLower) return candidates;
 
   return candidates.filter((card) => {
-    const langData = card[safeLang] || card["zh-Hans"] || {};
+    const langData: Partial<LanguageData> = card[safeLang] || card["zh-Hans"] || {};
     const title = (langData.title || card.title || "").toLowerCase();
     const description = (langData.description || card.description || "").toLowerCase();
     const remark = (langData.remark || card.remark || "").toLowerCase();

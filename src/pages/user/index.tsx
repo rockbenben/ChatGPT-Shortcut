@@ -56,7 +56,6 @@ const UserProfile = () => {
   const [loginOpen, setLoginOpen] = useState(false);
 
   const { fileInputRef, importing, handleExportPrompts, handleImportPrompts, handleImportFile } = useImportExport({
-    userAuth,
     getUserAuth,
     currentLanguage,
     refreshUserAuth,
@@ -228,10 +227,10 @@ const UserProfile = () => {
   }
 
   const promptCount = userAuth?.data?.userprompts?.length ?? 0;
-  const sharedCount = userAuth?.data?.userprompts?.filter((p: any) => p.share).length ?? 0;
-  const favoriteCount = userAuth?.data?.items?.filter((item: any) => item.type === "favorite").length ?? 0;
+  const sharedCount = userAuth?.data?.userprompts?.filter((p) => p.share).length ?? 0;
+  const favoriteCount = userAuth?.data?.items?.filter((item) => item.type === "favorite").length ?? 0;
   const tagCount = userAuth?.data?.customTags?.length ?? 0;
-  const canExport = !!userAuth?.data?.items?.some((item: any) => item.type === "prompt" || item.type === "favorite");
+  const canExport = !!userAuth?.data?.items?.some((item) => item.type === "prompt" || item.type === "favorite");
 
   const levelInfo = getLevelInfo(sharedCount);
   const avatarInitial = Array.from(String(userInfo.username || "").trim())[0]?.toUpperCase() || "?";

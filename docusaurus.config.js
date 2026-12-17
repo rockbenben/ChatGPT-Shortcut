@@ -191,6 +191,36 @@ const config = {
         },
       };
     },
+    // 切换语言会加载另一份站点。首页动态导入只需本站语言和按 ID 查询失败时的简中回退。
+    function localePromptData({ i18n }) {
+      const files = new RegExp(`^\\./prompt_(${i18n.currentLocale}|zh-Hans)\\.json$`);
+      return {
+        name: "locale-prompt-data",
+        configureWebpack(_config, _isServer, { currentBundler }) {
+          return {
+            plugins: [new currentBundler.instance.ContextReplacementPlugin(/^@site\/src\/data\/?$/, false, files)],
+          };
+        },
+      };
+    },
+    // 默认 common 只抽取至少一半页面使用的模块。首页与社区列表还共用卡片、搜索等代码。
+    function sharedPageModules() {
+      return {
+        name: "shared-page-modules",
+        configureWebpack(_config, isServer) {
+          if (isServer) return {};
+          return {
+            optimization: {
+              splitChunks: {
+                cacheGroups: {
+                  sharedApp: { test: /[\\/]src[\\/]/, minChunks: 2, minSize: 30000, priority: 10, reuseExistingChunk: true },
+                },
+              },
+            },
+          };
+        },
+      };
+    },
     // auth-boot：在主 JS 包下载/水合之前，于 <head> 同步读 localStorage 的 token，
     // 给 <html> 打 data-auth-boot=in。配合 custom.css，让已登录用户在水合前看到的是骨架占位
     // 而非静态 HTML 里烤死的「免费登录」CTA——发版后冷缓存（主包重新下载的那几秒）尤其明显。
@@ -381,8 +411,14 @@ const config = {
         copyright: `Copyright © ${new Date().getFullYear()} AI Short (ChatGPT Shortcut) · 用户内容仅代表作者本人`,
       },
       prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
+        theme: {
+          ...prismThemes.github,
+          plain: { ...prismThemes.github.plain, backgroundColor: "var(--ifm-background-surface-color)" },
+        },
+        darkTheme: {
+          ...prismThemes.dracula,
+          plain: { ...prismThemes.dracula.plain, backgroundColor: "var(--ifm-background-surface-color)" },
+        },
       },
     }),
 };

@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "Nothing here yet — create a prompt or favorite some"
   },
+  "message.spaceConflict": {
+    "message": "Changes from another device were loaded. Please try again."
+  },
   "message.orderSaveFailed": {
     "message": "Couldn't save the layout. Try again in a moment."
   },

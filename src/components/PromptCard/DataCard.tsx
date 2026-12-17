@@ -7,6 +7,8 @@ import Link from "@docusaurus/Link";
 import { translate } from "@docusaurus/Translate";
 import { IconAction } from "@site/src/components/IconAction";
 import { CopyButton } from "@site/src/components/CopyButton";
+import type { OpenPrompt } from "./types";
+import { isCardLocale, type CardData } from "@site/src/api/homepage";
 import styles from "./styles.module.css";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { formatCompactNumber } from "@site/src/utils/formatters";
@@ -14,19 +16,20 @@ import { PromptRemark } from "./PromptRemark";
 import { PromptCardTag } from "./PromptCardTag";
 
 interface DataCardProps {
-  data: any;
+  onOpenModal?: OpenPrompt;
+  data: CardData;
   copyCount?: number;
   isFavorite?: boolean;
   isLoggedIn?: boolean;
   onToggleFavorite?: (id: number, isComm: boolean) => void;
 }
 
-const DataCardComponent = ({ data: user, copyCount, isFavorite, isLoggedIn, onToggleFavorite, onOpenModal }: DataCardProps & { onOpenModal?: (data: any) => void }) => {
+const DataCardComponent = ({ data: user, copyCount, isFavorite, isLoggedIn, onToggleFavorite, onOpenModal }: DataCardProps) => {
   const { i18n } = useDocusaurusContext();
-  const currentLanguage = i18n.currentLocale;
+  const currentLanguage = isCardLocale(i18n.currentLocale) ? i18n.currentLocale : "zh-Hans";
 
   const userInfo = useMemo(() => {
-    const langData = user[currentLanguage];
+    const langData = user[currentLanguage] ?? user["zh-Hans"];
     if (langData && typeof langData === "object") {
       return {
         title: langData.title,

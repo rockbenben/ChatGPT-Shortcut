@@ -3,6 +3,7 @@
  * 历史的 createFavorite / updateFavorite (full-array PUT) 已删除，所有路径走 patchFavorites。
  */
 import { apiClient } from "./client";
+import type { FavoriteSource } from "../utils/myspaceUtils";
 
 export interface FavoriteFieldOps {
   add?: number[];
@@ -13,15 +14,7 @@ export interface FavoriteDeltaOps {
   commLoves?: FavoriteFieldOps;
 }
 
-/**
- * /myspace 端点的响应形态（GET /api/myspace）。仅用于 AuthContext.fetchUser
- * 和 bulk-import-后续 refresh。每次 PATCH 不再使用这个 shape。
- */
-export interface MySpaceShape {
-  favoriteId: number | null;
-  items: Array<{ id: number; type: string; source: string; updatedAt?: string; share?: boolean; tags?: string[] }>;
-  customTags: Array<{ id: string; name: string; color: string; order: number }>;
-}
+export type { MySpaceShape } from "../utils/myspaceUtils";
 
 /**
  * PATCH /favorites/me 的 delta 响应形态。
@@ -34,12 +27,12 @@ export interface FavoriteDeltaResponse {
   favoriteId: number;
   loves: number[];
   commLoves: number[];
-  added: Array<{ id: number; type: string; source: string; updatedAt?: string }>;
+  added: Array<{ id: number; type: "favorite"; source: FavoriteSource; updatedAt?: string }>;
 }
 
 /**
- * Apply delta favorite ops (add / remove) — server merges against current DB state,
- * so concurrent edits on different devices don't lose entries.
+ * Apply delta favorite ops (add / remove) — server merges against a snapshot.
+ * Simultaneous writes from independent devices can still race.
  * Auto-creates the favorite record if the user doesn't have one yet.
  *
  * 返回 delta（不是完整 items）以避免每次 PATCH 都重传所有收藏。

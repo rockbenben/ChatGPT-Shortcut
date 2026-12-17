@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "暫無內容，去建立提示詞或收藏喜歡的吧"
   },
+  "message.spaceConflict": {
+    "message": "其他裝置已修改資料，已載入最新內容，請重新操作。"
+  },
   "message.orderSaveFailed": {
     "message": "排列儲存失敗，請稍後重試"
   },
