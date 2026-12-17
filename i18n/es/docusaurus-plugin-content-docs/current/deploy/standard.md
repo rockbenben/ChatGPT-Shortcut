@@ -8,7 +8,7 @@ description: Tutorial de despliegue estándar de AI Short que reutiliza el backe
 
 Reutiliza el backend compartido oficial y funciona de inmediato. Primero haz fork del proyecto y luego elige una forma de despliegue.
 
-**Requisitos del entorno**: [Node.js 20.0](https://nodejs.org/) o superior; compatible con macOS, Windows (incluido WSL) y Linux. Durante la compilación también se necesita acceso a la red (para obtener la instantánea de los prompts de la comunidad; si no se puede, se usa la instantánea local y la compilación se completa igualmente).
+**Requisitos del entorno**: [Node.js 20.19.x / 22.12.0](https://nodejs.org/) o superior; compatible con macOS, Windows (incluido WSL) y Linux. Durante la compilación también se necesita acceso a la red (para obtener la instantánea de los prompts de la comunidad; si no se puede, se usa la instantánea local y la compilación se completa igualmente).
 
 ![Topología del despliegue estándar: tras hacer fork del proyecto, despliega mediante construcción local, Vercel, Cloudflare Pages o Docker y reutiliza el backend compartido oficial de fábrica (inicio de sesión, favoritos, comunidad, comentarios y sincronización entre dispositivos)](/img/docs/standard-deploy-topology.svg)
 
@@ -55,7 +55,7 @@ Primero 👉 [haz fork de este proyecto](https://github.com/rockbenben/ChatGPT-S
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
 4. Pulsa **Deploy** y espera a que Cloudflare Pages termine la compilación
 
-> **`YARN_VERSION` no es opcional**: el sistema de compilación v3 de Cloudflare usa Yarn 4.9.1 por defecto y ya no infiere la versión desde `yarn.lock` como hacía la v2. Este repositorio tiene un lockfile de Yarn Classic v1 y, si no fijas la versión, lo gestiona Yarn 4. No hace falta configurar Node: la v3 usa 22.16.0 por defecto, que ya cumple el mínimo de 20 que pide el proyecto.
+> **`YARN_VERSION` no es opcional**: el sistema de compilación v3 de Cloudflare usa Yarn 4.9.1 por defecto y ya no infiere la versión desde `yarn.lock` como hacía la v2. Este repositorio tiene un lockfile de Yarn Classic v1 y, si no fijas la versión, lo gestiona Yarn 4. No hace falta configurar Node: la v3 usa 22.16.0 por defecto, que ya cumple el mínimo de 22.12 que pide el proyecto.
 
 A partir de entonces, cada nuevo push de código activa automáticamente la compilación y el despliegue.
 

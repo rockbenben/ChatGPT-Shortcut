@@ -240,7 +240,7 @@ export async function run({ force = false } = {}) {
     return;
   }
 
-  const [{ default: React }, { extractStyle }, { ConfigProvider, theme: antdTheme }] = await Promise.all([
+  const [{ default: React }, { extractStyle }, { default: antd }] = await Promise.all([
     import("react"),
     import("@ant-design/static-style-extract"),
     import("antd"),
@@ -249,8 +249,12 @@ export async function run({ force = false } = {}) {
   // token 本体在 src/theme/antdTokens.mjs（与 Root.tsx 共用）。
   // 这里故意不带 zeroRuntime —— 提取器需要 antd 真的注册样式才有东西可提
   // （cssinjs-utils genStyleUtils: 若 zeroRuntime=true 则短路 useStyleRegister，extract 出空文件）。
+  const { ConfigProvider, Input, Space, theme: antdTheme } = antd;
+  // static-style-extract 2.1.0 仍会渲染 Input.Group。只替换提取器的示例，不修改共享组件。
+  const extractionInput = Object.assign((props) => React.createElement(Input, props), Input, { Group: Space.Compact });
   const extract = (mode, algorithm) =>
     extractStyle({
+      antdInstance: { ...antd, Input: extractionInput },
       customTheme: (node) => React.createElement(ConfigProvider, { theme: { ...antdThemeFor(mode), algorithm } }, node),
       includes: components,
     });

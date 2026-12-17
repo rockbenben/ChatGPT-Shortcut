@@ -22,7 +22,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           cache: yarn
 
       - name: Install dependencies
@@ -54,8 +54,8 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/browser-tests"
           source "$RUNNER_TEMP/browser-tests/bin/activate"
-          python -m pip install playwright==1.64.1
-          yarn docusaurus build --locale es --out-dir "$BUILD_DIR"
+          python -m pip install playwright==1.66.0
+          node scripts/buildPhased.mjs --locale es --out-dir "$BUILD_DIR"
           python -B scripts/checkPromptPages.py
           python -B scripts/checkSpaceSync.py
 

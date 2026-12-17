@@ -271,6 +271,8 @@ It does **not** generate the `prompt/{id}.tsx` shells any more — `scripts/genP
 
 ## CI/CD
 
-Primary deployment workflow (`.github/workflows/main.yml`): triggers on push to `speedup/data-retrieval` branch, runs `yarn typecheck` then `yarn build` (memory-safe phased build), deploys to GitHub Pages via `gh-pages` branch. Uses Node 24 with yarn cache. The typecheck step also produces the prompt page shells, so the subsequent build hits the generator's `.genstamp` fast path.
+Yarn Classic uses security resolutions for `css-what`, `js-cookie`, `serialize-javascript`, `tinypool`, `uuid`, `websocket-driver`. Recheck the parent ranges on upgrades. Remove an override once all consumers resolve to patched versions without it. Verify the frozen install, full build and Spanish browser tests after changes.
+
+Primary deployment workflow (`.github/workflows/main.yml`): triggers on push to `speedup/data-retrieval` branch, runs `yarn typecheck` then `yarn build` (memory-safe phased build), deploys to GitHub Pages via `gh-pages` branch. Uses Node 26 with yarn cache. The typecheck step also produces the prompt page shells, so the subsequent build hits the generator's `.genstamp` fast path.
 
 `.github/workflows/azure-static-web-apps-*.yml` is dormant (its trigger branch is prefixed `disabled-`). Action versions are kept current by Dependabot (weekly, `github-actions` ecosystem); note that `uses:` lines inside comments are invisible to it and will not be bumped.

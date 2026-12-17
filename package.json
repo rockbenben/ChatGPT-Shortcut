@@ -36,10 +36,10 @@
     "@docusaurus/preset-classic": "3.10.2",
     "@emoji-mart/data": "^1.2.1",
     "@emoji-mart/react": "^1.1.1",
-    "@giphy/react-components": "^10.2.0",
+    "@giphy/react-components": "^10.2.1",
     "@mdx-js/react": "^3.1.1",
-    "antd": "^6.7.2",
-    "axios": "^1.21.1",
+    "antd": "^6.7.4",
+    "axios": "^1.22.0",
     "boring-avatars": "^2.0.4",
     "clsx": "^2.1.1",
     "copy-text-to-clipboard": "^3.2.2",
@@ -56,13 +56,19 @@
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "eld": "2.1.1",
     "opencc-js": "1.4.2",
     "typescript": "~6.0.3"
   },
   "resolutions": {
-    "@ant-design/cssinjs": "2.1.2"
+    "@ant-design/cssinjs": "2.1.2",
+    "css-what": "8.1.0",
+    "js-cookie": "3.0.8",
+    "serialize-javascript": "7.1.5",
+    "tinypool": "2.2.0",
+    "uuid": "11.1.1",
+    "websocket-driver": "0.8.3"
   },
   "browserslist": {
     "production": [
@@ -77,6 +83,6 @@
     ]
   },
   "engines": {
-    "node": ">=20.0"
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

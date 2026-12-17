@@ -8,7 +8,7 @@ description: AiShort standart dağıtım kılavuzu — ortak resmî arka ucu kul
 
 Ortak resmî arka ucu kullanır ve kurulumdan sonra hemen çalışır. Önce projeyi fork'layın, ardından bir dağıtım yöntemi seçin.
 
-**Gereksinimler**: [Node.js 20.0](https://nodejs.org/) veya üzeri; macOS, Windows (WSL dahil) ve Linux desteklenir. Derleme sırasında ağa erişim de gerekir (topluluk promptlarının anlık görüntüsünü almak için; alınamazsa yerel anlık görüntü kullanılır ve derleme başarısı etkilenmez).
+**Gereksinimler**: [Node.js 20.19.x / 22.12.0](https://nodejs.org/) veya üzeri; macOS, Windows (WSL dahil) ve Linux desteklenir. Derleme sırasında ağa erişim de gerekir (topluluk promptlarının anlık görüntüsünü almak için; alınamazsa yerel anlık görüntü kullanılır ve derleme başarısı etkilenmez).
 
 ![Standart dağıtım topolojisi: projeyi fork'ladıktan sonra yerel derleme, Vercel, Cloudflare Pages veya Docker ile dağıtın; tüm yöntemler ortak resmî arka ucu kullanır (giriş, favoriler, topluluk, yorumlar, cihazlar arası senkronizasyon)](/img/docs/standard-deploy-topology.svg)
 
@@ -55,7 +55,7 @@ Aşağıdaki düğmeye tıklayarak Vercel'e tek tıkla dağıtın:
    - **Environment variables**: `YARN_VERSION` = `1.22.22`
 4. **Dağıt**'a tıklayın ve Cloudflare Pages derlemesinin bitmesini bekleyin
 
-> **`YARN_VERSION` atlanamaz**: Cloudflare'in v3 derleme sistemi varsayılan olarak Yarn 4.9.1 kullanır ve v2'deki gibi `yarn.lock` üzerinden sürüm çıkarmaz. Bu depo Yarn Classic'in v1 lockfile formatındadır; sürüm sabitlenmezse Yarn 4 devralır. Node ayarlamaya gerek yok — v3 varsayılanı 22.16.0'dır ve gereken 20'nin üzerindedir.
+> **`YARN_VERSION` atlanamaz**: Cloudflare'in v3 derleme sistemi varsayılan olarak Yarn 4.9.1 kullanır ve v2'deki gibi `yarn.lock` üzerinden sürüm çıkarmaz. Bu depo Yarn Classic'in v1 lockfile formatındadır; sürüm sabitlenmezse Yarn 4 devralır. Node ayarlamaya gerek yok — v3 varsayılanı 22.16.0'dır ve gereken 22.12'nin üzerindedir.
 
 Bundan sonra her yeni kod gönderimi derleme ve dağıtımı otomatik tetikler.
 

@@ -8,7 +8,7 @@ description: AI Short 標準部署教學，沿用官方共享後端，支援本�
 
 沿用官方共享後端，開箱即用。先 fork 本專案，再選一種方式部署。
 
-**環境需求**：[Node.js 20.0](https://nodejs.org/) 或更高版本，支援 macOS、Windows（含 WSL）和 Linux。建置時還需要能連上網路（用於抓取社群提示詞快照；抓不到時沿用本地快照，不影響建置成功）。
+**環境需求**：[Node.js 20.19.x / 22.12.0](https://nodejs.org/) 或更高版本，支援 macOS、Windows（含 WSL）和 Linux。建置時還需要能連上網路（用於抓取社群提示詞快照；抓不到時沿用本地快照，不影響建置成功）。
 
 ![標準部署拓撲：fork 專案後，用本地建置、Vercel、Cloudflare Pages 或 Docker 任選一種方式部署，開箱即用地沿用官方共享後端（登入、收藏、社群、評論、跨裝置同步）](/img/docs/zh/standard-deploy-topology.svg)
 
@@ -55,7 +55,7 @@ yarn build
    - **Environment variables**：`YARN_VERSION` = `1.22.22`
 4. 點 **部署**，等待 Cloudflare Pages 建置完成
 
-> **`YARN_VERSION` 不能省**：Cloudflare 的 v3 建置系統預設 Yarn 4.9.1，且不再像 v2 那樣從 `yarn.lock` 推斷版本。本儲存庫是 Yarn Classic 的 v1 lockfile，不鎖版本就會被 Yarn 4 接管。Node 不用設 —— v3 預設 22.16.0，已滿足本專案要求的 20 以上。
+> **`YARN_VERSION` 不能省**：Cloudflare 的 v3 建置系統預設 Yarn 4.9.1，且不再像 v2 那樣從 `yarn.lock` 推斷版本。本儲存庫是 Yarn Classic 的 v1 lockfile，不鎖版本就會被 Yarn 4 接管。Node 不用設 —— v3 預設 22.16.0，已滿足本專案要求的 22.12 以上。
 
 之後每次推新程式碼都會自動觸發建置和部署。
 
