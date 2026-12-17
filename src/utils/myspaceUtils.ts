@@ -145,6 +145,8 @@ export type SpaceEdit =
 export function applySpaceEdit(state: MySpaceState, edit: SpaceEdit): MySpaceState | null {
   const { items, customTags } = state;
   if (edit.kind === "order") {
+    // 另一端已完成同一拖拽，直接采用服务端顺序，不重写时间戳。
+    if (items.length === edit.after.length && items.every((item, i) => itemKey(item) === itemKey(edit.after[i]))) return state;
     if (items.length !== edit.before.length || items.some((item, i) => itemKey(item) !== edit.before[i])) return null;
     return { ...state, items: reorderItems(items, edit.after) };
   }
@@ -164,5 +166,7 @@ export function applySpaceEdit(state: MySpaceState, edit: SpaceEdit): MySpaceSta
     if (!customTags.some((tag) => tag.id === id)) return null;
     tags.add(id);
   }
+  const original = target.tags ?? [];
+  if (tags.size === original.length && original.every((id) => tags.has(id))) return state;
   return { ...state, items: items.map((item) => item === target ? { ...item, tags: [...tags] } : item) };
 }

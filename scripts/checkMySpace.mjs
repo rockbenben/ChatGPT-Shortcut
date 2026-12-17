@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import isEqual from "lodash/isEqual.js";
 import { load } from "./loadTestModule.mjs";
 
 const model = load("src/utils/myspaceUtils.ts");
@@ -82,10 +83,11 @@ test("标签定义或排序基线落后时拒绝覆盖，基线一致时允许�
 
 function saves(getAuthToken, api) {
   return load("src/components/user/myspace/spaceSaves.ts", {
+    "lodash/isEqual": isEqual,
     "@site/src/api/token": { getAuthToken },
     "@site/src/api/myspace": api,
     "@site/src/utils/myspaceUtils": model,
-    "@site/src/utils/spaceActivity": { beginSpaceEdit: () => () => {} },
+    "@site/src/utils/spaceActivity": load("src/utils/spaceActivity.ts"),
   });
 }
 
@@ -95,11 +97,12 @@ test("标签提交串行跨卸载，过期会话不再提交", async () => {
   let release;
   const gate = new Promise((resolve) => { release = resolve; });
   const { saveSpaceEdit, waitForSpaceSaves } = saves(() => token, {
-    getMySpace: async () => ({ data }),
+    getMySpace: async () => ({ data: { ...data, items: [community, prompt, { ...card, tags: [] }] } }),
     updateCustomTags: async () => { calls.push("start"); await gate; },
   });
   const session = { getUserAuth: () => ({ data }), syncMySpaceState: () => calls.push("commit") };
   const first = saveSpaceEdit(assignment, session);
+  await new Promise((resolve) => setImmediate(resolve));
   const second = saveSpaceEdit(assignment, session);
   const exported = waitForSpaceSaves().then(() => calls.push("export"));
   await new Promise((resolve) => setImmediate(resolve));
@@ -135,4 +138,59 @@ test("拒绝已过期或无效的会话，保留无 exp 的旧 token", () => {
   }
   api.persistAuthToken("test.e30.test");
   assert.equal(api.readValidToken(), "test.e30.test");
+});
+
+test("校验期间合并不同条目的增删，保留服务端其他分配，只写一次", async () => {
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  let reads = 0;
+  const writes = [];
+  const api = saves(() => "A", {
+    getMySpace: async () => { reads++; await gate; return { data }; },
+    updateCustomTags: async (tags) => writes.push(tags),
+  });
+  const session = { getUserAuth: () => ({ data }), syncMySpaceState() {} };
+  const a = api.saveSpaceEdit({ ...assignment, key: model.itemKey(prompt) }, session);
+  await new Promise((resolve) => setImmediate(resolve));
+  const b = api.saveSpaceEdit({ ...assignment, key: model.itemKey(community) }, session);
+  release();
+  await Promise.all([a, b, api.waitForSpaceSaves()]);
+  assert.equal(reads, 1);
+  assert.deepEqual(writes, [{ definitions, itemTags: {
+    favorite_card_2: ["work"], favorite_community_2: ["work"], prompt_userprompt_2: ["work"],
+  } }]);
+});
+
+test("合并撤销保留远端同名标签，已完成的标签和拖拽不重写", async () => {
+  const api = saves(() => "A", { getMySpace: async () => ({ data }) });
+  let synced;
+  const session = { getUserAuth: () => ({ data }), syncMySpaceState(next) { synced = next; } };
+  await Promise.all([
+    api.saveSpaceEdit(assignment, session),
+    api.saveSpaceEdit({ ...assignment, before: ["work"], after: [] }, session),
+  ]);
+  assert.deepEqual(synced.items, items);
+  await api.saveSpaceEdit(assignment, session);
+  await api.saveSpaceEdit({ kind: "order", before: [...items].reverse().map(model.itemKey), after: items }, session);
+  assert.deepEqual(synced.items, items);
+});
+
+test("跨页通知晚于校验开始，仅在快照一致时继续提交", async () => {
+  let current = data;
+  let writes = 0;
+  let incoming;
+  const api = saves(() => "A", {
+    getMySpace: async () => {
+      current = incoming;
+      return { data };
+    },
+    updateCustomTags: async () => { writes++; },
+  });
+  const session = { getUserAuth: () => ({ data: current }), syncMySpaceState() {} };
+  const edit = { ...assignment, key: model.itemKey(prompt) };
+  incoming = structuredClone(data);
+  await api.saveSpaceEdit(edit, session);
+  incoming = { ...data, items: data.items.slice(1) };
+  await assert.rejects(api.saveSpaceEdit(edit, session), /Superseded/);
+  assert.equal(writes, 1);
 });

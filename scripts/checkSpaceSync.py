@@ -37,10 +37,11 @@ class SpaceSync(unittest.TestCase):
         print(f"{self._testMethodName}: GET validators={self.reads}, PATCH={self.writes}, "
               f"ids={self.ids}, tags={self.assignments}", flush=True)
 
-    def device(self, name):
+    def device(self, name, **options):
         fixture = cp.PromptPages()
         fixture.fail_cards = False
-        context = self.browser.new_context(viewport={"width": 1440, "height": 920}, service_workers="block")
+        options.setdefault("viewport", {"width": 1440, "height": 920})
+        context = self.browser.new_context(service_workers="block", **options)
         self.addCleanup(context.close)
         page = context.new_page()
         page.context.route("**/*", lambda route: self.serve(fixture, route))
@@ -117,6 +118,72 @@ class SpaceSync(unittest.TestCase):
             page.mouse.up()
         page.wait_for_load_state("networkidle")
 
+    def test_same_order(self):
+        with self.a.page.expect_response("**/favorites/myspace-order"):
+            self.drag(self.a.page, 0)
+        self.drag(self.b.page, 0)
+        expect(self.b.page.get_by_text("Orden guardado", exact=True)).to_be_visible()
+        self.b.assert_collection([209, 2, 197])
+        self.assertEqual(self.writes, ["myspace-order"])
+
+    def test_same_tag(self):
+        self.tag(self.a.page, 1)
+        page = self.b.page
+        page.get_by_role("button", name="Asignar etiquetas", exact=True).nth(1).click()
+        page.locator(".ant-dropdown:visible").get_by_text("Trabajo", exact=True).click()
+        page.evaluate("window.dispatchEvent(new Event('focus'))")
+        with page.expect_response("**/api/myspace"):
+            page.mouse.click(10, 480)
+        page.wait_for_load_state("networkidle")
+        page.wait_for_function("JSON.parse(localStorage.getItem('lscache-user_auth')).data.items[1].tags?.includes('tag1')")
+        self.assertEqual(self.b.cache("user_auth")["data"]["items"][1]["tags"], ["tag1"])
+        self.assertEqual(self.writes, ["custom-tags"])
+        self.assertEqual(len(self.reads), 4)
+
+    def test_batched_tags(self):
+        page = self.a.page
+        requests = []
+        page.route("**/api/myspace", lambda route: requests.append(route), times=1)
+        for index in [1, 2]:
+            page.get_by_role("button", name="Asignar etiquetas", exact=True).nth(index).click()
+            page.locator(".ant-dropdown:visible").get_by_text("Trabajo", exact=True).click()
+            page.mouse.click(10, 480)
+            expect(page.locator(".ant-dropdown:visible")).to_have_count(0)
+        self.assertEqual(len(requests), 1)
+        with page.expect_response("**/favorites/custom-tags"):
+            self.serve(self.a, requests[0])
+        page.wait_for_load_state("networkidle")
+        page.wait_for_function("""() => {
+            const tags = JSON.parse(localStorage.getItem('lscache-user_auth')).data.favorites.customTags.itemTags;
+            return tags.favorite_card_209 && tags.favorite_card_197;
+        }""")
+        self.assertEqual(self.assignments, {"favorite_card_209": ["tag1"], "favorite_card_197": ["tag1"]})
+        self.assertEqual(self.writes, ["custom-tags"])
+        self.assertEqual(self.reads[2:], ['"v0"'])
+
+    def test_same_profile_writes(self):
+        page = self.a.page
+        peer = page.context.new_page()
+        peer.set_default_timeout(6000)
+        peer.goto(SITE + "/", wait_until="networkidle")
+        expect(peer.locator("[class*=dragHandle]")).to_have_count(3)
+        held = []
+        page.route("**/favorites/custom-tags", lambda route: held.append(route))
+        for i, tab in enumerate([page, peer], 1):
+            tab.get_by_role("button", name="Asignar etiquetas", exact=True).nth(i).click()
+            tab.locator(".ant-dropdown:visible").get_by_text("Trabajo", exact=True).click()
+            tab.mouse.click(10, 480)
+            expect(tab.locator(".ant-dropdown:visible")).to_have_count(0)
+        self.assertEqual(len(held), 1)
+        self.assertEqual(len(self.reads), 4)  # Three initial loads, only the first validation.
+        self.assertEqual(self.writes, [])
+        with peer.expect_response("**/favorites/custom-tags"):
+            self.serve(self.a, held[0])
+        for tab in (page, peer):
+            expect(tab.locator('[aria-label="Asignar etiquetas"] .anticon[style*=tag-selected]')).to_have_count(2)
+        self.assertEqual(self.assignments, {"favorite_card_209": ["tag1"], "favorite_card_197": ["tag1"]})
+        self.assertEqual(self.writes, ["custom-tags", "custom-tags"])
+
     def test_stale_order(self):
         with self.a.page.expect_response("**/favorites/myspace-order"):
             self.drag(self.a.page, 0)
@@ -162,6 +229,24 @@ class SpaceSync(unittest.TestCase):
             delayed[0].fulfill(status=503, headers=CORS, json={})
         self.a.assert_collection([2, 209, 197])
         self.assertEqual(len(self.reads), 3)
+
+    def test_mobile_reconnect(self):
+        mobile = self.device("phone", is_mobile=True, has_touch=True, viewport={"width": 390, "height": 844})
+        page = mobile.page
+        with page.expect_response("**/api/myspace"):
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
+        page.context.set_offline(True)
+        page.wait_for_function("!navigator.onLine")
+        self.ids.remove(2)
+        self.writes.append("remote-remove")
+        page.context.set_offline(False)
+        page.wait_for_function("navigator.onLine")
+        self.assertEqual(len(self.reads), 4)
+        page.clock.fast_forward(16000)
+        expect(page.locator("[class*=dragHandle]")).to_have_count(2, timeout=3000)
+        mobile.assert_collection([209, 197])
+        page.clock.fast_forward(60000)
+        self.assertEqual(self.reads[3:], ['"v0"', '"v0"'])
 
     def test_native_focus(self):
         peer = self.b.page
