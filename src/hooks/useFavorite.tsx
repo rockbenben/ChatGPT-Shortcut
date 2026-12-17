@@ -20,7 +20,14 @@ interface UseFavoriteReturn {
 }
 
 // 同一会话的所有卡片共享写入队列。界面叠加未完成操作，缓存只保存服务端确认的结果。
-let pending: { token: string; owner?: number; edits: Set<FavoriteEdit> } | undefined;
+let pending: { sameSession: () => boolean; edits: Set<FavoriteEdit> } | undefined;
+
+// 刷新会丢弃尚未发出的操作，只在当前会话仍有收藏待确认时提示。
+function guardPendingFavorites(event: BeforeUnloadEvent) {
+  if (!pending?.edits.size || !pending.sameSession()) return;
+  event.preventDefault();
+  event.returnValue = true;
+}
 
 export const useFavorite = (): UseFavoriteReturn => {
   const { getUserAuth, refreshUserAuth, previewFavorites, confirmFavorites, getConfirmedItems } = useContext(AuthContext);
@@ -34,9 +41,13 @@ export const useFavorite = (): UseFavoriteReturn => {
     const field = isComm ? "commLoves" : "loves";
     if (data.favorites[field].includes(id) === (action === "add")) return action === "remove";
 
-    if (pending?.token !== token || pending.owner !== data.id) pending = { token, owner: data.id, edits: new Set() };
+    if (!pending?.sameSession()) {
+      const owner = data.id;
+      pending = { sameSession: () => token === getAuthToken() && getUserAuth()?.data?.id === owner, edits: new Set() };
+      window.addEventListener("beforeunload", guardPendingFavorites);
+    }
     const queue = pending;
-    const sameSession = () => token === getAuthToken() && getUserAuth()?.data?.id === data.id;
+    const { sameSession } = queue;
     const finish = beginSpaceEdit();
     const edit: FavoriteEdit = { id, source, action, updatedAt: new Date().toISOString() };
     queue.edits.add(edit);
@@ -74,7 +85,10 @@ export const useFavorite = (): UseFavoriteReturn => {
       throw error;
     } finally {
       finish();
-      if (pending === queue && (!queue.edits.size || !sameSession())) pending = undefined;
+      if (pending === queue && (!queue.edits.size || !sameSession())) {
+        window.removeEventListener("beforeunload", guardPendingFavorites);
+        pending = undefined;
+      }
     }
   }, [getUserAuth, previewFavorites, confirmFavorites, getConfirmedItems]);
 

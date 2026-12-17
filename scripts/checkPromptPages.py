@@ -337,6 +337,7 @@ class PromptPages(unittest.TestCase):
             localStorage.setItem('lscache-user_auth', JSON.stringify({data}));
         }""", other)
         expect(self.page.locator("[class*=dragHandle]")).to_have_count(1)
+        self.assertTrue(self.page.evaluate("window.dispatchEvent(new Event('beforeunload', {cancelable:true}))"))
         self.pending[1].fulfill(headers=CORS, json={"id": 999, "favoriteId": 222, "items": self.items})
         saves[0].fulfill(headers=CORS, json={"favoriteId": 222, "loves": [209, 197], "commLoves": [], "added": []})
         self.page.wait_for_load_state("networkidle")

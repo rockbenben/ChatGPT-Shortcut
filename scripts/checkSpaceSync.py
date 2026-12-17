@@ -223,11 +223,65 @@ class SpaceSync(unittest.TestCase):
         self.assertEqual(self.assignments, {"favorite_card_197": ["tag1"], "favorite_card_209": ["tag1"]})
         self.assertEqual(self.writes, ["remote-remove", "remote-tag", "custom-tags"])
 
+    @staticmethod
+    def queue_favorite_pair(page):
+        page.get_by_text("Explorar", exact=True).first.click()
+        cards = page.locator('[role=button]:has(h3 a[href^="/prompt/"])')
+        with page.expect_request("**/favorites/me") as add:
+            cards.get_by_role("button", name="Favoritos", exact=True).first.click()
+        key = add.value.post_data_json["loves"]["add"][0]
+        item = page.locator(f'[role=button]:has(h3 a[href="/prompt/{key}"])')
+        remove = item.get_by_role("button", name="Quitar de favoritos", exact=True).first
+        remove.click()
+        page.get_by_role("button", name="Eliminar favorito", exact=True).click()
+        expect(remove).to_have_count(0)
+        return key, remove
+
+    def test_reload_during_queued_cancel(self):
+        page = self.a.page
+        held = []
+        dialogs = []
+
+        def delay_add(route):
+            self.ids[:0] = route.request.post_data_json["loves"]["add"]
+            self.writes.append("add")
+            held.append(route)
+
+        def stay(dialog):
+            dialogs.append(dialog.type)
+            dialog.dismiss()
+
+        page.route("**/favorites/me", delay_add, times=1)
+        key, _ = self.queue_favorite_pair(page)
+        self.assertEqual(self.ids[0], key)
+        self.assertEqual(self.writes, ["add"])
+        page.on("dialog", stay)
+        # Native reload while the server has committed the add but not replied.
+        with page.expect_event("dialog", timeout=3000):
+            page.evaluate("location.reload()")
+        self.assertEqual(dialogs, ["beforeunload"])
+        self.assertEqual(self.reads, [None, None])
+        with page.expect_response(lambda r: r.url.endswith("/favorites/me") and
+                                  r.request.post_data_json["loves"]["remove"] == [key]):
+            held[0].fulfill(headers=CORS, json={"favoriteId": 222, "loves": self.ids,
+                                               "commLoves": [], "added": []})
+        expect(page.locator(".ant-modal:visible")).to_have_count(0)
+        page.get_by_text("Mi colección", exact=True).first.click()
+        self.a.assert_collection([2, 209, 197])
+        self.assertEqual(self.writes, ["add", "remove"])
+        self.assertEqual(self.ids, [2, 209, 197])
+        self.assertEqual(self.reads, [None, None])
+        page.reload(wait_until="networkidle")
+        self.assertEqual(dialogs, ["beforeunload"])
+        self.a.assert_collection(self.ids)
+
     def test_favorite_pair(self):
+
         for first, second in [(503, 503), (503, 200), (200, 200), (200, 503)]:
             with self.subTest(add=first, remove=second):
                 page = self.a.page
                 held = []
+
                 def intercept(route):
                     if not held:
                         held.append(route)
@@ -237,16 +291,7 @@ class SpaceSync(unittest.TestCase):
                         route.fulfill(status=503, headers=CORS, json={})
 
                 page.route("**/favorites/me", intercept, times=2)
-                page.get_by_text("Explorar", exact=True).first.click()
-                cards = page.locator('[role=button]:has(h3 a[href^="/prompt/"])')
-                with page.expect_request("**/favorites/me") as add:
-                    cards.get_by_role("button", name="Favoritos", exact=True).first.click()
-                key = add.value.post_data_json["loves"]["add"][0]
-                item = page.locator(f'[role=button]:has(h3 a[href="/prompt/{key}"])')
-                remove = item.get_by_role("button", name="Quitar de favoritos", exact=True).first
-                remove.click()
-                page.get_by_role("button", name="Eliminar favorito", exact=True).click()
-                expect(remove).to_have_count(0)
+                key, remove = self.queue_favorite_pair(page)
                 self.assertEqual(len(held), 1)
                 self.assertEqual(self.a.cache("user_auth")["data"]["favorites"]["loves"], self.ids)
                 reads = len(self.reads)
@@ -267,6 +312,7 @@ class SpaceSync(unittest.TestCase):
                 self.assertEqual([i["id"] for i in self.a.cache("myspace")["items"]], self.ids)
                 page.get_by_text("Mi colección", exact=True).first.click()
                 self.a.assert_collection(self.ids)
+                self.assertTrue(page.evaluate("window.dispatchEvent(new Event('beforeunload', {cancelable:true}))"))
                 page.reload(wait_until="networkidle")
                 self.a.assert_collection(self.ids)
 
