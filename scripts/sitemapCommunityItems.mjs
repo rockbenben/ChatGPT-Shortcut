@@ -68,6 +68,7 @@ function detectLocale(detector, text) {
 }
 
 async function loadCorpusEntriesByLocale() {
+  const start = performance.now();
   const [seed, progress] = await Promise.all([readLocaleAssignments(LOCALE_SEED), readLocaleAssignments(LOCALE_PROGRESS)]);
   const entries = new Map(locales.map((locale) => [locale, []]));
   const added = {};
@@ -99,7 +100,7 @@ async function loadCorpusEntriesByLocale() {
 
   const newCount = Object.keys(added).length;
   if (newCount || progress === null) await saveLocaleProgress(added);
-  console.log(`[community-sitemap] ${reused} reused, ${newCount} detected`);
+  console.log(`[community-sitemap] ${reused} reused, ${newCount} detected in ${Math.round(performance.now() - start)}ms`);
   return entries;
 }
 

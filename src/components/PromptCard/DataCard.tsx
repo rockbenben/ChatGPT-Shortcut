@@ -26,7 +26,7 @@ const DataCardComponent = ({ data: user, copyCount, isFavorite, isLoggedIn, onTo
   const currentLanguage = i18n.currentLocale;
 
   const userInfo = useMemo(() => {
-    const langData = user[currentLanguage];
+    const langData = user[currentLanguage] ?? user["zh-Hans"];
     if (langData && typeof langData === "object") {
       return {
         title: langData.title,

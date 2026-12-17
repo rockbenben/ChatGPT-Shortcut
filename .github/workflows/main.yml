@@ -41,7 +41,7 @@ jobs:
           key: community-sitemap-locales-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: community-sitemap-locales-v1-
       - name: Build website
-        run: yarn build
+        run: /usr/bin/time -f 'elapsed=%es peakRSS=%MKiB' yarn build
         env:
           # 这条链的产物会直接上线（推 gh-pages）：社区快照抓不到必须让构建失败，
           # 不能降级成空 stub —— 那样发出去的是社区区块为空的站点，而构建显示绿色。

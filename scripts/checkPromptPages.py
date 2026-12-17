@@ -116,6 +116,19 @@ class PromptPages(unittest.TestCase):
         field.fill("")
         expect(self.page.locator(".ant-pagination-item").first).to_be_visible()
 
+    def test_scroll_uses_chinese_fallback(self):
+        self.fail_cards = True
+        self.page.goto(SITE + "/", wait_until="networkidle")
+        links = self.page.locator("h3 a")
+        expect(links).to_have_count(8)
+        self.page.mouse.wheel(0, 30000)
+        expect(links).to_have_count(20)
+        self.assertGreater(self.blocked, 0)
+        cards = json.loads(Path("src/data/prompt_zh-Hans.json").read_bytes())
+        titles = {f"/prompt/{c['id']}": c["zh-Hans"]["title"] for c in cards}
+        for link in links.all()[8:]:
+            self.assertEqual(link.text_content().strip(), titles[link.get_attribute("href")].strip())
+
     def test_localized_search_retry(self):
         self.fail_cards = True
         self.page.goto(SITE + "/?name=Traductor")

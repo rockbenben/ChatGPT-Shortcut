@@ -171,6 +171,18 @@ const config = {
         },
       };
     },
+    // 切换语言会加载另一份站点。首页动态导入只需本站语言和按 ID 查询失败时的简中回退。
+    function localePromptData({ i18n }) {
+      const files = new RegExp(`^\\./prompt_(${i18n.currentLocale}|zh-Hans)\\.json$`);
+      return {
+        name: "locale-prompt-data",
+        configureWebpack(_config, _isServer, { currentBundler }) {
+          return {
+            plugins: [new currentBundler.instance.ContextReplacementPlugin(/^@site\/src\/data\/?$/, false, files)],
+          };
+        },
+      };
+    },
     // 默认 common 只抽取至少一半页面使用的模块。首页与社区列表还共用卡片、搜索等代码。
     function sharedPageModules() {
       return {

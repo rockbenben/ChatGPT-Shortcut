@@ -32,6 +32,7 @@ module.exports = function communityShardsPlugin(context, options = {}) {
       if (!enabled) return;
       const corpusDir = path.join(siteDir, DATA_DIR);
       if (!fs.existsSync(corpusDir)) return;
+      const start = performance.now();
 
       const { CHINESE_LOCALES, COMMUNITY_SHARD_MOD, COMMUNITY_SHARD_DIR } = await import("./src/utils/communityDataShards.mjs");
       const { buildCommunityChinese } = await import("./scripts/communityChinese.mjs");
@@ -69,7 +70,7 @@ module.exports = function communityShardsPlugin(context, options = {}) {
           );
         }),
       );
-      console.log(`[community-shards] wrote ${COMMUNITY_SHARD_MOD} original and ${CHINESE_LOCALES.length}×${COMMUNITY_SHARD_MOD} Chinese display shards (${totalItems} prompts) to ${COMMUNITY_SHARD_DIR}/`);
+      console.log(`[community-shards] wrote ${COMMUNITY_SHARD_MOD} original and ${CHINESE_LOCALES.length}×${COMMUNITY_SHARD_MOD} Chinese display shards (${totalItems} prompts) to ${COMMUNITY_SHARD_DIR}/ in ${Math.round(performance.now() - start)}ms`);
     },
   };
 };

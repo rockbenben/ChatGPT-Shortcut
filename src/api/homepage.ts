@@ -53,8 +53,7 @@ async function getPromptData(lang: string): Promise<CardData[]> {
       return promptDataCache[safeLang];
     }
 
-    // 模板字面量动态导入：打包器为 src/data/prompt_*.json 建 context module，
-    // 每个语言仍是独立 chunk（与此前 18 条显式 import 表等价）
+    // docusaurus.config.js 的 localePromptData 将此动态导入限制为当前语言和简中。
     const data = await retryImport(() => import(`@site/src/data/prompt_${safeLang}.json`));
     promptDataCache[safeLang] = data.default;
     return data.default;
