@@ -2,23 +2,22 @@ import React, { useCallback, useRef, useState } from "react";
 import Translate, { translate } from "@docusaurus/Translate";
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
 import { submitPrompt, patchFavorites, getPrompts, updateMySpaceOrder, updateCustomTags, loadTags, loadPrompts, loadOrder, getInstanceId, updatePrompt } from "@site/src/api";
-import { deriveLoves, deriveCommLoves } from "@site/src/utils/myspaceUtils";
 
 interface UseImportExportParams {
-  userAuth: any;
   getUserAuth: () => any;
   currentLanguage: string;
   refreshUserAuth: () => Promise<any>;
 }
 
 /** 用户中心的提示词导出（JSON 下载）与导入（更新/新建/合并收藏）流程 */
-export function useImportExport({ userAuth, getUserAuth, currentLanguage, refreshUserAuth }: UseImportExportParams) {
+export function useImportExport({ getUserAuth, currentLanguage, refreshUserAuth }: UseImportExportParams) {
   const { message } = useAppFeedback();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [importing, setImporting] = useState(false);
 
   const handleExportPrompts = useCallback(async () => {
     try {
+      const userAuth = getUserAuth();
       // 从 userAuth.data.items 获取用户提示词和收藏
       const userPromptItems = userAuth?.data?.items?.filter((item) => item.type === "prompt") || [];
       const favoriteItems = userAuth?.data?.items?.filter((item) => item.type === "favorite") || [];
@@ -114,7 +113,7 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
       console.error("Export error:", error);
       message.error(<Translate id="message.export.error">导出失败，请稍后重试</Translate>);
     }
-  }, [userAuth, message, currentLanguage]);
+  }, [getUserAuth, message, currentLanguage]);
 
   // 导入提示词处理
   const handleImportPrompts = useCallback(
@@ -282,9 +281,9 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
         if (hasFavorites) {
           // 读权威值：上面导入提示词的循环里已 await 过多次，闭包里的渲染期快照已经过时。
           // 用旧快照去重会把服务端已有的 id 重新塞进 PATCH，白白加大请求体。
-          const items = getUserAuth()?.data?.items || [];
-          const existingLoves = new Set(deriveLoves(items));
-          const existingCommLoves = new Set(deriveCommLoves(items));
+          const saved = getUserAuth()?.data?.favorites;
+          const existingLoves = new Set(saved?.loves ?? []);
+          const existingCommLoves = new Set(saved?.commLoves ?? []);
 
           const cardAdds = (favorites.card || []).map(Number).filter((id) => !existingLoves.has(id));
           const commAdds = (favorites.community || []).map(Number).filter((id) => !existingCommLoves.has(id));
@@ -366,7 +365,7 @@ export function useImportExport({ userAuth, getUserAuth, currentLanguage, refres
         message.error(<Translate id="message.import.parseError">JSON 解析失败，请检查文件格式</Translate>);
       }
     },
-    [userAuth, message, refreshUserAuth],
+    [getUserAuth, message, refreshUserAuth],
   );
 
   return { fileInputRef, importing, handleExportPrompts, handleImportPrompts };

@@ -1,6 +1,6 @@
 import React, { createContext, useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { getMySpace, getMySpaceSync, saveFavorites, savePrompts, saveTags, loadPrompts } from "@site/src/api";
-import { enrichMySpaceData } from "@site/src/utils/myspaceUtils";
+import { enrichMySpaceData, type UserAuth } from "@site/src/utils/myspaceUtils";
 
 /**
  * 离线版的 AuthContext —— 没有账号、没有网络，数据全部来自 localStorage。
@@ -22,10 +22,10 @@ interface MySpaceStatePatch {
 }
 
 export const AuthContext = createContext<{
-  userAuth: any;
+  userAuth: UserAuth;
   refreshUserAuth: (forceRefresh?: boolean) => Promise<void>;
   clearAuth: () => void;
-  getUserAuth: () => any;
+  getUserAuth: () => UserAuth;
   syncMySpaceState: (patch: MySpaceStatePatch) => void;
   authLoading: boolean;
 }>({
@@ -63,7 +63,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refreshUserAuth = useCallback(async () => {
     const raw = await getMySpace();
-    applyAuth({ data: { ...enrichMySpaceData(raw as any), id: Date.now() } });
+    applyAuth({ data: { ...enrichMySpaceData(raw), id: Date.now() } });
     setAuthLoading(false);
   }, [applyAuth]);
 

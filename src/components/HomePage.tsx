@@ -20,7 +20,7 @@ import { voteLoginRequiredText, voteAlreadyVotedText, voteSuccessText, voteFaile
 import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
 
-import { Button, Typography, Flex, Row, Col, Card, Tooltip } from "antd";
+import { Button, Typography, Flex, Row, Col, Tooltip } from "antd";
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
 import { DownOutlined, UpOutlined, AppstoreOutlined, HeartOutlined, HeartFilled, EditOutlined, TagOutlined, CloseOutlined, WarningOutlined, StarFilled } from "@ant-design/icons";
 
@@ -29,6 +29,7 @@ import ShowcaseFilterToggle from "@site/src/components/ShowcaseFilterToggle";
 import { EmptyState } from "@site/src/components/EmptyState";
 
 import UserStatus from "@site/src/components/user/UserStatus";
+import type { UserAuth } from "@site/src/utils/myspaceUtils";
 import type { MySpaceStats } from "@site/src/components/user/myspace/types";
 import SearchBar, { useFilteredPrompts, useClearFilters, prepareUserState } from "@site/src/components/SearchBar";
 import { NoResults } from "@site/src/components/SearchBar/NoResults";
@@ -46,7 +47,10 @@ import { Tags, TagList, type TagType } from "@site/src/data/tags";
 import { SLOGAN, SUPPORTED_AI_TOOLS, TITLE, DESCRIPTION, DEFAULT_FAVORITE_IDS, ALL_IDS, SITE_NAME } from "@site/src/data/constants";
 import { toBcp47 } from "@site/src/utils/i18n";
 import { toJsonLd } from "@site/src/utils/jsonLd";
+import { createCardOrder, splitCards } from "@site/src/utils/homeCardOrder";
+import type { OpenPrompt, PromptDetail } from "./PromptCard/types";
 import PromptCard from "@site/src/components/PromptCard";
+import { preloadDetail } from "@site/src/components/PromptCard/preloadDetail";
 import { useFavorite } from "@site/src/hooks/useFavorite";
 import { PromptCardSkeleton } from "@site/src/components/PromptCardSkeleton";
 import { lazyWithRetry } from "@site/src/utils/lazyRetry";
@@ -232,8 +236,31 @@ interface HomeData {
 }
 
 interface ShowcaseCardsProps extends HomeData {
-  onOpenModal: (data: any) => void;
+  onOpenModal: OpenPrompt;
 }
+
+interface OfficialCardColumnProps {
+  card: HomepageCard;
+  deferred: boolean;
+  enterIndex?: number;
+  isFavorite: boolean;
+  isLoggedIn: boolean;
+  onToggleFavorite: (id: number, isComm: boolean) => void;
+  onOpenModal: ShowcaseCardsProps["onOpenModal"];
+}
+
+const OfficialCardColumn = React.memo(({ card, deferred, enterIndex, ...actions }: OfficialCardColumnProps) => (
+  <Col
+    xs={24}
+    sm={12}
+    md={8}
+    lg={6}
+    xl={6}
+    className={clsx(enterIndex !== undefined && styles.cardEnter, deferred && styles.cardDeferred)}
+    style={enterIndex !== undefined ? { animationDelay: `${enterIndex * 0.05}s` } : undefined}>
+    <PromptCard type="data" data={card} copyCount={getWeight(card)} {...actions} />
+  </Col>
+));
 
 const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, defaultFavorData, defaultOtherData }) => {
   const { userAuth, getUserAuth, authLoading } = useContext(AuthContext);
@@ -267,18 +294,11 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
   const showcaseFavoriteIds = signedInFavoriteIds ?? DEFAULT_FAVORITE_IDS;
   const favoriteIdSet = useMemo(() => new Set(signedInFavoriteIds), [signedInFavoriteIds]);
   // 静态首屏卡先显示，续载卡再按 ALL_IDS 排列，避免续载把已显示的卡片挤到下一列或下一行。
-  const cardOrder = useMemo(() => {
-    const initialIds = [...defaultFavorData, ...defaultOtherData].map((card) => card.id);
-    const orderedIds = new Set([...initialIds, ...ALL_IDS]);
-    return new Map(Array.from(orderedIds, (id, index) => [id, index]));
-  }, [defaultFavorData, defaultOtherData]);
-  const { favoritePrompts, otherPrompts } = useMemo(() => {
-    const favoritePrompts = showcaseFavoriteIds.map((id) => loadedCards.get(id)).filter((card) => card !== undefined);
-    const favoriteIds = new Set(showcaseFavoriteIds);
-    const otherPrompts = [...loadedCards.values()].filter((card) => !favoriteIds.has(card.id));
-    otherPrompts.sort((a, b) => (cardOrder.get(a.id) ?? cardOrder.size) - (cardOrder.get(b.id) ?? cardOrder.size));
-    return { favoritePrompts, otherPrompts };
-  }, [loadedCards, showcaseFavoriteIds, cardOrder]);
+  const cardOrder = useMemo(() => createCardOrder([...defaultFavorData, ...defaultOtherData], ALL_IDS), [defaultFavorData, defaultOtherData]);
+  const { favoritePrompts, otherPrompts } = useMemo(
+    () => splitCards(loadedCards, showcaseFavoriteIds, cardOrder),
+    [loadedCards, showcaseFavoriteIds, cardOrder],
+  );
 
   const [hasMoreData, setHasMoreData] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -469,7 +489,7 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
   // 直接在渲染处内联即可（与下方 filteredCards 分支一致），data 沿用原始稳定引用以保住 memo。
 
   // 预计算收藏 ID 集合，O(1) 查找代替 O(n) includes
-  const userPromptIdSet = useMemo(() => new Set<number>(userAuth?.data?.userprompts?.map((p: any) => p.id) || []), [userAuth?.data?.userprompts]);
+  const userPromptIdSet = useMemo(() => new Set<number>(userAuth?.data?.userprompts?.map((p) => p.id) || []), [userAuth?.data?.userprompts]);
   const commFavoriteIdSet = useMemo(() => new Set<number>(userAuth?.data?.favorites?.commLoves || []), [userAuth?.data?.favorites?.commLoves]);
 
   // filteredCommus 被新一轮搜索/筛选拉取替换后，其计数已含投票后的服务端真值（voteOnUserPrompt 已写 pm_ 缓存）。
@@ -484,7 +504,7 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
 
   // 预计算投票数据，避免渲染时重复创建对象
   const filteredCommusWithDeltas = useMemo(() => {
-    return filteredCommus.map((user: any) => {
+    return filteredCommus.map((user) => {
       const delta = voteDeltas[user.id];
       if (!delta) return user;
       return {
@@ -501,6 +521,19 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
   useEffect(() => {
     prevOtherCountRef.current = otherPrompts.length;
   }, [otherPrompts.length]);
+
+  const renderOfficialCard = (card: HomepageCard, index: number, enterIndex?: number) => (
+    <OfficialCardColumn
+      key={card.id}
+      card={card}
+      deferred={index >= 4}
+      enterIndex={enterIndex}
+      isFavorite={favoriteIdSet.has(card.id)}
+      isLoggedIn={isLoggedIn}
+      onToggleFavorite={handleToggleFavorite}
+      onOpenModal={onOpenModal}
+    />
+  );
 
   if (isFiltered && filteredCards.length === 0 && filteredCommus.length === 0) {
     return (
@@ -556,19 +589,7 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
                   <SearchBar />
                 </div>
                 <Row gutter={[16, 16]}>
-                  {favoritePrompts.map((user, index) => (
-                    <Col key={user.id} xs={24} sm={12} md={8} lg={6} xl={6} className={index >= 4 ? styles.cardDeferred : undefined}>
-                      <PromptCard
-                        type="data"
-                        data={user}
-                        copyCount={getWeight(user)}
-                        isFavorite={favoriteIdSet.has(user.id)}
-                        isLoggedIn={isLoggedIn}
-                        onToggleFavorite={handleToggleFavorite}
-                        onOpenModal={onOpenModal}
-                      />
-                    </Col>
-                  ))}
+                  {favoritePrompts.map((user, index) => renderOfficialCard(user, index))}
                 </Row>
               </div>
             </div>
@@ -588,28 +609,10 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
             </div>
             <Row gutter={[16, 16]}>
               {otherPrompts.map((user, index) => {
-                const isNew = index >= prevOtherCountRef.current;
-                const isBelowFold = index >= 4;
+                const enterIndex = index - prevOtherCountRef.current;
                 return (
                   <React.Fragment key={user.id}>
-                    <Col
-                      xs={24}
-                      sm={12}
-                      md={8}
-                      lg={6}
-                      xl={6}
-                      className={clsx(isNew && styles.cardEnter, isBelowFold && styles.cardDeferred)}
-                      style={isNew ? { animationDelay: `${(index - prevOtherCountRef.current) * 0.05}s` } : undefined}>
-                      <PromptCard
-                        type="data"
-                        data={user}
-                        copyCount={getWeight(user)}
-                        isFavorite={favoriteIdSet.has(user.id)}
-                        isLoggedIn={isLoggedIn}
-                        onToggleFavorite={handleToggleFavorite}
-                        onOpenModal={onOpenModal}
-                      />
-                    </Col>
+                    {renderOfficialCard(user, index, enterIndex >= 0 ? enterIndex : undefined)}
                   </React.Fragment>
                 );
               })}
@@ -664,32 +667,19 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
                 return (
                   <React.Fragment key={user.id}>
                     <Col xs={24} sm={12} md={8} lg={6} xl={6} className={index >= 4 ? styles.cardDeferred : undefined}>
-                      <PromptCard
-                        type={isUserPrompt ? "user" : "community"}
-                        data={user}
-                        isFavorite={isFavorite}
-                        isLoggedIn={isLoggedIn}
-                        onToggleFavorite={isUserPrompt ? undefined : handleCommToggleFavorite}
-                        onVote={isUserPrompt ? undefined : vote}
-                        onOpenModal={onOpenModal}
-                      />
+                      {isUserPrompt ? (
+                        <PromptCard type="user" data={user} onOpenModal={onOpenModal} />
+                      ) : (
+                        <PromptCard type="community" data={user} isFavorite={isFavorite} isLoggedIn={isLoggedIn}
+                          onToggleFavorite={handleCommToggleFavorite} onVote={vote} onOpenModal={onOpenModal} />
+                      )}
                     </Col>
                   </React.Fragment>
                 );
               })}
               {visibleFilteredCards.map((user, index) => (
                 <React.Fragment key={user.id}>
-                  <Col xs={24} sm={12} md={8} lg={6} xl={6} className={(filteredCommus.length + index) >= 4 ? styles.cardDeferred : undefined}>
-                    <PromptCard
-                      type="data"
-                      data={user}
-                      copyCount={getWeight(user)}
-                      isFavorite={favoriteIdSet.has(user.id)}
-                      isLoggedIn={isLoggedIn}
-                      onToggleFavorite={handleToggleFavorite}
-                      onOpenModal={onOpenModal}
-                    />
-                  </Col>
+                  {renderOfficialCard(user, filteredCommus.length + index)}
                 </React.Fragment>
               ))}
             </Row>
@@ -703,7 +693,7 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
 });
 
 // ==================== 公共提示词浏览视图 ====================
-const ExploreView: React.FC<HomeData & { onOpenModal: (data: any) => void }> = ({ onOpenModal, defaultFavorData, defaultOtherData }) => {
+const ExploreView: React.FC<HomeData & { onOpenModal: OpenPrompt }> = ({ onOpenModal, defaultFavorData, defaultOtherData }) => {
   return (
     <>
       <ShowcaseFilters />
@@ -748,12 +738,12 @@ const StatItem: React.FC<{ icon: React.ReactNode; label: React.ReactNode; value:
 const StatDivider: React.FC = () => <div style={{ width: 1, height: 40, background: "var(--site-color-hairline)" }} />;
 
 const PageHeader: React.FC<MySpaceStats & {
-  userAuth: any;
+  userAuth: UserAuth;
 }> = ({ userAuth, totalItems, totalPrompts, totalFavorites }) => {
   // 标签定义直接取会话状态，保存定义时无需重新加载卡片即可更新统计。
   const totalTags = userAuth?.data?.customTags?.length ?? 0;
   // Level system based on shared prompts count
-  const sharedCount = userAuth?.data?.userprompts?.filter((p: any) => p.share)?.length || 0;
+  const sharedCount = userAuth?.data?.userprompts?.filter((p) => p.share)?.length || 0;
   const levelInfo = getLevelInfo(sharedCount);
 
   return (
@@ -823,30 +813,35 @@ const PageHeader: React.FC<MySpaceStats & {
       </Flex>
 
       {userAuth && (
-        <Card
+        <Flex
+          justify="space-around"
+          align="center"
+          wrap="wrap"
+          gap={16}
           style={{
+            padding: "16px 24px",
+            color: "var(--ant-color-text)",
+            fontSize: "var(--ant-font-size)",
+            lineHeight: "var(--ant-line-height)",
             borderRadius: 12,
             border: "1px solid var(--site-color-hairline)",
             background: "var(--ifm-background-surface-color)",
             boxShadow: "var(--site-shadow-xs)",
-          }}
-          styles={{ body: { padding: "16px 24px" } }}>
-          <Flex justify="space-around" align="center" wrap="wrap" gap={16}>
-            <StatItem icon={<AppstoreOutlined />} label={<Translate id="myCollection.stats.total">总计</Translate>} value={totalItems} />
-            <StatDivider />
-            <StatItem icon={<EditOutlined />} label={<Translate id="myCollection.stats.prompts">我的提示词</Translate>} value={totalPrompts} />
-            <StatDivider />
-            <StatItem icon={<HeartOutlined />} label={<Translate id="myCollection.stats.favorites">收藏</Translate>} value={totalFavorites} />
-            <StatDivider />
-            <StatItem icon={<TagOutlined />} label={<Translate id="myCollection.stats.tags">自定义标签</Translate>} value={totalTags} />
-          </Flex>
-        </Card>
+          }}>
+          <StatItem icon={<AppstoreOutlined />} label={<Translate id="myCollection.stats.total">总计</Translate>} value={totalItems} />
+          <StatDivider />
+          <StatItem icon={<EditOutlined />} label={<Translate id="myCollection.stats.prompts">我的提示词</Translate>} value={totalPrompts} />
+          <StatDivider />
+          <StatItem icon={<HeartOutlined />} label={<Translate id="myCollection.stats.favorites">收藏</Translate>} value={totalFavorites} />
+          <StatDivider />
+          <StatItem icon={<TagOutlined />} label={<Translate id="myCollection.stats.tags">自定义标签</Translate>} value={totalTags} />
+        </Flex>
       )}
     </div>
   );
 };
 
-const MyCollectionView: React.FC<HomeData & { onOpenModal: (data: any) => void }> = ({ onOpenModal, defaultFavorData, defaultOtherData }) => {
+const MyCollectionView: React.FC<HomeData & { onOpenModal: OpenPrompt }> = ({ onOpenModal, defaultFavorData, defaultOtherData }) => {
   const { userAuth } = useContext(AuthContext);
   const { viewMode } = useViewMode();
 
@@ -884,7 +879,7 @@ const ShowcaseContent: React.FC<HomeData> = ({ defaultFavorData, defaultOtherDat
   const { userAuth, authLoading } = useContext(AuthContext);
   const history = useHistory();
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalData, setModalData] = useState<any>(null);
+  const [modalData, setModalData] = useState<PromptDetail | null>(null);
   // 同步初始化视图模式（URL > localStorage > 默认值），避免闪烁
   const [viewMode, setViewMode] = useState<ViewMode>(() => {
     if (!ExecutionEnvironment.canUseDOM) return "collection";
@@ -953,7 +948,7 @@ const ShowcaseContent: React.FC<HomeData> = ({ defaultFavorData, defaultOtherDat
     [history],
   );
 
-  const handleOpenModal = useCallback((data: any) => {
+  const handleOpenModal = useCallback((data: PromptDetail) => {
     setModalData(data);
     setModalOpen(true);
   }, []);
@@ -997,11 +992,11 @@ export default function HomePage({ defaultFavorData, defaultOtherData }: HomeDat
     if (!ExecutionEnvironment.canUseDOM) return;
     const idleTask = () => {
       cleanupLegacyCache();
-      import("@site/src/components/PromptDetailModal");
+      preloadDetail();
     };
     if ("requestIdleCallback" in window) {
-      const handle = (window as any).requestIdleCallback(idleTask, { timeout: 3000 });
-      return () => (window as any).cancelIdleCallback(handle);
+      const handle = window.requestIdleCallback(idleTask, { timeout: 3000 });
+      return () => window.cancelIdleCallback(handle);
     }
     const timer = setTimeout(idleTask, 1500);
     return () => clearTimeout(timer);

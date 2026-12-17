@@ -1,13 +1,13 @@
 <h1 align="center">
-    <a href="https://www.aishort.top/">
-        <img src="../static/img/logo.png" alt="AiShort Logo" width="120" height="120" />
+    <a href="https://www.aishort.top/pt/">
+        <img src="../static/img/logo.png" alt="AiShort Logo" width="88" height="88" />
     </a>
     <br>
-    AiShort (ChatGPT Shortcut) - Ferramenta de gerenciamento de prompts de IA simples e fácil de usar
+    AiShort (ChatGPT Shortcut) — Gerenciador de prompts de IA
 </h1>
 
 <p align="center">
-    <em>5000+ prompts de IA prontos para usar — transforme ChatGPT, Cursor e qualquer ferramenta de IA de medíocre para nível especialista.</em>
+    Não comece do zero toda vez. Encontre um prompt, adapte-o e salve-o para usar novamente.
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
     <a href="https://www.aishort.top/pt/docs/extension/">⬇ Extensão de Navegador</a> ·
     <a href="https://www.aishort.top/pt/docs/guides/getting-started">📖 Documentação</a>
 </p>
+
+<p align="center">Pesquise e copie grátis, sem cadastro nem instalação.</p>
 
 <p align="center">
     <a href="https://github.com/rockbenben/ChatGPT-Shortcut/blob/main/LICENSE">
@@ -31,6 +33,9 @@
     </a>
 </p>
 
+<details>
+<summary>🌐 English · 简体中文 · 繁體中文 · 18 Idiomas</summary>
+
 <p align="center">
     <a href="../README.md">English</a> | <a href="../README-zh.md">简体中文</a> | <a href="./README-zh-hant.md">繁體中文</a> |
 <a href="./README-ja.md">日本語</a> |
@@ -41,7 +46,7 @@
 <a href="./README-it.md">Italiano</a> |
 <a href="./README-ru.md">Русский</a> |
 Português |
-<a href="./README-ind.md">Indonesia</a> |
+<a href="./README-ind.md">Bahasa Indonesia</a> |
 <a href="./README-ar.md">العربية</a> |
 <a href="./README-tr.md">Türkçe</a> |
 <a href="./README-vi.md">Tiếng Việt</a> |
@@ -50,32 +55,25 @@ Português |
 <a href="./README-bn.md">বাংলা</a>
 </p>
 
-## ⚡ Início Rápido
-
-1. Visite [aishort.top](https://www.aishort.top/pt/)
-2. Pesquise ou navegue pelo prompt que você precisa
-3. Abra um prompt e, se houver `[marcadores]` entre colchetes, use a barra **Preencher variáveis** para preenchê-los (ela só aparece quando o prompt tem variáveis)
-4. Clique em "Copiar" (ou "Copiar preenchido") e cole em qualquer ferramenta de IA — páginas de chat como ChatGPT, ferramentas de programação como Cursor, chamadas de API, etc.
+</details>
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
-É isso! Para mais funcionalidades, consulte o [Guia do Usuário](https://www.aishort.top/pt/docs/guides/getting-started).
+## ⚡ Início Rápido
+
+1. Abra o prompt “[Gerador de títulos para escrita](https://www.aishort.top/pt/prompt/8)”.
+2. Digite o tema e as palavras-chave do artigo e clique em “Copiar preenchido”.
+3. Cole o prompt no ChatGPT ou no Claude para receber cinco sugestões de título.
 
 ## 💎 Por que AiShort?
 
-**A diferença entre usar IA e usar IA bem é um bom prompt.**
-
-A mesma pergunta, com prompts diferentes — e o resultado da IA vai de genérico a genuinamente útil. Escrever prompts de nível especialista por conta própria leva anos de iteração. O AiShort coloca na sua mão uma biblioteca curada de prompts já testados pela comunidade, cobrindo escrita, programação, trabalho de escritório, estudos, design, marketing e muito mais. Copie → cole → resultado de nível especialista, na hora.
-
-Sem cadastro. Sem assinatura. Sem instalação. Abra e use.
-
-### Funcionalidades Principais
+🔍 **Busca por Tags + Palavras-chave** — Pesquise entre mais de 5.000 prompts selecionados pela equipe ou compartilhados pela comunidade. Filtre por 25 tags de cenário ou pressione `Ctrl / ⌘ + K` para buscar. Quando a página inicial não encontra nada, a busca continua automaticamente na biblioteca da comunidade.
 
 🚀 **Cópia com um clique** — Toque no cartão e o prompt vai para a área de transferência, pronto para colar em qualquer chat. Prompts com `[marcadores]` podem ser preenchidos na tela de detalhes e copiados já como texto final.
 
-🔍 **Busca por Tags + Palavras-chave** — Filtre por 25 tags de cenário ou pressione `Ctrl / ⌘ + K` para buscar. Quando a página inicial não encontra nada, a busca continua automaticamente na biblioteca da comunidade.
+🧩 **[Extensão de Navegador](https://www.aishort.top/pt/docs/extension/)** — Abra os prompts na barra lateral sem trocar de aba.
 
-🌍 **18 Idiomas** — Interface completa e tradução de prompts, com respostas no seu idioma nativo.
+🌍 Use o AiShort em 18 idiomas.
 
 ### Funcionalidades Avançadas (Após Login)
 

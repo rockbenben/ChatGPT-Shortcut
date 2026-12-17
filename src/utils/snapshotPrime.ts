@@ -9,7 +9,7 @@
  * primeCacheFromSnapshot 是空操作，communitySnapshot 是空索引 —— 调用方拿到空列表后
  * 走的是它们本来就有的「无结果」分支，不需要为离线加判断。
  */
-import type { TagType } from "@site/src/data/tags";
+import type { TagType } from "@site/src/data/User.d";
 
 export const COMMUNITY_PAGE_SIZE = 12;
 
@@ -34,6 +34,9 @@ export interface CommunityPrompt extends CommunityPromptSnapshot {
   website?: string;
   share?: boolean;
   createdAt?: string;
+  _noCache?: boolean;
+  _unavailable?: boolean;
+  _unavailableReason?: string;
 }
 
 interface CommunitySnapshotIndex {

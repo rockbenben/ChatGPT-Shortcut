@@ -3,18 +3,26 @@ import { UserCard } from "./UserCard";
 import { FavoriteCard } from "./FavoriteCard";
 import { DataCard } from "./DataCard";
 import { CommunityCard } from "./CommunityCard";
-import { PromptCardProps } from "./types";
+import type { PromptCardProps } from "./types";
 
-const PromptCard: React.FC<PromptCardProps> = ({ type, data, onOpenModal, extraActions, ...props }) => {
-  switch (type) {
-    case "user":
-      return <UserCard data={data} onOpenModal={onOpenModal} extraActions={extraActions} {...props} />;
-    case "favorite":
-      return <FavoriteCard data={data} onOpenModal={onOpenModal} extraActions={extraActions} {...props} />;
-    case "data":
-      return <DataCard data={data} onOpenModal={onOpenModal} {...props} />;
-    case "community":
-      return <CommunityCard data={data} onOpenModal={onOpenModal} {...props} />;
+const PromptCard: React.FC<PromptCardProps> = (props) => {
+  switch (props.type) {
+    case "user": {
+      const { type, ...card } = props;
+      return <UserCard {...card} />;
+    }
+    case "favorite": {
+      const { type, ...card } = props;
+      return <FavoriteCard {...card} />;
+    }
+    case "data": {
+      const { type, ...card } = props;
+      return <DataCard {...card} />;
+    }
+    case "community": {
+      const { type, ...card } = props;
+      return <CommunityCard {...card} />;
+    }
     default:
       return null;
   }

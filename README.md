@@ -1,20 +1,22 @@
 <h1 align="center">
-    <a href="https://www.aishort.top/">
-        <img src="static/img/logo.png" alt="AiShort Logo" width="120" height="120" />
+    <a href="https://www.aishort.top/en/">
+        <img src="static/img/logo.png" alt="AiShort Logo" width="88" height="88" />
     </a>
     <br>
-    AiShort (ChatGPT Shortcut) - AI Prompt Management Tool
+    AiShort (ChatGPT Shortcut) — AI Prompt Manager
 </h1>
 
 <p align="center">
-    <em>5000+ ready-to-use AI prompts — turn ChatGPT, Cursor, and any AI tool from mediocre to expert-grade.</em>
+    Stop writing prompts from scratch. Find one that fits, make it yours, and save it for next time.
 </p>
 
 <p align="center">
     <a href="https://www.aishort.top/en/"><b>▶ Try it online</b></a> ·
-    <a href="https://www.aishort.top/en/docs/extension/">⬇ Browser extension</a> ·
-    <a href="https://www.aishort.top/en/docs/guides/getting-started">📖 User guide</a>
+    <a href="https://www.aishort.top/en/docs/extension/">⬇ Extension</a> ·
+    <a href="https://www.aishort.top/en/docs/guides/getting-started">📖 Guide</a>
 </p>
+
+<p align="center">Search and copy for free. No account or installation needed.</p>
 
 <p align="center">
     <a href="https://github.com/rockbenben/ChatGPT-Shortcut/blob/main/LICENSE">
@@ -31,6 +33,9 @@
     </a>
 </p>
 
+<details>
+<summary>🌐 English · 简体中文 · 繁體中文 · 18 Languages</summary>
+
 <p align="center">
     English | <a href="./README-zh.md">简体中文</a> | <a href="./README-lang/README-zh-hant.md">繁體中文</a> |
 <a href="./README-lang/README-ja.md">日本語</a> |
@@ -41,7 +46,7 @@
 <a href="./README-lang/README-it.md">Italiano</a> |
 <a href="./README-lang/README-ru.md">Русский</a> |
 <a href="./README-lang/README-pt.md">Português</a> |
-<a href="./README-lang/README-ind.md">Indonesia</a> |
+<a href="./README-lang/README-ind.md">Bahasa Indonesia</a> |
 <a href="./README-lang/README-ar.md">العربية</a> |
 <a href="./README-lang/README-tr.md">Türkçe</a> |
 <a href="./README-lang/README-vi.md">Tiếng Việt</a> |
@@ -50,32 +55,25 @@
 <a href="./README-lang/README-bn.md">বাংলা</a>
 </p>
 
-## ⚡ Quick Start
-
-1. Visit [aishort.top](https://www.aishort.top/en/)
-2. Search or browse for the prompt you need
-3. Open a prompt and fill in any `[placeholders]` with **Fill placeholders** (only shown when the prompt has variables)
-4. Click "Copy" (or "Copy filled prompt") and paste into any AI tool — ChatGPT-style chat pages, coding tools like Cursor, your own API calls, etc.
+</details>
 
 ![AiShort Interface](static/img/docs/interface-home.png)
 
-That's it! For more features, check the [User Guide](https://www.aishort.top/en/docs/guides/getting-started).
+## ⚡ Quick Start
+
+1. Open [Article Title generator](https://www.aishort.top/en/prompt/8).
+2. Enter your article topic and keywords, then select **Copy filled prompt**.
+3. Paste the prompt into ChatGPT or Claude to ask for five headlines.
 
 ## 💎 Why AiShort?
 
-**The gap between using AI and using AI well is one good prompt.**
-
-Same question, different prompts — and AI output goes from generic to genuinely useful. Writing expert-level prompts yourself takes years of iteration. AiShort gives you 5000+ prompts — hand-picked plus community-contributed — across writing, coding, office work, learning, design, marketing, and more. Copy → paste → expert-grade output, instantly.
-
-No signup. No paywall. No install. Open and use.
-
-### Core Features
+🔍 **Tag + keyword search** — Search over 5,000 prompts from our curated library and the community. Filter by 25 scenario tags, or hit `Ctrl / ⌘ + K` to search. When the homepage finds nothing, it automatically searches the community library.
 
 🚀 **One-click copy** — Tap a card and the prompt is on your clipboard, ready to paste into any chat box. Prompts with `[placeholders]` can be filled right in the detail view and copied as finished text.
 
-🔍 **Tag + keyword search** — Filter by 25 scenario tags, or hit `Ctrl / ⌘ + K` to search. When the homepage finds nothing, it automatically searches the community library.
+🧩 **[Browser extension](https://www.aishort.top/en/docs/extension/)** — Open prompts in the sidebar without switching tabs.
 
-🌍 **18 Languages** — Full UI and prompt translation, with replies in your native language.
+🌍 Browse AiShort in 18 languages.
 
 ### Advanced Features (After Login)
 

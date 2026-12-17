@@ -44,7 +44,9 @@ function buildChunks(chunks) {
   chunks.forEach((chunk, i) => {
     const localeArgs = chunk.map((l) => `--locale ${l}`).join(" ");
     console.log(`\n[build] chunk ${i + 1}/${chunks.length}: ${chunk.join(", ")}`);
+    const start = performance.now();
     execSync(`node "${docusaurusBin}" build ${localeArgs}`, { stdio: "inherit" });
+    console.log(`[build] chunk ${i + 1} finished in ${((performance.now() - start) / 1000).toFixed(2)}s`);
   });
 }
 
@@ -147,9 +149,12 @@ function main() {
   const chunks = planChunks(chunkSize);
 
   console.log(`[build] ${locales.length} locales → ${chunks.length} chunk(s) of ≤${chunkSize}`);
+  const start = performance.now();
   buildChunks(chunks);
+  const mergeStart = performance.now();
   mergeSitemaps();
-  console.log(`\n[build] ✓ all ${locales.length} locales built into build/`);
+  console.log(`[build] sitemap merge ${Math.round(performance.now() - mergeStart)}ms`);
+  console.log(`\n[build] ✓ all ${locales.length} locales built into build/ in ${((performance.now() - start) / 1000).toFixed(2)}s`);
 }
 
 // 只有作为脚本直接执行才真的构建；被 import 时只暴露函数，便于单独验证 mergeSitemaps()

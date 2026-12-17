@@ -1,18 +1,25 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { translate } from "@docusaurus/Translate";
 import { getPrompts } from "@site/src/api";
-import type { CustomTag, MySpaceStats } from "./types";
+import { itemKey, type UserAuth } from "@site/src/utils/myspaceUtils";
+import type { SpaceItem, MySpaceStats } from "./types";
+
+// 部分 /myspace 响应只有 favoriteId。两个 ID 空间必须隔离。
+function cacheOwner(auth: UserAuth) {
+  const data = auth?.data;
+  if (data?.id != null) return "user:" + data.id;
+  return data?.favoriteId != null ? "favorites:" + data.favoriteId : null;
+}
 
 interface CacheRef {
-  userId: number;
+  userId: string | null;
   hash: string;
   structuralHash: string;
 }
 
 // 模块级缓存（跨挂载保持，用于 explore→collection 视图切换时即时显示）
 let _spaceItemsCache: {
-  items: any[];
-  tags: CustomTag[];
+  items: SpaceItem[];
   ref: CacheRef;
 } | null = null;
 
@@ -23,10 +30,10 @@ let _spaceItemsCache: {
 const EMPTY_TAGS: readonly string[] = Object.freeze([]);
 
 interface UseSpaceItemsParams {
-  userAuth: any;
+  userAuth: UserAuth;
   currentLanguage: string;
   onDataLoaded?: (data: MySpaceStats) => void;
-  messageApi: any;
+  messageApi: { error(text: string): void };
 }
 
 /**
@@ -40,17 +47,16 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
   // 需要验证结构哈希：如果用户在 explore 视图中添加/删除了收藏，缓存就失效
   // 一次性计算：原写法 validCache 在函数体顶部，items.map+join 每次 re-render 都会跑，
   // 但只在 mount 时被 useState/useRef 用作初始值，subsequent render 重算无意义
-  const initialCacheRef = useRef<{ items: any[]; tags: CustomTag[]; ref: CacheRef | null } | null>(null);
+  const initialCacheRef = useRef<{ items: SpaceItem[]; ref: CacheRef | null } | null>(null);
   if (initialCacheRef.current === null) {
-    const userId = userAuth?.data?.id;
+    const userId = cacheOwner(userAuth);
     const items = userAuth?.data?.items || [];
-    const structuralHash = items.map((item: any) => `${item.type}_${item.source}_${item.id}`).join(",");
-    const validCache = _spaceItemsCache && _spaceItemsCache.ref?.userId === userId && _spaceItemsCache.ref?.structuralHash === structuralHash;
-    initialCacheRef.current = validCache ? { items: _spaceItemsCache!.items, tags: _spaceItemsCache!.tags, ref: _spaceItemsCache!.ref } : { items: [], tags: [], ref: null };
+    const structuralHash = items.map(itemKey).join(",");
+    const validCache = userId != null && _spaceItemsCache && _spaceItemsCache.ref?.userId === userId && _spaceItemsCache.ref?.structuralHash === structuralHash;
+    initialCacheRef.current = validCache ? _spaceItemsCache : { items: [], ref: null };
   }
 
-  const [spaceItems, setSpaceItems] = useState<any[]>(initialCacheRef.current.items);
-  const [customTags, setCustomTags] = useState<CustomTag[]>(initialCacheRef.current.tags);
+  const [spaceItems, setSpaceItems] = useState<SpaceItem[]>(initialCacheRef.current.items);
   const [dataProcessing, setDataProcessing] = useState(false);
   // 详情拉取失败标记：失败时 MySpace 要显示「加载失败 + 重试」，
   // 不能退化成「暂无内容，去创建提示词或收藏喜欢的吧」——那是谎报
@@ -66,37 +72,26 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
   // （典型触发：加载成功后 items 变动导致刷新失败，用户把改动撤回 → 哈希回到上次成功的值。）
   const failedHashRef = useRef<string | null>(null);
 
-  // 把当前本地 spaceItems/customTags 镜像进模块级缓存。
-  // 标签 mutation（toggle 提交 / 管理标签保存）只改 item.tags 与 definitions，不改
-  // structuralHash/hash，所以加载 effect 会走「完全相同：跳过」分支、永不重写 _spaceItemsCache。
-  // 若不在此同步，explore→collection 切视图 remount 时会命中带旧 tags 的缓存：UI 回退，
-  // 且下次全量 PATCH /favorites/custom-tags 会用旧 itemTags 覆盖服务器已保存的标签——真实数据丢失。
-  // 沿用 lastLoadedRef 当前 ref（tags 变更不影响它）；无有效 ref 时清空缓存，强制下次 remount 重建。
-  const syncSpaceCache = useCallback((items: any[], tags: CustomTag[]) => {
-    _spaceItemsCache = lastLoadedRef.current ? { items, tags, ref: lastLoadedRef.current } : null;
-  }, []);
-
   // 标签变化不需要重新取详情。只同步权威值真正变化的项，保留其他项未提交的草稿。
-  const previousTagsRef = useRef(new Map(initialCacheRef.current.items.map((item) => [item.id, JSON.stringify(item.customTags || [])])));
+  const previousTagsRef = useRef(new Map(initialCacheRef.current.items.map((item) => [item.id, item.customTags])));
   useEffect(() => {
     const items = userAuth?.data?.items || [];
-    const nextTags = new Map<string, string>(items.map((item) => [`${item.type}_${item.source}_${item.id}`, JSON.stringify(item.tags || [])]));
+    const nextTags = new Map(items.map((item) => [itemKey(item), item.tags ?? EMPTY_TAGS]));
     const previousTags = previousTagsRef.current;
     previousTagsRef.current = nextTags;
-    const tags = userAuth?.data?.customTags || [];
-    setCustomTags(tags);
-    const applyTags = (current: any[]) => {
+    const applyTags = (current: SpaceItem[]) => {
       const updated = current.map((item) => {
-        const serialized = nextTags.get(item.id);
-        if (serialized === undefined || serialized === previousTags.get(item.id)) return item;
-        return { ...item, customTags: JSON.parse(serialized) };
+        const tags = nextTags.get(item.id);
+        const previous = previousTags.get(item.id);
+        if (!tags || (tags.length === previous?.length && tags.every((tag, i) => tag === previous[i]))) return item;
+        return { ...item, customTags: tags };
       });
       return updated.every((item, index) => item === current[index]) ? current : updated;
     };
     setSpaceItems(applyTags);
     // updater 只计算状态；模块缓存独立同步，避免并发渲染重放 updater 时写入旧缓存。
-    if (_spaceItemsCache && _spaceItemsCache.ref.userId === userAuth?.data?.id) {
-      _spaceItemsCache = { ..._spaceItemsCache, items: applyTags(_spaceItemsCache.items), tags };
+    if (_spaceItemsCache && _spaceItemsCache.ref.userId === cacheOwner(userAuth)) {
+      _spaceItemsCache = { ..._spaceItemsCache, items: applyTags(_spaceItemsCache.items) };
     }
   }, [userAuth]);
 
@@ -108,11 +103,11 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
     }
 
     const items = userAuth.data.items || [];
-    const currentUserId = userAuth.data.id;
+    const currentUserId = cacheOwner(userAuth);
 
     // 结构哈希（增删/排序变化）与完整哈希（含 updatedAt）分离
-    const structuralHash = items.map((item: any) => `${item.type}_${item.source}_${item.id}`).join(",");
-    const currentHash = items.map((item: any) => `${item.type}_${item.source}_${item.id}_${item.updatedAt || ""}`).join(",");
+    const structuralHash = items.map(itemKey).join(",");
+    const currentHash = items.map((item) => `${itemKey(item)}_${item.updatedAt || ""}`).join(",");
 
     // 用户切换时，重置状态避免显示上一个用户的数据
     if (lastLoadedRef.current?.userId !== currentUserId) {
@@ -149,20 +144,12 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
       }
 
       try {
-        const { items, customTags: tagsArray } = userAuth.data;
-
-        if (isMounted) {
-          setCustomTags(tagsArray || []);
-        }
-
-        // 从 items 提取需要获取详细数据的 IDs
-        const promptIds = items.filter((item) => item.type === "prompt").map((item) => item.id);
-        const cardIds = items.filter((item) => item.source === "card").map((item) => item.id);
-        const commuIds = items.filter((item) => item.source === "community").map((item) => item.id);
+        const { items, userprompts, favorites } = userAuth.data;
+        const { loves: cardIds, commLoves: commuIds } = favorites;
 
         // 批量获取详细数据（AuthProvider 已预取，大部分会命中缓存）
         const [userPromptsData, cardsData, commusData] = await Promise.all([
-          promptIds.length > 0 ? getPrompts("userprompts", promptIds) : Promise.resolve([]),
+          userprompts.length > 0 ? getPrompts("userprompts", userprompts) : Promise.resolve([]),
           cardIds.length > 0 ? getPrompts("cards", cardIds, currentLanguage) : Promise.resolve([]),
           commuIds.length > 0 ? getPrompts("commus", commuIds) : Promise.resolve([]),
         ]);
@@ -173,30 +160,17 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
         const commusMap = new Map(commusData.map((c) => [c.id, c]));
 
         // 直接按照 items 的顺序构建 allItems（保持后端排序）
-        const allItems = items
-          .map((item) => {
-            let detailData;
-
-            if (item.type === "prompt") {
-              detailData = promptsMap.get(item.id);
-            } else if (item.source === "card") {
-              detailData = cardsMap.get(item.id);
-            } else if (item.source === "community") {
-              detailData = commusMap.get(item.id);
-            }
-
-            if (!detailData) return null;
-
-            return {
-              id: `${item.type}_${item.source}_${item.id}`,
-              type: item.type,
-              source: item.source,
-              sourceId: item.id,
-              data: detailData,
-              customTags: item.tags || EMPTY_TAGS,
-            };
-          })
-          .filter(Boolean);
+        const allItems: SpaceItem[] = [];
+        for (const item of items) {
+          const base = { id: itemKey(item), sourceId: item.id, customTags: item.tags ?? EMPTY_TAGS };
+          if (item.type === "prompt") {
+            const data = promptsMap.get(item.id);
+            if (data) allItems.push({ ...base, type: item.type, source: item.source, data });
+          } else {
+            const data = (item.source === "card" ? cardsMap : commusMap).get(item.id);
+            if (data) allItems.push({ ...base, type: item.type, source: item.source, data });
+          }
+        }
 
         if (isMounted) {
           // 只有内容真变了才换引用。
@@ -210,7 +184,7 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
           // 逐项比 id/type/source/sourceId/data 引用/customTags：这 6 项就是上面构造对象的全部
           // 字段，所以"全部相等 → 返回 prev"不可能藏住真实变化。detailData 来自 getPrompts 的
           // 内存缓存层（cache.js 的 memCache 命中返回原引用），内容没变时就是同一引用。
-          const isSameItems = (other: any[]) =>
+          const isSameItems = (other: SpaceItem[]) =>
             other.length === allItems.length &&
             other.every(
               (p, i) =>
@@ -231,7 +205,7 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
           // 更新模块级缓存，供下次挂载时即时显示。判据与状态那一遍共用，让缓存尽量存 state 里
           // 的那一份引用，而不是留一份"内容相同、指针不同"的孤儿；这里用闭包快照只做指针选型，
           // 不成立就退回 allItems，写坏 state 的风险为零。
-          _spaceItemsCache = { items: isSameItems(spaceItems) ? spaceItems : allItems, tags: tagsArray || [], ref: newRef };
+          _spaceItemsCache = { items: isSameItems(spaceItems) ? spaceItems : allItems, ref: newRef };
 
           if (onDataLoaded) {
             const actualPrompts = allItems.filter((item) => item.type === "prompt").length;
@@ -270,5 +244,5 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
     };
   }, [userAuth, currentLanguage, onDataLoaded, messageApi, retryNonce]);
 
-  return { spaceItems, setSpaceItems, customTags, setCustomTags, dataProcessing, syncSpaceCache, fetchFailed, retry: () => setRetryNonce((n) => n + 1) };
+  return { spaceItems, setSpaceItems, dataProcessing, fetchFailed, retry: () => setRetryNonce((n) => n + 1) };
 }

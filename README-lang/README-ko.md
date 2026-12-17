@@ -1,13 +1,13 @@
 <h1 align="center">
-    <a href="https://www.aishort.top/">
-        <img src="../static/img/logo.png" alt="AiShort Logo" width="120" height="120" />
+    <a href="https://www.aishort.top/ko/">
+        <img src="../static/img/logo.png" alt="AiShort Logo" width="88" height="88" />
     </a>
     <br>
-    AiShort (ChatGPT Shortcut) - 간편하고 사용하기 쉬운 AI 프롬프트 관리 도구
+    AiShort (ChatGPT Shortcut) — AI 프롬프트 관리 도구
 </h1>
 
 <p align="center">
-    <em>5000개 이상의 바로 쓰는 AI 프롬프트 — ChatGPT, Cursor, 그리고 어떤 AI 도구든 평범한 결과를 전문가급으로 끌어올립니다.</em>
+    매번 처음부터 쓰지 마세요. 알맞은 프롬프트를 찾아 고쳐 쓰고, 마음에 들면 저장해 두고 다시 쓰세요.
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
     <a href="https://www.aishort.top/ko/docs/extension/">⬇ 브라우저 확장 프로그램</a> ·
     <a href="https://www.aishort.top/ko/docs/guides/getting-started">📖 문서</a>
 </p>
+
+<p align="center">가입이나 설치 없이 무료로 검색하고 복사하세요.</p>
 
 <p align="center">
     <a href="https://github.com/rockbenben/ChatGPT-Shortcut/blob/main/LICENSE">
@@ -31,6 +33,9 @@
     </a>
 </p>
 
+<details>
+<summary>🌐 English · 简体中文 · 繁體中文 · 18개 언어 지원</summary>
+
 <p align="center">
     <a href="../README.md">English</a> | <a href="../README-zh.md">简体中文</a> | <a href="./README-zh-hant.md">繁體中文</a> |
 <a href="./README-ja.md">日本語</a> |
@@ -41,7 +46,7 @@
 <a href="./README-it.md">Italiano</a> |
 <a href="./README-ru.md">Русский</a> |
 <a href="./README-pt.md">Português</a> |
-<a href="./README-ind.md">Indonesia</a> |
+<a href="./README-ind.md">Bahasa Indonesia</a> |
 <a href="./README-ar.md">العربية</a> |
 <a href="./README-tr.md">Türkçe</a> |
 <a href="./README-vi.md">Tiếng Việt</a> |
@@ -50,32 +55,25 @@
 <a href="./README-bn.md">বাংলা</a>
 </p>
 
-## ⚡ 빠른 시작
-
-1. [aishort.top](https://www.aishort.top/ko/) 방문
-2. 필요한 프롬프트 검색 또는 탐색
-3. 프롬프트를 열고 `[플레이스홀더]`가 있으면 **"변수 채우기"**로 채우기 (변수가 있는 프롬프트에만 표시)
-4. "복사"(또는 "채운 내용 복사")를 클릭하고 어떤 AI 도구에든 붙여넣기 — ChatGPT 같은 채팅 페이지, Cursor 같은 코딩 도구, 나만의 API 호출 등
+</details>
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
-간단하죠! 더 많은 기능은 [사용 가이드](https://www.aishort.top/ko/docs/guides/getting-started)를 확인하세요.
+## ⚡ 빠른 시작
+
+1. [제목 생성기 작성](https://www.aishort.top/ko/prompt/8) 페이지를 엽니다.
+2. 글의 주제와 키워드를 입력하고 **채운 내용 복사** 버튼을 누릅니다.
+3. ChatGPT나 Claude에 붙여넣어 제목 5개를 제안받으세요.
 
 ## 💎 왜 AiShort인가요?
 
-**AI를 쓰는 것과 AI를 잘 쓰는 것의 차이는 단 하나의 좋은 프롬프트입니다.**
-
-같은 질문이라도 어떻게 묻느냐에 따라 결과는 완전히 달라집니다. 전문가 수준의 프롬프트를 직접 다듬으려면 수년의 시행착오가 필요합니다. AiShort는 글쓰기, 코딩, 업무, 학습, 디자인, 마케팅 등 다양한 시나리오에서 커뮤니티가 검증한 프롬프트 라이브러리를 제공합니다. **복사 → 붙여넣기 → 즉시 전문가급 결과.**
-
-회원가입 없음, 결제 없음, 설치 없음 — 열어서 바로 사용합니다.
-
-### 핵심 기능
+🔍 **태그 + 키워드 검색** — 엄선한 프롬프트와 커뮤니티에서 공유한 프롬프트 5,000개 이상을 검색하세요. 25개 시나리오 태그로 필터링하거나 `Ctrl / ⌘ + K`로 바로 검색. 홈페이지에서 결과를 찾지 못하면 커뮤니티 라이브러리에서 자동으로 검색합니다.
 
 🚀 **원클릭 복사** — 카드를 누르면 프롬프트가 클립보드에 담기고, 어떤 채팅창에든 바로 붙여넣기. `[플레이스홀더]`가 있는 프롬프트는 상세 화면에서 변수를 채운 뒤 완성된 텍스트로 복사할 수 있습니다.
 
-🔍 **태그 + 키워드 검색** — 25개 시나리오 태그로 필터링하거나 `Ctrl / ⌘ + K`로 바로 검색. 홈페이지에서 결과를 찾지 못하면 커뮤니티 라이브러리에서 자동으로 검색합니다.
+🧩 **[브라우저 확장 프로그램](https://www.aishort.top/ko/docs/extension/)** — 탭을 바꾸지 않고 사이드바에서 프롬프트를 열 수 있습니다.
 
-🌍 **18개 언어 지원** — UI와 프롬프트 번역 완비, 모국어 답변 지정 가능.
+🌍 AiShort를 18개 언어로 이용할 수 있습니다.
 
 ### 고급 기능 (로그인 필요)
 

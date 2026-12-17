@@ -195,7 +195,7 @@ export function nextLocalPromptId(list: LocalPrompt[]): number {
  * 顺序按 local_myspace_order 还原：排序里有的先出、且保持其相对次序，
  * 排序里没有的（新增但还没拖过）接在后面。这样新增条目不会因为不在排序表里而消失。
  */
-export function buildItems(): Array<{ id: number; type: "favorite" | "prompt"; source: "card" | "userprompt"; updatedAt?: string; share?: boolean; tags?: string[] }> {
+export function buildItems(): import("../utils/myspaceUtils").MySpaceItem[] {
   const favorites = loadFavorites();
   const prompts = loadPrompts();
   const { itemTags } = loadTags();

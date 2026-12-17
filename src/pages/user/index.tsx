@@ -31,7 +31,7 @@ const UserProfile = () => {
   const [editUsername, setEditUsername] = useState(false);
   const [newUsername, setNewUsername] = useState("");
 
-  const { fileInputRef, importing, handleExportPrompts, handleImportPrompts } = useImportExport({ userAuth, getUserAuth, currentLanguage, refreshUserAuth });
+  const { fileInputRef, importing, handleExportPrompts, handleImportPrompts } = useImportExport({ getUserAuth, currentLanguage, refreshUserAuth });
 
   // Fetch user info from /me endpoint
   const fetchUserInfo = useCallback(async () => {

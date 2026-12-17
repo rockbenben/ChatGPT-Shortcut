@@ -4,9 +4,11 @@
  * 精选卡片仍走 api/homepage.ts（它读的是打进产物的静态 JSON，本来就不联网，两条线共用）；
  * 自建提示词落 localStorage；社区相关一律返回空 —— 离线版没有社区。
  */
-import { fetchCardsByIds } from "./homepage";
+import { fetchCardsByIds, type CardData } from "./homepage";
 import { ALL_IDS } from "@site/src/data/constants";
 import { loadPrompts, savePrompts, nextLocalPromptId, type LocalPrompt } from "./localStore";
+
+import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
 
 const nowIso = () => new Date().toISOString();
 
@@ -14,7 +16,10 @@ const nowIso = () => new Date().toISOString();
  * 与在线版同签名。cards 交给 fetchCardsByIds（静态 JSON），userprompts 读本地，commus 恒空。
  * ids 允许是 number[] 或 { id }[]，与在线版一致 —— AuthContext 传的就是后者。
  */
-export async function getPrompts(type: "cards" | "commus" | "userprompts", ids: number[] | { id: number }[], lang?: string) {
+type PromptIds = number[] | { id: number }[];
+export function getPrompts(type: "cards", ids: PromptIds, lang?: string): Promise<CardData[]>;
+export function getPrompts(type: "commus" | "userprompts", ids: PromptIds, lang?: string): Promise<CommunityPrompt[]>;
+export async function getPrompts(type: "cards" | "commus" | "userprompts", ids: PromptIds, lang?: string) {
   if (!ids || ids.length === 0) return [];
 
   const normalized: number[] = typeof (ids as any[])[0] === "object" ? (ids as { id: number }[]).map((p) => p.id) : (ids as number[]);

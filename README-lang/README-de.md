@@ -1,13 +1,13 @@
 <h1 align="center">
-    <a href="https://www.aishort.top/">
-        <img src="../static/img/logo.png" alt="AiShort Logo" width="120" height="120" />
+    <a href="https://www.aishort.top/de/">
+        <img src="../static/img/logo.png" alt="AiShort Logo" width="88" height="88" />
     </a>
     <br>
-    AiShort (ChatGPT Shortcut) - Einfach zu bedienendes AI-Prompt-Management-Tool
+    AiShort (ChatGPT Shortcut) — KI-Prompt-Manager
 </h1>
 
 <p align="center">
-    <em>5000+ sofort einsatzbereite KI-Prompts — verwandeln Sie ChatGPT, Cursor und jedes KI-Tool von mittelmäßig in Expertenklasse.</em>
+    Schreib deine Prompts nicht jedes Mal neu. Finde eine passende Vorlage, passe sie an und speichere sie fürs nächste Mal.
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
     <a href="https://www.aishort.top/de/docs/extension/">⬇ Browser-Erweiterung</a> ·
     <a href="https://www.aishort.top/de/docs/guides/getting-started">📖 Dokumentation</a>
 </p>
+
+<p align="center">Kostenlos suchen und kopieren, ohne Anmeldung oder Installation.</p>
 
 <p align="center">
     <a href="https://github.com/rockbenben/ChatGPT-Shortcut/blob/main/LICENSE">
@@ -31,6 +33,9 @@
     </a>
 </p>
 
+<details>
+<summary>🌐 English · 简体中文 · 繁體中文 · 18 Sprachen</summary>
+
 <p align="center">
     <a href="../README.md">English</a> | <a href="../README-zh.md">简体中文</a> | <a href="./README-zh-hant.md">繁體中文</a> |
 <a href="./README-ja.md">日本語</a> |
@@ -41,7 +46,7 @@ Deutsch |
 <a href="./README-it.md">Italiano</a> |
 <a href="./README-ru.md">Русский</a> |
 <a href="./README-pt.md">Português</a> |
-<a href="./README-ind.md">Indonesia</a> |
+<a href="./README-ind.md">Bahasa Indonesia</a> |
 <a href="./README-ar.md">العربية</a> |
 <a href="./README-tr.md">Türkçe</a> |
 <a href="./README-vi.md">Tiếng Việt</a> |
@@ -50,32 +55,25 @@ Deutsch |
 <a href="./README-bn.md">বাংলা</a>
 </p>
 
-## ⚡ Schnellstart
-
-1. Besuchen Sie [aishort.top](https://www.aishort.top/de/)
-2. Suchen Sie nach dem benötigten Prompt oder stöbern Sie durch die Bibliothek
-3. Öffnen Sie einen Prompt und tragen Sie alle `[Platzhalter]` im Bereich **Platzhalter ausfüllen** ein (der Bereich erscheint nur, wenn der Prompt Variablen enthält)
-4. Klicken Sie auf „Prompt kopieren" (oder „Ausgefüllten kopieren") und fügen Sie den Prompt in ein beliebiges KI-Tool ein — Chat-Seiten im ChatGPT-Stil, Programmier-Tools wie Cursor, eigene API-Aufrufe usw.
+</details>
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
-Das war's! Weitere Funktionen finden Sie im [Benutzerhandbuch](https://www.aishort.top/de/docs/guides/getting-started).
+## ⚡ Schnellstart
+
+1. Öffne den Prompt „[Titelgenerator schreiben](https://www.aishort.top/de/prompt/8)“.
+2. Gib das Thema deines Artikels und einige Stichwörter ein und klicke auf „Ausgefüllten kopieren“.
+3. Füge den Prompt in ChatGPT oder Claude ein, um fünf Titelvorschläge zu erhalten.
 
 ## 💎 Warum AiShort?
 
-**Der Unterschied zwischen KI nutzen und KI gut nutzen ist ein guter Prompt.**
-
-Dieselbe Frage, unterschiedliche Prompts — und die KI-Ausgabe wandelt sich von generisch zu wirklich nützlich. Experten-Prompts selbst zu verfassen erfordert jahrelange Iteration. AiShort gibt Ihnen eine kuratierte Bibliothek von Prompts, die von der Community bereits bewährt wurden — für Schreiben, Programmierung, Büroarbeit, Lernen, Design, Marketing und mehr. Kopieren → Einfügen → Expertenqualität, sofort.
-
-Keine Anmeldung. Kein Abo. Keine Installation. Einfach öffnen und loslegen.
-
-### Kernfunktionen
+🔍 **Tag- und Stichwortsuche** — Durchsuche über 5.000 Prompts aus unserer Auswahl und aus der Community. Nach 25 Szenario-Tags filtern oder mit `Ctrl / ⌘ + K` suchen. Findet die Startseite nichts, wird automatisch die Community-Bibliothek durchsucht.
 
 🚀 **Kopieren mit einem Klick** — Karte antippen, der Prompt liegt in der Zwischenablage und lässt sich in jedes Chatfenster einfügen. Prompts mit `[Platzhaltern]` lassen sich direkt in der Detailansicht ausfüllen und als fertigen Text kopieren.
 
-🔍 **Tag- und Stichwortsuche** — Nach 25 Szenario-Tags filtern oder mit `Ctrl / ⌘ + K` suchen. Findet die Startseite nichts, wird automatisch die Community-Bibliothek durchsucht.
+🧩 **[Browser-Erweiterung](https://www.aishort.top/de/docs/extension/)** — Öffne Prompts in der Seitenleiste, ohne den Tab zu wechseln.
 
-🌍 **18 Sprachen** — Vollständige Übersetzung der Benutzeroberfläche und Prompts, Antworten in Ihrer Muttersprache.
+🌍 AiShort ist in 18 Sprachen verfügbar.
 
 ### Erweiterte Funktionen (Anmeldung erforderlich)
 
