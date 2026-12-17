@@ -1,13 +1,13 @@
 <h1 align="center">
-    <a href="https://www.aishort.top/">
-        <img src="../static/img/logo.png" alt="AiShort Logo" width="120" height="120" />
+    <a href="https://www.aishort.top/tr/">
+        <img src="../static/img/logo.png" alt="AiShort Logo" width="88" height="88" />
     </a>
     <br>
-    AiShort (ChatGPT Shortcut) - Kullanımı Kolay Yapay Zeka İstem Yönetim Aracı
+    AiShort (ChatGPT Shortcut) — Yapay Zekâ İstem Yöneticisi
 </h1>
 
 <p align="center">
-    <em>5000'den fazla kullanıma hazır AI prompt'u — ChatGPT, Cursor ve her AI aracını sıradan çıktıdan uzman seviyesine taşıyın.</em>
+    Her seferinde sıfırdan yazmayın. Uygun bir istem bulun, ihtiyacınıza göre düzenleyin ve tekrar kullanmak için kaydedin.
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
     <a href="https://www.aishort.top/tr/docs/extension/">⬇ Tarayıcı Eklentisi</a> ·
     <a href="https://www.aishort.top/tr/docs/guides/getting-started">📖 Belgeler</a>
 </p>
+
+<p align="center">Kayıt veya kurulum gerekmeden ücretsiz arayın ve kopyalayın.</p>
 
 <p align="center">
     <a href="https://github.com/rockbenben/ChatGPT-Shortcut/blob/main/LICENSE">
@@ -31,6 +33,9 @@
     </a>
 </p>
 
+<details>
+<summary>🌐 English · 简体中文 · 繁體中文 · 18 Dil</summary>
+
 <p align="center">
     <a href="../README.md">English</a> | <a href="../README-zh.md">简体中文</a> | <a href="./README-zh-hant.md">繁體中文</a> |
 <a href="./README-ja.md">日本語</a> |
@@ -41,7 +46,7 @@
 <a href="./README-it.md">Italiano</a> |
 <a href="./README-ru.md">Русский</a> |
 <a href="./README-pt.md">Português</a> |
-<a href="./README-ind.md">Indonesia</a> |
+<a href="./README-ind.md">Bahasa Indonesia</a> |
 <a href="./README-ar.md">العربية</a> |
 Türkçe |
 <a href="./README-vi.md">Tiếng Việt</a> |
@@ -50,32 +55,25 @@ Türkçe |
 <a href="./README-bn.md">বাংলা</a>
 </p>
 
-## ⚡ Hızlı Başlangıç
-
-1. [aishort.top](https://www.aishort.top/tr/) adresini ziyaret edin
-2. İhtiyacınız olan istemi (prompt) arayın veya göz atın
-3. Bir istemi açın ve varsa `[yer tutucu]` alanlarını **Değişkenleri doldur** çubuğuyla doldurun (bu çubuk yalnızca istemde değişken olduğunda görünür)
-4. "Kopyala"ya (veya "Doldurulmuşu kopyala"ya) tıklayın ve herhangi bir AI aracına yapıştırın — ChatGPT gibi sohbet sayfaları, Cursor gibi kodlama araçları, API çağrıları vb.
+</details>
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
-İşte bu kadar basit! Daha fazla özellik için [Kullanıcı Kılavuzu](https://www.aishort.top/tr/docs/guides/getting-started)'nu inceleyin.
+## ⚡ Hızlı Başlangıç
+
+1. “[Yazı Başlığı Oluşturucu](https://www.aishort.top/tr/prompt/8)” istemini açın.
+2. Makalenizin konusunu ve anahtar kelimeleri girip “Doldurulmuşu kopyala” düğmesine tıklayın.
+3. Beş başlık önerisi almak için istemi ChatGPT veya Claude’a yapıştırın.
 
 ## 💎 Neden AiShort?
 
-**AI'yı kullanmak ile AI'yı iyi kullanmak arasındaki fark, tek bir iyi prompt'tur.**
-
-Aynı soru, farklı prompt'larla sorulduğunda AI çıktısı genel ve sıradan olmaktan gerçekten kullanışlı olmaya dönüşür. Uzman seviyesinde prompt yazmak yıllarca süren deneme yanılma gerektirir. AiShort, topluluk tarafından doğrulanmış, yazı, kodlama, ofis işleri, öğrenme, tasarım, pazarlama ve daha fazlasında savaşta sınanmış prompt'lardan oluşan seçkin bir kütüphanedir. Kopyalayın → yapıştırın → anında uzman kalitesinde çıktı.
-
-Kayıt yok. Ücret yok. Kurulum yok. Açın ve kullanın.
-
-### Temel Özellikler
+🔍 **Etiket + Anahtar Kelime Araması** — Ekibin seçtiği ve topluluğun paylaştığı 5.000’den fazla istem arasında arama yapın. 25 senaryo etiketine göre filtreleyin veya `Ctrl / ⌘ + K` ile arayın. Ana sayfada sonuç bulunamazsa arama otomatik olarak topluluk kütüphanesinde devam eder.
 
 🚀 **Tek tıkla kopyalama** — Karta dokunun, prompt panoya gelsin; herhangi bir sohbet kutusuna yapıştırın. `[yer tutucu]` içeren promptlarda değişkenleri detay görünümünde doldurup hazır metin olarak kopyalayabilirsiniz.
 
-🔍 **Etiket + Anahtar Kelime Araması** — 25 senaryo etiketine göre filtreleyin veya `Ctrl / ⌘ + K` ile arayın. Ana sayfada sonuç bulunamazsa arama otomatik olarak topluluk kütüphanesinde devam eder.
+🧩 **[Tarayıcı Eklentisi](https://www.aishort.top/tr/docs/extension/)** — Sekme değiştirmeden yan panelden istemlere erişin.
 
-🌍 **18 Dil** — Tam arayüz ve prompt çevirisi, ana dilinizde yanıtlar.
+🌍 AiShort’u 18 dilde kullanabilirsiniz.
 
 ### Gelişmiş Özellikler (Giriş Gerektirir)
 

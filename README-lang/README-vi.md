@@ -1,13 +1,13 @@
 <h1 align="center">
-    <a href="https://www.aishort.top/">
-        <img src="../static/img/logo.png" alt="AiShort Logo" width="120" height="120" />
+    <a href="https://www.aishort.top/vi/">
+        <img src="../static/img/logo.png" alt="AiShort Logo" width="88" height="88" />
     </a>
     <br>
-    AiShort (ChatGPT Shortcut) - Công cụ quản lý prompt AI đơn giản và dễ sử dụng
+    AiShort (ChatGPT Shortcut) — Trình quản lý prompt AI
 </h1>
 
 <p align="center">
-    <em>5000+ prompt AI sẵn sàng dùng — biến ChatGPT, Cursor và bất kỳ công cụ AI nào từ tầm thường thành đẳng cấp chuyên gia.</em>
+    Không cần viết lại từ đầu mỗi lần. Tìm một prompt phù hợp, chỉnh sửa theo ý bạn rồi lưu lại để dùng lần sau.
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
     <a href="https://www.aishort.top/vi/docs/extension/">⬇ Tiện ích trình duyệt</a> ·
     <a href="https://www.aishort.top/vi/docs/guides/getting-started">📖 Tài liệu</a>
 </p>
+
+<p align="center">Tìm và sao chép miễn phí, không cần đăng ký hay cài đặt.</p>
 
 <p align="center">
     <a href="https://github.com/rockbenben/ChatGPT-Shortcut/blob/main/LICENSE">
@@ -31,6 +33,9 @@
     </a>
 </p>
 
+<details>
+<summary>🌐 English · 简体中文 · 繁體中文 · 18 ngôn ngữ</summary>
+
 <p align="center">
     <a href="../README.md">English</a> | <a href="../README-zh.md">简体中文</a> | <a href="./README-zh-hant.md">繁體中文</a> |
 <a href="./README-ja.md">日本語</a> |
@@ -41,7 +46,7 @@
 <a href="./README-it.md">Italiano</a> |
 <a href="./README-ru.md">Русский</a> |
 <a href="./README-pt.md">Português</a> |
-<a href="./README-ind.md">Indonesia</a> |
+<a href="./README-ind.md">Bahasa Indonesia</a> |
 <a href="./README-ar.md">العربية</a> |
 <a href="./README-tr.md">Türkçe</a> |
 Tiếng Việt |
@@ -50,32 +55,25 @@ Tiếng Việt |
 <a href="./README-bn.md">বাংলা</a>
 </p>
 
-## ⚡ Bắt đầu nhanh
-
-1. Truy cập [aishort.top](https://www.aishort.top/vi/)
-2. Tìm kiếm hoặc duyệt các prompt bạn cần
-3. Mở một prompt và điền các `[placeholder]` bằng **"Điền biến số"** (chỉ hiển thị khi prompt có biến)
-4. Nhấn "Sao chép" (hoặc "Sao chép đã điền") và dán vào bất kỳ công cụ AI nào — trang chat như ChatGPT, công cụ lập trình như Cursor, gọi API, v.v.
+</details>
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
-Đơn giản vậy thôi! Để biết thêm tính năng, hãy xem [Hướng dẫn sử dụng](https://www.aishort.top/vi/docs/guides/getting-started).
+## ⚡ Bắt đầu nhanh
+
+1. Mở prompt “[Trình tạo Tiêu đề Viết lách](https://www.aishort.top/vi/prompt/8)”.
+2. Nhập chủ đề và từ khóa của bài viết rồi chọn “Sao chép đã điền”.
+3. Dán prompt vào ChatGPT hoặc Claude để nhận 5 gợi ý tiêu đề.
 
 ## 💎 Tại sao AiShort?
 
-**Khác biệt giữa "dùng AI" và "dùng AI giỏi" chỉ là một prompt tốt.**
-
-Cùng một câu hỏi, cách diễn đạt khác nhau sẽ cho ra kết quả khác biệt một trời một vực — một bên là câu trả lời chung chung, một bên là sản phẩm sẵn sàng dùng được. Những prompt cấp chuyên gia phải mất nhiều năm thử nghiệm và tinh chỉnh mới có được. AiShort mang đến cho bạn một thư viện đã được cộng đồng kiểm chứng cho viết lách, lập trình, công việc văn phòng, học tập, thiết kế, marketing và nhiều hơn nữa. Sao chép → dán → kết quả đẳng cấp chuyên gia, ngay lập tức.
-
-Không cần đăng ký. Không thu phí. Không cài đặt. Mở ra và dùng ngay.
-
-### Tính năng cốt lõi
+🔍 **Tìm kiếm theo thẻ + từ khóa** — Tìm trong hơn 5.000 prompt do nhóm tuyển chọn hoặc cộng đồng chia sẻ. Lọc theo 25 thẻ tình huống, hoặc nhấn `Ctrl / ⌘ + K` để tìm. Khi trang chủ không tìm thấy kết quả, hệ thống sẽ tự động tìm tiếp trong thư viện cộng đồng.
 
 🚀 **Sao chép một chạm** — Chạm vào thẻ là prompt vào clipboard, dán thẳng vào bất kỳ khung chat nào. Với prompt có `[placeholder]`, bạn có thể điền biến số ngay trong trang chi tiết rồi sao chép thành nội dung hoàn chỉnh.
 
-🔍 **Tìm kiếm theo thẻ + từ khóa** — Lọc theo 25 thẻ tình huống, hoặc nhấn `Ctrl / ⌘ + K` để tìm. Khi trang chủ không tìm thấy kết quả, hệ thống sẽ tự động tìm tiếp trong thư viện cộng đồng.
+🧩 **[Tiện ích trình duyệt](https://www.aishort.top/vi/docs/extension/)** — Mở prompt trong thanh bên mà không cần chuyển thẻ.
 
-🌍 **18 ngôn ngữ** — Giao diện và prompt được dịch đầy đủ, với phản hồi bằng ngôn ngữ bản địa.
+🌍 Khám phá AiShort bằng 18 ngôn ngữ.
 
 ### Tính năng nâng cao (Cần đăng nhập)
 

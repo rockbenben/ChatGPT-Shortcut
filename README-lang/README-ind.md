@@ -1,13 +1,13 @@
 <h1 align="center">
-    <a href="https://www.aishort.top/">
-        <img src="../static/img/logo.png" alt="AiShort Logo" width="120" height="120" />
+    <a href="https://www.aishort.top/ind/">
+        <img src="../static/img/logo.png" alt="AiShort Logo" width="88" height="88" />
     </a>
     <br>
-    AiShort (ChatGPT Shortcut) - Alat Manajemen Prompt AI yang Mudah Digunakan
+    AiShort (ChatGPT Shortcut) — Pengelola Prompt AI
 </h1>
 
 <p align="center">
-    <em>5000+ prompt AI siap pakai — ubah ChatGPT, Cursor, dan alat AI apa pun dari biasa menjadi kelas pakar.</em>
+    Tak perlu menulis prompt dari awal setiap kali. Temukan yang cocok, sesuaikan, lalu simpan untuk digunakan kembali.
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
     <a href="https://www.aishort.top/ind/docs/extension/">⬇ Ekstensi Browser</a> ·
     <a href="https://www.aishort.top/ind/docs/guides/getting-started">📖 Dokumentasi</a>
 </p>
+
+<p align="center">Cari dan salin gratis tanpa mendaftar atau memasang aplikasi.</p>
 
 <p align="center">
     <a href="https://github.com/rockbenben/ChatGPT-Shortcut/blob/main/LICENSE">
@@ -31,6 +33,9 @@
     </a>
 </p>
 
+<details>
+<summary>🌐 English · 简体中文 · 繁體中文 · 18 Bahasa</summary>
+
 <p align="center">
     <a href="../README.md">English</a> | <a href="../README-zh.md">简体中文</a> | <a href="./README-zh-hant.md">繁體中文</a> |
 <a href="./README-ja.md">日本語</a> |
@@ -41,7 +46,7 @@
 <a href="./README-it.md">Italiano</a> |
 <a href="./README-ru.md">Русский</a> |
 <a href="./README-pt.md">Português</a> |
-Indonesia |
+Bahasa Indonesia |
 <a href="./README-ar.md">العربية</a> |
 <a href="./README-tr.md">Türkçe</a> |
 <a href="./README-vi.md">Tiếng Việt</a> |
@@ -50,32 +55,25 @@ Indonesia |
 <a href="./README-bn.md">বাংলা</a>
 </p>
 
-## ⚡ Mulai Cepat
-
-1. Kunjungi [aishort.top](https://www.aishort.top/ind/)
-2. Cari atau telusuri prompt yang Anda butuhkan
-3. Buka prompt lalu isi `[placeholder]` lewat **Isi variabel** (bilah ini hanya muncul jika prompt punya variabel)
-4. Klik "Salin" (atau "Salin yang terisi") dan tempel ke alat AI apa pun — halaman chat seperti ChatGPT, alat coding seperti Cursor, panggilan API Anda sendiri, dll.
+</details>
 
 ![AiShort Interface](../static/img/docs/interface-home.png)
 
-Semudah itu! Untuk fitur lebih lanjut, periksa [Panduan Pengguna](https://www.aishort.top/ind/docs/guides/getting-started).
+## ⚡ Mulai Cepat
+
+1. Buka prompt “[Generator Judul Tulisan](https://www.aishort.top/ind/prompt/8)”.
+2. Masukkan topik dan kata kunci artikel, lalu pilih “Salin yang terisi”.
+3. Tempel prompt di ChatGPT atau Claude untuk mendapatkan lima pilihan judul.
 
 ## 💎 Mengapa AiShort?
 
-**Beda antara menggunakan AI dan menggunakan AI dengan baik adalah satu prompt yang bagus.**
-
-Pertanyaan yang sama, prompt yang berbeda — dan hasil AI berubah dari generik menjadi benar-benar berguna. Menulis prompt tingkat pakar sendiri membutuhkan bertahun-tahun iterasi. AiShort menyediakan pustaka prompt yang sudah teruji oleh komunitas, mencakup penulisan, coding, pekerjaan kantor, belajar, desain, pemasaran, dan lainnya. Salin → tempel → hasil kelas pakar, seketika.
-
-Tanpa pendaftaran. Tanpa biaya. Tanpa instalasi. Buka dan gunakan.
-
-### Fitur Utama
+🔍 **Pencarian Tag + Kata Kunci** — Telusuri lebih dari 5.000 prompt pilihan tim dan kontribusi komunitas. Filter berdasarkan 25 tag skenario, atau tekan `Ctrl / ⌘ + K` untuk mencari. Jika beranda tidak menemukan hasil, pencarian otomatis berlanjut ke pustaka komunitas.
 
 🚀 **Salin sekali klik** — Ketuk kartu dan prompt langsung masuk clipboard, tinggal tempel di kotak chat mana pun. Prompt dengan `[placeholder]` bisa diisi variabelnya di halaman detail lalu disalin sebagai teks yang sudah jadi.
 
-🔍 **Pencarian Tag + Kata Kunci** — Filter berdasarkan 25 tag skenario, atau tekan `Ctrl / ⌘ + K` untuk mencari. Jika beranda tidak menemukan hasil, pencarian otomatis berlanjut ke pustaka komunitas.
+🧩 **[Ekstensi Browser](https://www.aishort.top/ind/docs/extension/)** — Buka prompt di panel samping tanpa berpindah tab.
 
-🌍 **18 Bahasa** — Terjemahan UI dan prompt lengkap, dengan balasan dalam bahasa asli Anda.
+🌍 Jelajahi AiShort dalam 18 bahasa.
 
 ### Fitur Lanjutan (Setelah Login)
 
