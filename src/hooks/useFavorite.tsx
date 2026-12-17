@@ -2,6 +2,7 @@ import React, { useCallback, useContext } from "react";
 import { useAppFeedback } from "../contexts/AppFeedbackContext";
 import Translate from "@docusaurus/Translate";
 import { AuthContext } from "../components/AuthContext";
+import { beginSpaceEdit } from "../utils/spaceActivity";
 import { changeFavorite, reconcileFavorites } from "../utils/myspaceUtils";
 import { getAuthToken } from "../api/token";
 import type { FavoriteDeltaOps } from "../api/favorites";
@@ -38,9 +39,9 @@ export const useFavorite = (): UseFavoriteReturn => {
     const seq = ++latest;
     pending.set(key, seq);
     const sameSession = () => token === getAuthToken() && getUserAuth()?.data?.id === data.id;
-    syncMySpaceState({ items: change.items });
-
+    const finish = beginSpaceEdit();
     try {
+      syncMySpaceState({ items: change.items });
       const { patchFavorites } = await import("../api/favorites");
       if (!sameSession()) return false;
       const ops: FavoriteDeltaOps = {
@@ -66,6 +67,7 @@ export const useFavorite = (): UseFavoriteReturn => {
       syncMySpaceState({ items: change.rollback(current.items) });
       throw error;
     } finally {
+      finish();
       if (pending.get(key) === seq) pending.delete(key);
     }
   }, [getUserAuth, syncMySpaceState]);

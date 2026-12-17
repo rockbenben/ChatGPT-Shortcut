@@ -135,3 +135,34 @@ export function reconcileFavorites(items: MySpaceItem[], delta: FavoriteDeltaRes
   }
   return [...extra, ...kept];
 }
+
+export type SpaceEdit =
+  | { kind: "assignment"; key: string; before: string[]; after: string[] }
+  | { kind: "definitions"; before: CustomTag[]; after: CustomTag[] }
+  | { kind: "order"; before: string[]; after: OrderItem[] };
+
+// 单条标签只重放用户实际增删的 ID。排序和定义是整表编辑，基线变动时拒绝覆盖。
+export function applySpaceEdit(state: MySpaceState, edit: SpaceEdit): MySpaceState | null {
+  const { items, customTags } = state;
+  if (edit.kind === "order") {
+    if (items.length !== edit.before.length || items.some((item, i) => itemKey(item) !== edit.before[i])) return null;
+    return { ...state, items: reorderItems(items, edit.after) };
+  }
+  if (edit.kind === "definitions") {
+    if (customTags.length !== edit.before.length || customTags.some(({ id, name, color, order }, i) => {
+      const tag = edit.before[i];
+      return id !== tag.id || name !== tag.name || color !== tag.color || order !== tag.order;
+    })) return null;
+    return { ...state, customTags: edit.after, items: pruneTags(items, edit.after) };
+  }
+  const target = items.find((item) => itemKey(item) === edit.key);
+  if (!target) return null;
+  const tags = new Set(target.tags);
+  for (const id of edit.before) if (!edit.after.includes(id)) tags.delete(id);
+  for (const id of edit.after) {
+    if (edit.before.includes(id)) continue;
+    if (!customTags.some((tag) => tag.id === id)) return null;
+    tags.add(id);
+  }
+  return { ...state, items: items.map((item) => item === target ? { ...item, tags: [...tags] } : item) };
+}

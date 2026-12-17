@@ -9,12 +9,12 @@ import { getCache, removeCache, getPromptCacheKey, getETag, CACHE_PREFIX, CACHE_
  * 获取 MySpace 完整数据（带 ETag 优化）
  * 包含：favorites（收藏、排序、标签）、userprompts、updatedAt
  */
-export async function getMySpace(signal: AbortSignal) {
+export async function getMySpace(signal: AbortSignal, mode: "read" | "validate" = "read") {
   const cacheKey = CACHE_PREFIX.MYSPACE;
   const cachedEtag = getETag(cacheKey);
   const cachedData: MySpaceShape | null = getCache(cacheKey);
 
-  const unchanged = { data: cachedData, commit: () => extendCache(cacheKey, CACHE_TTL.MYSPACE) };
+  const unchanged = { unchanged: true, data: cachedData, commit: () => extendCache(cacheKey, CACHE_TTL.MYSPACE) };
 
   try {
     const response = await apiClient.get<MySpaceShape>("/myspace", {
@@ -31,7 +31,7 @@ export async function getMySpace(signal: AbortSignal) {
       return unchanged;
     }
 
-    return { data: response.data, commit: () => cacheMySpace(response.data, response.headers["etag"]) };
+    return { unchanged: false, data: response.data, commit: () => cacheMySpace(response.data, response.headers["etag"]) };
   } catch (error) {
     if (signal.aborted) throw error;
     // 处理 304 在某些配置下被当作错误（与 try 内 304 路径保持一致：续期缓存）
@@ -45,8 +45,8 @@ export async function getMySpace(signal: AbortSignal) {
     // userAuth 永久停在 {pending:true} → 骨架屏永不消失。
     // 例外：401（token 已失效，如服务端密钥轮换）绝不返回缓存——否则 AuthContext 误判为登录成功，
     // 当前会话变成"僵尸登录"（UI 显示已登录但所有写操作都 401）。与 getUserAllInfo 的 401 行为一致。
-    if (error.response?.status !== 401 && cachedData) {
-      return { data: cachedData, commit: () => {} };
+    if (mode === "read" && error.response?.status !== 401 && cachedData) {
+      return { unchanged: true, data: cachedData, commit: () => {} };
     }
     throw error;
   }

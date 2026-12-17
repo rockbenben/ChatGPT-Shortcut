@@ -4,7 +4,7 @@ import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
 import { submitPrompt, updatePrompt, patchFavorites, getPrompts } from "@site/src/api";
 import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
 import type { UserAuth } from "@site/src/utils/myspaceUtils";
-import { waitForTagSaves } from "../myspace/tagSaves";
+import { waitForSpaceSaves } from "../myspace/spaceSaves";
 import { getAuthToken } from "@site/src/api/token";
 
 interface UseImportExportParams {
@@ -22,7 +22,7 @@ export function useImportExport({ getUserAuth, currentLanguage, refreshUserAuth 
   const handleExportPrompts = useCallback(async () => {
     try {
       const token = getAuthToken();
-      await waitForTagSaves();
+      await waitForSpaceSaves();
       const data = getUserAuth()?.data;
       if (!token || token !== getAuthToken() || !data) return;
       if (!data.items.length) {

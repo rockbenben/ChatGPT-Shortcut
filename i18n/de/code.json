@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "Noch nichts hier — erstellen Sie einen Prompt oder favorisieren Sie welche"
   },
+  "message.spaceConflict": {
+    "message": "Änderungen von einem anderen Gerät wurden geladen. Bitte erneut versuchen."
+  },
   "message.orderSaveFailed": {
     "message": "Speichern der Anordnung fehlgeschlagen, bitte versuchen Sie es später erneut"
   },

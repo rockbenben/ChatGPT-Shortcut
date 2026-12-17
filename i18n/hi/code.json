@@ -542,6 +542,9 @@
   "message.noSpaceItems": {
     "message": "अभी कुछ नहीं — एक प्रॉम्प्ट बनाएँ या किसी को पसंदीदा बनाएँ"
   },
+  "message.spaceConflict": {
+    "message": "दूसरे डिवाइस के बदलाव लोड हो गए हैं। फिर से कोशिश करें।"
+  },
   "message.orderSaveFailed": {
     "message": "क्रम सहेजने में विफल, कृपया बाद में पुनः प्रयास करें"
   },

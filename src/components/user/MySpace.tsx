@@ -11,11 +11,10 @@ import { arrayMove, SortableContext, sortableKeyboardCoordinates } from "@dnd-ki
 import isEqual from "lodash/isEqual";
 import { getWeight } from "@site/src/utils/formatters";
 
-import { updateMySpaceOrder, updateCustomTags } from "@site/src/api";
+import { beginSpaceEdit } from "@site/src/utils/spaceActivity";
 import { SUPPORTED_LANGUAGES } from "@site/src/api/homepage";
 import { getAuthToken } from "@site/src/api/token";
-import { pruneTags, reorderItems, tagAssignments } from "@site/src/utils/myspaceUtils";
-import { saveTags } from "./myspace/tagSaves";
+import { saveSpaceEdit, SpaceConflict } from "./myspace/spaceSaves";
 import { AuthContext } from "../AuthContext";
 import { useViewMode } from "@site/src/contexts/ViewModeContext";
 import { useFavorite } from "@site/src/hooks/useFavorite";
@@ -41,7 +40,8 @@ interface MySpaceProps {
 const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
   const { i18n } = useDocusaurusContext();
   const currentLanguage = i18n.currentLocale;
-  const { userAuth, getUserAuth, syncMySpaceState, authLoading } = useContext(AuthContext);
+  const { userAuth, getUserAuth, syncMySpaceState, refreshUserAuth, authLoading } = useContext(AuthContext);
+  const session = useMemo(() => ({ getUserAuth, syncMySpaceState, refreshUserAuth }), [getUserAuth, syncMySpaceState, refreshUserAuth]);
   const { message: messageApi } = useAppFeedback();
   const { setViewMode } = useViewMode();
 
@@ -74,10 +74,13 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
   const { openTagDropdownItemId, setOpenTagDropdownItemId, dropdownEditRef, saveTagAssignment, handleToggleTag } = useTagAssignment({
     spaceItems,
     setSpaceItems,
-    getUserAuth,
-    syncMySpaceState,
+    session,
     messageApi,
   });
+
+  useEffect(() => {
+    if (tagManagerOpen || openTagDropdownItemId) return beginSpaceEdit();
+  }, [tagManagerOpen, openTagDropdownItemId]);
 
   // 配置拖拽传感器
   const sensors = useSensors(
@@ -136,12 +139,15 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
   // 降级搜索：本地无结果时推荐精选/社区提示词
   const { fallbackCards, fallbackSource, isFallbackLoading } = useFallbackSearch({ filteredCount: filteredItems.length, searchQuery, currentLanguage });
 
+  const savingOrder = useRef(false);
+  const conflictMessage = <Translate id="message.spaceConflict">其他设备已修改数据，已载入最新内容，请重新操作。</Translate>;
+
   // 拖拽结束
   const handleDragEnd = useCallback(
     async (event: DragEndEvent) => {
       const { active, over } = event;
 
-      if (!over || active.id === over.id) {
+      if (savingOrder.current || !over || active.id === over.id) {
         return;
       }
 
@@ -156,6 +162,8 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
       // 乐观更新前快照旧顺序：保存失败时回滚，避免「保存失败」toast 与界面（卡片停在新位）自相矛盾。
       // 与本仓其余乐观路径（useFavorite / 投票）一致。
       const previousSpaceItems = spaceItems;
+      const previousAuth = getUserAuth();
+      savingOrder.current = true;
       setSpaceItems(newSpaceItems);
 
       // 自动保存顺序 - 保存完整列表的顺序
@@ -165,22 +173,20 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
           type: item.type,
           source: item.source,
         }));
-        await updateMySpaceOrder(newOrder);
-
-        const current = getUserAuth()?.data;
-        if (!current || getAuthToken() !== token) return;
-        syncMySpaceState({ items: reorderItems(current.items, newOrder) });
-
+        await saveSpaceEdit({ kind: "order", before: spaceItems.map((item) => item.id), after: newOrder }, session);
+        if (getAuthToken() !== token) return;
         messageApi.success(<Translate id="message.orderSaved">排列已保存</Translate>);
       } catch (error) {
         console.error("Failed to save order:", error);
         // 回滚乐观更新：保存失败 → 卡片回到拖动前的位置，与 toast 一致
         if (getAuthToken() !== token) return;
-        setSpaceItems(previousSpaceItems);
-        messageApi.error(<Translate id="message.orderSaveFailed">排列保存失败，请稍后重试</Translate>);
+        if (getUserAuth() === previousAuth) setSpaceItems(previousSpaceItems);
+        messageApi.error(error instanceof SpaceConflict ? conflictMessage : <Translate id="message.orderSaveFailed">排列保存失败，请稍后重试</Translate>);
+      } finally {
+        savingOrder.current = false;
       }
     },
-    [spaceItems, setSpaceItems, messageApi, getUserAuth, syncMySpaceState],
+    [spaceItems, setSpaceItems, messageApi, getUserAuth, session],
   );
 
   // 编辑提示词
@@ -205,21 +211,14 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
   const handleManageTagsSave = async (tags: CustomTag[]): Promise<boolean> => {
     try {
       await saveTagAssignment();
-      await saveTags(async (isCurrent) => {
-        const data = getUserAuth()?.data;
-        if (!data) return;
-        await updateCustomTags(tagAssignments(pruneTags(data.items, tags), tags));
-        const current = getUserAuth()?.data;
-        if (!isCurrent() || !current || current.id !== data.id) return;
-        syncMySpaceState({ customTags: tags, items: pruneTags(current.items, tags) });
-      });
+      if (!isEqual(tags, customTags)) await saveSpaceEdit({ kind: "definitions", before: customTags, after: tags }, session);
 
       setTagManagerOpen(false);
       messageApi.success(<Translate id="message.tagsUpdated">标签已更新</Translate>);
       return true;
     } catch (error) {
       console.error("Failed to update tags:", error);
-      messageApi.error(<Translate id="message.tagsUpdateFailed">标签更新失败，请稍后重试</Translate>);
+      messageApi.error(error instanceof SpaceConflict ? conflictMessage : <Translate id="message.tagsUpdateFailed">标签更新失败，请稍后重试</Translate>);
       return false;
     }
   };

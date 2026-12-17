@@ -182,9 +182,16 @@ class PromptPages(unittest.TestCase):
         self.assertEqual([item["id"] for item in auth["items"]], ids)
         self.assertEqual(self.cache("myspace")["items"], auth["items"])
 
+    def expect_validation(self):
+        def validate(route):
+            self.assertEqual(route.request.headers.get("if-none-match"), '"222"')
+            route.fulfill(status=304, headers=CORS)
+        self.page.route("**/api/myspace", validate, times=1)
+
     def test_drag_reload(self):
         page = self.page
         self.open_collection()
+        self.expect_validation()
         handles = page.locator("[class*=dragHandle]")
         a, b = [handles.nth(i).bounding_box() for i in range(2)]
         with page.expect_request("**/favorites/myspace-order") as saved:
@@ -212,6 +219,7 @@ class PromptPages(unittest.TestCase):
     def check_tag_export(self, delayed):
         page = self.page
         self.open_collection()
+        self.expect_validation()
         saves = []
         page.route("**/favorites/custom-tags", lambda r: saves.append(r))
         page.route("**/users/me?*", lambda r: r.fulfill(headers=CORS, json={

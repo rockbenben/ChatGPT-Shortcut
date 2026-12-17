@@ -1,15 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { translate } from "@docusaurus/Translate";
-import { updateCustomTags } from "@site/src/api";
-import { itemKey, tagAssignments, type MySpaceStatePatch, type UserAuth } from "@site/src/utils/myspaceUtils";
+import { itemKey } from "@site/src/utils/myspaceUtils";
 import type { SpaceItem } from "./types";
-import { saveTags, waitForTagSaves } from "./tagSaves";
+import { saveSpaceEdit, waitForSpaceSaves, type SpaceSession } from "./spaceSaves";
 
 interface UseTagAssignmentParams {
   spaceItems: SpaceItem[];
   setSpaceItems: React.Dispatch<React.SetStateAction<SpaceItem[]>>;
-  getUserAuth: () => UserAuth;
-  syncMySpaceState: (partial: MySpaceStatePatch) => void;
+  session: SpaceSession;
   messageApi: { error(text: string): void };
 }
 
@@ -21,7 +19,7 @@ const tagsEqual = (a: readonly string[], b: readonly string[]) => a.length === b
  * 心理模型：dropdown 是一次"编辑会话"，关闭即提交。
  * 点 tag = 纯本地 toggle，关闭 dropdown = 一次 API 提交（无变化跳过）。
  */
-export function useTagAssignment({ spaceItems, setSpaceItems, getUserAuth, syncMySpaceState, messageApi }: UseTagAssignmentParams) {
+export function useTagAssignment({ spaceItems, setSpaceItems, session, messageApi }: UseTagAssignmentParams) {
   // 受控管理"哪张卡片的 tag dropdown 当前展开"——为了 multi-select：点 menu item 不关闭，点外面或 manage 才关
   const [openTagDropdownItemId, setOpenTagDropdownItemId] = useState<string | null>(null);
 
@@ -29,24 +27,13 @@ export function useTagAssignment({ spaceItems, setSpaceItems, getUserAuth, syncM
   spaceItemsRef.current = spaceItems;
   // 当前打开的 dropdown：itemId + 打开那一刻的 tag 状态（失败回滚 + diff 判断用）
   const dropdownEditRef = useRef<{ itemId: string; originalTags: string[] } | null>(null);
-  const persistAssignment = useCallback((itemId: string, tags: string[]) => {
-    return saveTags(async (isCurrent) => {
-      const data = getUserAuth()?.data;
-      if (!data) return;
-      const updated = tagAssignments(data.items, data.customTags);
-      if (tags.length) updated.itemTags[itemId] = tags;
-      else delete updated.itemTags[itemId];
-      await updateCustomTags(updated);
-      const current = getUserAuth()?.data;
-      if (!isCurrent() || !current || current.id !== data.id) return;
-      syncMySpaceState({ items: current.items.map((item) => itemKey(item) === itemId ? { ...item, tags } : item) });
-    });
-  }, [getUserAuth, syncMySpaceState]);
+  const persistAssignment = useCallback((edit: { itemId: string; originalTags: string[] }, tags: string[]) =>
+    saveSpaceEdit({ kind: "assignment", key: edit.itemId, before: edit.originalTags, after: tags }, session), [session]);
 
   // 提交当前编辑会话——dropdown 关闭、点"管理标签"、卸载时调用
   const saveTagAssignment = useCallback(async () => {
     const editing = dropdownEditRef.current;
-    if (!editing) return waitForTagSaves();
+    if (!editing) return waitForSpaceSaves();
     dropdownEditRef.current = null;
 
     const currentItem = spaceItemsRef.current.find((i) => i.id === editing.itemId);
@@ -54,17 +41,17 @@ export function useTagAssignment({ spaceItems, setSpaceItems, getUserAuth, syncM
     const currentTags = currentItem.customTags || [];
 
     // 无变化（开了 dropdown 但什么都没改）→ 跳过 API
-    if (tagsEqual(currentTags, editing.originalTags)) return waitForTagSaves();
+    if (tagsEqual(currentTags, editing.originalTags)) return waitForSpaceSaves();
 
     try {
-      await persistAssignment(editing.itemId, [...currentTags]);
+      await persistAssignment(editing, [...currentTags]);
     } catch (error) {
       console.error("Failed to update item tags:", error);
       messageApi.error(translate({ id: "message.tagsUpdateFailed", message: "标签更新失败，请稍后重试" }));
-      // 回滚到打开 dropdown 那一刻的 originalTags（中间的 toggle 全部撤销）
-      setSpaceItems((items) => items.map((i) => (i.id === editing.itemId ? { ...i, customTags: editing.originalTags } : i)));
+      const latest = session.getUserAuth()?.data?.items.find((item) => itemKey(item) === editing.itemId);
+      setSpaceItems((items) => items.map((i) => (i.id === editing.itemId ? { ...i, customTags: latest?.tags ?? [] } : i)));
     }
-  }, [persistAssignment, messageApi, setSpaceItems]);
+  }, [persistAssignment, messageApi, setSpaceItems, session]);
 
   // 切换项目标签——纯本地 toggle，不发 API
   // functional updater 防 stale state（rapid click 安全）
@@ -91,7 +78,7 @@ export function useTagAssignment({ spaceItems, setSpaceItems, getUserAuth, syncM
       dropdownEditRef.current = null;
       const currentItem = spaceItemsRef.current.find((i) => i.id === editing.itemId);
       if (!currentItem || tagsEqual(currentItem.customTags || [], editing.originalTags)) return;
-      persistAssignment(editing.itemId, [...(currentItem.customTags || [])]).catch(() => {});
+      persistAssignment(editing, [...(currentItem.customTags || [])]).catch(() => {});
     };
   }, [persistAssignment]);
 

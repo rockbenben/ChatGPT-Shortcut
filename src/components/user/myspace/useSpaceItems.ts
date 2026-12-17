@@ -4,8 +4,15 @@ import { getPrompts } from "@site/src/api";
 import { itemKey, type UserAuth } from "@site/src/utils/myspaceUtils";
 import type { SpaceItem, MySpaceStats } from "./types";
 
+// 部分 /myspace 响应只有 favoriteId。两个 ID 空间必须隔离。
+function cacheOwner(auth: UserAuth) {
+  const data = auth?.data;
+  if (data?.id != null) return "user:" + data.id;
+  return data?.favoriteId != null ? "favorites:" + data.favoriteId : null;
+}
+
 interface CacheRef {
-  userId: number;
+  userId: string | null;
   hash: string;
   structuralHash: string;
 }
@@ -42,7 +49,7 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
   // 但只在 mount 时被 useState/useRef 用作初始值，subsequent render 重算无意义
   const initialCacheRef = useRef<{ items: SpaceItem[]; ref: CacheRef | null } | null>(null);
   if (initialCacheRef.current === null) {
-    const userId = userAuth?.data?.id;
+    const userId = cacheOwner(userAuth);
     const items = userAuth?.data?.items || [];
     const structuralHash = items.map(itemKey).join(",");
     const validCache = userId != null && _spaceItemsCache && _spaceItemsCache.ref?.userId === userId && _spaceItemsCache.ref?.structuralHash === structuralHash;
@@ -83,7 +90,7 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
     };
     setSpaceItems(applyTags);
     // updater 只计算状态；模块缓存独立同步，避免并发渲染重放 updater 时写入旧缓存。
-    if (_spaceItemsCache && _spaceItemsCache.ref.userId === userAuth?.data?.id) {
+    if (_spaceItemsCache && _spaceItemsCache.ref.userId === cacheOwner(userAuth)) {
       _spaceItemsCache = { ..._spaceItemsCache, items: applyTags(_spaceItemsCache.items) };
     }
   }, [userAuth]);
@@ -96,7 +103,7 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
     }
 
     const items = userAuth.data.items || [];
-    const currentUserId = userAuth.data.id;
+    const currentUserId = cacheOwner(userAuth);
 
     // 结构哈希（增删/排序变化）与完整哈希（含 updatedAt）分离
     const structuralHash = items.map(itemKey).join(",");

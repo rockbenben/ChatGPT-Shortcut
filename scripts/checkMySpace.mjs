@@ -57,27 +57,73 @@ test("已有响应不覆盖另一笔在途的添加或删除", () => {
   assert.deepEqual(model.reconcileFavorites(items, delta, pending), [prompt, card]);
 });
 
+const assignment = { kind: "assignment", key: model.itemKey(card), before: [], after: ["work"] };
+
+test("同条目并发修改只重放本次增删，保留远端新增标签和其他条目", () => {
+  const other = { ...card, tags: ["remote", "old"] };
+  const state = { ...data, items: [other, prompt] };
+  const next = model.applySpaceEdit(state, { ...assignment, before: ["old"] });
+  assert.deepEqual(next.items[0].tags, ["remote", "work"]);
+  assert.equal(next.items[1], prompt);
+  assert.deepEqual(other.tags, ["remote", "old"]);
+  assert.equal(model.applySpaceEdit(state, { ...assignment, key: "missing" }), null);
+  assert.equal(model.applySpaceEdit(state, { ...assignment, after: ["deleted"] }), null);
+});
+
+test("标签定义或排序基线落后时拒绝覆盖，基线一致时允许删除和排序", () => {
+  const definitionsEdit = { kind: "definitions", before: definitions, after: [] };
+  assert.deepEqual(model.applySpaceEdit(data, definitionsEdit).items[2].tags, []);
+  assert.equal(model.applySpaceEdit(data, { ...definitionsEdit, before: [] }), null);
+  const order = { kind: "order", before: items.map(model.itemKey), after: [...items].reverse() };
+  assert.deepEqual(model.applySpaceEdit(data, order).items, order.after);
+  assert.equal(model.applySpaceEdit(data, { ...order, before: [...order.before].reverse() }), null);
+  assert.equal(model.applySpaceEdit(data, { ...order, before: order.before.slice(1) }), null);
+});
+
+function saves(getAuthToken, api) {
+  return load("src/components/user/myspace/spaceSaves.ts", {
+    "@site/src/api/token": { getAuthToken },
+    "@site/src/api/myspace": api,
+    "@site/src/utils/myspaceUtils": model,
+    "@site/src/utils/spaceActivity": { beginSpaceEdit: () => () => {} },
+  });
+}
+
 test("标签提交串行跨卸载，过期会话不再提交", async () => {
   let token = "A";
-  const { saveTags, waitForTagSaves } = load("src/components/user/myspace/tagSaves.ts", {
-    "@site/src/api/token": { getAuthToken: () => token },
-  });
   const calls = [];
   let release;
   const gate = new Promise((resolve) => { release = resolve; });
-  const first = saveTags(async (current) => {
-    calls.push("start");
-    await gate;
-    if (current()) calls.push("commit");
+  const { saveSpaceEdit, waitForSpaceSaves } = saves(() => token, {
+    getMySpace: async () => ({ data }),
+    updateCustomTags: async () => { calls.push("start"); await gate; },
   });
-  const second = saveTags(async () => calls.push("second"));
-  const exported = waitForTagSaves().then(() => calls.push("export"));
+  const session = { getUserAuth: () => ({ data }), syncMySpaceState: () => calls.push("commit") };
+  const first = saveSpaceEdit(assignment, session);
+  const second = saveSpaceEdit(assignment, session);
+  const exported = waitForSpaceSaves().then(() => calls.push("export"));
   await new Promise((resolve) => setImmediate(resolve));
   assert.deepEqual(calls, ["start"]);
   token = "B";
   release();
-  await Promise.all([first, second, exported]);
+  await Promise.all([assert.rejects(first, /Session changed/), assert.rejects(second, /Session changed/), exported]);
   assert.deepEqual(calls, ["start", "export"]);
+});
+
+test("缺失用户 ID 时拒绝错误收藏空间、无效响应及校验中切换账号", async () => {
+  const owner = { ...data, id: undefined };
+  let token = "A";
+  let writes = 0;
+  let snapshot;
+  const { saveSpaceEdit } = saves(() => token, {
+    getMySpace: async () => ({ data: snapshot() }),
+    updateCustomTags: async () => { writes++; },
+  });
+  const session = { getUserAuth: () => ({ data: owner }), syncMySpaceState: () => { writes++; } };
+  for (snapshot of [() => null, () => ({ ...owner, favoriteId: 99 }), () => { token = "B"; return owner; }]) {
+    await assert.rejects(saveSpaceEdit(assignment, session), /superseded/);
+  }
+  assert.equal(writes, 0);
 });
 
 test("拒绝已过期或无效的会话，保留无 exp 的旧 token", () => {
