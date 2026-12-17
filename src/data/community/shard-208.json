@@ -97,10 +97,10 @@
     "remark": "",
     "notes": "深入分析【xxxx】",
     "owner": "pangpangai",
-    "upvotes": 23,
+    "upvotes": 24,
     "downvotes": 1,
-    "upvoteDifference": 22,
-    "updatedAt": "2026-08-07T03:46:56.899Z"
+    "upvoteDifference": 23,
+    "updatedAt": "2026-12-17T07:15:46.147Z"
   },
   "7888": {
     "id": 7888,
@@ -182,5 +182,16 @@
     "downvotes": 0,
     "upvoteDifference": 1,
     "updatedAt": "2026-10-30T03:16:46.087Z"
+  },
+  "17616": {
+    "id": 17616,
+    "title": "给豆包的华为NAT提示词",
+    "description": "您好，NAT帮我做一个总结就跟OSPF一样，按照从HCIA到HCIP总结，我之前发过很多华为学习资料在华为学习目录的华为IA和IP官方2.0文档试题库这对话里，做在云电脑里",
+    "remark": "给豆包的华为NAT提示词",
+    "owner": "花爷毛儿翘着",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-12-05T01:32:26.372Z"
   }
 }

@@ -177,5 +177,15 @@
     "downvotes": 0,
     "upvoteDifference": 1,
     "updatedAt": "2026-10-16T01:31:07.454Z"
+  },
+  "17550": {
+    "id": 17550,
+    "title": "论文修改",
+    "description": "请逐句仔细核查论文，从行文逻辑、论证链条、实验描述全方位校验，重点严格核对所有实验数据、数值、指标、参数，保证数字表述准确无误、严谨规范，杜绝数据错误、前后矛盾、表述歧义。",
+    "owner": "Vortex",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-11-30T00:31:33.610Z"
   }
 }

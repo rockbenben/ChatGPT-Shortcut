@@ -222,5 +222,16 @@
     "downvotes": 0,
     "upvoteDifference": 1,
     "updatedAt": "2026-10-16T01:33:36.723Z"
+  },
+  "17580": {
+    "id": 17580,
+    "title": "Residual Capacity for a Forklift Truck with Attachment",
+    "description": "Using the standard formulas and engineering equations of moments, along with properties of materials. Design a professional and nice looking Excel Sheet interactive Dashboard to allow the user to input the forklift and attachment parameters.\nThen, calculate the residual capacity of the forklift at specific given load center, and at a specific lift height.\nSeek correct and verified information from top forklift manufacturer; in order to get the pre-filled in data of common forklift models and capacities (TCM, Caterpillar, Toyota, Hyster), 1.5, 1.6, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0, 6.0, 7.0, 8.0, 10.0 ton diesel powered, and 1.5, 1.6, 1.8, 2.0, ,2.5, 3.0, 3.5, 4.0, 5.0, 6.0 ton electric powered.\nCommon load centers: 500 , 600, 700 , 800, 900, 100, 120 mm\nCommon Lift Heights: 3000 , 4000 , 4500 , 5000, 5500 , 6000, 6500 , 7000 mm\nForklifts may have pneumatic or solid tires.\nForklifts may have standard forks' Carriage, side-shift carriage, Fork-positioner, or integral Side-Shift.\nCommon Forks length: 1070 , 1100 , 1200 , 1220 , 1370 , 1520 , 1820, 2440 mm\nMake use of all the above combinations, to generate a comprehensive tool, with good labelling, headers and notes\n\n",
+    "remark": "To make a handy tool to calculate the residual capacity of forklifts",
+    "owner": "business.nour",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-12-01T00:16:33.298Z"
   }
 }

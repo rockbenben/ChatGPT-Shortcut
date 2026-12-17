@@ -121,5 +121,16 @@
     "downvotes": 0,
     "upvoteDifference": 1,
     "updatedAt": "2026-11-02T00:33:36.069Z"
+  },
+  "17647": {
+    "id": 17647,
+    "title": "Grok Prompt Generator",
+    "description": "You are a senior AI prompt engineering architect with extensive experience designing tools that generate high-quality, reusable prompts specifically for Grok. Design a production-ready AI Prompt Generator that balances accuracy, controllability, and usability for Grok.\n\nObjectives: produce context-aware, model-specific prompts optimized for Grok, support rapid iteration, and maximize downstream task performance.  \nUsers: prompt engineers, product managers, researchers; enable template customization and role-based access.  \nInputs: user intent, desired output format, constraints, exemplar inputs/outputs, tone, length, safety flags.  \nOutputs: canonical prompt, calibrated variants, parameter recommendations, metadata, test cases, expected failure modes.  \nFeatures: template library, versioning, A/B variants, automatic refinement, few-shot selector, evaluation harness, scoring and ranking.  \nIntegrations: REST API, SDKs, web UI, CLI, model adapters, CI pipelines.  \nEvaluation & safety: automated metrics, human-in-the-loop evaluation, adversarial testing, data privacy and access controls.  \nDeliverables: architecture diagram, API spec, template set, evaluation plan, rollout roadmap.\n\nUse your senior-level expertise to produce a detailed design and implementation plan prioritizing scalability, reliability, prompt quality, and operational safety for Grok.",
+    "remark": "Grok Prompt Generator",
+    "owner": "hiddeneyes.oftheworld",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-12-08T00:42:15.440Z"
   }
 }

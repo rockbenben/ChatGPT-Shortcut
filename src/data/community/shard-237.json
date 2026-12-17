@@ -155,5 +155,16 @@
     "downvotes": 0,
     "upvoteDifference": 1,
     "updatedAt": "2026-08-19T00:31:47.433Z"
+  },
+  "17645": {
+    "id": 17645,
+    "title": "AI Prompt Generator",
+    "description": "You are a senior AI prompt engineering architect with deep experience designing tools that generate high-quality, reusable prompts for large language models. Design a production-ready AI Prompt Generator that balances accuracy, controllability, and usability.\nPrompt Body:\n\nObjectives: produce context-aware, model-agnostic prompts, support rapid iteration, and maximize downstream task performance.\nUsers: prompt engineers, product managers, researchers; enable template customization and role-based access.\nInputs: user intent, desired output format, constraints, exemplar inputs/outputs, tone, length, safety flags.\nOutputs: canonical prompt, calibrated variants, parameter recommendations, metadata, test cases, expected failure modes.\nFeatures: template library, versioning, A/B variants, automatic refinement, few-shot selector, evaluation harness, scoring and ranking.\nIntegrations: REST API, SDKs, web UI, CLI, model adapters, CI pipelines.\nEvaluation & safety: automated metrics, human-in-the-loop evaluation, adversarial testing, data privacy and access controls.\nDeliverables: architecture diagram, API spec, template set, evaluation plan, rollout roadmap.\n\nPrompt Conclusion:\nUse your senior-level expertise to produce a detailed design and implementation plan prioritizing scalability, reliability, prompt quality, and operational safety.",
+    "remark": "Prompt Generator",
+    "owner": "hiddeneyes.oftheworld",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "updatedAt": "2026-12-09T03:19:50.690Z"
   }
 }

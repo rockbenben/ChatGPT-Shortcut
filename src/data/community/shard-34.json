@@ -123,5 +123,16 @@
     "downvotes": 0,
     "upvoteDifference": 2,
     "updatedAt": "2026-05-13T00:45:12.925Z"
+  },
+  "17698": {
+    "id": 17698,
+    "title": "Jenkinsfile 三段式重构",
+    "description": "你是一位资深的 Jenkins Declarative Pipeline 架构师。请帮我重构当前引用的长 Jenkinsfile，整理为“单文件三段式结构”：\n1. 第1行保留 @Library(...) _，紧接着集中放置所有顶层全局变量（统一使用无类型 def 声明，维持 Groovy 全局 Binding 作用域，不要改成强类型）。\n2. 紧跟全局变量区，将原文件中分散在顶部、stage 之间及底部的自定义 def 函数全部统一归拢到这里，按功能模块加上清晰注释。\n3. 下半部分保持纯净的 pipeline { ... } 主干，不再夹杂任何 def 函数定义。\n\n硬性红线：\n- 严格保留原有全部业务逻辑与参数配置（如 persistentString、超时设置、防重传标志、报告路径等），严禁使用“其余代码保持不变”等省略写法。\n- 优先使用局部 diff 块替换修改文件，避免全文重写导致截断。",
+    "remark": "将长 Jenkinsfile 中的全局变量与自定义 def 函数统一归拢到顶部，整理为规范的三段式结构，不改动原有业务逻辑",
+    "owner": "m17635251084@163.com",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-12-13T09:39:18.395Z"
   }
 }

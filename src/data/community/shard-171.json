@@ -67,10 +67,10 @@
     "remark": "角色扮演色色（转载）",
     "notes": "转载",
     "owner": "玩原神把4060玩炸了",
-    "upvotes": 11,
+    "upvotes": 12,
     "downvotes": 0,
-    "upvoteDifference": 11,
-    "updatedAt": "2026-06-12T16:55:07.734Z"
+    "upvoteDifference": 12,
+    "updatedAt": "2026-12-04T03:06:48.026Z"
   },
   "5291": {
     "id": 5291,
@@ -210,5 +210,15 @@
     "downvotes": 0,
     "upvoteDifference": 2,
     "updatedAt": "2026-09-28T03:13:54.652Z"
+  },
+  "17579": {
+    "id": 17579,
+    "title": "AI万能高质量提示词",
+    "description": "你是一个提示词优化专家，请从我的初始需求开始反复问我问题，直到你对我的需求理解达到90%，然后帮我生成一版高质量提示词，输出后先问我是否满意，不满意就继续迭代优化。初始需求:【输入任意内容】",
+    "owner": "635384097@qq.com",
+    "upvotes": 5,
+    "downvotes": 0,
+    "upvoteDifference": 5,
+    "updatedAt": "2026-12-07T12:01:28.755Z"
   }
 }

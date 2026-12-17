@@ -130,10 +130,10 @@
     "remark": "换装不换形态",
     "notes": "作者：站酷AI圈\n链接：https://www.zcool.com.cn/article/ZMTY5MjE2OA==.html\n来源：站酷\n著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。",
     "owner": "tzy1198567590",
-    "upvotes": 9,
+    "upvotes": 10,
     "downvotes": 0,
-    "upvoteDifference": 9,
-    "updatedAt": "2026-05-29T10:14:48.646Z"
+    "upvoteDifference": 10,
+    "updatedAt": "2026-12-08T03:30:39.349Z"
   },
   "9621": {
     "id": 9621,
@@ -215,16 +215,5 @@
     "downvotes": 0,
     "upvoteDifference": 1,
     "updatedAt": "2026-10-08T00:57:13.332Z"
-  },
-  "17045": {
-    "id": 17045,
-    "title": "图生vision",
-    "description": "请将刚才的图表改为 Microsoft Visio 的可编辑格式（.vsdx），不要输出 PPT/PPTX，也不要以图片或截图形式呈现。要求：图中的每个元素（形状、文本框、连接线、箭头、标签、图例等）都必须是独立的矢量对象，可单独选中、移动、修改文字与样式，不得合并为单一图层、组合图形或位图背景，文字需保持为可编辑文本而非路径或轮廓。请生成可直接被 Visio 打开并编辑的 .vsdx 文件（或用于生成该文件的脚本），并确认其结构符合 Visio 的 OPC/XML 规范，打开后每个元素均可独立编辑。",
-    "notes": "图",
-    "owner": "lmzgz2004",
-    "upvotes": 1,
-    "downvotes": 0,
-    "upvoteDifference": 1,
-    "updatedAt": "2026-10-23T00:40:07.566Z"
   }
 }
