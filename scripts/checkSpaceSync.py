@@ -78,8 +78,9 @@ class SpaceSync(unittest.TestCase):
         elif url.path == "/api/favorites/myspace-order":
             self.ids = [item["id"] for item in req.post_data_json["order"]]
         elif url.path == "/api/favorites/me":
-            self.ids = [i for i in self.ids if i not in req.post_data_json["loves"]["remove"]]
-            self.writes.append("remove")
+            ops = req.post_data_json["loves"]
+            self.ids = ops["add"] + [i for i in self.ids if i not in ops["remove"] + ops["add"]]
+            self.writes.append("add" if ops["add"] else "remove")
             return route.fulfill(headers=CORS, json={"favoriteId": 222, "loves": self.ids, "commLoves": [], "added": []})
         else:
             return route.abort()
@@ -140,6 +141,116 @@ class SpaceSync(unittest.TestCase):
         self.assertEqual(self.writes, ["custom-tags"])
         self.assertEqual(len(self.reads), 4)
 
+        with page.expect_response("**/api/myspace") as response:
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
+        self.assertEqual(self.reads[-1], '"v1"')
+        self.assertEqual(response.value.status, 304)
+
+    def test_tag_draft(self):
+        page = self.a.page
+        peer = page.context.new_page()
+        peer.goto(SITE + "/", wait_until="networkidle")
+        manage = page.get_by_role("button", name="Administrar etiquetas", exact=True)
+        manage.click()
+        modal = page.locator(".ant-modal:visible")
+        fields = modal.locator("input")
+        fields.nth(1).fill("Unsaved rename")
+        fields.first.fill("Unsaved new")
+        peer.get_by_role("button", name="Quitar de favoritos", exact=True).first.click()
+        peer.get_by_role("button", name="Eliminar favorito", exact=True).click()
+        self.a.assert_collection([209, 197])
+        expect(fields.first).to_have_value("Unsaved new")
+        expect(fields.nth(1)).to_have_value("Unsaved rename")
+        self.tags[0]["name"] = "Remote"
+        self.writes.append("remote-rename")
+        modal.locator(".ant-modal-footer .ant-btn-primary").click()
+        expect(page.locator(".ant-message-error")).to_be_visible()
+        expect(fields.first).to_have_value("Unsaved new")
+        expect(fields.nth(1)).to_have_value("Unsaved rename")
+        self.assertEqual(self.writes, ["remove", "remote-rename"])
+        modal.locator(".ant-modal-close").click()
+        manage.click()
+        expect(fields.nth(1)).to_have_value("Remote")
+        expect(fields.first).to_have_value("")
+        fields.first.fill("New")
+        fields.nth(1).fill("Renamed")
+        with page.expect_response("**/favorites/custom-tags"):
+            modal.locator(".ant-modal-footer .ant-btn-primary").click()
+        expect(modal).to_have_count(0)
+        self.assertEqual([tag["name"] for tag in self.tags], ["Renamed", "New"])
+        self.assertEqual(self.reads[-1], '"v2"')
+        self.assertEqual(self.writes, ["remove", "remote-rename", "custom-tags"])
+        page.reload(wait_until="networkidle")
+        manage.click()
+        expect(fields.nth(1)).to_have_value("Renamed")
+        expect(fields.nth(2)).to_have_value("New")
+        fields.first.fill("Private")
+        peer.evaluate("localStorage.setItem('auth_token', 'other.e30.test')")
+        expect(modal).to_have_count(0)
+
+    def test_return_budget(self):
+        page = self.a.page
+        for _ in range(12):
+            page.evaluate("window.dispatchEvent(new Event('blur'));window.dispatchEvent(new Event('focus'))")
+            page.wait_for_timeout(100)
+            page.clock.fast_forward(5000)
+            page.wait_for_timeout(80)
+        self.assertEqual(self.reads[2:], ['"v0"'] * 3)
+        self.ids.remove(2)
+        self.writes.append("remote-remove")
+        page.clock.fast_forward(60000)
+        self.a.assert_collection([209, 197])
+        self.assertEqual(len(self.reads), 6)
+        page.clock.fast_forward(60000)
+        self.assertEqual(len(self.reads), 6)
+
+    def test_favorite_pair(self):
+        for first, second in [(503, 503), (503, 200), (200, 200), (200, 503)]:
+            with self.subTest(add=first, remove=second):
+                page = self.a.page
+                held = []
+                def intercept(route):
+                    if not held:
+                        held.append(route)
+                    elif second == 200:
+                        self.serve(self.a, route)
+                    else:
+                        route.fulfill(status=503, headers=CORS, json={})
+
+                page.route("**/favorites/me", intercept, times=2)
+                page.get_by_text("Explorar", exact=True).first.click()
+                cards = page.locator('[role=button]:has(h3 a[href^="/prompt/"])')
+                with page.expect_request("**/favorites/me") as add:
+                    cards.get_by_role("button", name="Favoritos", exact=True).first.click()
+                key = add.value.post_data_json["loves"]["add"][0]
+                item = page.locator(f'[role=button]:has(h3 a[href="/prompt/{key}"])')
+                remove = item.get_by_role("button", name="Quitar de favoritos", exact=True).first
+                remove.click()
+                page.get_by_role("button", name="Eliminar favorito", exact=True).click()
+                expect(remove).to_have_count(0)
+                self.assertEqual(len(held), 1)
+                self.assertEqual(self.a.cache("user_auth")["data"]["favorites"]["loves"], self.ids)
+                reads = len(self.reads)
+
+                with page.expect_response("**/favorites/me") as first_response:
+                    with page.expect_request("**/favorites/me") as cancel:
+                        if first == 200:
+                            self.serve(self.a, held[0])
+                        else:
+                            held[0].fulfill(status=503, headers=CORS, json={})
+                self.assertEqual(first_response.value.status, first)
+                self.assertEqual(cancel.value.post_data_json["loves"]["remove"], [key])
+                self.assertEqual(cancel.value.response().status, second)
+                page.wait_for_load_state("networkidle")
+                expect(remove).to_have_count(int(first == 200 and second == 503))
+                self.assertEqual(len(self.reads), reads)
+                self.assertEqual(self.a.cache("user_auth")["data"]["favorites"]["loves"], self.ids)
+                self.assertEqual([i["id"] for i in self.a.cache("myspace")["items"]], self.ids)
+                page.get_by_text("Mi colección", exact=True).first.click()
+                self.a.assert_collection(self.ids)
+                page.reload(wait_until="networkidle")
+                self.a.assert_collection(self.ids)
+
     def test_batched_tags(self):
         page = self.a.page
         requests = []
@@ -160,6 +271,32 @@ class SpaceSync(unittest.TestCase):
         self.assertEqual(self.assignments, {"favorite_card_209": ["tag1"], "favorite_card_197": ["tag1"]})
         self.assertEqual(self.writes, ["custom-tags"])
         self.assertEqual(self.reads[2:], ['"v0"'])
+
+    def test_favorite_blocks_tag_write_in_peer(self):
+        page = self.a.page
+        peer = page.context.new_page()
+        peer.goto(SITE + "/", wait_until="networkidle")
+        held = []
+        page.route("**/favorites/me", lambda r: held.append(r))
+        page.get_by_role("button", name="Quitar de favoritos", exact=True).first.click()
+        page.get_by_role("button", name="Eliminar favorito", exact=True).click()
+        self.a.assert_collection([209, 197], confirmed=self.ids)
+        expect(peer.locator("[class*=dragHandle]")).to_have_count(3)
+        peer.get_by_role("button", name="Asignar etiquetas", exact=True).nth(1).click()
+        peer.locator(".ant-dropdown:visible").get_by_text("Trabajo", exact=True).click()
+        peer.mouse.click(10, 480)
+        expect(peer.locator(".ant-dropdown:visible")).to_have_count(0)
+        peer.wait_for_function("async () => (await navigator.locks.query()).pending.some(l => l.name === 'aishort-space-write')")
+        self.assertEqual(len(self.reads), 3)
+        with peer.expect_response("**/favorites/custom-tags"):
+            self.serve(self.a, held[0])
+        for tab in (page, peer):
+            expect(tab.locator("[class*=dragHandle]")).to_have_count(2)
+            expect(tab.locator('[aria-label="Asignar etiquetas"] .anticon[style*=tag-selected]')).to_have_count(1)
+        self.assertEqual(self.ids, [209, 197])
+        self.assertEqual(self.assignments, {"favorite_card_209": ["tag1"]})
+        self.assertEqual(self.writes, ["remove", "custom-tags"])
+        self.assertEqual(len(self.reads), 4)
 
     def test_same_profile_writes(self):
         page = self.a.page
@@ -221,7 +358,7 @@ class SpaceSync(unittest.TestCase):
         page.get_by_role("button", name="Quitar de favoritos", exact=True).first.click()
         with page.expect_request("**/favorites/me"):
             page.get_by_role("button", name="Eliminar favorito", exact=True).click()
-        self.a.assert_collection([209, 197])
+        self.a.assert_collection([209, 197], confirmed=self.ids)
         page.evaluate("window.dispatchEvent(new Event('focus'))")
         page.clock.fast_forward(20000)
         self.assertEqual(len(self.reads), 2)

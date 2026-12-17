@@ -26,9 +26,9 @@ function setup(t, refresh = async () => {}) {
     });
   }
   t.mock.method(Date, "now", () => now);
-  const stop = activity.watchSpaceResume((idle) => {
+  const stop = activity.watchSpaceResume((idle, unchanged) => {
     calls.push(now);
-    return refresh(idle);
+    return refresh(idle, unchanged);
   });
   return {
     calls, stop, edit: activity.beginSpaceEdit, capture: activity.captureDeferredResume,
@@ -149,4 +149,40 @@ test("保存校验消费旧唤醒，不吞掉校验期间的新唤醒", (t) => {
   validated();
   finish();
   assert.deepEqual(calls, [0]);
+});
+
+test("连续 304 延长间隔，重连、失败和数据变化恢复短间隔", (t) => {
+  const responses = [304, 304, 304, 304, 503, 304, 200, 304];
+  const { emit, online, advance, calls } = setup(t, async (_, unchanged) => {
+    if (responses.shift() === 304) unchanged();
+  });
+  const resume = () => { emit("blur"); emit("focus"); };
+  resume();
+  for (let i = 0; i < 3; i++) {
+    resume();
+    advance(15_000);
+  }
+  assert.deepEqual(calls, [0, 15_000, 45_000]);
+  online(false);
+  online(true);
+  advance(15_000);
+  for (let i = 0; i < 4; i++) {
+    resume();
+    advance(15_000);
+  }
+  assert.deepEqual(calls, [0, 15_000, 45_000, 60_000, 75_000, 90_000, 105_000, 120_000]);
+});
+
+test("没有 Web Locks 时收藏与标签串行，失败不阻塞后续写入和导出", async () => {
+  const { withSpaceWriteLock, waitForSpaceWrites } = load("src/utils/spaceActivity.ts");
+  const calls = [];
+  const first = withSpaceWriteLock(async () => {
+    await new Promise((resolve) => setImmediate(resolve));
+    calls.push("favorite");
+    throw new Error("503");
+  });
+  const next = withSpaceWriteLock(async () => calls.push("tags"));
+  const exported = waitForSpaceWrites().then(() => calls.push("export"));
+  await Promise.all([assert.rejects(first, /503/), next, exported]);
+  assert.deepEqual(calls, ["favorite", "tags", "export"]);
 });

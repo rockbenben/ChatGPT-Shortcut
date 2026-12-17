@@ -21,12 +21,32 @@ export function captureDeferredResume() {
   };
 }
 
+// 所有收藏相关写入共享同一队列。没有 Web Locks 的浏览器仍保证本页按提交顺序执行。
+let writes = Promise.resolve();
+
+export function withSpaceWriteLock<T>(run: () => Promise<T>): Promise<T> {
+  const result = writes.then(() =>
+    globalThis.navigator?.locks ? navigator.locks.request("aishort-space-write", run) : run()
+  );
+  writes = result.then(() => {}, () => {});
+  return result;
+}
+
+export async function waitForSpaceWrites() {
+  let last: Promise<void>;
+  do {
+    last = writes;
+    await last;
+  } while (last !== writes);
+}
+
 const COOLDOWN = 15_000;
 
-export function watchSpaceResume(refresh: (stillIdle: () => boolean) => Promise<void>) {
+export function watchSpaceResume(refresh: (stillIdle: () => boolean, onUnchanged: () => void) => Promise<void>) {
   const listeners = new AbortController();
   const { signal } = listeners;
   let nextCheck = 0;
+  let unchanged = false;
   let timer: number | undefined;
   let away = false;
 
@@ -53,7 +73,15 @@ export function watchSpaceResume(refresh: (stillIdle: () => boolean) => Promise<
     nextCheck = now + COOLDOWN;
     const start = revision;
     // 读取期间打开编辑器会使这次响应失效，编辑完成后补一次，网络失败不自动重试。
-    void refresh(() => !signal.aborted && start === revision).then(() => {
+    const previous = unchanged;
+    unchanged = false;
+    const stillIdle = () => !signal.aborted && start === revision;
+    void refresh(stillIdle, () => {
+      if (!stillIdle()) return;
+      // 连续两次 304 后才延长间隔。200、失败和重连均恢复短间隔。
+      unchanged = true;
+      if (previous) nextCheck = now + 2 * COOLDOWN;
+    }).then(() => {
       if (!signal.aborted && start !== revision && timer === undefined) check();
     });
   };
@@ -67,7 +95,11 @@ export function watchSpaceResume(refresh: (stillIdle: () => boolean) => Promise<
   };
 
   window.addEventListener("blur", leave, { signal });
-  window.addEventListener("offline", leave, { signal });
+  window.addEventListener("offline", () => {
+    unchanged = false;
+    nextCheck = Math.min(nextCheck, Date.now() + COOLDOWN);
+    leave();
+  }, { signal });
   window.addEventListener("pagehide", leave, { signal });
   window.addEventListener("focus", resume, { signal });
   window.addEventListener("online", resume, { signal });

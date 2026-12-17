@@ -171,12 +171,16 @@ class PromptPages(unittest.TestCase):
         })
         self.assert_collection([2, 209, 197])
 
-    def assert_collection(self, ids):
+    def assert_collection(self, ids, *, confirmed=None):
         expect(self.page.locator("[class*=dragHandle]")).to_have_count(len(ids))
         links = self.page.locator("h3 a")
         expect(links).to_have_count(len(ids))
         for index, value in enumerate(ids):
             expect(links.nth(index)).to_have_attribute("href", f"/prompt/{value}")
+        if confirmed is None:
+            self.page.wait_for_function("ids => JSON.stringify(JSON.parse(localStorage.getItem('lscache-user_auth')).data.favorites.loves) === JSON.stringify(ids)", arg=ids)
+        else:
+            ids = confirmed
         auth = self.cache("user_auth")["data"]
         self.assertEqual(auth["favorites"]["loves"], ids)
         self.assertEqual([item["id"] for item in auth["items"]], ids)
@@ -285,7 +289,7 @@ class PromptPages(unittest.TestCase):
         page.route("**/favorites/me", lambda r: saves.append(r))
         page.get_by_role("button", name="Quitar de favoritos", exact=True).first.click()
         page.get_by_role("button", name="Eliminar favorito", exact=True).click()
-        self.assert_collection([209, 197])
+        self.assert_collection([209, 197], confirmed=[2, 209, 197])
         self.assertEqual(len(saves), 1)
         saves[0].fulfill(status=503, headers=CORS, json={})
         self.assert_collection([2, 209, 197])
@@ -321,7 +325,7 @@ class PromptPages(unittest.TestCase):
         self.page.route("**/favorites/me", lambda r: saves.append(r))
         self.page.get_by_role("button", name="Quitar de favoritos", exact=True).first.click()
         self.page.get_by_role("button", name="Eliminar favorito", exact=True).click()
-        self.assert_collection([209, 197])
+        self.assert_collection([209, 197], confirmed=[2, 209, 197])
         peer = self.page.context.new_page()
         peer.goto(SITE + "/prompt/1", wait_until="domcontentloaded")
         self.wait_request(2)

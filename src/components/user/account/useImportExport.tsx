@@ -5,6 +5,7 @@ import { submitPrompt, updatePrompt, patchFavorites, getPrompts } from "@site/sr
 import type { CommunityPrompt } from "@site/src/utils/snapshotPrime";
 import type { UserAuth } from "@site/src/utils/myspaceUtils";
 import { waitForSpaceSaves } from "../myspace/spaceSaves";
+import { withSpaceWriteLock } from "@site/src/utils/spaceActivity";
 import { getAuthToken } from "@site/src/api/token";
 
 interface UseImportExportParams {
@@ -119,6 +120,7 @@ export function useImportExport({ getUserAuth, currentLanguage, refreshUserAuth 
       }
 
       try {
+        const token = getAuthToken();
         const content = await file.text();
         const parsed = JSON.parse(content);
 
@@ -156,7 +158,7 @@ export function useImportExport({ getUserAuth, currentLanguage, refreshUserAuth 
         if (!getUserAuth()?.data) {
           await refreshUserAuth();
         }
-        if (!getUserAuth()?.data) {
+        if (!token || token !== getAuthToken() || !getUserAuth()?.data) {
           setImporting(false);
           message.error(<Translate id="message.loadFailed">加载数据失败，请稍后重试</Translate>);
           return;
@@ -254,9 +256,12 @@ export function useImportExport({ getUserAuth, currentLanguage, refreshUserAuth 
 
           if (cardAdds.length > 0 || commAdds.length > 0) {
             try {
-              await patchFavorites({
-                loves: { add: cardAdds, remove: [] },
-                commLoves: { add: commAdds, remove: [] },
+              await withSpaceWriteLock(async () => {
+                if (!token || token !== getAuthToken()) throw new Error("Session changed");
+                await patchFavorites({
+                  loves: { add: cardAdds, remove: [] },
+                  commLoves: { add: commAdds, remove: [] },
+                });
               });
               if (cardAdds.length > 0) successCount++;
               if (commAdds.length > 0) successCount++;

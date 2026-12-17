@@ -36,13 +36,17 @@ test("拖拽保留并发新增和同 ID 的不同来源，派生顺序一致", (
   assert.deepEqual(card.tags, ["work"]);
 });
 
-test("取消失败只还原自己的位置和标签，保留并发新增", () => {
-  const change = model.changeFavorite(items, 2, "community", "remove");
-  const added = model.changeFavorite(change.items, 8, "card", "add");
-  assert.deepEqual(change.rollback(added.items), [added.items[0], ...items]);
-  assert.deepEqual(added.rollback(added.items), [prompt, card]);
-  assert.equal(model.changeFavorite(items, 2, "card", "add"), null);
-  assert.equal(model.changeFavorite(items, 42, "card", "remove"), null);
+test("撤销待提交操作不改变已确认的位置和标签", () => {
+  const remove = { id: 2, source: "community", action: "remove" };
+  const add = { id: 8, source: "card", action: "add", updatedAt: "now" };
+  const pending = new Set([remove, add]);
+  const added = { id: 8, source: "card", type: "favorite", updatedAt: "now" };
+  assert.deepEqual(model.projectFavorites(pending)(items), [added, prompt, card]);
+  pending.delete(remove);
+  assert.deepEqual(model.projectFavorites(pending)(items), [added, ...items]);
+  pending.delete(add);
+  assert.equal(model.projectFavorites(pending), undefined);
+  assert.deepEqual(items, [community, prompt, card]);
 });
 
 test("服务端增量包含其他设备的增删，保留自建提示词、标签和时间戳", () => {
@@ -54,8 +58,10 @@ test("服务端增量包含其他设备的增删，保留自建提示词、标�
 
 test("已有响应不覆盖另一笔在途的添加或删除", () => {
   const delta = { favoriteId: 7, loves: [9], commLoves: [], added: [] };
-  const pending = new Map([["card_2", 1], ["card_9", 2]]);
-  assert.deepEqual(model.reconcileFavorites(items, delta, pending), [prompt, card]);
+  const pending = new Set([{ id: 2, source: "card", action: "add" }, { id: 9, source: "card", action: "remove" }]);
+  const confirmed = model.reconcileFavorites(items, delta);
+  assert.deepEqual(model.projectFavorites(pending)(confirmed), [{ id: 2, type: "favorite", source: "card", updatedAt: undefined }, prompt]);
+  assert.equal(confirmed[0].id, 9);
 });
 
 const assignment = { kind: "assignment", key: model.itemKey(card), before: [], after: ["work"] };

@@ -92,35 +92,44 @@ export function pruneTags(items: MySpaceItem[], definitions: CustomTag[]) {
   });
 }
 
-export function changeFavorite(items: MySpaceItem[], id: number, source: FavoriteSource, action: "add" | "remove") {
-  const matches = (item: MySpaceItem) => item.id === id && item.source === source;
-  const index = items.findIndex(matches);
-  if ((index >= 0) === (action === "add")) return null;
-  const added: MySpaceItem = { id, source, type: "favorite", updatedAt: new Date().toISOString() };
-  return {
-    items: action === "add" ? [added, ...items] : items.filter((item) => !matches(item)),
-    rollback(current: MySpaceItem[]) {
-      if (action === "add") return current.filter((item) => !matches(item));
-      if (current.some(matches)) return current;
-      const positions = new Map(current.map((item, i) => [itemKey(item), i]));
-      const next = items.slice(index + 1).find((item) => positions.has(itemKey(item)));
-      const restored = current.slice();
-      const position = next && positions.get(itemKey(next));
-      restored.splice(position ?? current.length, 0, items[index]);
-      return restored;
-    },
+export type FavoriteEdit = { id: number; source: FavoriteSource; action: "add" | "remove"; updatedAt: string };
+
+// 只投影待提交的操作，失败时移除该操作即可，不保存旧列表或覆盖远端变化。
+export function projectFavorites(pending: Set<FavoriteEdit>) {
+  if (!pending.size) return undefined;
+  const edits = [...pending];
+  return (items: MySpaceItem[]) => {
+    const added = new Map<string, MySpaceItem>();
+    const removed = new Set<string>();
+    for (const { id, source, action, updatedAt } of edits) {
+      const key = itemKey({ id, source, type: "favorite" });
+      if (action === "remove") {
+        removed.add(key);
+        added.delete(key);
+      } else {
+        added.set(key, { id, source, type: "favorite", updatedAt });
+      }
+    }
+    const kept = items.filter((item) => {
+      if (item.type === "prompt") return true;
+      const key = itemKey(item);
+      if (removed.has(key)) return false;
+      added.delete(key);
+      return true;
+    });
+    return [...added.values()].reverse().concat(kept);
   };
 }
 
 // PATCH 只带新增条目的详情。保留已有条目的顺序和标签，为其他设备新增的 ID 补齐条目。
-export function reconcileFavorites(items: MySpaceItem[], delta: FavoriteDeltaResponse, pending: ReadonlyMap<string, number> = new Map()): MySpaceItem[] {
+export function reconcileFavorites(items: MySpaceItem[], delta: FavoriteDeltaResponse): MySpaceItem[] {
   const missing = { card: new Set(delta.loves), community: new Set(delta.commLoves) };
   const added = new Map(delta.added.map((item) => [itemKey(item), item]));
   const kept: MySpaceItem[] = [];
   for (const item of items) {
     if (item.type === "prompt") {
       kept.push(item);
-    } else if (missing[item.source].delete(item.id) || pending.has(`${item.source}_${item.id}`)) {
+    } else if (missing[item.source].delete(item.id)) {
       const confirmed = added.get(itemKey(item));
       kept.push(confirmed ? { ...item, ...confirmed } : item);
     }
@@ -128,7 +137,6 @@ export function reconcileFavorites(items: MySpaceItem[], delta: FavoriteDeltaRes
   const extra: MySpaceItem[] = [];
   for (const source of ["card", "community"] as const) {
     for (const id of missing[source]) {
-      if (pending.has(`${source}_${id}`)) continue;
       const item: MySpaceItem = { id, source, type: "favorite" };
       extra.push(added.get(itemKey(item)) ?? item);
     }

@@ -2,8 +2,8 @@ import React, { useCallback, useContext } from "react";
 import { useAppFeedback } from "../contexts/AppFeedbackContext";
 import Translate from "@docusaurus/Translate";
 import { AuthContext } from "../components/AuthContext";
-import { beginSpaceEdit } from "../utils/spaceActivity";
-import { changeFavorite, reconcileFavorites } from "../utils/myspaceUtils";
+import { beginSpaceEdit, withSpaceWriteLock } from "../utils/spaceActivity";
+import { projectFavorites, reconcileFavorites, type FavoriteEdit } from "../utils/myspaceUtils";
 import { getAuthToken } from "../api/token";
 import type { FavoriteDeltaOps } from "../api/favorites";
 
@@ -19,12 +19,11 @@ interface UseFavoriteReturn {
   toggleFavorite: (id: number, isComm?: boolean) => void;
 }
 
-// 多个组件会同时挂载此 hook。仅最新响应能替换全量 ID，其他在途操作按条目保留。
-let latest = 0;
-const pending = new Map<string, number>();
+// 同一会话的所有卡片共享写入队列。界面叠加未完成操作，缓存只保存服务端确认的结果。
+let pending: { token: string; owner?: number; edits: Set<FavoriteEdit> } | undefined;
 
 export const useFavorite = (): UseFavoriteReturn => {
-  const { getUserAuth, refreshUserAuth, syncMySpaceState } = useContext(AuthContext);
+  const { getUserAuth, refreshUserAuth, previewFavorites, confirmFavorites, getConfirmedItems } = useContext(AuthContext);
   const { message, modal } = useAppFeedback();
 
   const mutate = useCallback(async (id: number, isComm: boolean, action: "add" | "remove") => {
@@ -32,29 +31,37 @@ export const useFavorite = (): UseFavoriteReturn => {
     const token = getAuthToken();
     if (!data || !token) return false;
     const source = isComm ? "community" : "card";
-    const change = changeFavorite(data.items, id, source, action);
-    if (!change) return action === "remove";
+    const field = isComm ? "commLoves" : "loves";
+    if (data.favorites[field].includes(id) === (action === "add")) return action === "remove";
 
-    const key = `${source}_${id}`;
-    const seq = ++latest;
-    pending.set(key, seq);
+    if (pending?.token !== token || pending.owner !== data.id) pending = { token, owner: data.id, edits: new Set() };
+    const queue = pending;
     const sameSession = () => token === getAuthToken() && getUserAuth()?.data?.id === data.id;
     const finish = beginSpaceEdit();
-    try {
-      syncMySpaceState({ items: change.items });
+    const edit: FavoriteEdit = { id, source, action, updatedAt: new Date().toISOString() };
+    queue.edits.add(edit);
+    previewFavorites(projectFavorites(queue.edits));
+
+    const rollback = () => {
+      if (queue.edits.delete(edit) && sameSession()) previewFavorites(projectFavorites(queue.edits));
+    };
+    const run = async () => {
       const { patchFavorites } = await import("../api/favorites");
       if (!sameSession()) return false;
       const ops: FavoriteDeltaOps = {
-        [isComm ? "commLoves" : "loves"]: { add: action === "add" ? [id] : [], remove: action === "remove" ? [id] : [] },
+        [field]: { add: action === "add" ? [id] : [], remove: action === "remove" ? [id] : [] },
       };
       const delta = await patchFavorites(ops);
-      if (!sameSession() || pending.get(key) !== seq) return false;
-      const current = getUserAuth()?.data;
-      if (!current) return false;
-      if (seq === latest) {
-        pending.delete(key);
-        syncMySpaceState({ items: reconcileFavorites(current.items, delta, pending), favoriteId: delta.favoriteId });
-      }
+      const current = getConfirmedItems();
+      if (!sameSession() || !current) return false;
+      queue.edits.delete(edit);
+      confirmFavorites({ items: reconcileFavorites(current, delta), favoriteId: delta.favoriteId }, projectFavorites(queue.edits));
+      return ![...queue.edits].some((other) => other.id === id && other.source === source);
+    };
+
+    try {
+      const saved = await withSpaceWriteLock(() => run().finally(rollback));
+      if (!sameSession() || !saved) return false;
       if (isComm && action === "add") {
         import("../api/prompts").then(({ voteOnUserPrompt }) => {
           if (sameSession()) return voteOnUserPrompt(id, "upvote");
@@ -62,15 +69,14 @@ export const useFavorite = (): UseFavoriteReturn => {
       }
       return true;
     } catch (error) {
-      const current = getUserAuth()?.data;
-      if (!sameSession() || !current || pending.get(key) !== seq) return false;
-      syncMySpaceState({ items: change.rollback(current.items) });
+      if (!sameSession()) return false;
+      rollback(); // 浏览器拒绝加锁时 run 未执行。
       throw error;
     } finally {
       finish();
-      if (pending.get(key) === seq) pending.delete(key);
+      if (pending === queue && (!queue.edits.size || !sameSession())) pending = undefined;
     }
-  }, [getUserAuth, syncMySpaceState]);
+  }, [getUserAuth, previewFavorites, confirmFavorites, getConfirmedItems]);
 
   // pending 窗口（登录/刷新后 AuthProvider 首轮 fetchUser 还在飞行中）：
   // 等 fetchUser 完成再 PATCH，避免 race（GET 响应晚到时会覆盖掉 PATCH 后的本地 state）。

@@ -1,7 +1,7 @@
 import isEqual from "lodash/isEqual";
 import { getMySpace, updateCustomTags, updateMySpaceOrder } from "@site/src/api/myspace";
 import { getAuthToken } from "@site/src/api/token";
-import { beginSpaceEdit, captureDeferredResume } from "@site/src/utils/spaceActivity";
+import { beginSpaceEdit, captureDeferredResume, withSpaceWriteLock } from "@site/src/utils/spaceActivity";
 import { applySpaceEdit, normalizeMySpace, tagAssignments, type MySpaceData, type SpaceEdit } from "@site/src/utils/myspaceUtils";
 import type { AuthContext } from "../../AuthContext";
 
@@ -39,7 +39,7 @@ export function saveSpaceEdit(edit: SpaceEdit, { getUserAuth, syncMySpaceState, 
       throw new Error("Session changed");
     }
     const validated = captureDeferredResume();
-    const { data } = await getMySpace(AbortSignal.timeout(12_000), "validate");
+    const { data, commit } = await getMySpace(AbortSignal.timeout(12_000), "validate");
     seal();
     if (token !== getAuthToken() || !Array.isArray(data?.items) ||
         (!Array.isArray(data.customTags) && !Array.isArray(data.customTags?.definitions)) || data.favoriteId !== current.favoriteId || data.id !== current.id) {
@@ -57,7 +57,7 @@ export function saveSpaceEdit(edit: SpaceEdit, { getUserAuth, syncMySpaceState, 
       next = applySpaceEdit(next, change);
       if (!next) {
         validated();
-        syncMySpaceState(fresh);
+        syncMySpaceState(fresh, commit);
         throw new SpaceConflict("MySpace changed on another device");
       }
     }
@@ -68,22 +68,14 @@ export function saveSpaceEdit(edit: SpaceEdit, { getUserAuth, syncMySpaceState, 
 
     if (token !== getAuthToken()) throw new Error("Session changed");
     validated();
-    if (latest === getUserAuth()?.data) syncMySpaceState(next);
+    if (latest === getUserAuth()?.data) syncMySpaceState(next, next === fresh ? commit : undefined);
     else await refreshUserAuth();
   };
-  pending = pending.catch(() => {}).then(() =>
-    globalThis.navigator?.locks ? navigator.locks.request("aishort-space-write", run) : run()
-  ).finally(() => {
+  pending = withSpaceWriteLock(run).finally(() => {
     seal();
     finish();
   });
   return pending;
 }
 
-export async function waitForSpaceSaves() {
-  let last: Promise<void>;
-  do {
-    last = pending;
-    await last.catch(() => {});
-  } while (last !== pending);
-}
+export { waitForSpaceWrites as waitForSpaceSaves } from "@site/src/utils/spaceActivity";

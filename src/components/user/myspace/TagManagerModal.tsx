@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Translate, { translate } from "@docusaurus/Translate";
-import { Button, Space, Modal, Input, Flex, Popover } from "antd";
+import { Button, Modal, Input, Flex, Popover } from "antd";
 import { PlusOutlined, DeleteOutlined, TagOutlined } from "@ant-design/icons";
 import { EmptyState } from "@site/src/components/EmptyState";
 import type { CustomTag } from "./types";
@@ -90,34 +90,28 @@ const ColorSelector = ({
 };
 
 const TagManagerModal: React.FC<{
-  open: boolean;
   onClose: () => void;
   tags: CustomTag[];
-  onSave: (tags: CustomTag[]) => Promise<boolean | void> | void;
-}> = ({ open, onClose, tags, onSave }) => {
-  const [localTags, setLocalTags] = useState<CustomTag[]>(tags);
+  onSave: (before: CustomTag[], tags: CustomTag[]) => Promise<boolean>;
+}> = ({ onClose, tags, onSave }) => {
+  // 草稿和冲突校验都以打开时的定义为准，跨页同步不能替换基线。
+  const [before] = useState(tags);
+  const [localTags, setLocalTags] = useState(before);
   const [newTagName, setNewTagName] = useState("");
   const [newTagColor, setNewTagColor] = useState<string>(PRESET_TAG_COLORS[4]);
   const [saving, setSaving] = useState(false);
   const colorLabel = translate({ id: "myspace.tagManager.color", message: "标签颜色" });
 
-  useEffect(() => {
-    if (open) {
-      setLocalTags(tags);
-      setNewTagName("");
-    }
-  }, [tags, open]);
+  const newTag = (): CustomTag => ({
+    id: `tag_${Date.now()}`,
+    name: newTagName.trim(),
+    color: newTagColor,
+    order: localTags.length,
+  });
 
   const handleAddTag = () => {
     if (!newTagName.trim()) return;
-
-    const newTag: CustomTag = {
-      id: `tag_${Date.now()}`,
-      name: newTagName.trim(),
-      color: newTagColor,
-      order: localTags.length,
-    };
-    setLocalTags([...localTags, newTag]);
+    setLocalTags([...localTags, newTag()]);
     setNewTagName("");
     const currentIndex = PRESET_TAG_COLORS.indexOf(newTagColor as (typeof PRESET_TAG_COLORS)[number]);
     setNewTagColor(PRESET_TAG_COLORS[(currentIndex + 1) % PRESET_TAG_COLORS.length]);
@@ -140,12 +134,10 @@ const TagManagerModal: React.FC<{
   const handleSave = async () => {
     if (saving || hasEmptyTagName) return;
     const normalized = localTags.map((t, index) => ({ ...t, name: t.name.trim(), order: index }));
+    if (newTagName.trim()) normalized.push(newTag());
     setSaving(true);
     try {
-      const saved = await onSave(normalized);
-      if (saved !== false) {
-        onClose();
-      }
+      if (await onSave(before, normalized)) onClose();
     } finally {
       setSaving(false);
     }
@@ -155,7 +147,7 @@ const TagManagerModal: React.FC<{
     <Modal
       centered
       title={<Translate id="myspace.tagManager.title">管理自定义标签</Translate>}
-      open={open}
+      open
       confirmLoading={saving}
       okButtonProps={{ disabled: hasEmptyTagName }}
       cancelButtonProps={{ disabled: saving }}
@@ -167,7 +159,7 @@ const TagManagerModal: React.FC<{
       onOk={handleSave}
       okText={<Translate id="action.save">保存</Translate>}
       cancelText={<Translate id="action.cancel">取消</Translate>}>
-      <Space orientation="vertical" size="middle" style={{ width: "100%", marginTop: 12 }}>
+      <fieldset disabled={saving} style={{ display: "flex", flexDirection: "column", gap: 16, border: 0, margin: "12px 0 0", padding: 0, minWidth: 0 }}>
         <Flex gap="small" align="center">
           <ColorSelector value={newTagColor} onChange={setNewTagColor} colorLabel={colorLabel} />
           <Input
@@ -223,7 +215,7 @@ const TagManagerModal: React.FC<{
             />
           )}
         </div>
-      </Space>
+      </fieldset>
     </Modal>
   );
 };

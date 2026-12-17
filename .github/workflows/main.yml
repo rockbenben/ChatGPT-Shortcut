@@ -48,6 +48,17 @@ jobs:
           REQUIRE_SNAPSHOT: "1"
           COMMUNITY_ZH_ALTERNATES: ${{ vars.COMMUNITY_ZH_ALTERNATES }}
 
+      - name: Browser regression checks
+        env:
+          BUILD_DIR: ${{ runner.temp }}/aishort-es
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser-tests"
+          source "$RUNNER_TEMP/browser-tests/bin/activate"
+          python -m pip install playwright==1.64.1
+          yarn docusaurus build --locale es --out-dir "$BUILD_DIR"
+          python -B scripts/checkPromptPages.py
+          python -B scripts/checkSpaceSync.py
+
       # - name: Deploy to EdgeOne Pages
       #   run: npx edgeone pages deploy ./build --name aishort --token ${{ secrets.EDGEONE_API_TOKEN }}
       #   env:

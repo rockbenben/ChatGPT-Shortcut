@@ -4,13 +4,15 @@ import { watchSpaceResume } from "@site/src/utils/spaceActivity";
 import { readValidToken } from "@site/src/api/token";
 import { clearMySpaceCache, clearUserSessionCaches } from "@site/src/api/sessionCache";
 import { AUTH_EXPIRED_EVENT } from "@site/src/api/config";
-import { enrichMySpaceData, type MySpaceData, type MySpaceStatePatch, type UserAuth } from "@site/src/utils/myspaceUtils";
+import { enrichMySpaceData, type MySpaceData, type MySpaceItem, type MySpaceStatePatch, type UserAuth } from "@site/src/utils/myspaceUtils";
 import { getCache, setCache, setCacheWithETag, CACHE_PREFIX, CACHE_TTL } from "@site/src/utils/cache";
 
 function cachedAuth(): UserAuth {
   const snapshot = getCache("user_auth");
   return snapshot?.data ? { data: enrichMySpaceData(snapshot.data) } : null;
 }
+
+type FavoritePreview = (items: MySpaceItem[]) => MySpaceItem[];
 
 export const AuthContext = createContext<{
   userAuth: UserAuth;
@@ -27,7 +29,10 @@ export const AuthContext = createContext<{
   getUserAuth: () => UserAuth;
   /** 统一更新 myspace 相关 state（userAuth + lscache-user_auth + lscache-myspace），
    *  各 mutation 路径（useFavorite reconcile、drag、tag 改动）共用此入口避免漏写一处。 */
-  syncMySpaceState: (patch: MySpaceStatePatch) => void;
+  syncMySpaceState: (patch: MySpaceStatePatch, commitValidated?: () => void) => void;
+  getConfirmedItems: () => MySpaceItem[] | undefined;
+  previewFavorites: (project?: FavoritePreview) => void;
+  confirmFavorites: (patch: Pick<MySpaceData, "items" | "favoriteId">, project?: FavoritePreview) => void;
   authLoading: boolean;
 }>({
   userAuth: null,
@@ -35,6 +40,9 @@ export const AuthContext = createContext<{
   clearAuth: () => {},
   getUserAuth: () => null,
   syncMySpaceState: () => {},
+  getConfirmedItems: () => undefined,
+  previewFavorites: () => {},
+  confirmFavorites: () => {},
   authLoading: false,
 });
 
@@ -80,9 +88,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // 之前正是靠一层层守卫去堵这个洞，堵一次漏一个。现在反过来：ref 是唯一真相，
   // state 只是它的投影，所有写入必须经 applyAuth，任何地方都不得直接 setUserAuth。
   const userAuthRef = useRef(userAuth);
+  // 只向缓存和其他标签页发布已确认的状态。外部快照到达时重新应用本页待提交操作。
+  const confirmed = useRef(userAuth);
+  const preview = useRef<FavoritePreview | undefined>(undefined);
+  const getConfirmedItems = useCallback(() => confirmed.current?.data?.items, []);
 
   /** 登录态的唯一写入口：ref 与 state 一起改，两者永不脱节。 */
   const applyAuth = useCallback((next: UserAuth) => {
+    confirmed.current = next;
+    if (!next?.data) preview.current = undefined;
+    if (preview.current && next?.data) {
+      next = { data: enrichMySpaceData({ ...next.data, items: preview.current(next.data.items) }) };
+    }
     userAuthRef.current = next;
     startTransition(() => setUserAuth(next));
   }, []);
@@ -110,7 +127,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     resetLocalAuth();
   }, [resetLocalAuth]);
 
-  const fetchUser = useCallback(async (forceRefresh = false, stillIdle?: () => boolean): Promise<void> => {
+  const fetchUser = useCallback(async (forceRefresh = false, stillIdle?: () => boolean, onUnchanged?: () => void): Promise<void> => {
     // 非 forceRefresh：如已有 fetch 在飞，共享 promise
     if (!forceRefresh && inFlightFetchRef.current) {
       return inFlightFetchRef.current;
@@ -158,7 +175,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (!result.data) return;
 
         result.commit();
-        if (stillIdle && result.unchanged) return;
+        if (stillIdle && result.unchanged) {
+          if (result.validated) onUnchanged?.();
+          return;
+        }
         const enrichedData = enrichMySpaceData(result.data);
 
         // 先更新 UI，再后台预取 —— 预取仅为填充二级缓存，不应阻塞登录态呈现
@@ -245,7 +265,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signedIn = !!userAuth?.data;
   useEffect(() => {
-    if (signedIn) return watchSpaceResume((stillIdle) => fetchUser(false, stillIdle));
+    if (signedIn) return watchSpaceResume((stillIdle, onUnchanged) => fetchUser(false, stillIdle, onUnchanged));
   }, [signedIn, fetchUser]);
 
   // 跨标签页同步：另一标签页登出或写入新 user_auth 快照时，当前标签实时跟进
@@ -290,16 +310,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [clearAuth, resetLocalAuth, applyAuth]);
 
-  const syncMySpaceState = useCallback((patch: MySpaceStatePatch) => {
-    const current = userAuthRef.current?.data;
+  const syncMySpaceState = useCallback((patch: MySpaceStatePatch, commitValidated?: () => void) => {
+    const current = confirmed.current?.data;
     if (!current) return;
     mutationGenRef.current += 1;
     const data = enrichMySpaceData({ ...current, ...patch });
     const { id, favoriteId, items, customTags } = data;
     // 先提交原始数据，最后发布触发跨标签通知的派生快照。
-    setCacheWithETag(CACHE_PREFIX.MYSPACE, { id, favoriteId, items, customTags }, CACHE_TTL.MYSPACE, null);
+    if (commitValidated) commitValidated();
+    else setCacheWithETag(CACHE_PREFIX.MYSPACE, { id, favoriteId, items, customTags }, CACHE_TTL.MYSPACE, null);
     writeAuthCache({ data });
   }, [writeAuthCache]);
+
+  const previewFavorites = useCallback((project?: FavoritePreview) => {
+    mutationGenRef.current++;
+    preview.current = project;
+    applyAuth(confirmed.current);
+  }, [applyAuth]);
+
+  const confirmFavorites = useCallback((patch: Pick<MySpaceData, "items" | "favoriteId">, project?: FavoritePreview) => {
+    preview.current = project;
+    syncMySpaceState(patch);
+  }, [syncMySpaceState]);
 
   // 权威即时读取口：消费方不要各自持有渲染期 ref（见 AuthContext 类型定义上的说明）
   const getUserAuth = useCallback(() => userAuthRef.current, []);
@@ -313,10 +345,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       clearAuth,
       getUserAuth,
       refreshUserAuth: fetchUser,
-      syncMySpaceState,
+      syncMySpaceState, getConfirmedItems, previewFavorites, confirmFavorites,
       authLoading: isBrowser && authLoading,
     }),
-    [isBrowser, userAuth, clearAuth, getUserAuth, fetchUser, syncMySpaceState, authLoading],
+    [isBrowser, userAuth, clearAuth, getUserAuth, fetchUser, syncMySpaceState, getConfirmedItems, previewFavorites, confirmFavorites, authLoading],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

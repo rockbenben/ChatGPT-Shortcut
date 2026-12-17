@@ -208,12 +208,16 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
   );
 
   // 保存标签管理（返回是否成功，供 TagManagerModal 决定是否关闭弹窗）
-  const handleManageTagsSave = async (tags: CustomTag[]): Promise<boolean> => {
+  const handleManageTagsSave = async (before: CustomTag[], tags: CustomTag[]): Promise<boolean> => {
+    const token = getAuthToken();
+    const sameOwner = () => token && token === getAuthToken() && getUserAuth()?.data?.id === userAuth?.data?.id;
     try {
+      if (!sameOwner()) return false;
       await saveTagAssignment();
-      if (!isEqual(tags, customTags)) await saveSpaceEdit({ kind: "definitions", before: customTags, after: tags }, session);
+      if (!sameOwner()) return false;
+      if (!isEqual(tags, before)) await saveSpaceEdit({ kind: "definitions", before, after: tags }, session);
+      if (!sameOwner()) return false;
 
-      setTagManagerOpen(false);
       messageApi.success(<Translate id="message.tagsUpdated">标签已更新</Translate>);
       return true;
     } catch (error) {
@@ -274,18 +278,17 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
     [confirmRemoveFavorite],
   );
 
-  // 统一的加载状态：AuthContext 加载中 或 数据处理中
-  if (authLoading || dataProcessing) {
-    return <PromptCardSkeleton count={6} />;
-  }
-
-  // 如果没有用户数据，显示骨架屏
-  if (!userAuth?.data) {
-    return <PromptCardSkeleton count={6} />;
+  // 其他标签页改变收藏时列表可能切换到骨架屏，编辑器必须保持挂载。
+  const tagManager = tagManagerOpen && userAuth?.data && (
+    <TagManagerModal key={userAuth.data.id} onClose={() => setTagManagerOpen(false)} tags={customTags} onSave={handleManageTagsSave} />
+  );
+  if (authLoading || dataProcessing || !userAuth?.data) {
+    return <>{tagManager}<PromptCardSkeleton count={6} /></>;
   }
 
   return (
     <>
+      {tagManager}
       <FilterBar
         filter={filter}
         setFilter={setFilter}
@@ -418,8 +421,6 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
           </Row>
         </DndContext>
       }
-
-      <TagManagerModal open={tagManagerOpen} onClose={() => setTagManagerOpen(false)} tags={customTags} onSave={handleManageTagsSave} />
 
       <PromptFormModal
         open={editModalOpen}
