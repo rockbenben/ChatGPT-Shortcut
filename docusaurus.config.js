@@ -473,8 +473,14 @@ const config = {
         copyright: `Copyright © ${new Date().getFullYear()} AI Short (ChatGPT Shortcut) · 用户内容仅代表作者本人`,
       },
       prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
+        theme: {
+          ...prismThemes.github,
+          plain: { ...prismThemes.github.plain, backgroundColor: "var(--ifm-background-surface-color)" },
+        },
+        darkTheme: {
+          ...prismThemes.dracula,
+          plain: { ...prismThemes.dracula.plain, backgroundColor: "var(--ifm-background-surface-color)" },
+        },
       },
     }),
 };
