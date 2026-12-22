@@ -7,16 +7,16 @@
  * "No NavbarItem component found for type ..."。
  *
  * 自定义 item 的 type 必须以 custom- 开头（theme-classic 的 Joi 只放行该前缀）；
- * dropdown 子项也走这张表，所以 365 那项能放在「应用工具」下拉里。
+ * dropdown 子项也走这张表，所以按语言切换的外链项都能放在「应用工具」下拉里。
  */
 import upstreamComponentTypes from "@theme-original/NavbarItem/ComponentTypes";
-import Hub365NavbarItem from "@site/src/theme/NavbarItem/Hub365NavbarItem";
+import LocaleHrefNavbarItem from "@site/src/theme/NavbarItem/LocaleHrefNavbarItem";
 
 import type { ComponentTypesObject } from "@theme/NavbarItem/ComponentTypes";
 
 const ComponentTypes: ComponentTypesObject = {
   ...upstreamComponentTypes,
-  "custom-hub365": Hub365NavbarItem,
+  "custom-locale-href": LocaleHrefNavbarItem,
 };
 
 export default ComponentTypes;
