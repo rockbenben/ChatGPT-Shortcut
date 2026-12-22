@@ -55,6 +55,10 @@
     "message": "Table ronde des penseurs IA",
     "description": "Navbar item with label AI 思想家圆桌"
   },
+  "item.label.LLM 情报与免费 API": {
+    "message": "Actualité LLM et API gratuites",
+    "description": "Navbar item with label LLM 情报与免费 API"
+  },
   "item.label.365 开源项目": {
     "message": "365 Open Source",
     "description": "Navbar item with label 365 开源项目"
