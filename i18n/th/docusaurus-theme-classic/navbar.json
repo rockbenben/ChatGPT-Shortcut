@@ -55,6 +55,10 @@
     "message": "วงสนทนานักคิด AI",
     "description": "Navbar item with label AI 思想家圆桌"
   },
+  "item.label.LLM 情报与免费 API": {
+    "message": "ข่าว LLM และ API ฟรี",
+    "description": "Navbar item with label LLM 情报与免费 API"
+  },
   "item.label.365 开源项目": {
     "message": "365 โอเพนซอร์ส",
     "description": "Navbar item with label 365 开源项目"

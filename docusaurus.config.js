@@ -350,9 +350,18 @@ const config = {
                 href: "https://talk.newzone.top/",
               },
               {
-                // href 由 src/theme/NavbarItem/Hub365NavbarItem 按当前 locale 拼 ?lang=
-                type: "custom-hub365",
+                // 中/英双语站：zh-Hans / zh-Hant 落中文首页，其余 locale 落 /en/
+                type: "custom-locale-href",
+                label: "LLM 情报与免费 API",
+                zhHref: "https://free-llm-intel.aishort.top/",
+                enHref: "https://free-llm-intel.aishort.top/en/",
+              },
+              {
+                // 365 站只有中/英两语，显式传 ?lang= 覆盖浏览器语言检测（规则与 tools 站一致）
+                type: "custom-locale-href",
                 label: "365 开源项目",
+                zhHref: "https://365.aishort.top/?lang=zh",
+                enHref: "https://365.aishort.top/?lang=en",
               },
               {
                 label: "浏览器插件",
