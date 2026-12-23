@@ -54,7 +54,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/browser-tests"
           source "$RUNNER_TEMP/browser-tests/bin/activate"
-          python -m pip install playwright==1.66.0
+          python -m pip install playwright==1.66.1
           node scripts/buildPhased.mjs --locale es --out-dir "$BUILD_DIR"
           python -B scripts/checkPromptPages.py
           python -B scripts/checkSpaceSync.py
