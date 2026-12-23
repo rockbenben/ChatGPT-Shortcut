@@ -95,10 +95,10 @@
     "title": "文献综述",
     "description": "请优化以下论文的 文献综述部分，使其符合高水 平学术期刊的要求。确保综述 不仅仅是现有研究的罗列，而 是形成系统性的学术讨论。改进文献引用的逻辑，使其展现研究脉络，并突出不同研究之 间的联系与差异。增强批判性分析，确保对已有研究的评价 具有逻辑性和深度，而不仅仅 是简单总结。优化语言，使其 更加正式、流畅，并符合学术 表达规范。",
     "owner": "林夏7",
-    "upvotes": 16,
+    "upvotes": 17,
     "downvotes": 0,
-    "upvoteDifference": 16,
-    "updatedAt": "2026-04-13T20:38:45.899Z"
+    "upvoteDifference": 17,
+    "updatedAt": "2026-12-19T08:54:27.278Z"
   },
   "7807": {
     "id": 7807,
@@ -241,5 +241,15 @@
     "downvotes": 0,
     "upvoteDifference": 1,
     "updatedAt": "2026-10-15T02:40:26.497Z"
+  },
+  "17791": {
+    "id": 17791,
+    "title": "调色板常量",
+    "description": "# ---------------- 统一调色板（全文所有图共用，不得引入新色相） ----------------\nPALETTE = [\"#5b99c5\", \"#faa256\", \"#badaba\", \"#f0afaf\",\n           \"#c2bfd7\", \"#cde0cc\", \"#f7bfbf\", \"#b1ddf0\"]\n\n# 语义 → 颜色（全文统一：同一语义永远是同一色）\nCOLORS = {\n    \"main\":   \"#5b99c5\",   # 本文方法 / 主方案（最突出）\n    \"cmp_a\":  \"#faa256\",   # 对比方案 A\n    \"cmp_b\":  \"#badaba\",   # 对比方案 B\n    \"cmp_c\":  \"#f0afaf\",   # 对比方案 C\n    \"base\":   \"#c2bfd7\",   # 基线 / 参考标准（虚线，lw 1.8）\n    \"aux\":    \"#cde0cc\",   # 辅助基线 / 次要类别（点线）\n    \"fill\":   \"#b1ddf0\",   # 区间带 / 置信带 / 面积（alpha 0.20）\n    \"pos\":    \"#5b99c5\",   # 正向 / 提升 / 命中\n    \"neg\":    \"#f7bfbf\",   # 负向 / 下降 / 误差\n    \"ref\":    \"#555555\",   # 参考线 / 阈值线 / 零轴\n    \"text\":   \"#12385f\",   # 流程图与标注文字（深蓝）\n}\nLINESTYLES = {\"base\": \"--\", \"aux\": \":\"}     # 其余实线\nALPHA_FILL = 0.20\n\n# 热力图 colormap（低 → 高）\nCMAP_SEQ = [\"#cde0cc\", \"#badaba\", \"#b1ddf0\", \"#5b99c5\"]              # 全为非负\nCMAP_DIV = [\"#f0afaf\", \"#f7bfbf\", \"#ffffff\", \"#b1ddf0\", \"#5b99c5\"]   # 含正负（发散）\n\nFIG_FONT, FIG_DPI = [\"SimHei\", \"Microsoft YaHei\", \"Source Han Sans CN\", \"STSong\"], 150\n# matplotlib.rcParams.update({\n#     \"font.sans-serif\": FIG_FONT, \"axes.unicode_minus\": False,\n#     \"axes.grid\": True, \"grid.alpha\": 0.3, \"font.size\": 10,\n#     \"figure.dpi\": FIG_DPI, \"savefig.dpi\": FIG_DPI,\n# })\n",
+    "owner": "c夏",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-12-23T03:05:08.704Z"
   }
 }

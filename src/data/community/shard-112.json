@@ -154,5 +154,15 @@
     "downvotes": 0,
     "upvoteDifference": 1,
     "updatedAt": "2026-10-15T02:41:22.344Z"
+  },
+  "17776": {
+    "id": 17776,
+    "title": "换装",
+    "description": "GPT：[img_1]的服装图案和印花去掉，改成纯灰色，裤子不变。 \n香蕉3：[img_1]的上身衣服随机穿上[img_2]、[img_3]、[img_4]的衣服，[img_1]的裤子改成[img_5]的裤子，整体感觉干净、色彩清透。保持主体的所有细节完全一致。",
+    "owner": "LiuQing",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "updatedAt": "2026-12-23T00:29:38.213Z"
   }
 }
