@@ -301,7 +301,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
               </Flex>
 
               {/* AUTHOR'S NOTE */}
-              {prompt.notes && (
+              {prompt.notes?.trim() && (
                 <div
                   style={{
                     padding: "14px 16px",
@@ -312,7 +312,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
                   <Eyebrow>
                     <Translate id="prompt.authorNote">作者备注</Translate>
                   </Eyebrow>
-                  <p style={{ margin: "6px 0 0", fontSize: 14, lineHeight: 1.6, color: "var(--ifm-color-content-secondary)" }}>
+                  <p style={{ margin: "6px 0 0", fontSize: 14, lineHeight: 1.6, color: "var(--ifm-color-content-secondary)", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
                     {prompt.notes}
                   </p>
                 </div>

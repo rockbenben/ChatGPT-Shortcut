@@ -30,6 +30,8 @@ interface PromptDetailModalProps {
     vote?: number;
     copyCount?: number;
     share?: boolean;
+    detailUrl?: string;
+    trackingId?: number | string;
   };
 }
 
@@ -79,9 +81,6 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
   );
 
   if (!data) return null;
-
-  const isDataCard = !data.owner;
-  const showViewDetails = !data.owner;
 
   return (
     <Modal
@@ -188,7 +187,7 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
                 <Eyebrow>
                   <Translate id="prompt.content">提示词内容</Translate>
                 </Eyebrow>
-                <CopyButton text={filledPrompt} trackingId={isDataCard ? data.id : undefined} variant="primary" size="middle">
+                <CopyButton text={filledPrompt} trackingId={data.trackingId} variant="primary" size="middle">
                   {hasFilledValues ? <Translate id="prompt.copyFilled">复制已填内容</Translate> : undefined}
                 </CopyButton>
               </Flex>
@@ -255,13 +254,13 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
         </div>
 
         {/* Footer Section */}
-        {(Boolean(data.tags?.length) || showViewDetails) && (
+        {(Boolean(data.tags?.length) || Boolean(data.detailUrl)) && (
           <div className={modalStyles.modalFooter}>
             <Flex justify="space-between" align="center" wrap="wrap" gap={12}>
               <div style={{ flex: 1, minWidth: 0 }}>{data.tags && <PromptCardTag tags={data.tags} />}</div>
 
-              {showViewDetails && (
-                <ActionLink to={`/prompt/${data.id}`} variant="plain" icon={<InfoCircleOutlined />}>
+              {data.detailUrl && (
+                <ActionLink to={data.detailUrl} variant="plain" icon={<InfoCircleOutlined />}>
                   <Translate id="action.viewDetails">查看详情</Translate>
                 </ActionLink>
               )}

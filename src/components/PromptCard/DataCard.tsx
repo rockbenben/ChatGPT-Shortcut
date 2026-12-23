@@ -56,6 +56,8 @@ const DataCardComponent = ({ data: user, copyCount, isFavorite, isLoggedIn, onTo
       tags: user.tags,
       website: user.website,
       copyCount: copyCount,
+      detailUrl: `/prompt/${user.id}`,
+      trackingId: user.id,
     });
   }, [onOpenModal, user.id, userInfo, user.tags, user.website, copyCount]);
 

@@ -58,6 +58,7 @@ const CommunityCardComponent = ({ data: user, isFavorite, isLoggedIn, onToggleFa
       owner: user.owner,
       vote: user.upvoteDifference,
       copyCount: user.copyCount,
+      detailUrl: `/community-prompt?id=${user.id}`,
     });
   }, [onOpenModal, user]);
 

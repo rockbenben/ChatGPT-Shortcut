@@ -242,11 +242,14 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
         const itemData = data[currentLanguage] || data["zh-Hans"] || data["en"];
         const isDataCard = !!(itemData && itemData.title);
 
+        const convertNote = `从社区提示词转换（原ID: ${data.id}）`;
+        const originalNotes = isDataCard ? undefined : data.notes?.trim();
+
         const promptData = {
           title: isDataCard ? itemData.title : data.title,
           description: isDataCard ? itemData.prompt : data.description,
           remark: isDataCard ? itemData.remark : data.remark,
-          notes: `从社区提示词转换（原ID: ${data.id}）`,
+          notes: originalNotes ? `${originalNotes}\n\n${convertNote}` : convertNote,
           share: false,
         };
 
