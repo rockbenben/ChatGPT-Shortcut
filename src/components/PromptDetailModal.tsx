@@ -21,6 +21,7 @@ interface PromptDetailModalProps {
     id: string | number;
     title: string;
     description?: string;
+    notes?: string;
     prompt: string;
     remark?: string;
     tags?: TagType[];
@@ -55,7 +56,10 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
     [placeholders, placeholderValues],
   );
   const filledPrompt = useMemo(() => applyPlaceholders(rawPrompt, placeholderValues), [rawPrompt, placeholderValues]);
-  const filledTranslation = applyPlaceholders(data?.description || "", placeholderValues);
+  const filledTranslation = useMemo(
+    () => (data?.description ? applyPlaceholders(data.description, placeholderValues) : ""),
+    [data?.description, placeholderValues],
+  );
 
   const handleSelectPlaceholder = useCallback((key: string) => {
     setFocusState((prev) => ({ key, nonce: prev.nonce + 1 }));
@@ -207,7 +211,7 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
 
             {/* Translation */}
             {data.description && data.description !== data.prompt && (
-              <div className={modalStyles.translationBox}>
+              <div className={modalStyles.secondaryBox}>
                 <Flex justify="space-between" align="center" gap={8}>
                   <Eyebrow>
                     <Translate id="prompt.translation">译文</Translate>
@@ -224,6 +228,26 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
                     overflowWrap: "anywhere",
                   }}>
                   {filledTranslation}
+                </Typography.Paragraph>
+              </div>
+            )}
+
+            {/* Author's Note */}
+            {data.notes?.trim() && (
+              <div className={modalStyles.secondaryBox}>
+                <Eyebrow>
+                  <Translate id="prompt.authorNote">作者备注</Translate>
+                </Eyebrow>
+                <Typography.Paragraph
+                  style={{
+                    margin: "6px 0 0",
+                    lineHeight: 1.65,
+                    fontSize: 13.5,
+                    color: "var(--ifm-color-content-secondary)",
+                    whiteSpace: "pre-wrap",
+                    overflowWrap: "anywhere",
+                  }}>
+                  {data.notes}
                 </Typography.Paragraph>
               </div>
             )}

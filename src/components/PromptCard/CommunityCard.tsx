@@ -52,7 +52,7 @@ const CommunityCardComponent = ({ data: user, isFavorite, isLoggedIn, onToggleFa
       id: user.id,
       title: user.title,
       prompt: user.description,
-      description: user.notes,
+      notes: user.notes,
       remark: user.remark,
       tags: user.tags,
       owner: user.owner,
