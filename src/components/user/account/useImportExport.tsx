@@ -64,6 +64,7 @@ export function useImportExport({ getUserAuth, currentLanguage, refreshUserAuth 
           ...(p.title && { title: p.title }),
           ...(p.description && { prompt: p.description }),
           ...(p.remark && { remark: p.remark }),
+          ...(p.notes && { notes: p.notes }),
         })),
       ];
 
