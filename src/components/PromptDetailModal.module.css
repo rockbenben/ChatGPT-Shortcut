@@ -48,7 +48,7 @@
   word-break: break-word;
 }
 
-.translationBox {
+.secondaryBox {
   display: flex;
   flex-direction: column;
   padding: 14px 16px;
@@ -94,7 +94,7 @@
     line-height: 1.7;
   }
 
-  .translationBox {
+  .secondaryBox {
     padding: 12px 14px;
   }
 
