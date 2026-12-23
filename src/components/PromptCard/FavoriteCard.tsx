@@ -67,6 +67,8 @@ const FavoriteCardComponent = ({ data: user, sortable, onRemoveFavorite, onOpenM
         tags: tags,
         website: website,
         copyCount: copyCount,
+        detailUrl: `/prompt/${user.id}`,
+        trackingId: user.id,
       });
     } else {
       onOpenModal?.({
@@ -78,9 +80,10 @@ const FavoriteCardComponent = ({ data: user, sortable, onRemoveFavorite, onOpenM
         tags: tags,
         owner: owner,
         vote: user.upvoteDifference,
+        detailUrl: isUnavailable ? undefined : `/community-prompt?id=${user.id}`,
       });
     }
-  }, [onOpenModal, isDataCard, user, title, prompt, description, notes, remark, tags, website, owner, copyCount]);
+  }, [onOpenModal, isDataCard, isUnavailable, user, title, prompt, description, notes, remark, tags, website, owner, copyCount]);
 
   const renderUnavailableBanner = () => {
     if (!isUnavailable) return null;

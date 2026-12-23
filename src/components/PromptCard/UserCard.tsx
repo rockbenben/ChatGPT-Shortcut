@@ -54,6 +54,7 @@ const UserCardComponent = ({ data: user, sortable, onEdit, onDelete, onOpenModal
       vote: user.upvoteDifference,
       copyCount: user.copyCount,
       share: user.share,
+      detailUrl: user.share ? `/community-prompt?id=${user.id}` : undefined,
     });
   }, [onOpenModal, user]);
 
