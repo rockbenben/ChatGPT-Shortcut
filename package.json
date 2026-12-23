@@ -38,7 +38,7 @@
     "@giphy/react-components": "^10.2.1",
     "@mdx-js/react": "^3.1.1",
     "antd": "^6.7.4",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "boring-avatars": "^2.0.4",
     "clsx": "^2.1.1",
     "copy-text-to-clipboard": "^3.2.2",
@@ -59,10 +59,11 @@
     "typescript": "~6.0.3"
   },
   "resolutions": {
-    "@ant-design/cssinjs": "2.1.2",
+    "@ant-design/cssinjs": "2.2.0",
     "css-what": "8.1.0",
     "js-cookie": "3.0.8",
-    "serialize-javascript": "7.1.5",
+    "parse5": "8.1.1",
+    "serialize-javascript": "7.1.6",
     "tinypool": "2.2.0",
     "uuid": "11.1.1",
     "websocket-driver": "0.8.3"
