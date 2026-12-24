@@ -34,10 +34,18 @@ jobs:
       - name: 🚚 Get latest code
         uses: actions/checkout@v7
         with:
-          # 获取所有标记和分支的所有历史记录（updatetime 必须，否则每次都会变化）
+          # 获取完整提交历史供 Docusaurus showLastUpdateTime 读取文档更新时间；
+          # filter: blob:none 跳过历史旧文件 blob，大幅缩短克隆耗时。
           fetch-depth: 0
+          filter: blob:none
           # 如果你文档需要 Git 子模块，取消注释下一行
           # submodules: true
+
+      - name: Disable git rename detection for blobless log
+        # Docusaurus 通过 `git log --format=... --name-status` 计算文档更新时间；
+        # blob:none 克隆下默认 diff.renames=true 会懒拉取历史 blob 导致卡慢，
+        # 关掉后只读 tree 元数据（~1s），且 Docusaurus 本身只取最后一个路径名、结果一致。
+        run: git config diff.renames false
 
       - name: Setup Node.js
         uses: actions/setup-node@v7

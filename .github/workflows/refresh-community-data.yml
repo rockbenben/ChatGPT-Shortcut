@@ -1,0 +1,63 @@
+name: 🔄 Refresh Community Corpus Baseline
+
+# 每 4 周将 speedup/data-retrieval 的社区分片基线同步回仓库一次（GitHub Actions schedule 需放在默认分支 main）。
+# 日常 6 天定时部署走 Actions Cache 滚存增量，避免频繁提交分片 diff 导致仓库历史膨胀。
+on:
+  schedule:
+    # 每周日 UTC 18:00（北京时间周一 02:00）唤醒，再由 4 周模判断精确按每 28 天执行一次。
+    - cron: "0 18 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-community-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh src/data/community on speedup/data-retrieval
+    if: github.repository_owner == 'rockbenben' # fork 跳过以免无权限或误提交
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check 4-week schedule gate
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( ($(date +%s) / 604800) % 4 )) -ne 0 ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping: not a 4-week boundary"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 🚚 Checkout speedup/data-retrieval
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: speedup/data-retrieval
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Run yarn gen:community (zero npm deps)
+        if: steps.gate.outputs.run == 'true'
+        run: node scripts/genCommunityData.mjs
+
+      - name: Commit and push baseline if changed
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          if [ -z "$(git status --porcelain src/data/community)" ]; then
+            echo "No changes in src/data/community/"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- src/data/community/
+          git commit -m "chore(data): refresh community prompts and shard manifest"
+          git push origin HEAD:speedup/data-retrieval

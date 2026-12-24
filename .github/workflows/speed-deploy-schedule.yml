@@ -1,0 +1,19 @@
+name: ⏰ Scheduled Speed Deploy
+
+# GitHub Actions 的 schedule 仅从默认分支（main）触发，
+# 因此由本文件定时调用 speedup/data-retrieval 的可复用部署流程。
+on:
+  schedule:
+    # 每 6 天运行一次（1/7/13/19/25/31 日 UTC 19:00 = 北京时间次日 03:00，早于 IndexNow 的 UTC 20:00）。
+    # 最大间隔 ≤6 天，严格小于 GitHub Actions Cache 7 天未命中淘汰窗口，保证社区语料缓存持续命中。
+    - cron: "0 19 */6 * *"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    if: github.repository_owner == 'rockbenben' # fork 无对应部署目标与变量，跳过以免 CI 报错
+    permissions:
+      contents: write
+    uses: rockbenben/ChatGPT-Shortcut/.github/workflows/main.yml@speedup/data-retrieval
+    with:
+      ref: speedup/data-retrieval

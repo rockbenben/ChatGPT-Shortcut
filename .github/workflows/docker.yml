@@ -63,7 +63,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || '' }}
-          fetch-depth: 0 # showLastUpdateTime 需要完整 git 历史读取文档最后更新时间
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -133,7 +132,6 @@ jobs:
         with:
           # 关键：离线镜像取 offline 分支当前代码，不是 tag 指向的提交
           ref: offline
-          fetch-depth: 0
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
