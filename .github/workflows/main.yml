@@ -5,19 +5,40 @@ on:
     branches:
       - speedup/data-retrieval
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: "Branch or ref to build and deploy"
+        type: string
+        default: speedup/data-retrieval
+
+concurrency:
+  # 固定分组名：让 push（refs/heads/speedup/data-retrieval）与 main 的定时调用共用同一把发布锁。
+  group: deploy-speed
+  cancel-in-progress: false
 
 jobs:
-  web-deploy:
-    name: 🎉 Deploy
+  build:
+    name: 🔨 Typecheck & Build
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
     steps:
       - name: 🚚 Get latest code
         uses: actions/checkout@v7
         with:
-          # 获取所有标记和分支的所有历史记录（updatetime 必须，否则每次都会变化）
+          ref: ${{ inputs.ref }}
+          # 获取完整提交历史供 Docusaurus showLastUpdateTime 读取文档更新时间；
+          # filter: blob:none 跳过历史上所有旧文件 blob（避免拉取历年社区分片变更），大幅缩短克隆耗时。
           fetch-depth: 0
-          # 如果你文档需要 Git 子模块，取消注释下一行
-          # submodules: true
+          filter: blob:none
+
+      - name: Disable git rename detection for blobless log
+        # Docusaurus 通过 `git log --format=... --name-status` 计算文档更新时间；
+        # blob:none 克隆下默认 diff.renames=true 会在删+增提交里懒拉取历史 blob 导致卡慢，
+        # 关掉 rename 检测后只读 tree 元数据（~1s），且 Docusaurus 本身只取最后一个路径名、结果一致。
+        run: git config diff.renames false
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -34,6 +55,17 @@ jobs:
       # 生成器在这里首次产出 5022 个薄壳，随后 prebuild 命中 .genstamp 快路径（~0.2s）。
       - name: Typecheck
         run: yarn typecheck
+      - name: Cache community corpus
+        # 用 GitHub Actions Cache 跨构建滚存社区分片，避免日常频繁把数据提交进 git；
+        # key 带入仓库里 _manifest.json 的哈希：每 4 周更新仓库基线后自动切到新前缀，
+        # 不会用旧缓存覆盖刚提交的新基线。仅缓存分片与清单，不动入库的 _locales.json。
+        uses: actions/cache@v6
+        with:
+          path: |
+            src/data/community/_manifest.json
+            src/data/community/shard-*.json
+          key: community-corpus-v1-${{ hashFiles('src/data/community/_manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: community-corpus-v1-${{ hashFiles('src/data/community/_manifest.json') }}-
       - name: Cache community sitemap locales
         uses: actions/cache@v6
         with:
@@ -48,16 +80,88 @@ jobs:
           REQUIRE_SNAPSHOT: "1"
           COMMUNITY_ZH_ALTERNATES: ${{ vars.COMMUNITY_ZH_ALTERNATES }}
 
+      - name: Pack build output
+        # 打包成单文件 tar 再传 artifact，避免 1.5 万个小文件在上传/解压时消耗大量元数据开销。
+        run: tar -cf "$RUNNER_TEMP/site-build.tar" build
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-build
+          path: ${{ runner.temp }}/site-build.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  browser-regression:
+    name: 🧪 Browser Regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Generate build inputs
+        run: node scripts/generate.mjs --prod
+        env:
+          REQUIRE_SNAPSHOT: "1"
+
       - name: Browser regression checks
         env:
           BUILD_DIR: ${{ runner.temp }}/aishort-es
         run: |
+          set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/browser-tests"
           source "$RUNNER_TEMP/browser-tests/bin/activate"
           python -m pip install playwright==1.66.1
           node scripts/buildPhased.mjs --locale es --out-dir "$BUILD_DIR"
-          python -B scripts/checkPromptPages.py
-          python -B scripts/checkSpaceSync.py
+          # 两个套件均只读 BUILD_DIR 且各自启动独立无头浏览器、无端口占用，并行执行压缩总耗时。
+          python -B scripts/checkPromptPages.py > "$RUNNER_TEMP/prompt-pages.log" 2>&1 &
+          pid_pages=$!
+          python -B scripts/checkSpaceSync.py > "$RUNNER_TEMP/space-sync.log" 2>&1 &
+          pid_sync=$!
+          status=0
+          wait "$pid_pages" || status=1
+          wait "$pid_sync" || status=1
+          echo "=== checkPromptPages.py ==="
+          cat "$RUNNER_TEMP/prompt-pages.log"
+          echo "=== checkSpaceSync.py ==="
+          cat "$RUNNER_TEMP/space-sync.log"
+          exit "$status"
+
+  deploy:
+    name: 🎉 Deploy
+    needs: [build, browser-regression]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: site-build
+          path: ${{ runner.temp }}
+
+      - name: Extract build output
+        run: tar -xf "$RUNNER_TEMP/site-build.tar"
 
       # - name: Deploy to EdgeOne Pages
       #   run: npx edgeone pages deploy ./build --name aishort --token ${{ secrets.EDGEONE_API_TOKEN }}
