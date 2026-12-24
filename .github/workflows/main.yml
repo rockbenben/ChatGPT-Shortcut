@@ -1,0 +1,53 @@
+# offline 分支的离线校验 CI：仅做类型检查、离线自检与完整构建，不部署也不访问远端 API。
+name: "✅ CI: offline typecheck & build"
+
+on:
+  push:
+    branches:
+      - offline
+  pull_request:
+    branches:
+      - offline
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: ✅ Offline Typecheck & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v7
+        with:
+          # 获取完整提交历史供 Docusaurus showLastUpdateTime 读取文档更新时间；
+          # filter: blob:none 跳过历史旧文件 blob，大幅缩短克隆耗时。
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Disable git rename detection for blobless log
+        # Docusaurus 通过 `git log --format=... --name-status` 计算文档更新时间；
+        # blob:none 克隆下默认 diff.renames=true 会懒拉取历史 blob 导致卡慢，
+        # 关掉后只读 tree 元数据（~1s），且 Docusaurus 本身只取最后一个路径名、结果一致。
+        run: git config diff.renames false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Typecheck
+        run: yarn typecheck
+
+      - name: Build website
+        run: yarn build
