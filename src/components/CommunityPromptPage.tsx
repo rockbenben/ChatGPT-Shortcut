@@ -1,4 +1,4 @@
-import React, { Suspense, useContext, useCallback, useMemo, useState, useEffect } from "react";
+import React, { Suspense, useContext, useCallback, useMemo, useState } from "react";
 import { Space, Flex, Button, Skeleton } from "antd";
 import { HeartOutlined, HeartFilled, UserOutlined, UpOutlined, DownOutlined, HomeOutlined, FileSearchOutlined, WarningOutlined } from "@ant-design/icons";
 import Layout from "@theme/Layout";
@@ -6,6 +6,7 @@ import Head from "@docusaurus/Head";
 import Translate, { translate } from "@docusaurus/Translate";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { CopyButton } from "@site/src/components/CopyButton";
+import { usePromptDraft } from "@site/src/hooks/usePromptDraft";
 import { PromptPlaceholderBar } from "@site/src/components/PromptPlaceholderBar";
 import { SiteBreadcrumb } from "@site/src/components/SiteBreadcrumb";
 import { SharePopoverButton } from "@site/src/components/SharePopoverButton";
@@ -17,6 +18,7 @@ import { EmptyState } from "@site/src/components/EmptyState";
 import { ActionLink } from "@site/src/components/ActionLink";
 import { toBcp47 } from "@site/src/utils/i18n";
 import { lazyWithRetry } from "@site/src/utils/lazyRetry";
+import { ForumContext, publicationDate } from "./forumMarkup";
 import { DeferredComments } from "./DeferredComments";
 
 const LoginModal = lazyWithRetry(() =>
@@ -68,14 +70,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
   const charCount = rawPrompt.length;
   const tokenCount = useMemo(() => estimateTokens(rawPrompt), [rawPrompt]);
 
-  const [placeholderValues, setPlaceholderValues] = useState<Record<string, string>>({});
-  const [focusState, setFocusState] = useState<{ key: string | null; nonce: number }>({ key: null, nonce: 0 });
-
-  useEffect(() => {
-    setPlaceholderValues({});
-    setFocusState({ key: null, nonce: 0 });
-  }, [prompt?.id, rawPrompt]);
-
+  const { placeholderValues, setPlaceholderValues, focusState, setFocusState } = usePromptDraft(`/community-prompt?id=${prompt?.id}`, rawPrompt);
   const placeholders = useMemo(() => extractPlaceholders(rawPrompt), [rawPrompt]);
   const hasFilledValues = useMemo(
     () => placeholders.some((key) => Boolean(getPlaceholderValue(placeholderValues, key)?.trim())),
@@ -192,7 +187,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
             fullPage
             icon={<FileSearchOutlined />}
             title={<Translate id="community.notFound">提示词未找到</Translate>}
-            description={<Translate id="community.notFoundDesc">该提示词可能已被删除或设为私有</Translate>}
+            description={<Translate id="community.notFoundDesc">提示词可能已删除或设为私密</Translate>}
             action={
               <ActionLink to="/community-prompts" variant="primary">
                 <Translate id="community.backToList">返回列表</Translate>
@@ -213,6 +208,9 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
   // 换取各语言用户落地到本地化界面。与 sitemap 的 per-locale 注入保持一致。
   const localePrefix = i18n.currentLocale === i18n.defaultLocale ? "" : `/${i18n.currentLocale}`;
   const canonicalUrl = `${siteConfig.url}${localePrefix}/community-prompt?id=${prompt.id}`;
+  // 只标记资料完整的社区主帖。投票也会改变 updatedAt，不能用它推断发布时间。
+  const published = publicationDate(prompt.createdAt);
+  const forum = Boolean(prompt.owner?.trim() && published && rawPrompt.trim());
 
   return (
     <Layout title={seoTitle} description={seoDescription}>
@@ -226,7 +224,18 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
         <meta name="twitter:title" content={seoTitle} />
         <meta name="twitter:description" content={seoDescription} />
       </Head>
-      <main className="community-prompt-main" style={{ minHeight: "100vh" }}>
+      <main
+        className="community-prompt-main"
+        style={{ minHeight: "100vh" }}
+        itemScope={forum}
+        itemType={forum ? "https://schema.org/DiscussionForumPosting" : undefined}>
+        {forum && (
+          <>
+            <link itemProp="url" href={canonicalUrl} />
+            <meta itemProp="datePublished" content={published} />
+            <meta itemProp="text" content={[prompt.remark, rawPrompt, prompt.notes].filter((part) => part?.trim()).join("\n\n")} />
+          </>
+        )}
         <div className="container">
           <SiteBreadcrumb
             items={[
@@ -234,7 +243,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
                 to: "/",
                 title: (
                   <>
-                    <HomeOutlined />
+                    <HomeOutlined aria-hidden />
                     <span>
                       <Translate id="link.home">首页</Translate>
                     </span>
@@ -245,36 +254,29 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
                 to: "/community-prompts",
                 title: <Translate id="link.communityPrompts">社区提示词</Translate>,
               },
-              { title: prompt.title },
             ]}
             style={{ marginBottom: 12 }}
           />
 
           <div className="comp-sheet-card">
             <Flex vertical gap={24}>
-              {/* TOP META ROW: eyebrow (id + author) + reading metrics */}
-              <Flex justify="space-between" align="center" wrap gap={8}>
-                <Eyebrow>
-                  <span>#{prompt.id}</span>
+              {/* HERO: title + meta line（owner · chars · tokens 用 Space split 串起来） */}
+              <Flex vertical gap={10}>
+                <h1 className="comp-sheet-title" itemProp={forum ? "headline" : undefined}>{prompt.title}</h1>
+                <Space separator={<Dot />} wrap style={{ fontSize: 13, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)" }}>
                   {prompt.owner && (
-                    <>
-                      <Dot />
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                        <UserOutlined />
-                        {prompt.owner}
-                      </span>
-                    </>
+                    <span itemProp={forum ? "author" : undefined} itemScope={forum} itemType={forum ? "https://schema.org/Person" : undefined}>
+                      <UserOutlined style={{ marginInlineEnd: 4 }} />
+                      <span itemProp={forum ? "name" : undefined}>{prompt.owner}</span>
+                    </span>
                   )}
-                </Eyebrow>
-                <Eyebrow>
-                  <span style={monoNum}>{charCount.toLocaleString(bcp47Locale)}</span> <Translate id="prompt.chars">字</Translate>
-                  <Dot />
-                  <span style={monoNum}>~{tokenCount.toLocaleString(bcp47Locale)}</span> tokens
-                </Eyebrow>
+                  {/* 显式传页面 locale：裸 toLocaleString() 跟的是宿主 locale，会和界面语言错配 */}
+                  <span style={monoNum}>
+                    <Translate id="prompt.charCount" values={{ count: charCount.toLocaleString(bcp47Locale) }}>{"{count} 字符"}</Translate>
+                  </span>
+                  <span style={monoNum}>≈ {tokenCount.toLocaleString(bcp47Locale)} tokens</span>
+                </Space>
               </Flex>
-
-              {/* TITLE: clamp 字体大小，居左自流 */}
-              <h1 className="comp-sheet-title">{prompt.title}</h1>
 
               {/* REMARK: 带背景的左竖线引语 */}
               {prompt.remark && <blockquote className="comp-sheet-remark">{prompt.remark}</blockquote>}
@@ -373,7 +375,9 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
                 </>
               )}
             </Eyebrow>
-            <DeferredComments pageId={prompt.id} type="userprompt" onCountChange={setCommentCount} />
+            <ForumContext.Provider value={forum}>
+              <DeferredComments pageId={prompt.id} type="userprompt" onCountChange={setCommentCount} />
+            </ForumContext.Provider>
           </Flex>
         </div>
       </main>

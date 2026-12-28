@@ -1,4 +1,4 @@
-import { Input, Typography, Alert } from "antd";
+import { Input, Alert } from "antd";
 import { useMemo } from "react";
 import type { ComponentPropsWithRef } from "react";
 import Translate, { translate } from "@docusaurus/Translate";
@@ -41,39 +41,22 @@ const PromptEditorFormItem: React.FC<Props> = ({ value = "", onChange, ...inputP
         maxLength={SAFE_CHAR_LIMIT}
         placeholder={translate({
           id: "placeholder.promptContent",
-          message: "在此输入详细的提示词内容…",
+          message: "把[本周完成的事项]整理成周报，列出成果和下一步计划。",
         })}
         aria-label={translate({ id: "label.promptContent", message: "提示词内容" })}
         status={isDanger ? "warning" : undefined}
       />
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: 8,
-          marginTop: 6,
-        }}>
-        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 4, minWidth: 0, flex: 1 }}>
+      <details className="prompt-editor-stats">
+        <summary style={{ color: statusColor }}>
+          <Translate id="prompt.charCount" values={{ count: value.length.toLocaleString(bcp47Locale) }}>{"{count} 字符"}</Translate>
+        </summary>
+        <div>
+          <span>≈ {tokens.toLocaleString(bcp47Locale)} tokens</span>
           {placeholders.map((key) => (
-            <span key={key} className="prompt-placeholder-chip" style={{ fontSize: 11.5 }}>
-              [{key}]
-            </span>
+            <span key={key} className="prompt-placeholder-chip">[{key}]</span>
           ))}
         </div>
-        <Typography.Text
-          style={{
-            color: statusColor,
-            fontSize: 11.5,
-            fontFamily: "var(--site-font-mono)",
-            fontVariantNumeric: "tabular-nums",
-            flexShrink: 0,
-            marginInlineStart: "auto",
-          }}>
-          {value.length.toLocaleString(bcp47Locale)} <Translate id="prompt.charsLabel">字符</Translate> · ≈ {tokens.toLocaleString(bcp47Locale)} tokens
-        </Typography.Text>
-      </div>
+      </details>
 
       {showWarning && (
         <Alert

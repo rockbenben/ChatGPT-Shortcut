@@ -33,18 +33,12 @@ const EMPTY_SNAPSHOT = {
 
 // 返回 { data, headers }；list 端点需要 ETag 写进 snapshot 给 lscache prime 用
 async function fetchJson(url, init = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-  try {
-    const res = await fetch(url, { ...init, signal: controller.signal });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} ${res.statusText} for ${url}`);
-    }
-    const data = await res.json();
-    return { data, headers: res.headers };
-  } finally {
-    clearTimeout(timer);
+  const res = await fetch(url, { ...init, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} ${res.statusText} for ${url}`);
   }
+  const data = await res.json();
+  return { data, headers: res.headers };
 }
 
 async function fetchListIds(sortField) {

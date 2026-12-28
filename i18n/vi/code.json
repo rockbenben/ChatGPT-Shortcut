@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "Đăng nhập để xem tài khoản"
   },
+  "action.preview": {
+    "message": "Xem trước"
+  },
   "action.add": {
     "message": "Thêm"
   },
@@ -24,7 +27,7 @@
     "message": "Đóng"
   },
   "action.convertToPrivate": {
-    "message": "Chuyển thành Riêng tư"
+    "message": "Lưu riêng tư"
   },
   "action.copy": {
     "message": "Sao chép"
@@ -72,13 +75,13 @@
     "message": "Lưu"
   },
   "action.sendLink": {
-    "message": "Nhận Liên kết Đăng nhập"
+    "message": "Nhận liên kết đăng nhập"
   },
   "action.sendResetEmail": {
     "message": "Gửi Email Đặt lại"
   },
   "action.share": {
-    "message": "Chia sẻ"
+    "message": "Chia sẻ liên kết"
   },
   "action.showTags": {
     "message": "Hiện thẻ"
@@ -132,13 +135,13 @@
     "message": "Xác nhận xóa"
   },
   "button.export": {
-    "message": "Xuất dữ liệu"
+    "message": "Xuất"
   },
   "button.exportPrompts": {
     "message": "Xuất Prompt"
   },
   "button.import": {
-    "message": "Nhập dữ liệu"
+    "message": "Nhập"
   },
   "button.importPrompts": {
     "message": "Nhập Prompt"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "Mạng hoặc dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau."
   },
-  "community.heading": {
-    "message": "Cộng đồng Prompt AI"
-  },
   "community.loading": {
     "message": "Đang tải..."
   },
@@ -201,13 +201,10 @@
     "message": "Không tìm thấy Prompt"
   },
   "community.notFoundDesc": {
-    "message": "Prompt này có thể đã bị xóa hoặc được đặt thành riêng tư"
+    "message": "Prompt này có thể đã bị xóa hoặc chuyển sang riêng tư"
   },
   "community.seoSuffix": {
     "message": "Prompt cộng đồng"
-  },
-  "community.tagline": {
-    "message": "Các prompt AI do người dùng đóng góp và chia sẻ. Sắp xếp theo mới nhất hoặc nhiều lượt thích nhất, hỗ trợ tìm kiếm và lọc. Đăng nhập để thích và lưu."
   },
   "community.title": {
     "message": "Cộng đồng Prompt AI"
@@ -239,6 +236,9 @@
   "faq.usage.q": {
     "message": "Cách sử dụng prompt này?"
   },
+  "feedback.maintainer": {
+    "message": "Người bảo trì"
+  },
   "feedback.description": {
     "message": "Phản hồi của bạn rất quan trọng với chúng tôi!"
   },
@@ -248,12 +248,6 @@
   "feedback.responseTime": {
     "message": "Thường trả lời trong vòng 24 giờ"
   },
-  "feedback.spec_label": {
-    "message": "Kênh mở"
-  },
-  "feedback.subtitle": {
-    "message": "Báo lỗi, đề xuất tính năng, câu hỏi sử dụng — mọi ý kiến đều được chào đón"
-  },
   "feedback.title": {
     "message": "Phản hồi & Góp ý"
   },
@@ -261,7 +255,7 @@
     "message": "Báo lỗi"
   },
   "feedback.type.help": {
-    "message": "Câu hỏi sử dụng"
+    "message": "Trợ giúp sử dụng"
   },
   "feedback.type.suggestion": {
     "message": "Đề xuất tính năng"
@@ -281,14 +275,17 @@
   "filter.operator.any.tip": {
     "message": "Hiển thị prompt khớp với bất kỳ tag nào được chọn"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} và hơn thế nữa"
-  },
   "homepage.description": {
     "message": "Các mẫu prompt AI tuyển chọn cho viết, lập trình và dịch thuật. Sao chép chỉ với một cú nhấp để dán vào ChatGPT, Claude hoặc Gemini để có đầu ra chính xác."
   },
+  "homepage.allPrompts": {
+    "message": "Tất cả prompt"
+  },
+  "homepage.featured": {
+    "message": "Nổi bật"
+  },
   "homepage.slogan": {
-    "message": "Prompt AI chọn lọc, sẵn sàng sử dụng chỉ với một cú nhấp"
+    "message": "Prompt chuẩn, AI hiểu đúng ý bạn"
   },
   "homepage.title": {
     "message": "Thư viện Prompt AI cho ChatGPT, Claude và Gemini"
@@ -318,10 +315,13 @@
     "message": "Vui lòng nhập mã đặt lại"
   },
   "input.search.placeholder": {
-    "message": "viết, dịch…"
+    "message": "Tìm prompt"
   },
-  "label.agree": {
-    "message": "Đồng ý"
+  "label.agreement": {
+    "message": "Tôi đồng ý với {terms} và {privacy}"
+  },
+  "label.optional": {
+    "message": "tùy chọn"
   },
   "label.promptContent": {
     "message": "Nội dung Prompt"
@@ -330,13 +330,13 @@
     "message": "Ghi chú"
   },
   "label.promptRemark": {
-    "message": "Cách sử dụng"
+    "message": "Công dụng"
   },
   "label.promptTitle": {
-    "message": "Tên Prompt"
+    "message": "Tên"
   },
   "label.sharePrompt": {
-    "message": "Chia sẻ lên trang cộng đồng — người khác có thể xem và lưu"
+    "message": "Đăng công khai lên cộng đồng"
   },
   "label.shareStatePrivate": {
     "message": "Chỉ mình bạn nhìn thấy"
@@ -389,6 +389,9 @@
   "link.terms": {
     "message": "Điều khoản dịch vụ"
   },
+  "login.or": {
+    "message": "Hoặc"
+  },
   "login.google.button": {
     "message": "Đăng nhập bằng Google"
   },
@@ -405,10 +408,10 @@
     "message": "Đã có tài khoản?"
   },
   "login.method.code": {
-    "message": "Đăng nhập không cần mật khẩu"
+    "message": "Liên kết email"
   },
   "login.method.password": {
-    "message": "Đăng nhập bằng mật khẩu"
+    "message": "Mật khẩu"
   },
   "login.passwordless.info": {
     "message": "Liên kết đăng nhập sẽ được gửi đến email của bạn, nhấp để đăng nhập"
@@ -426,7 +429,7 @@
     "message": "Đăng nhập để khám phá thêm prompt cao cấp"
   },
   "login.title.forgotPassword": {
-    "message": "Lấy lại Mật khẩu"
+    "message": "Đặt lại mật khẩu"
   },
   "login.title.register": {
     "message": "Tham gia cộng đồng"
@@ -444,7 +447,7 @@
     "message": "Không thể gửi prompt, vui lòng thử lại sau"
   },
   "message.addPrompt.success": {
-    "message": "Đã gửi prompt — bạn sẽ thấy nó ở đầu Bộ sưu tập của tôi"
+    "message": "Đã tạo prompt"
   },
   "message.cache.clearError": {
     "message": "Không thể xóa cache, vui lòng thử lại sau"
@@ -459,16 +462,13 @@
     "message": "Không thể chuyển đổi, vui lòng thử lại sau"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "Đã tạo prompt riêng tư, nhưng không thể xóa mục yêu thích gốc. Vui lòng xóa thủ công để tránh trùng lặp."
+    "message": "Đã lưu prompt riêng tư. Hãy xóa mục yêu thích cũ theo cách thủ công để tránh trùng lặp"
   },
   "message.convertToPrivate.success": {
-    "message": "Đã chuyển thành prompt riêng tư"
+    "message": "Đã lưu thành prompt riêng tư"
   },
   "message.copied": {
     "message": "Đã sao chép"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "Bạn có chắc muốn xóa prompt này?"
   },
   "message.deletePrompt.confirm.title": {
     "message": "Xác nhận xóa"
@@ -522,34 +522,31 @@
     "message": "Đã nhập"
   },
   "message.loadFailed": {
-    "message": "Không thể tải dữ liệu, vui lòng thử lại sau"
+    "message": "Không tải được dữ liệu"
   },
   "message.logout.confirm.content": {
     "message": "Bạn có chắc muốn đăng xuất?"
-  },
-  "message.logout.confirm.title": {
-    "message": "Xác nhận đăng xuất"
   },
   "message.noComments": {
     "message": "Chưa có bình luận nào, hãy là người đầu tiên bình luận"
   },
   "message.noFavorites": {
-    "message": "Chưa có mục yêu thích, hãy khám phá prompt bạn thích"
+    "message": "Chưa có mục yêu thích"
   },
   "message.noPrompts": {
-    "message": "Chưa có prompt nào, hãy tạo một prompt"
+    "message": "Bạn chưa tạo prompt nào"
   },
   "message.noSpaceItems": {
-    "message": "Chưa có gì — tạo prompt hoặc đánh dấu yêu thích"
+    "message": "Chưa có prompt hay mục yêu thích"
   },
   "message.spaceConflict": {
     "message": "Đã tải các thay đổi từ thiết bị khác. Vui lòng thử lại."
   },
   "message.orderSaveFailed": {
-    "message": "Không thể lưu bố cục, vui lòng thử lại sau"
+    "message": "Không lưu được thứ tự. Hãy thử lại"
   },
   "message.orderSaved": {
-    "message": "Đã lưu bố cục"
+    "message": "Đã lưu thứ tự"
   },
   "message.postComment.error": {
     "message": "Gửi bình luận thất bại. Vui lòng thử lại sau."
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "Đã cập nhật tên người dùng"
   },
-  "modal.clearCache.title": {
-    "message": "Xóa Cache?"
-  },
   "modal.clearCache.warning": {
     "message": "Việc xóa sẽ tải lại tất cả dữ liệu."
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "Quên mật khẩu"
-  },
-  "myCollection.header.subtitle": {
-    "message": "Quản lý các prompt bạn tạo, yêu thích và thẻ tùy chỉnh"
   },
   "myCollection.header.title": {
     "message": "Bộ sưu tập của tôi"
@@ -644,8 +635,11 @@
   "myspace.assignTag": {
     "message": "Gán thẻ"
   },
+  "myspace.fallbackFailed": {
+    "message": "Không có kết quả trong bộ sưu tập. Không tải được gợi ý."
+  },
   "myspace.fallbackHint": {
-    "message": "Không tìm thấy kết quả phù hợp. Gợi ý cho bạn:"
+    "message": "Không có kết quả trong bộ sưu tập. Hãy thử các prompt sau"
   },
   "myspace.filter.all": {
     "message": "Tất cả"
@@ -681,7 +675,7 @@
     "message": "Bộ sưu tập của tôi"
   },
   "noResults.description": {
-    "message": "Thử từ khóa khác, hoặc xóa bộ lọc thẻ"
+    "message": "Thử từ khóa khác hoặc xóa bộ lọc"
   },
   "noResults.title": {
     "message": "Không tìm thấy prompt phù hợp"
@@ -690,7 +684,7 @@
     "message": "Xóa"
   },
   "placeholder.comment": {
-    "message": "Nhập bình luận tại đây... Hỗ trợ cú pháp Markdown và HTML"
+    "message": "Viết bình luận… Hỗ trợ Markdown"
   },
   "placeholder.confirmPassword": {
     "message": "Xác nhận Mật khẩu mới"
@@ -711,16 +705,16 @@
     "message": "Mật khẩu"
   },
   "placeholder.promptContent": {
-    "message": "Nhập nội dung prompt chi tiết tại đây..."
+    "message": "Viết báo cáo tuần từ [công việc đã hoàn thành trong tuần], nêu kết quả và kế hoạch tiếp theo."
   },
   "placeholder.promptNotes": {
-    "message": "Nguồn prompt, phiên bản ở ngôn ngữ khác hoặc ghi chú bổ sung (tùy chọn)"
+    "message": "Nguồn, bản dịch hoặc thông tin bổ sung"
   },
   "placeholder.promptRemark": {
-    "message": "Mô tả ngắn gọn cách sử dụng prompt này (tùy chọn)"
+    "message": "Tóm tắt công việc tuần"
   },
   "placeholder.promptTitle": {
-    "message": "Đặt tên cho prompt của bạn"
+    "message": "Trợ lý viết báo cáo tuần"
   },
   "placeholder.resetPassword.code": {
     "message": "Mã đặt lại"
@@ -731,17 +725,29 @@
   "placeholder.usernameOrEmail": {
     "message": "Tên người dùng/Email"
   },
+  "prompt.createPrivate": {
+    "message": "Tạo riêng tư"
+  },
+  "prompt.publicHint": {
+    "message": "Mọi người đều có thể xem và thêm vào mục yêu thích"
+  },
+  "prompt.privateHint": {
+    "message": "Chỉ bạn mới xem được"
+  },
+  "prompt.createPublic": {
+    "message": "Tạo và công khai"
+  },
   "prompt.authorNote": {
     "message": "Ghi chú của tác giả"
   },
-  "prompt.charsLabel": {
-    "message": "ký tự"
+  "prompt.charCount": {
+    "message": "{count} ký tự"
   },
   "prompt.content": {
     "message": "Nội dung Prompt"
   },
   "prompt.copyFilled": {
-    "message": "Sao chép đã điền"
+    "message": "Sao chép prompt đã điền"
   },
   "prompt.private": {
     "message": "Riêng tư"
@@ -933,7 +939,7 @@
     "message": "Hỗ trợ Viết"
   },
   "showcase.usersList.noResult": {
-    "message": "Không tìm thấy kết quả, hãy thử từ khóa khác"
+    "message": "Không có kết quả. Hãy thử từ khóa khác"
   },
   "sidebar.related": {
     "message": "Prompt liên quan"
@@ -1236,7 +1242,7 @@
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Cập nhật lần cuối{atDate}{byUser}",
+    "message": "Cập nhật lần cuối {atDate} {byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
@@ -1299,7 +1305,7 @@
     "message": "Hiện tại"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "Đã đạt cấp tối đa"
   },
   "userPage.level.needMore": {
     "message": "Chia sẻ thêm {count} để mở khóa"
@@ -1311,7 +1317,7 @@
     "message": "Cấp bậc tự động tăng theo số lượng prompt bạn chia sẻ công khai"
   },
   "userPage.level.sharedCount": {
-    "message": "Đã chia sẻ công khai {count} prompt"
+    "message": "Số prompt công khai {count}"
   },
   "userPage.level.unlocked": {
     "message": "Đã mở khóa"
@@ -1353,7 +1359,7 @@
     "message": "Bạn phải đồng ý với Điều khoản Dịch vụ và Chính sách Bảo mật trước khi sử dụng"
   },
   "validation.comment.maxLength": {
-    "message": "Nội dung bình luận không được vượt quá 2000 ký tự"
+    "message": "Bình luận tối đa 2000 ký tự"
   },
   "validation.comment.required": {
     "message": "Vui lòng nhập nội dung bình luận"
@@ -1383,7 +1389,7 @@
     "message": "Vui lòng nhập nội dung prompt"
   },
   "validation.promptTitle.required": {
-    "message": "Vui lòng nhập tiêu đề prompt"
+    "message": "Nhập tên"
   },
   "validation.replyRequired": {
     "message": "Vui lòng nhập nội dung trả lời"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "Đã thích prompt này"
+  },
+  "action.copyTranslation": {
+    "message": "Sao chép bản dịch"
+  },
+  "draft.confirm": {
+    "message": "Bỏ các thay đổi chưa lưu?"
+  },
+  "draft.continue": {
+    "message": "Tiếp tục chỉnh sửa"
+  },
+  "draft.discard": {
+    "message": "Bỏ thay đổi"
+  },
+  "filter.all": {
+    "message": "Khớp tất cả"
+  },
+  "filter.any": {
+    "message": "Khớp bất kỳ"
+  },
+  "filter.noMatch": {
+    "message": "Không có kết quả phù hợp với bộ lọc hiện tại"
+  },
+  "placeholder.clearAll": {
+    "message": "Xóa tất cả"
+  },
+  "tag.required": {
+    "message": "Nhập tên thẻ"
+  },
+  "tag.duplicate": {
+    "message": "Tên thẻ này đã được sử dụng."
   }
 }

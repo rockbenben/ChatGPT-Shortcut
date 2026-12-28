@@ -1,5 +1,6 @@
 import React, { ReactNode } from "react";
 import { Flex } from "antd";
+import Link from "@docusaurus/Link";
 import { LinkOutlined } from "@ant-design/icons";
 import { translate } from "@docusaurus/Translate";
 import clsx from "clsx";
@@ -19,6 +20,7 @@ export const PromptSourceLink: React.FC<{ href?: string }> = ({ href }) =>
   href ? (
     <a
       href={href}
+      onClick={(event) => event.stopPropagation()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={translate({ id: "prompt.source", message: "来源" })}
@@ -26,6 +28,18 @@ export const PromptSourceLink: React.FC<{ href?: string }> = ({ href }) =>
       <LinkOutlined style={{ fontSize: 12, color: "var(--site-color-text-tertiary)" }} />
     </a>
   ) : null;
+
+export const CardTitle = ({ href, children }: { href?: string; children: ReactNode }) => (
+  <h3 className={styles.cardTitle}>
+    {href ? (
+      <Link href={href} className={clsx(styles.showcaseCardLink, styles.clampLines, styles.clamp2)} onClick={(e) => e.stopPropagation()}>
+        {children}
+      </Link>
+    ) : (
+      <span className={clsx(styles.clampLines, styles.clamp2)}>{children}</span>
+    )}
+  </h3>
+);
 
 interface BasePromptCardProps {
   title?: ReactNode;
@@ -39,17 +53,8 @@ interface BasePromptCardProps {
 }
 
 export const BasePromptCard = React.forwardRef<HTMLDivElement, BasePromptCardProps>(
-  ({ title, titleExtra, footer, children, className, style, id, onCardClick, ...rest }, ref) => {
-    const handleCardKeyDown = onCardClick
-      ? (e: React.KeyboardEvent<HTMLDivElement>) => {
-          if (e.target !== e.currentTarget) return;
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onCardClick();
-          }
-        }
-      : undefined;
-
+  ({ title, titleExtra, footer, children, className, style, id, onCardClick }, ref) => {
+    const titleId = React.useId();
     const handlePreload = onCardClick ? preloadDetail : undefined;
 
     return (
@@ -57,28 +62,28 @@ export const BasePromptCard = React.forwardRef<HTMLDivElement, BasePromptCardPro
         ref={ref}
         id={id}
         className={clsx(styles.showcaseCard, className)}
-        role={onCardClick ? "button" : undefined}
-        tabIndex={onCardClick ? 0 : undefined}
-        onKeyDown={handleCardKeyDown}
+        role="group"
+        aria-labelledby={titleId}
         onPointerEnter={handlePreload}
         onTouchStart={handlePreload}
-        style={style}
-        onClick={onCardClick}
-        {...rest}>
-        <div className={styles.cardContent}>
+        style={style}>
+        <div className={clsx(styles.cardContent, onCardClick && styles.previewable)} onClick={onCardClick}>
           {(title || titleExtra) && (
             <Flex justify="space-between" align="start" style={{ marginBottom: 0, minHeight: 24 }}>
-              <div style={{ flex: 1, overflow: "hidden", marginInlineEnd: 8 }}>{title}</div>
-              {titleExtra && <Flex align="center" gap={8} style={{ flexShrink: 0 }}>{titleExtra}</Flex>}
+              <div id={titleId} style={{ flex: 1, overflow: "hidden", marginInlineEnd: 8 }}>{title}</div>
+              <Flex align="center" gap={8} style={{ flexShrink: 0 }}>
+                {titleExtra}
+                {onCardClick && (
+                  <button type="button" className={styles.previewButton} aria-describedby={titleId} aria-haspopup="dialog">
+                    {translate({ id: "action.preview", message: "预览" })}
+                  </button>
+                )}
+              </Flex>
             </Flex>
           )}
           {children}
         </div>
-        {footer && (
-          <div className={styles.cardFooter} onClick={(e) => e.stopPropagation()}>
-            {footer}
-          </div>
-        )}
+        {footer && <div className={styles.cardFooter}>{footer}</div>}
       </div>
     );
   },

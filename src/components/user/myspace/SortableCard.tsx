@@ -16,7 +16,11 @@ export default function SortableCard({ sortableId, ...props }: Extract<PromptCar
     setNodeRef,
     attributes,
     listeners,
-    style: { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.5 : 1 },
+    style: {
+      transform: CSS.Transform.toString(transform),
+      transition,
+      ...(isDragging && { zIndex: 1, opacity: 0.94, boxShadow: "var(--site-shadow-md)" }),
+    },
   };
   return <PromptCard {...props} sortable={sortable} />;
 }

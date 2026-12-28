@@ -520,7 +520,7 @@ h1.comp-sheet-title {
 
 /* Eyebrow caption — mono uppercase tertiary；现在渲染为 <h2> 给 AI 引擎 chunk 入口 */
 .comp-sheet-eyebrow {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -616,6 +616,7 @@ button.prompt-placeholder-filled {
 }
 
 .prompt-fill-header {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -840,7 +841,7 @@ button.prompt-placeholder-filled {
 }
 .comments-polling-text {
   font-family: var(--site-font-mono);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--site-color-text-tertiary);
   display: flex;
   gap: 8px;
@@ -857,6 +858,11 @@ button.prompt-placeholder-filled {
 @keyframes comments-polling-slide {
   0%   { background-position: 200% 0; }
   100% { background-position: -100% 0; }
+}
+
+em-emoji-picker {
+  width: 100%;
+  max-width: 352px;
 }
 
 /* Comment item — 替代内联 onMouseEnter/Leave，避免嵌套回复双重高亮 */
@@ -945,25 +951,6 @@ button.prompt-placeholder-filled {
 
 /* Native Share — sage primary 强调；hover bg 必须 CSS（inline 拿不到 :hover） */
 .share-channel-native { color: var(--ifm-color-primary) !important; }
-.community-back-top.ant-float-btn {
-  bottom: 100px;
-}
-@media (max-width: 767px) {
-  .share-float-btn.ant-float-btn {
-    inset-inline-end: 14px;
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    opacity: 0.92;
-  }
-  .share-float-btn.ant-float-btn:active,
-  .share-float-btn.ant-float-btn:focus-visible {
-    opacity: 1;
-  }
-  .community-back-top.ant-float-btn {
-    inset-inline-end: 14px;
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
-  }
-}
-
 .share-channel-native:hover {
   color: var(--ifm-color-primary) !important;
   background: rgba(var(--ifm-color-primary-rgb), 0.1) !important;
@@ -979,10 +966,6 @@ button.prompt-placeholder-filled {
 .userstatus-live { display: contents; }
 html[data-auth-boot="in"]:not([data-auth-ready]) .userstatus-boot { display: contents; }
 html[data-auth-boot="in"]:not([data-auth-ready]) .userstatus-live { display: none; }
-html[data-auth-boot="in"]:not([data-auth-ready]) .mobile-hero-slogan,
-html[data-auth-state="in"] .mobile-hero-slogan {
-  display: none !important;
-}
 
 /* Pagination — 允许换行。窄屏下 9 个页码（prev + 1..7 + next）总跨度 352px，超出
    313px 的容器，而 antd 的 .ant-pagination 是 flex-wrap:nowrap + overflow:visible，
@@ -1118,12 +1101,12 @@ html[data-auth-state="in"] .mobile-hero-slogan {
     padding: 18px 16px 14px;
   }
   .footer__copyright {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.45;
   }
   .footer__link-item,
   .footer__link-separator {
-    font-size: 11px;
+    font-size: 13px;
   }
   .prompt-fill-field .ant-input-affix-wrapper {
     min-height: 36px;
@@ -1131,9 +1114,11 @@ html[data-auth-state="in"] .mobile-hero-slogan {
   .prompt-fill-field .ant-input {
     font-size: 16px;
   }
-  .comment-editor-toolbar .ant-btn {
-    min-width: 34px;
-    height: 34px;
+  .comment-editor-toolbar .ant-btn.ant-btn-sm {
+    min-width: 40px;
+    min-height: 40px;
+    height: auto;
+    white-space: normal;
   }
   .comment-item .ant-btn-sm {
     min-height: 32px;
@@ -1144,6 +1129,35 @@ html[data-auth-state="in"] .mobile-hero-slogan {
 /* Segmented track & Modal container / confirm dialog polish */
 .ant-segmented {
   box-shadow: inset 0 0 0 1px var(--site-color-hairline);
+}
+
+/* 登录、排序选项必须保留区分操作的完整文字。 */
+.site-choice.ant-segmented .ant-segmented-item-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  padding-block: 5px;
+  text-wrap: balance;
+}
+
+@media (max-width: 480px) {
+  .ant-btn.tag-manager-add {
+    width: 36px;
+    padding-inline: 0;
+    gap: 0;
+  }
+  .tag-manager-add-label {
+    display: none;
+  }
+
+  .site-choice.ant-segmented .ant-segmented-item-label {
+    padding-inline: 6px;
+    font-size: 14px;
+  }
 }
 
 .ant-modal-container {
@@ -1163,8 +1177,60 @@ html[data-auth-state="in"] .mobile-hero-slogan {
   margin-top: 8px;
 }
 
+/* 留出真实的清除按钮命中区，不挤压键入位置或相邻的搜索按钮。 */
+.ant-input-affix-wrapper button.ant-input-clear-icon:not(.ant-input-clear-icon-hidden) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-block: -10px;
+  margin-inline: -4px;
+}
+
 .ant-modal-confirm .ant-modal-confirm-btns {
   margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ant-modal-confirm .ant-modal-confirm-btns .ant-btn {
+  margin-inline-start: 0;
+  min-height: 36px;
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.share-sheet .ant-modal-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.share-sheet .ant-modal {
+  top: 0;
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+.share-sheet .ant-modal-container {
+  --share-width: 100%;
+  --share-copy-height: 38px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 12px);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+}
+.share-sheet .ant-modal-header {
+  padding-inline-end: 40px;
+}
+.share-sheet .ant-modal-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* Lightweight semantic breadcrumb (replaces antd Breadcrumb + rc-dropdown/rc-menu overhead) */
@@ -1200,9 +1266,6 @@ html[data-auth-state="in"] .mobile-hero-slogan {
   color: var(--ifm-link-hover-color);
   text-decoration: none;
 }
-.site-breadcrumb-current {
-  color: var(--ifm-color-content);
-}
 .site-breadcrumb-sep {
   margin-inline: 8px;
   color: var(--site-color-text-tertiary);
@@ -1218,4 +1281,177 @@ html[data-auth-state="in"] .mobile-hero-slogan {
   border-radius: 12px;
   background: var(--ifm-background-surface-color);
   padding: clamp(16px, 3vw, 32px);
+}
+.prompt-editor-stats {
+  padding-top: 4px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-color-text-tertiary);
+}
+.prompt-editor-stats summary {
+  cursor: pointer;
+  width: fit-content;
+  margin-inline-start: auto;
+  padding: 4px;
+}
+.prompt-editor-stats > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.tag-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(52vh, 360px);
+  overflow-y: auto;
+  padding-inline-end: 2px;
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  html body input.ant-input, html body textarea.ant-input,
+  html body .ant-input-affix-wrapper input.ant-input, html body .ant-pagination-simple-pager input {
+    font-size: 16px !important;
+  }
+  .comment-editor-toolbar {
+    gap: 4px !important;
+    padding: 4px 6px !important;
+  }
+  .comment-editor-toolbar > div { gap: 4px !important; }
+  .comment-editor-toolbar kbd { display: none; }
+  .tag-editor-list { max-height: none; overflow: visible; }
+  .tag-editor-modal .ant-modal-container {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 40px);
+  }
+  .tag-editor-modal .ant-modal-body { overflow-y: auto; }
+}
+
+.tag-editor-modal .tag-error button {
+  background: transparent;
+  border: 0;
+  color: var(--ifm-color-danger);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  padding: 4px;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* visualViewport 的偏移量是相对于布局视口的，遮罩仍覆盖整个页面。 */
+html[data-keyboard] .ant-modal-wrap {
+  top: var(--keyboard-top);
+  bottom: auto;
+  height: var(--keyboard-height);
+}
+html[data-keyboard] .ant-modal {
+  top: 0;
+  margin-block: 0;
+  padding-bottom: 0;
+}
+html[data-keyboard] .ant-modal-container {
+  max-height: calc(var(--keyboard-height) - 12px) !important;
+}
+html[data-keyboard] .keyboard-scroll {
+  overscroll-behavior: contain;
+  scroll-padding-block: 8px;
+}
+html[data-keyboard] .keyboard-scroll,
+html[data-keyboard] .auth-editor-modal .ant-modal-body {
+  overflow-anchor: none;
+}
+.reset-email-content > .ant-typography {
+  display: block;
+  margin-bottom: 16px;
+}
+html[data-keyboard] :is(.auth-editor-modal, .tag-editor-modal) .ant-modal-container {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+}
+html[data-keyboard] :is(.auth-editor-modal, .tag-editor-modal) .ant-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding-inline: 4px;
+}
+html[data-keyboard] .auth-editor-modal .ant-modal-header {
+  padding-block: 0 !important;
+  margin-bottom: 4px !important;
+}
+html[data-keyboard] .auth-editor-modal .keyboard-submit {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-bottom: 0 !important;
+}
+html[data-keyboard] .auth-editor-modal .ant-form-item.keyboard-submit {
+  background: var(--ifm-background-surface-color);
+  padding-block: 4px;
+}
+html[data-keyboard] .auth-editor-modal .ant-form-item:not(.keyboard-submit) {
+  margin-bottom: 10px !important;
+}
+html[data-keyboard] .login-alternatives,
+html[data-keyboard] .reset-email-content > .ant-typography { display: none; }
+html[data-keyboard] .reset-email-content,
+html[data-keyboard] .auth-editor-modal .ant-modal-confirm-btns { margin-top: 4px !important; }
+html[data-keyboard] .auth-editor-modal .ant-modal-confirm-btns {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--ifm-background-surface-color);
+}
+html[data-keyboard="page"] body {
+  padding-top: var(--keyboard-start, 0px);
+  padding-bottom: var(--keyboard-inset);
+}
+html[data-keyboard] .comment-editor-input textarea {
+  max-height: calc(var(--keyboard-height) * .46);
+}
+
+.comment-picker-sheet .ant-modal { flex-shrink: 0; }
+body:has(.comment-picker-sheet) .ant-tooltip:not(.comment-picker-sheet *) {
+  visibility: hidden;
+}
+.comment-picker-sheet .ant-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+}
+.comment-picker-sheet em-emoji-picker {
+  height: min(435px, calc(var(--keyboard-height, 100dvh) - 78px));
+  min-height: 120px;
+  flex-shrink: 0;
+}
+.comment-picker-sheet .giphy-selector {
+  width: 100%;
+  margin-inline: 0 !important;
+}
+.comment-picker-sheet .giphy-selector input { font-size: 16px; }
+.comment-picker-sheet .giphy-selector > div:last-child {
+  max-height: max(90px, calc(var(--keyboard-height, 100dvh) - 146px));
+}
+/* 横屏仅限制滚动范围，保留全部登录方式。 */
+@media (max-height: 480px) {
+  .auth-editor-modal .ant-modal-container {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 40px);
+    padding-block: 12px;
+  }
+  .auth-editor-modal .ant-modal-body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .auth-editor-modal .keyboard-submit {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
 }

@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "سجّل الدخول لعرض حسابك"
   },
+  "action.preview": {
+    "message": "معاينة"
+  },
   "action.add": {
     "message": "إضافة"
   },
@@ -24,7 +27,7 @@
     "message": "إغلاق"
   },
   "action.convertToPrivate": {
-    "message": "تحويل إلى خاص"
+    "message": "حفظ نسخة خاصة"
   },
   "action.copy": {
     "message": "نسخ"
@@ -78,7 +81,7 @@
     "message": "إرسال بريد إعادة التعيين"
   },
   "action.share": {
-    "message": "مشاركة"
+    "message": "مشاركة الرابط"
   },
   "action.showTags": {
     "message": "إظهار الوسوم"
@@ -132,13 +135,13 @@
     "message": "تأكيد المسح"
   },
   "button.export": {
-    "message": "تصدير البيانات"
+    "message": "تصدير"
   },
   "button.exportPrompts": {
     "message": "تصدير الموجهات"
   },
   "button.import": {
-    "message": "استيراد البيانات"
+    "message": "استيراد"
   },
   "button.importPrompts": {
     "message": "استيراد الموجهات"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "الشبكة أو الخدمة غير متاحة مؤقتًا. يرجى المحاولة مرة أخرى بعد قليل."
   },
-  "community.heading": {
-    "message": "مجتمع موجّهات الذكاء الاصطناعي"
-  },
   "community.loading": {
     "message": "جارٍ التحميل..."
   },
@@ -201,13 +201,10 @@
     "message": "الموجه غير موجود"
   },
   "community.notFoundDesc": {
-    "message": "ربما تم حذف هذا الموجه أو جعله خاصًا"
+    "message": "ربما حُذف الموجّه أو أصبح خاصًا"
   },
   "community.seoSuffix": {
     "message": "موجهات المجتمع"
-  },
-  "community.tagline": {
-    "message": "موجّهات ذكاء اصطناعي ساهم بها المستخدمون. رتّب حسب الأحدث أو الأكثر إعجابًا، مع البحث والتصفية؛ بعد تسجيل الدخول، يمكنك الإعجاب والحفظ."
   },
   "community.title": {
     "message": "مجتمع موجهات الذكاء الاصطناعي | اكتشف وشارك"
@@ -239,6 +236,9 @@
   "faq.usage.q": {
     "message": "كيف أستخدم هذا الموجه؟"
   },
+  "feedback.maintainer": {
+    "message": "المشرف"
+  },
   "feedback.description": {
     "message": "ملاحظاتك مهمة بالنسبة لنا!"
   },
@@ -248,20 +248,14 @@
   "feedback.responseTime": {
     "message": "عادةً نرد خلال 24 ساعة"
   },
-  "feedback.spec_label": {
-    "message": "قناة مفتوحة"
-  },
-  "feedback.subtitle": {
-    "message": "تقارير الأخطاء، طلبات الميزات، أسئلة الاستخدام — كل صوت مرحب به"
-  },
   "feedback.title": {
     "message": "الملاحظات والاقتراحات"
   },
   "feedback.type.bug": {
-    "message": "تقارير الأخطاء"
+    "message": "الإبلاغ عن مشكلة"
   },
   "feedback.type.help": {
-    "message": "المساعدة"
+    "message": "مساعدة في الاستخدام"
   },
   "feedback.type.suggestion": {
     "message": "الاقتراحات"
@@ -281,14 +275,17 @@
   "filter.operator.any.tip": {
     "message": "عرض الموجهات المطابقة لأي وسم محدد"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} والمزيد"
-  },
   "homepage.description": {
     "message": "محبط من إجابات الذكاء الاصطناعي غير ذات الصلة؟ يقدم AiShort قوالب عملية للكتابة والبرمجة والترجمة. انسخ بنقرة واحدة وضاعف كفاءتك!"
   },
+  "homepage.allPrompts": {
+    "message": "كل الموجّهات"
+  },
+  "homepage.featured": {
+    "message": "مختارات"
+  },
   "homepage.slogan": {
-    "message": "موجهات الذكاء الاصطناعي المنتقاة، جاهزة للاستخدام بنقرة واحدة"
+    "message": "مع الطلب الواضح، يفهمك الذكاء الاصطناعي أفضل"
   },
   "homepage.title": {
     "message": "مكتبة موجهات الذكاء الاصطناعي | قوالب ChatGPT و Claude و Gemini"
@@ -318,10 +315,13 @@
     "message": "يرجى إدخال رمز إعادة التعيين الخاص بك"
   },
   "input.search.placeholder": {
-    "message": "كتابة، ترجمة…"
+    "message": "البحث عن موجّه"
   },
-  "label.agree": {
-    "message": "موافق"
+  "label.agreement": {
+    "message": "أوافق على {terms} و{privacy}"
+  },
+  "label.optional": {
+    "message": "اختياري"
   },
   "label.promptContent": {
     "message": "محتوى الموجه"
@@ -333,10 +333,10 @@
     "message": "الاستخدام"
   },
   "label.promptTitle": {
-    "message": "اسم الموجه"
+    "message": "الاسم"
   },
   "label.sharePrompt": {
-    "message": "المشاركة في صفحة المجتمع — سيتمكن الآخرون من عرضه وحفظه"
+    "message": "النشر في المجتمع"
   },
   "label.shareStatePrivate": {
     "message": "مرئي لك فقط"
@@ -375,7 +375,7 @@
     "message": "إنشاء موجه"
   },
   "link.communityPrompts": {
-    "message": "موجهات المجتمع"
+    "message": "موجّهات المجتمع"
   },
   "link.home": {
     "message": "الرئيسية"
@@ -388,6 +388,9 @@
   },
   "link.terms": {
     "message": "شروط الخدمة"
+  },
+  "login.or": {
+    "message": "أو"
   },
   "login.google.button": {
     "message": "تسجيل الدخول عبر Google"
@@ -405,10 +408,10 @@
     "message": "لديك حساب بالفعل؟"
   },
   "login.method.code": {
-    "message": "تسجيل الدخول بدون كلمة مرور"
+    "message": "رابط بالبريد"
   },
   "login.method.password": {
-    "message": "تسجيل الدخول بكلمة المرور"
+    "message": "كلمة المرور"
   },
   "login.passwordless.info": {
     "message": "سيتم إرسال رابط تسجيل الدخول إلى بريدك الإلكتروني، انقر لتسجيل الدخول"
@@ -426,7 +429,7 @@
     "message": "سجل الدخول لاستكشاف المزيد من الموجهات المميزة"
   },
   "login.title.forgotPassword": {
-    "message": "استرجاع كلمة المرور"
+    "message": "إعادة تعيين كلمة المرور"
   },
   "login.title.register": {
     "message": "انضم إلى المجتمع"
@@ -444,7 +447,7 @@
     "message": "فشل إرسال الموجه، يرجى المحاولة مرة أخرى لاحقًا"
   },
   "message.addPrompt.success": {
-    "message": "تم إرسال المطالبة — ستجدها في أعلى «مجموعتي»"
+    "message": "أُضيف الموجّه إلى «مجموعتي»"
   },
   "message.cache.clearError": {
     "message": "فشل مسح ذاكرة التخزين المؤقت، يرجى المحاولة مرة أخرى لاحقًا"
@@ -459,16 +462,13 @@
     "message": "فشل التحويل، يرجى المحاولة مرة أخرى لاحقًا"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "تم إنشاء موجّه خاص، لكن تعذّرت إزالة المفضلة الأصلية. يرجى حذفها يدويًا لتجنّب التكرار."
+    "message": "تم حفظ نسخة خاصة. تعذّرت إزالة الأصل من المفضلة، فأزله يدويًا"
   },
   "message.convertToPrivate.success": {
-    "message": "تم التحويل إلى موجه خاص"
+    "message": "تم حفظ نسخة خاصة من الموجّه"
   },
   "message.copied": {
     "message": "تم النسخ"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "هل أنت متأكد أنك تريد حذف هذا الموجه؟"
   },
   "message.deletePrompt.confirm.title": {
     "message": "تأكيد الحذف"
@@ -522,31 +522,28 @@
     "message": "تم الاستيراد"
   },
   "message.loadFailed": {
-    "message": "فشل في تحميل البيانات، يرجى المحاولة مرة أخرى لاحقًا"
+    "message": "تعذّر التحميل"
   },
   "message.logout.confirm.content": {
     "message": "هل أنت متأكد أنك تريد تسجيل الخروج؟"
-  },
-  "message.logout.confirm.title": {
-    "message": "تأكيد تسجيل الخروج"
   },
   "message.noComments": {
     "message": "لا توجد تعليقات بعد، كن أول من يعلق"
   },
   "message.noFavorites": {
-    "message": "لا توجد عناصر مفضلة بعد، اكتشف الموجهات التي تعجبك"
+    "message": "المفضلة فارغة"
   },
   "message.noPrompts": {
-    "message": "لا توجد موجهات بعد، أنشئ واحدة"
+    "message": "لم تنشئ أي موجّهات بعد"
   },
   "message.noSpaceItems": {
-    "message": "لا يوجد شيء بعد — أنشئ موجه أو أضف إلى المفضلة"
+    "message": "لم تنشئ أي موجّهات أو تضف شيئًا إلى المفضلة بعد"
   },
   "message.spaceConflict": {
     "message": "تم تحميل التغييرات من جهاز آخر. يُرجى إعادة المحاولة."
   },
   "message.orderSaveFailed": {
-    "message": "فشل في حفظ الترتيب، يرجى المحاولة مرة أخرى لاحقًا"
+    "message": "تعذّر حفظ الترتيب. حاول لاحقًا"
   },
   "message.orderSaved": {
     "message": "تم حفظ الترتيب"
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "تم تحديث اسم المستخدم"
   },
-  "modal.clearCache.title": {
-    "message": "مسح ذاكرة التخزين المؤقت؟"
-  },
   "modal.clearCache.warning": {
     "message": "سيؤدي المسح إلى إعادة تحميل جميع البيانات."
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "نسيت كلمة المرور"
-  },
-  "myCollection.header.subtitle": {
-    "message": "إدارة الموجهات التي أنشأتها، والمفضلة، والوسوم المخصصة"
   },
   "myCollection.header.title": {
     "message": "مجموعتي"
@@ -644,8 +635,11 @@
   "myspace.assignTag": {
     "message": "تعيين الوسوم"
   },
+  "myspace.fallbackFailed": {
+    "message": "لا توجد نتائج في مجموعتك. تعذّر تحميل الاقتراحات."
+  },
   "myspace.fallbackHint": {
-    "message": "لم يتم العثور على نتائج مطابقة. النتائج المقترحة:"
+    "message": "لا نتائج في مجموعتك. جرّب هذه الموجّهات"
   },
   "myspace.filter.all": {
     "message": "الكل"
@@ -681,16 +675,16 @@
     "message": "مجموعتي"
   },
   "noResults.description": {
-    "message": "جرّب كلمة مفتاحية أخرى، أو امسح فلاتر الوسوم"
+    "message": "جرّب كلمات أخرى أو امسح الفلاتر"
   },
   "noResults.title": {
-    "message": "لم يتم العثور على موجهات مطابقة"
+    "message": "لم نعثر على موجّهات مطابقة"
   },
   "placeholder.clear": {
     "message": "مسح"
   },
   "placeholder.comment": {
-    "message": "أدخل التعليق هنا... يدعم Markdown و HTML"
+    "message": "اكتب تعليقًا… يمكنك استخدام Markdown"
   },
   "placeholder.confirmPassword": {
     "message": "تأكيد كلمة المرور الجديدة"
@@ -711,16 +705,16 @@
     "message": "كلمة المرور"
   },
   "placeholder.promptContent": {
-    "message": "أدخل محتوى الموجه التفصيلي هنا..."
+    "message": "حوّل [المهام المنجزة] إلى تقرير أسبوعي يوضح النتائج والخطوات التالية."
   },
   "placeholder.promptNotes": {
-    "message": "مصدر الموجه، إصدارات بلغات أخرى أو ملاحظات تكميلية (اختياري)"
+    "message": "المصدر أو تفاصيل إضافية"
   },
   "placeholder.promptRemark": {
-    "message": "صف بإيجاز كيفية استخدام هذا الموجه (اختياري)"
+    "message": "تلخيص مهام الأسبوع"
   },
   "placeholder.promptTitle": {
-    "message": "اكتب اسمًا لموجهك"
+    "message": "مساعد التقرير الأسبوعي"
   },
   "placeholder.resetPassword.code": {
     "message": "رمز إعادة التعيين"
@@ -731,11 +725,23 @@
   "placeholder.usernameOrEmail": {
     "message": "اسم المستخدم/البريد الإلكتروني"
   },
+  "prompt.createPrivate": {
+    "message": "إنشاء موجّه خاص"
+  },
+  "prompt.publicHint": {
+    "message": "يمكن للجميع رؤية الموجّه وإضافته إلى المفضلة"
+  },
+  "prompt.privateHint": {
+    "message": "لن يراه أحد سواك"
+  },
+  "prompt.createPublic": {
+    "message": "إنشاء ونشر"
+  },
   "prompt.authorNote": {
     "message": "ملاحظة المؤلف"
   },
-  "prompt.charsLabel": {
-    "message": "حرف"
+  "prompt.charCount": {
+    "message": "عدد الأحرف {count}"
   },
   "prompt.content": {
     "message": "محتوى الموجه"
@@ -765,7 +771,7 @@
     "message": "نسخ"
   },
   "share.native": {
-    "message": "مشاركة النظام"
+    "message": "النظام"
   },
   "share.shareOn": {
     "message": "مشاركة عبر {channel}"
@@ -933,7 +939,7 @@
     "message": "مساعد الكتابة"
   },
   "showcase.usersList.noResult": {
-    "message": "لم يتم العثور على نتائج، جرّب كلمات مفتاحية أخرى"
+    "message": "لم نجد نتائج. جرّب كلمات أخرى"
   },
   "sidebar.related": {
     "message": "موجهات ذات صلة"
@@ -1236,7 +1242,7 @@
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "آخر تحديث {atDate}{byUser}",
+    "message": "آخر تحديث {atDate} {byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
@@ -1287,7 +1293,7 @@
     "message": "لا توجد موجهات أو مفضلات للتصدير بعد"
   },
   "userPage.export.summary": {
-    "message": "{prompts} موجهًا و {favorites} مفضلة جاهزة للتصدير بصيغة JSON"
+    "message": "جاهز للتصدير بصيغة JSON — الموجّهات ({prompts}) والمفضّلة ({favorites})"
   },
   "userPage.import.dropHint": {
     "message": "أفلت الملف لاستيراد JSON"
@@ -1299,7 +1305,7 @@
     "message": "الحالي"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "أعلى مستوى"
   },
   "userPage.level.needMore": {
     "message": "انشر {count} إضافية لفتح المستوى"
@@ -1311,7 +1317,7 @@
     "message": "تترقى المستويات تلقائيًا حسب عدد الموجهات المنشورة للعامة"
   },
   "userPage.level.sharedCount": {
-    "message": "تمت مشاركة {count} موجهًا بشكل عام"
+    "message": "الموجّهات المنشورة للعامة ({count})"
   },
   "userPage.level.unlocked": {
     "message": "مفتوح"
@@ -1353,7 +1359,7 @@
     "message": "يجب عليك الموافقة على شروط الخدمة وسياسة الخصوصية قبل الاستخدام"
   },
   "validation.comment.maxLength": {
-    "message": "يجب ألا يتجاوز محتوى التعليق 2000 حرف"
+    "message": "الحد الأقصى للتعليق 2000 حرف"
   },
   "validation.comment.required": {
     "message": "يرجى إدخال محتوى التعليق"
@@ -1383,7 +1389,7 @@
     "message": "يرجى إدخال محتوى الموجه"
   },
   "validation.promptTitle.required": {
-    "message": "يرجى إدخال عنوان الموجه"
+    "message": "أدخل اسم الموجّه"
   },
   "validation.replyRequired": {
     "message": "يرجى إدخال محتوى الرد"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "تم تسجيل الإعجاب"
+  },
+  "action.copyTranslation": {
+    "message": "نسخ الترجمة"
+  },
+  "draft.confirm": {
+    "message": "هل تريد تجاهل التغييرات غير المحفوظة؟"
+  },
+  "draft.continue": {
+    "message": "متابعة التعديل"
+  },
+  "draft.discard": {
+    "message": "تجاهل التغييرات"
+  },
+  "filter.all": {
+    "message": "كل الوسوم"
+  },
+  "filter.any": {
+    "message": "أي وسم"
+  },
+  "filter.noMatch": {
+    "message": "لا توجد نتائج تطابق عوامل التصفية الحالية"
+  },
+  "placeholder.clearAll": {
+    "message": "مسح الكل"
+  },
+  "tag.required": {
+    "message": "أدخل اسم الوسم"
+  },
+  "tag.duplicate": {
+    "message": "اسم الوسم مستخدم بالفعل."
   }
 }

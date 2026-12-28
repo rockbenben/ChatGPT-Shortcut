@@ -6,9 +6,9 @@ import { EmptyState } from "@site/src/components/EmptyState";
 import { useClearFilters } from "./index";
 
 // NoResults 组件：先显示 "Searching..." 150ms，再显示真正的"无结果"提示，防止瞬间搜索完成时的闪烁
-export const NoResults: React.FC = () => {
+export const NoResults = ({ context }: { context: "explore" | "community" }) => {
   const [showNoResult, setShowNoResult] = useState(false);
-  // 空状态是行动的邀请：描述里写了"清除标签筛选试试"，就得真给一个能点的出口
+  // 首页通过搜索框或分类栏清除条件，社区页在空状态提供清除入口。
   const { activeFilterCount, clearFilters } = useClearFilters();
 
   useEffect(() => {
@@ -27,11 +27,11 @@ export const NoResults: React.FC = () => {
   return (
     <EmptyState
       icon={<SearchOutlined />}
-      title={<Translate id="noResults.title">没有找到匹配的提示词</Translate>}
-      description={<Translate id="noResults.description">换个关键词，或清除标签筛选试试</Translate>}
+      title={<Translate id="noResults.title">未找到相关提示词</Translate>}
+      description={context === "explore" && <Translate id="noResults.description">尝试其他关键词或清除筛选</Translate>}
       action={
-        activeFilterCount > 0 && (
-          <Button icon={<CloseOutlined />} onClick={clearFilters}>
+        context === "community" && activeFilterCount > 0 && (
+          <Button icon={<CloseOutlined aria-hidden />} onClick={clearFilters}>
             <Translate id="action.clearFilters" values={{ count: activeFilterCount }}>
               {"清除筛选 ({count})"}
             </Translate>

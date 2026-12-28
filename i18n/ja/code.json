@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "ログインするとアカウントを表示できます"
   },
+  "action.preview": {
+    "message": "プレビュー"
+  },
   "action.add": {
     "message": "追加"
   },
@@ -24,7 +27,7 @@
     "message": "閉じる"
   },
   "action.convertToPrivate": {
-    "message": "非公開にする"
+    "message": "非公開で保存"
   },
   "action.copy": {
     "message": "コピー"
@@ -78,7 +81,7 @@
     "message": "リセットメールを送信"
   },
   "action.share": {
-    "message": "共有"
+    "message": "リンクを共有"
   },
   "action.showTags": {
     "message": "タグを表示"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "ネットワークまたはサービスが一時的に利用できません。しばらくしてから再試行してください。"
   },
-  "community.heading": {
-    "message": "AI プロンプトコミュニティ"
-  },
   "community.loading": {
     "message": "読み込み中…"
   },
@@ -201,13 +201,10 @@
     "message": "プロンプトが見つかりません"
   },
   "community.notFoundDesc": {
-    "message": "このプロンプトは削除されたか、非公開に設定されている可能性があります"
+    "message": "このプロンプトは削除されたか非公開になった可能性があります"
   },
   "community.seoSuffix": {
     "message": "コミュニティプロンプト"
-  },
-  "community.tagline": {
-    "message": "ユーザーが投稿・シェアした AI プロンプト。新着順またはいいね順で並べ替え、検索とフィルタに対応、ログイン後にいいねと保存ができます。"
   },
   "community.title": {
     "message": "AIプロンプトコミュニティ | 発見・共有"
@@ -239,6 +236,9 @@
   "faq.usage.q": {
     "message": "このプロンプトはどう使いますか？"
   },
+  "feedback.maintainer": {
+    "message": "メンテナー"
+  },
   "feedback.description": {
     "message": "ご意見・ご要望をお聞かせください"
   },
@@ -248,20 +248,14 @@
   "feedback.responseTime": {
     "message": "通常 24時間以内に返信"
   },
-  "feedback.spec_label": {
-    "message": "フィードバック窓口"
-  },
-  "feedback.subtitle": {
-    "message": "バグ報告、機能提案、使い方の質問など、どんなご意見も歓迎です"
-  },
   "feedback.title": {
     "message": "フィードバックと提案"
   },
   "feedback.type.bug": {
-    "message": "バグ報告"
+    "message": "問題を報告"
   },
   "feedback.type.help": {
-    "message": "使い方の質問"
+    "message": "使い方の相談"
   },
   "feedback.type.suggestion": {
     "message": "機能提案"
@@ -281,14 +275,17 @@
   "filter.operator.any.tip": {
     "message": "選択したいずれかのタグに一致"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} など"
-  },
   "homepage.description": {
     "message": "AIの回答がいつも的外れ？AiShortは執筆・プログラミング・翻訳に役立つ実用的なプロンプトを収録。ワンクリックでコピーして作業効率を倍増！"
   },
+  "homepage.allPrompts": {
+    "message": "すべてのプロンプト"
+  },
+  "homepage.featured": {
+    "message": "おすすめ"
+  },
   "homepage.slogan": {
-    "message": "厳選AIプロンプト、ワンクリックで使える"
+    "message": "伝えたいことがAIに届くプロンプト"
   },
   "homepage.title": {
     "message": "AIプロンプト集 | ChatGPT・Claude・Gemini 対応テンプレート"
@@ -318,10 +315,13 @@
     "message": "リセットコードを入力してください"
   },
   "input.search.placeholder": {
-    "message": "執筆、翻訳…"
+    "message": "プロンプトを検索"
   },
-  "label.agree": {
-    "message": "同意する"
+  "label.agreement": {
+    "message": "{terms}と{privacy}に同意します"
+  },
+  "label.optional": {
+    "message": "任意"
   },
   "label.promptContent": {
     "message": "プロンプトの内容"
@@ -333,10 +333,10 @@
     "message": "用途"
   },
   "label.promptTitle": {
-    "message": "プロンプト名"
+    "message": "名前"
   },
   "label.sharePrompt": {
-    "message": "コミュニティページで共有する（他のユーザーが閲覧・お気に入り登録できます）"
+    "message": "コミュニティに公開"
   },
   "label.shareStatePrivate": {
     "message": "自分だけに表示されています"
@@ -389,6 +389,9 @@
   "link.terms": {
     "message": "利用規約"
   },
+  "login.or": {
+    "message": "または"
+  },
   "login.google.button": {
     "message": "Google でログイン"
   },
@@ -405,10 +408,10 @@
     "message": "すでにアカウントをお持ちですか？"
   },
   "login.method.code": {
-    "message": "パスワードレスログイン"
+    "message": "メールリンク"
   },
   "login.method.password": {
-    "message": "パスワードログイン"
+    "message": "パスワード"
   },
   "login.passwordless.info": {
     "message": "ログインリンクがメールに送信されます。クリックしてログインしてください"
@@ -426,7 +429,7 @@
     "message": "ログインして、より多くのプレミアムプロンプトを探索しましょう"
   },
   "login.title.forgotPassword": {
-    "message": "パスワードを回復"
+    "message": "パスワードの再設定"
   },
   "login.title.register": {
     "message": "コミュニティに参加"
@@ -444,7 +447,7 @@
     "message": "プロンプトの送信に失敗しました。後でもう一度お試しください"
   },
   "message.addPrompt.success": {
-    "message": "プロンプトを送信しました。マイコレクションの一番上に表示されます"
+    "message": "プロンプトを作成しました"
   },
   "message.cache.clearError": {
     "message": "キャッシュの削除に失敗しました。後でもう一度お試しください"
@@ -459,16 +462,13 @@
     "message": "変換に失敗しました。後でもう一度お試しください"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "プライベートプロンプトを作成しましたが、元のお気に入りを削除できませんでした。重複を避けるため手動で削除してください。"
+    "message": "非公開で保存しました。重複を避けるため元のお気に入りを手動で削除してください"
   },
   "message.convertToPrivate.success": {
-    "message": "プライベートプロンプトに変換しました"
+    "message": "非公開プロンプトとして保存しました"
   },
   "message.copied": {
     "message": "コピーしました"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "このプロンプトを削除してもよろしいですか？"
   },
   "message.deletePrompt.confirm.title": {
     "message": "削除の確認"
@@ -522,31 +522,28 @@
     "message": "インポートしました"
   },
   "message.loadFailed": {
-    "message": "データの読み込みに失敗しました。後でもう一度お試しください"
+    "message": "読み込めませんでした"
   },
   "message.logout.confirm.content": {
     "message": "本当にログアウトしますか？"
-  },
-  "message.logout.confirm.title": {
-    "message": "ログアウトの確認"
   },
   "message.noComments": {
     "message": "まだコメントはありません。最初のコメントを投稿しましょう"
   },
   "message.noFavorites": {
-    "message": "まだお気に入りがありません。気に入るプロンプトを探しましょう"
+    "message": "お気に入りはまだありません"
   },
   "message.noPrompts": {
-    "message": "まだプロンプトがありません。作成しましょう"
+    "message": "まだプロンプトを作成していません"
   },
   "message.noSpaceItems": {
-    "message": "コンテンツがありません。 プロンプトを作成するか、お気に入り登録しましょう"
+    "message": "作成したプロンプトもお気に入りもありません"
   },
   "message.spaceConflict": {
     "message": "他の端末での変更を読み込みました。もう一度操作してください。"
   },
   "message.orderSaveFailed": {
-    "message": "並び順の保存に失敗しました。後でもう一度お試しください"
+    "message": "並び順を保存できませんでした。もう一度お試しください"
   },
   "message.orderSaved": {
     "message": "並び順を保存しました"
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "ユーザー名を更新しました"
   },
-  "modal.clearCache.title": {
-    "message": "キャッシュを削除しますか？"
-  },
   "modal.clearCache.warning": {
     "message": "削除すると、すべてのデータが再読み込みされます。"
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "パスワードをお忘れですか"
-  },
-  "myCollection.header.subtitle": {
-    "message": "作成したプロンプト、お気に入り、カスタムタグを管理"
   },
   "myCollection.header.title": {
     "message": "マイコレクション"
@@ -644,8 +635,11 @@
   "myspace.assignTag": {
     "message": "タグを割り当て"
   },
+  "myspace.fallbackFailed": {
+    "message": "コレクションに一致する項目がありません。おすすめを読み込めませんでした。"
+  },
   "myspace.fallbackHint": {
-    "message": "一致する結果が見つかりませんでした。おすすめ："
+    "message": "コレクションに一致するものがないため、おすすめのプロンプトを表示しています"
   },
   "myspace.filter.all": {
     "message": "すべて"
@@ -681,16 +675,16 @@
     "message": "マイコレクション"
   },
   "noResults.description": {
-    "message": "別のキーワードを試すか、タグフィルターをクリアしてください"
+    "message": "別のキーワードを試すか、絞り込みを解除してください"
   },
   "noResults.title": {
-    "message": "一致するプロンプトが見つかりません"
+    "message": "該当するプロンプトがありません"
   },
   "placeholder.clear": {
     "message": "クリア"
   },
   "placeholder.comment": {
-    "message": "ここにコメントを入力... MarkdownとHTML構文をサポート"
+    "message": "コメントを入力… Markdown 対応"
   },
   "placeholder.confirmPassword": {
     "message": "新しいパスワードを確認"
@@ -711,16 +705,16 @@
     "message": "パスワード"
   },
   "placeholder.promptContent": {
-    "message": "詳細なプロンプトの内容をここに入力..."
+    "message": "[今週完了した作業]を週報にまとめ、成果と次の予定を挙げてください。"
   },
   "placeholder.promptNotes": {
-    "message": "プロンプトの出典、他言語版、または補足情報（任意）"
+    "message": "出典、他言語版、補足など"
   },
   "placeholder.promptRemark": {
-    "message": "プロンプトの用途を簡単に説明してください（任意）"
+    "message": "業務メモを週報にまとめる"
   },
   "placeholder.promptTitle": {
-    "message": "プロンプトに名前を付ける"
+    "message": "週報作成アシスタント"
   },
   "placeholder.resetPassword.code": {
     "message": "リセットコード"
@@ -731,17 +725,29 @@
   "placeholder.usernameOrEmail": {
     "message": "ユーザー名/メールアドレス"
   },
+  "prompt.createPrivate": {
+    "message": "非公開で作成"
+  },
+  "prompt.publicHint": {
+    "message": "誰でも閲覧でき、お気に入りに追加できます"
+  },
+  "prompt.privateHint": {
+    "message": "自分だけが閲覧できます"
+  },
+  "prompt.createPublic": {
+    "message": "作成して公開"
+  },
   "prompt.authorNote": {
     "message": "作者メモ"
   },
-  "prompt.charsLabel": {
-    "message": "文字"
+  "prompt.charCount": {
+    "message": "{count} 文字"
   },
   "prompt.content": {
     "message": "プロンプトの内容"
   },
   "prompt.copyFilled": {
-    "message": "入力済みをコピー"
+    "message": "入力済みの内容をコピー"
   },
   "prompt.private": {
     "message": "非公開"
@@ -765,7 +771,7 @@
     "message": "コピー"
   },
   "share.native": {
-    "message": "システムで共有"
+    "message": "システム"
   },
   "share.shareOn": {
     "message": "{channel} で共有"
@@ -933,7 +939,7 @@
     "message": "ライティング支援"
   },
   "showcase.usersList.noResult": {
-    "message": "結果が見つかりませんでした。他のキーワードをお試しください"
+    "message": "該当する結果がありません。別のキーワードをお試しください"
   },
   "sidebar.related": {
     "message": "関連プロンプト"
@@ -1299,7 +1305,7 @@
     "message": "現在"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "最高レベルに到達"
   },
   "userPage.level.needMore": {
     "message": "あと {count} 件公開で解除"
@@ -1311,7 +1317,7 @@
     "message": "公開共有したプロンプト数に応じて自動的にレベルアップします"
   },
   "userPage.level.sharedCount": {
-    "message": "{count} 件のプロンプトを公開中"
+    "message": "公開中のプロンプト {count} 件"
   },
   "userPage.level.unlocked": {
     "message": "解除済み"
@@ -1353,7 +1359,7 @@
     "message": "利用規約とプライバシーポリシーに同意してください"
   },
   "validation.comment.maxLength": {
-    "message": "コメントの内容は2000文字を超えてはいけません"
+    "message": "コメントは 2000 文字以内で入力してください"
   },
   "validation.comment.required": {
     "message": "コメントの内容を入力してください"
@@ -1383,7 +1389,7 @@
     "message": "プロンプトの内容を入力してください"
   },
   "validation.promptTitle.required": {
-    "message": "プロンプトのタイトルを入力してください"
+    "message": "名前を入力してください"
   },
   "validation.replyRequired": {
     "message": "返信の内容を入力してください"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "高評価しました"
+  },
+  "action.copyTranslation": {
+    "message": "訳文をコピー"
+  },
+  "draft.confirm": {
+    "message": "保存していない変更を破棄しますか？"
+  },
+  "draft.continue": {
+    "message": "編集を続ける"
+  },
+  "draft.discard": {
+    "message": "変更を破棄"
+  },
+  "filter.all": {
+    "message": "すべてに一致"
+  },
+  "filter.any": {
+    "message": "いずれかに一致"
+  },
+  "filter.noMatch": {
+    "message": "現在の絞り込み条件に一致する項目はありません"
+  },
+  "placeholder.clearAll": {
+    "message": "すべてクリア"
+  },
+  "tag.required": {
+    "message": "タグ名を入力してください"
+  },
+  "tag.duplicate": {
+    "message": "このタグ名はすでに使われています。"
   }
 }

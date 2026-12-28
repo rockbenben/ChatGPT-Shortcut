@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "Connectez-vous pour voir votre compte"
   },
+  "action.preview": {
+    "message": "Aperçu"
+  },
   "action.add": {
     "message": "Ajouter"
   },
@@ -24,7 +27,7 @@
     "message": "Fermer"
   },
   "action.convertToPrivate": {
-    "message": "Convertir en privé"
+    "message": "Enregistrer une copie privée"
   },
   "action.copy": {
     "message": "Copier"
@@ -45,7 +48,7 @@
     "message": "Mot de passe oublié"
   },
   "action.hideTags": {
-    "message": "Masquer les tags"
+    "message": "Masquer les étiquettes"
   },
   "action.login": {
     "message": "Se connecter"
@@ -78,10 +81,10 @@
     "message": "Envoyer l'email de réinitialisation"
   },
   "action.share": {
-    "message": "Partager"
+    "message": "Partager le lien"
   },
   "action.showTags": {
-    "message": "Afficher les tags"
+    "message": "Afficher les étiquettes"
   },
   "action.updatePrompt": {
     "message": "Enregistrer"
@@ -132,13 +135,13 @@
     "message": "Confirmer l'effacement"
   },
   "button.export": {
-    "message": "Exporter les données"
+    "message": "Exporter"
   },
   "button.exportPrompts": {
     "message": "Exporter les prompts"
   },
   "button.import": {
-    "message": "Importer les données"
+    "message": "Importer"
   },
   "button.importPrompts": {
     "message": "Importer les prompts"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "Le réseau ou le service est temporairement indisponible. Veuillez réessayer dans un instant."
   },
-  "community.heading": {
-    "message": "Communauté de prompts IA"
-  },
   "community.loading": {
     "message": "Chargement…"
   },
@@ -201,13 +201,10 @@
     "message": "Prompt non trouvé"
   },
   "community.notFoundDesc": {
-    "message": "Ce prompt a peut-être été supprimé ou défini comme privé"
+    "message": "L’auteur a peut-être supprimé ce prompt ou l’a rendu privé."
   },
   "community.seoSuffix": {
     "message": "Prompts communautaires"
-  },
-  "community.tagline": {
-    "message": "Prompts IA partagés par les utilisateurs. Triez par plus récents ou plus appréciés, recherchez et filtrez ; connectez-vous pour aimer et enregistrer."
   },
   "community.title": {
     "message": "Communauté de prompts IA | Découvrez et partagez"
@@ -222,22 +219,25 @@
     "message": "FAQ"
   },
   "faq.scenario.a": {
-    "message": "Convient aux tâches liées au titre et à la description de cette page. Si le premier essai n’est pas idéal, ajoutez plus de contexte dans le placeholder ou des contraintes comme « réponds étape par étape » ou « donne des exemples »."
+    "message": "Ce prompt convient aux tâches indiquées dans le titre et la description. Si le résultat ne vous convient pas, précisez la variable ou ajoutez une consigne comme « donne des exemples »."
   },
   "faq.scenario.q": {
     "message": "Dans quels cas ce prompt convient-il le mieux ?"
   },
   "faq.tips.a": {
-    "message": "Premièrement, rendez le [placeholder] plus précis (style, longueur, domaine). Deuxièmement, relancez les réponses insatisfaisantes par « rends-le plus X ». Troisièmement, comparez les résultats entre Claude / ChatGPT / Gemini et d’autres modèles."
+    "message": "Précisez le style, la longueur ou le domaine dans les variables. Demandez ensuite des ajustements et comparez les résultats de plusieurs modèles."
   },
   "faq.tips.q": {
     "message": "Comment améliorer la qualité de la réponse ?"
   },
   "faq.usage.a": {
-    "message": "Copiez le prompt, remplacez le [placeholder] entre crochets par votre contenu, puis collez-le dans ChatGPT, Claude, Gemini, DeepSeek, Qwen ou toute autre IA conversationnelle qui comprend le langage naturel."
+    "message": "Copiez le prompt, remplacez les variables entre crochets par votre contenu, puis collez le texte dans ChatGPT, Claude, Gemini, DeepSeek, Qwen ou un autre assistant IA."
   },
   "faq.usage.q": {
     "message": "Comment utiliser ce prompt ?"
+  },
+  "feedback.maintainer": {
+    "message": "Responsable"
   },
   "feedback.description": {
     "message": "Vos commentaires sont importants pour nous !"
@@ -248,17 +248,11 @@
   "feedback.responseTime": {
     "message": "Réponse généralement sous 24 h"
   },
-  "feedback.spec_label": {
-    "message": "Canal ouvert"
-  },
-  "feedback.subtitle": {
-    "message": "Rapports de bugs, demandes de fonctionnalités, questions d'utilisation : chaque retour est le bienvenu"
-  },
   "feedback.title": {
     "message": "Commentaires et suggestions"
   },
   "feedback.type.bug": {
-    "message": "Rapports de bugs"
+    "message": "Signaler un problème"
   },
   "feedback.type.help": {
     "message": "Aide"
@@ -276,19 +270,22 @@
     "message": "Plus ({count})"
   },
   "filter.operator.all.tip": {
-    "message": "Afficher les prompts correspondant à tous les tags sélectionnés"
+    "message": "Afficher les prompts correspondant à toutes les étiquettes sélectionnées"
   },
   "filter.operator.any.tip": {
-    "message": "Afficher les prompts correspondant à au moins un tag sélectionné"
-  },
-  "hero.supportedAiTools": {
-    "message": "{tools} et plus"
+    "message": "Afficher les prompts correspondant à au moins une étiquette sélectionnée"
   },
   "homepage.description": {
     "message": "Modèles de prompts IA pour l'écriture, le code et la traduction. Copiez en un clic dans ChatGPT, Claude, Gemini ou DeepSeek pour des résultats précis."
   },
+  "homepage.allPrompts": {
+    "message": "Tous les prompts"
+  },
+  "homepage.featured": {
+    "message": "Sélection"
+  },
   "homepage.slogan": {
-    "message": "Prompts IA sélectionnés, prêts en un clic"
+    "message": "Des prompts pour mieux se faire comprendre de l’IA"
   },
   "homepage.title": {
     "message": "Bibliothèque de Prompts IA pour ChatGPT, Claude et Gemini"
@@ -300,10 +297,10 @@
     "message": "Copiez le modèle du prompt dans le presse-papiers."
   },
   "howto.step2.name": {
-    "message": "Personnaliser les placeholders"
+    "message": "Remplir les variables"
   },
   "howto.step2.text": {
-    "message": "Remplacez les sections [placeholder] par votre contenu spécifique."
+    "message": "Remplacez les variables entre crochets par votre contenu."
   },
   "howto.step3.name": {
     "message": "Envoyer à l’IA"
@@ -318,25 +315,28 @@
     "message": "Veuillez saisir votre code de réinitialisation"
   },
   "input.search.placeholder": {
-    "message": "écriture, traduction…"
+    "message": "Mot-clé"
   },
-  "label.agree": {
-    "message": "J'accepte"
+  "label.optional": {
+    "message": "facultatif"
+  },
+  "label.agreement": {
+    "message": "J’accepte les {terms} et la {privacy}."
   },
   "label.promptContent": {
     "message": "Contenu du prompt"
   },
   "label.promptNotes": {
-    "message": "Remarques"
+    "message": "Notes"
   },
   "label.promptRemark": {
     "message": "Utilisation"
   },
   "label.promptTitle": {
-    "message": "Nom du prompt"
+    "message": "Nom"
   },
   "label.sharePrompt": {
-    "message": "Partager sur la page communauté : les autres pourront le voir et l'ajouter aux favoris"
+    "message": "Publier dans la communauté"
   },
   "label.shareStatePrivate": {
     "message": "Visible uniquement par vous"
@@ -389,6 +389,9 @@
   "link.terms": {
     "message": "Conditions d'utilisation"
   },
+  "login.or": {
+    "message": "Ou"
+  },
   "login.google.button": {
     "message": "Se connecter via Google"
   },
@@ -405,13 +408,13 @@
     "message": "Déjà un compte ?"
   },
   "login.method.code": {
-    "message": "Connexion sans mot de passe"
+    "message": "Par e-mail"
   },
   "login.method.password": {
-    "message": "Connexion par mot de passe"
+    "message": "Mot de passe"
   },
   "login.passwordless.info": {
-    "message": "Un lien de connexion sera envoyé à votre email, cliquez pour vous connecter"
+    "message": "Vous recevrez un lien de connexion par e-mail."
   },
   "login.register.prompt": {
     "message": "Pas encore de compte ?"
@@ -426,7 +429,7 @@
     "message": "Connectez-vous pour explorer plus de prompts premium"
   },
   "login.title.forgotPassword": {
-    "message": "Récupérer le mot de passe"
+    "message": "Réinitialiser le mot de passe"
   },
   "login.title.register": {
     "message": "Rejoindre la communauté"
@@ -444,7 +447,7 @@
     "message": "Échec de la soumission du prompt, veuillez réessayer plus tard"
   },
   "message.addPrompt.success": {
-    "message": "Prompt envoyé — vous le trouverez en haut de Ma Collection"
+    "message": "Prompt créé"
   },
   "message.cache.clearError": {
     "message": "Échec de l'effacement du cache, veuillez réessayer plus tard"
@@ -459,16 +462,13 @@
     "message": "Échec de la conversion, veuillez réessayer plus tard"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "Prompt privé créé, mais le favori d’origine n’a pas pu être retiré. Supprimez-le manuellement pour éviter les doublons."
+    "message": "Copie privée enregistrée. Retirez manuellement l’original des favoris."
   },
   "message.convertToPrivate.success": {
-    "message": "Converti en prompt privé"
+    "message": "Copie privée enregistrée"
   },
   "message.copied": {
     "message": "Copié"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "Êtes-vous sûr de vouloir supprimer ce prompt ?"
   },
   "message.deletePrompt.confirm.title": {
     "message": "Confirmer la suppression"
@@ -522,34 +522,31 @@
     "message": "Importé"
   },
   "message.loadFailed": {
-    "message": "Échec du chargement des données, veuillez réessayer plus tard"
+    "message": "Échec du chargement"
   },
   "message.logout.confirm.content": {
     "message": "Êtes-vous sûr de vouloir vous déconnecter ?"
-  },
-  "message.logout.confirm.title": {
-    "message": "Confirmer la déconnexion"
   },
   "message.noComments": {
     "message": "Aucun commentaire pour le moment, soyez le premier à commenter"
   },
   "message.noFavorites": {
-    "message": "Pas encore de favoris, découvrez des prompts qui vous plaisent"
+    "message": "Vous n’avez pas encore de favoris"
   },
   "message.noPrompts": {
-    "message": "Pas encore de prompts, créez-en un"
+    "message": "Vous n’avez pas encore créé de prompt"
   },
   "message.noSpaceItems": {
-    "message": "Rien ici pour l'instant — créez un prompt ou ajoutez aux favoris"
+    "message": "Vous n’avez pas encore de prompts ni de favoris"
   },
   "message.spaceConflict": {
     "message": "Les modifications effectuées sur un autre appareil ont été chargées. Veuillez réessayer."
   },
   "message.orderSaveFailed": {
-    "message": "Échec de l'enregistrement de la disposition, veuillez réessayer plus tard"
+    "message": "Impossible d’enregistrer l’ordre. Réessayez."
   },
   "message.orderSaved": {
-    "message": "Disposition enregistrée"
+    "message": "Ordre enregistré"
   },
   "message.postComment.error": {
     "message": "Échec de l’envoi du commentaire. Veuillez réessayer plus tard."
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "Nom d'utilisateur mis à jour"
   },
-  "modal.clearCache.title": {
-    "message": "Effacer le cache ?"
-  },
   "modal.clearCache.warning": {
     "message": "L'effacement rechargera toutes les données."
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "Mot de passe oublié"
-  },
-  "myCollection.header.subtitle": {
-    "message": "Gérez vos prompts créés, vos favoris et vos étiquettes personnalisées"
   },
   "myCollection.header.title": {
     "message": "Ma Collection"
@@ -642,10 +633,13 @@
     "message": "Total"
   },
   "myspace.assignTag": {
-    "message": "Attribuer des tags"
+    "message": "Attribuer des étiquettes"
+  },
+  "myspace.fallbackFailed": {
+    "message": "Aucun résultat dans votre collection. Impossible de charger les suggestions."
   },
   "myspace.fallbackHint": {
-    "message": "Aucun résultat correspondant. Recommandé :"
+    "message": "Aucun résultat dans votre collection. Essayez ces prompts."
   },
   "myspace.filter.all": {
     "message": "Tout"
@@ -660,19 +654,19 @@
     "message": "Gérer les étiquettes"
   },
   "myspace.tagManager.color": {
-    "message": "Couleur du tag"
+    "message": "Couleur de l’étiquette"
   },
   "myspace.tagManager.empty": {
     "message": "Aucune étiquette personnalisée"
   },
   "myspace.tagManager.emptyHint": {
-    "message": "Saisissez un nom ci-dessus, choisissez une couleur et votre premier tag est prêt."
+    "message": "Saisissez un nom et choisissez une couleur pour créer votre première étiquette."
   },
   "myspace.tagManager.namePlaceholder": {
-    "message": "Nom de l'étiquette"
+    "message": "Étiquette"
   },
   "myspace.tagManager.title": {
-    "message": "Gérer les étiquettes personnalisées"
+    "message": "Gérer les étiquettes"
   },
   "nav.explore": {
     "message": "Explorer"
@@ -681,16 +675,16 @@
     "message": "Ma Collection"
   },
   "noResults.description": {
-    "message": "Essayez un autre mot-clé, ou effacez les filtres de tags"
+    "message": "Essayez d’autres mots ou effacez les filtres"
   },
   "noResults.title": {
-    "message": "Aucun prompt correspondant trouvé"
+    "message": "Aucun prompt trouvé"
   },
   "placeholder.clear": {
     "message": "Effacer"
   },
   "placeholder.comment": {
-    "message": "Saisissez votre commentaire ici… Markdown et syntaxe HTML pris en charge"
+    "message": "Écrivez un commentaire… Markdown accepté"
   },
   "placeholder.confirmPassword": {
     "message": "Confirmer le nouveau mot de passe"
@@ -711,16 +705,16 @@
     "message": "Mot de passe"
   },
   "placeholder.promptContent": {
-    "message": "Saisissez le contenu détaillé du prompt ici…"
+    "message": "À partir de [tâches réalisées], rédige un rapport hebdomadaire avec les résultats et les prochaines étapes."
   },
   "placeholder.promptNotes": {
-    "message": "Source du prompt, versions dans d'autres langues ou remarques complémentaires (optionnel)"
+    "message": "Source, traductions ou précisions"
   },
   "placeholder.promptRemark": {
-    "message": "Décrivez brièvement l'utilisation de ce prompt (facultatif)"
+    "message": "Résumer la semaine"
   },
   "placeholder.promptTitle": {
-    "message": "Nommez votre prompt"
+    "message": "Bilan de la semaine"
   },
   "placeholder.resetPassword.code": {
     "message": "Code de réinitialisation"
@@ -731,17 +725,29 @@
   "placeholder.usernameOrEmail": {
     "message": "Nom d'utilisateur ou adresse e-mail"
   },
+  "prompt.createPrivate": {
+    "message": "Créer en privé"
+  },
+  "prompt.publicHint": {
+    "message": "Tout le monde peut voir ce prompt et l’ajouter à ses favoris"
+  },
+  "prompt.privateHint": {
+    "message": "Vous seul pouvez voir ce prompt"
+  },
+  "prompt.createPublic": {
+    "message": "Créer et publier"
+  },
   "prompt.authorNote": {
     "message": "Note de l'auteur"
   },
-  "prompt.charsLabel": {
-    "message": "caractères"
+  "prompt.charCount": {
+    "message": "Caractères {count}"
   },
   "prompt.content": {
     "message": "Contenu du prompt"
   },
   "prompt.copyFilled": {
-    "message": "Copier rempli"
+    "message": "Copier le résultat"
   },
   "prompt.private": {
     "message": "Privé"
@@ -933,16 +939,16 @@
     "message": "Aide à l'écriture"
   },
   "showcase.usersList.noResult": {
-    "message": "Aucun résultat trouvé, essayez d'autres mots-clés"
+    "message": "Aucun résultat. Essayez d’autres mots."
   },
   "sidebar.related": {
     "message": "Prompts associés"
   },
   "sort.mostUpvoted": {
-    "message": "Les plus votés"
+    "message": "Mieux notés"
   },
   "sort.newest": {
-    "message": "Les plus récents"
+    "message": "Récents"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
     "message": "Fermer",
@@ -1101,7 +1107,7 @@
     "description": "The ARIA label for recent posts in the blog sidebar"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} article(s) portant le tag « {tagName} »",
+    "message": "{nPosts} article(s) portant l’étiquette « {tagName} »",
     "description": "The title of the page for a blog tag"
   },
   "theme.colorToggle.ariaLabel": {
@@ -1236,7 +1242,7 @@
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Dernière mise à jour{atDate}{byUser}",
+    "message": "Dernière mise à jour {atDate} {byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
@@ -1260,15 +1266,15 @@
     "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.tags.tagsListLabel": {
-    "message": "Tags :",
+    "message": "Étiquettes",
     "description": "The label alongside a tag list"
   },
   "theme.tags.tagsPageLink": {
-    "message": "Voir tous les tags",
+    "message": "Voir toutes les étiquettes",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.tags.tagsPageTitle": {
-    "message": "Tags",
+    "message": "Étiquettes",
     "description": "The title of the tag list page"
   },
   "title.dataManagement": {
@@ -1299,7 +1305,7 @@
     "message": "Actuel"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "Niveau maximal"
   },
   "userPage.level.needMore": {
     "message": "Plus que {count} à partager pour débloquer"
@@ -1311,7 +1317,7 @@
     "message": "Les niveaux évoluent automatiquement selon vos prompts partagés publiquement"
   },
   "userPage.level.sharedCount": {
-    "message": "{count} prompts partagés publiquement"
+    "message": "Prompts publics ({count})"
   },
   "userPage.level.unlocked": {
     "message": "Débloqué"
@@ -1353,7 +1359,7 @@
     "message": "Vous devez accepter les conditions d'utilisation et la politique de confidentialité avant d'utiliser"
   },
   "validation.comment.maxLength": {
-    "message": "Le contenu du commentaire ne doit pas dépasser 2 000 caractères"
+    "message": "Le commentaire est limité à 2 000 caractères"
   },
   "validation.comment.required": {
     "message": "Veuillez saisir le contenu du commentaire"
@@ -1383,7 +1389,7 @@
     "message": "Veuillez entrer le contenu du prompt"
   },
   "validation.promptTitle.required": {
-    "message": "Veuillez entrer le titre du prompt"
+    "message": "Indiquez un nom"
   },
   "validation.replyRequired": {
     "message": "Veuillez entrer le contenu de la réponse"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "« J’aime » enregistré"
+  },
+  "action.copyTranslation": {
+    "message": "Copier la traduction"
+  },
+  "draft.confirm": {
+    "message": "Abandonner les modifications non enregistrées ?"
+  },
+  "draft.continue": {
+    "message": "Continuer à modifier"
+  },
+  "draft.discard": {
+    "message": "Abandonner"
+  },
+  "filter.all": {
+    "message": "Toutes"
+  },
+  "filter.any": {
+    "message": "Au moins une"
+  },
+  "filter.noMatch": {
+    "message": "Aucun résultat avec ces filtres"
+  },
+  "placeholder.clearAll": {
+    "message": "Tout effacer"
+  },
+  "tag.required": {
+    "message": "Saisissez un nom de tag"
+  },
+  "tag.duplicate": {
+    "message": "Ce nom d’étiquette est déjà utilisé."
   }
 }

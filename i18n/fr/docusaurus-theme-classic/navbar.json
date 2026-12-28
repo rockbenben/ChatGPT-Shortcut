@@ -12,7 +12,7 @@
     "description": "Navbar item with label 使用说明"
   },
   "item.label.社区提示词": {
-    "message": "Prompts de la communauté",
+    "message": "Prompts communautaires",
     "description": "Navbar item with label 社区提示词"
   },
   "item.label.应用工具": {
@@ -20,7 +20,7 @@
     "description": "Navbar item with label 应用工具"
   },
   "item.label.反馈建议": {
-    "message": "Retour d'information",
+    "message": "Avis et suggestions",
     "description": "Navbar item with label 反馈建议"
   },
   "item.label.Telegram": {

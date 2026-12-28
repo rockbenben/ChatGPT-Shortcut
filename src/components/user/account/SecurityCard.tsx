@@ -58,6 +58,7 @@ const SecurityCard: React.FC<SecurityCardProps> = ({ userInfo, onLogout }) => {
 
   const openForgotPasswordModal = () => {
     modal.confirm("forgot-password", {
+      className: "auth-editor-modal",
       title: (
         <Space>
           <MailOutlined style={{ color: "var(--ifm-color-primary)" }} />
@@ -66,11 +67,11 @@ const SecurityCard: React.FC<SecurityCardProps> = ({ userInfo, onLogout }) => {
       ),
       icon: null,
       content: (
-        <div style={{ marginTop: 16 }}>
-          <Text type="secondary" style={{ display: "block", marginBottom: 16 }}>
+        <div className="reset-email-content" style={{ marginTop: 16 }}>
+          <Text type="secondary">
             <Translate id="message.forgotPassword.info">我们会向你的注册邮箱发送一封包含重置链接的邮件</Translate>
           </Text>
-          <Form form={forgotPasswordForm} layout="vertical">
+          <Form form={forgotPasswordForm} layout="vertical" scrollToFirstError={{ focus: true }}>
             <Form.Item
               name="email"
               label={<Translate id="placeholder.email">邮箱</Translate>}
@@ -79,7 +80,7 @@ const SecurityCard: React.FC<SecurityCardProps> = ({ userInfo, onLogout }) => {
                 { type: "email", message: translate({ id: "validation.email.invalid", message: "请输入有效的邮箱地址" }) },
               ]}
               initialValue={userInfo?.email || ""}>
-              <Input prefix={<MailOutlined style={{ color: "var(--site-color-text-tertiary)" }} />} size="large" />
+              <Input type="email" autoComplete="email" prefix={<MailOutlined style={{ color: "var(--site-color-text-tertiary)" }} />} size="large" />
             </Form.Item>
           </Form>
         </div>
@@ -103,12 +104,11 @@ const SecurityCard: React.FC<SecurityCardProps> = ({ userInfo, onLogout }) => {
   const confirmLogout = () => {
     if (!onLogout) return;
     modal.confirm("logout", {
-      title: <Translate id="message.logout.confirm.title">确认退出</Translate>,
-      content: <Translate id="message.logout.confirm.content">确定要退出登录吗？</Translate>,
+      title: <Translate id="message.logout.confirm.content">确定要退出登录吗？</Translate>,
       icon: null,
       width: 400,
       onOk: onLogout,
-      okText: <Translate id="button.confirm">确认</Translate>,
+      okText: <Translate id="button.logout">退出登录</Translate>,
       cancelText: <Translate id="action.cancel">取消</Translate>,
       centered: true,
     });
@@ -125,7 +125,7 @@ const SecurityCard: React.FC<SecurityCardProps> = ({ userInfo, onLogout }) => {
           <div className={styles.settingRow}>
             <div className={styles.settingInfo}>
               <span className={styles.settingTitle}>
-                <Translate id="action.changePassword">修改密码</Translate>
+                <Translate id="placeholder.password">密码</Translate>
               </span>
               <span className={styles.settingDesc}>
                 <Translate id="userPage.security.passwordDesc">定期更换密码以保护账户安全</Translate>
@@ -133,7 +133,7 @@ const SecurityCard: React.FC<SecurityCardProps> = ({ userInfo, onLogout }) => {
             </div>
             <div className={styles.settingAction}>
               <Button onClick={() => setPasswordModalOpen(true)}>
-                <Translate id="action.changePassword">修改密码</Translate>
+                <Translate id="action.edit">编辑</Translate>
               </Button>
             </div>
           </div>
@@ -181,6 +181,8 @@ const SecurityCard: React.FC<SecurityCardProps> = ({ userInfo, onLogout }) => {
       </div>
 
       <Modal
+        className="auth-editor-modal"
+        classNames={{ body: "keyboard-scroll" }}
         open={passwordModalOpen}
         onCancel={closePasswordModal}
         centered
@@ -190,6 +192,7 @@ const SecurityCard: React.FC<SecurityCardProps> = ({ userInfo, onLogout }) => {
         closable={{ "aria-label": translate({ id: "action.close", message: "关闭" }) }}
         title={<Translate id="action.changePassword">修改密码</Translate>}>
         <Form
+          scrollToFirstError={{ focus: true }}
           form={changePasswordForm}
           onFinish={onFinishChangePassword}
           layout="vertical"
@@ -241,7 +244,7 @@ const SecurityCard: React.FC<SecurityCardProps> = ({ userInfo, onLogout }) => {
               size="large"
             />
           </Form.Item>
-          <Form.Item style={{ marginBottom: 0 }}>
+          <Form.Item className="keyboard-submit" style={{ marginBottom: 0 }}>
             <Flex gap={8} justify="end">
               <Button onClick={closePasswordModal} disabled={loading}>
                 <Translate id="action.cancel">取消</Translate>

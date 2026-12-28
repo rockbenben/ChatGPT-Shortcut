@@ -1,3 +1,4 @@
+import { useWindowSize } from "@docusaurus/theme-common";
 import React, { useContext, useEffect, useState, useReducer, useCallback, useMemo, useRef, Suspense, startTransition } from "react";
 import clsx from "clsx";
 import Translate, { translate } from "@docusaurus/Translate";
@@ -14,10 +15,9 @@ import { AuthContext } from "@site/src/components/AuthContext";
 import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
-import { Flex, Segmented, FloatButton, Row, Col, Button } from "antd";
-import { SiteBreadcrumb } from "@site/src/components/SiteBreadcrumb";
+import { Flex, Segmented, Row, Col, Button } from "antd";
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
-import { HomeOutlined, WarningOutlined } from "@ant-design/icons";
+import { UpOutlined, WarningOutlined } from "@ant-design/icons";
 import { COMMU_TITLE, COMMU_DESCRIPTION, SITE_NAME } from "@site/src/data/constants";
 import { toBcp47 } from "@site/src/utils/i18n";
 import { toJsonLd } from "@site/src/utils/jsonLd";
@@ -31,7 +31,6 @@ import styles from "@site/src/pages/styles.module.css";
 import { COMMUNITY_PAGE_SIZE } from "@site/src/utils/communityPagination.mjs";
 import { primeCacheFromSnapshot, getCommunitySnapshotPage, type CommunitySortField, type CommunityPrompt } from "@site/src/utils/snapshotPrime";
 import { lazyWithRetry } from "@site/src/utils/lazyRetry";
-import { DeferredFloatingShare } from "@site/src/components/DeferredFloatingShare";
 const PromptDetailModal = lazyWithRetry(() => import("@site/src/components/PromptDetailModal").then((m) => ({ default: m.PromptDetailModal })));
 const LoginModal = lazyWithRetry(() => import("@site/src/components/user/LoginModal").then((m) => ({ default: m.LoginModal })));
 
@@ -88,12 +87,15 @@ const CommunityPrompts = () => {
     }
   }, []);
 
+  const compactPages = useWindowSize({ desktopBreakpoint: 768 }) === "mobile";
   const initialSnapshot = useMemo(() => getCommunitySnapshotPage("id"), []);
   const [open, setOpen] = useState(false);
   const [userprompts, setUserPrompts] = useState<CommunityPrompt[]>(initialSnapshot?.items ?? []);
   const [{ currentPage, searchTerm, sortField }, changeQuery] = useReducer(communityQuery, initialCommunityQuery);
   const [total, setTotal] = useState(initialSnapshot?.total ?? 0);
   const urlSearchTerm = readSearchName(location.search) ?? "";
+  // 变量只在当前页面和账户内复用，不写入持久存储。
+  const previewDrafts = useMemo(() => new Map<string, Record<string, string>>(), [userAuth?.data?.id]);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalData, setModalData] = useState<PromptDetail>(null);
   // 手动重试：改这个计数器触发上面的数据 effect 重跑
@@ -152,7 +154,7 @@ const CommunityPrompts = () => {
 
   // cancelled flag 防止过期请求在新 effect 触发后覆盖 state。
   // 失败按 queryKey 归属：屏幕上没有本次查询的内容 → 错误面板（带重试，强制绕过 api 层的失败抑制窗口）；
-  // 已有本次查询的内容（同查询的后台刷新失败）→ 保留内容 + 一条 key 去重的 toast。
+  // 已有本次查询的内容（同查询的后台刷新失败）→ 保留内容并显示行内重试。
   // 快照命中时（首页 + 默认排序 + 无搜索词）走 SWR：立即用快照填充，后台静默刷新。
   useEffect(() => {
     // 静态页和水合首帧共用快照。直达搜索链接或前进/后退时，等关键词和页码
@@ -195,7 +197,15 @@ const CommunityPrompts = () => {
         // total 一律取服务端 pagination.total，不要因为本页 0 条就写成 0：
         // 越界页（如第 9999 页）服务端仍返回真实总数，客户端写成 0 会把分页器
         // 整个压扁成 1 页，用户再也回不去。搜索无结果时服务端返回的也是 0，两者一致。
-        setTotal(result?.[1]?.pagination?.total ?? 0);
+        const resultTotal = result?.[1]?.pagination?.total ?? 0;
+        const lastPage = Math.max(1, Math.ceil(resultTotal / COMMUNITY_PAGE_SIZE));
+        if (currentPage > lastPage) {
+          // 列表缩短后回到有效页，跳过仍带有旧总数的分页缓存。
+          retryForceRef.current = true;
+          changeQuery({ currentPage: lastPage });
+          return;
+        }
+        setTotal(resultTotal);
         setUserPrompts(result?.[0] ?? []);
         setContentQueryKey(queryKey);
         contentQueryKeyRef.current = queryKey;
@@ -205,14 +215,6 @@ const CommunityPrompts = () => {
         console.error("Failed to fetch community prompts:", error);
         // 失败归属本次查询：换了查询之后，这次失败就不再让新查询显示错误面板。
         setFailedQueryKey(queryKey);
-        // 失败信号二选一，不重复也不静默：
-        // 屏幕上没有本次查询的内容 → 下方的错误面板接管，toast 会重复；
-        // 屏幕上还有本次查询的内容（同一次查询的后台刷新失败）→ 错误面板不渲染，
-        // 只有 toast 能告诉用户这次刷新没成功，否则用户会静默看到过期数据。
-        if (contentQueryKeyRef.current === queryKey) {
-          // key 去重：快速连续失败不会堆叠多个 toast
-          messageApi.error({ content: translate({ id: "community.fetchError", message: "获取数据失败" }), key: "comm-fetch-error" });
-        }
       } finally {
         // 重试一旦落地（成功/失败）就解除按钮的 loading
         if (!cancelled) setRetrying(false);
@@ -222,7 +224,7 @@ const CommunityPrompts = () => {
     return () => {
       cancelled = true;
     };
-  }, [currentPage, sortField, searchTerm, urlSearchTerm, messageApi, retryNonce, queryKey]);
+  }, [currentPage, sortField, searchTerm, urlSearchTerm, retryNonce, queryKey]);
 
   const vote = useCallback(
     async (promptId: number, action: "upvote" | "downvote") => {
@@ -295,11 +297,20 @@ const CommunityPrompts = () => {
   // add/remove 的判定在 useFavorite 内部用权威值完成，调用点不再自行分支
   const bookmark = useCallback(async (promptId: number) => toggleFavorite(promptId, true), [toggleFavorite]);
 
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const returnToTop = useCallback(() => {
+    headingRef.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  }, []);
+
   const onChangePage = useCallback((page: number) => {
+    if (page === currentPage) return;
+    // 翻页时分页器会卸载，先把焦点移回始终存在的标题。
+    returnToTop();
     startTransition(() => {
       changeQuery({ currentPage: page });
     });
-  }, []);
+  }, [currentPage, returnToTop]);
 
   const onOpenModal = useCallback((data: PromptDetail) => {
     setModalData(data);
@@ -324,40 +335,13 @@ const CommunityPrompts = () => {
       <main className={clsx("margin-vert--md", styles.homeMain)}>
         <section className="margin-bottom--sm">
           <div className="container">
-            {/* Breadcrumb — plain, matches community-prompt detail page style */}
-            <SiteBreadcrumb
-              items={[
-                {
-                  to: "/",
-                  title: (
-                    <>
-                      <HomeOutlined />
-                      <span>
-                        <Translate id="link.home">首页</Translate>
-                      </span>
-                    </>
-                  ),
-                },
-                {
-                  title: <Translate id="link.communityPrompts">社区提示词</Translate>,
-                },
-              ]}
-              style={{ marginBottom: 12 }}
-            />
-
-            {/* H1 + tagline — 给 AI 引擎主标题 chunk 入口；视觉上简洁不抢主体 */}
-            <div style={{ marginBottom: 18 }}>
-              <h1 style={{ fontSize: "clamp(22px, 4vw, 28px)", fontWeight: 600, letterSpacing: "-0.02em", margin: 0, color: "var(--ifm-color-content)" }}>
-                <Translate id="community.heading">AI 提示词社区</Translate>
-              </h1>
-              <h2 style={{ marginTop: 6, marginBottom: 0, fontSize: 14, fontWeight: 500, color: "var(--site-color-text-tertiary)", lineHeight: 1.55 }}>
-                <Translate id="community.tagline">由用户投稿与分享的 AI 提示词。按最新发布或最多赞排序，支持搜索筛选，登录后可点赞与收藏。</Translate>
-              </h2>
-            </div>
-
-            {/* Sort + Search — same row; search fills remaining space via flex: 1 */}
-            <Flex wrap="wrap" gap={12} align="center" className={styles.communityToolbar}>
+            <h1 ref={headingRef} tabIndex={-1} className={styles.heroTitle} style={{ marginBottom: 16 }}>
+              <Translate id="link.communityPrompts">社区提示词</Translate>
+            </h1>
+            <div className={styles.communityToolbar}>
+              <SearchBar />
               <Segmented<CommunitySortField>
+                className="site-choice"
                 options={[
                   { value: "id", label: translate({ id: "sort.newest", message: "最新发布" }) },
                   { value: "upvoteDifference", label: translate({ id: "sort.mostUpvoted", message: "最多赞" }) },
@@ -369,10 +353,7 @@ const CommunityPrompts = () => {
                   });
                 }}
               />
-              <div className={styles.communitySearchWrap}>
-                <SearchBar />
-              </div>
-            </Flex>
+            </div>
 
             {/* 三态按「归属的查询键」在渲染期判定，不用 effect 里写的旗标：
                 ① 本次查询失败、且屏幕上没有本次查询的内容 → 错误面板
@@ -386,7 +367,7 @@ const CommunityPrompts = () => {
             {isCurrentQueryFailed && contentBelongsToQuery && (
               <Flex align="center" justify="space-between" gap={12} style={{ marginBottom: 12, padding: "8px 12px", border: "1px solid var(--site-color-hairline)", borderRadius: 8 }}>
                 <span style={{ fontSize: 13, color: "var(--ifm-color-content-secondary)" }}>
-                  <Translate id="message.loadFailed">加载数据失败，请稍后重试</Translate>
+                  <Translate id="message.loadFailed">加载失败</Translate>
                 </span>
                 <Button size="small" onClick={retry} loading={retrying}>
                   <Translate id="action.retry">重试</Translate>
@@ -395,7 +376,7 @@ const CommunityPrompts = () => {
             )}
             {isCurrentQueryFailed && !contentBelongsToQuery ? (
               // 请求失败 ≠ 没有匹配项：分开渲染，别让 NoResults 的「没找到」顶替失败。
-              <Flex justify="center" align="center" style={{ minHeight: 300, width: "100%" }}>
+              <Flex data-search-results="" justify="center" align="center" className={styles.communityStatus}>
                 <EmptyState
                   icon={<WarningOutlined />}
                   title={<Translate id="community.fetchError">获取数据失败</Translate>}
@@ -410,8 +391,8 @@ const CommunityPrompts = () => {
             ) : !contentBelongsToQuery ? (
               <PromptCardSkeleton count={COMMUNITY_PAGE_SIZE} />
             ) : userprompts.length === 0 ? (
-              <Flex justify="center" align="center" style={{ minHeight: 300, width: "100%" }}>
-                <NoResults />
+              <Flex data-search-results="" justify="center" align="center" className={styles.communityStatus}>
+                <NoResults context="community" />
               </Flex>
             ) : (
               <Row gutter={[16, 16]}>
@@ -431,10 +412,13 @@ const CommunityPrompts = () => {
               </Row>
             )}
 
-            {contentBelongsToQuery && (
-              <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
-                <Pagination current={currentPage} pageSize={COMMUNITY_PAGE_SIZE} total={total} showQuickJumper align="center" showSizeChanger={false} onChange={onChangePage} />
-              </div>
+            {contentBelongsToQuery && total > 0 && (
+              <Flex justify="center" align="center" gap={12} wrap style={{ marginTop: 32 }}>
+                <Pagination simple={compactPages} current={currentPage} pageSize={COMMUNITY_PAGE_SIZE} total={total} hideOnSinglePage showQuickJumper={!compactPages} align="center" showSizeChanger={false} onChange={onChangePage} />
+                <Button type="text" icon={<UpOutlined aria-hidden />} onClick={returnToTop}>
+                  <Translate id="theme.BackToTopButton.buttonAriaLabel">回到顶部</Translate>
+                </Button>
+              </Flex>
             )}
 
             {open && (
@@ -444,14 +428,12 @@ const CommunityPrompts = () => {
             )}
             {modalData && (
               <Suspense fallback={null}>
-                <PromptDetailModal open={modalOpen} onCancel={() => setModalOpen(false)} afterClose={() => setModalData(null)} data={modalData} />
+                <PromptDetailModal drafts={previewDrafts} open={modalOpen} onCancel={() => setModalOpen(false)} afterClose={() => setModalData(null)} data={modalData} />
               </Suspense>
             )}
-            <FloatButton.BackTop className="community-back-top" />
           </div>
         </section>
       </main>
-      <DeferredFloatingShare title={COMMU_TITLE} />
     </Layout>
   );
 };

@@ -1,12 +1,13 @@
-import React, { useMemo, useState, useEffect, useCallback } from "react";
+import React, { useMemo, useState, useCallback } from "react";
 import { Space, Row, Col, Button, Flex } from "antd";
-import { LinkOutlined, FireFilled, HomeOutlined } from "@ant-design/icons";
+import { LinkOutlined, FireFilled, BookOutlined } from "@ant-design/icons";
 import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
 import Link from "@docusaurus/Link";
 import Translate, { translate } from "@docusaurus/Translate";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { CopyButton } from "@site/src/components/CopyButton";
+import { usePromptDraft } from "@site/src/hooks/usePromptDraft";
 import { PromptPlaceholderBar } from "@site/src/components/PromptPlaceholderBar";
 import { SiteBreadcrumb } from "@site/src/components/SiteBreadcrumb";
 import { SharePopoverButton } from "@site/src/components/SharePopoverButton";
@@ -16,6 +17,7 @@ import { Tags, type TagType } from "@site/src/data/tags";
 import { extractPlaceholders, applyPlaceholders, getPlaceholderValue, renderPromptWithPlaceholders, estimateTokens } from "@site/src/utils/promptRender";
 import { toBcp47 } from "@site/src/utils/i18n";
 import { toJsonLd } from "@site/src/utils/jsonLd";
+import type { ArticleDiscussion } from "./CommentComponent/articleComments";
 import { DeferredComments } from "./DeferredComments";
 
 // Composition Sheet 复用样式（与 CommunityPromptPage 保持家族一致）
@@ -32,6 +34,9 @@ function PromptPage({ prompt, currentLanguage }) {
   // 外层 eyebrow 显示 «讨论 · N» —— 由内层 Comments 通过 onCountChange 回传
   const [commentCount, setCommentCount] = useState(0);
 
+  const [discussion, setDiscussion] = useState<ArticleDiscussion>();
+  const activeDiscussion = discussion?.pageId === prompt.id ? discussion : undefined;
+
   const promptInfo = prompt[currentLanguage] || prompt;
 
   // related 在 CodeUpdateHandler.py 已展开成 [{id, title, remark}, ...]（按当前 lang），
@@ -45,14 +50,7 @@ function PromptPage({ prompt, currentLanguage }) {
   const charCount = useMemo(() => rawPrompt.length, [rawPrompt]);
   const tokenCount = useMemo(() => estimateTokens(rawPrompt), [rawPrompt]);
 
-  const [placeholderValues, setPlaceholderValues] = useState<Record<string, string>>({});
-  const [focusState, setFocusState] = useState<{ key: string | null; nonce: number }>({ key: null, nonce: 0 });
-
-  useEffect(() => {
-    setPlaceholderValues({});
-    setFocusState({ key: null, nonce: 0 });
-  }, [prompt.id, rawPrompt]);
-
+  const { placeholderValues, setPlaceholderValues, focusState, setFocusState } = usePromptDraft(`/prompt/${prompt.id}`, rawPrompt);
   const placeholders = useMemo(() => extractPlaceholders(rawPrompt), [rawPrompt]);
   const hasFilledValues = useMemo(
     () => placeholders.some((key) => Boolean(getPlaceholderValue(placeholderValues, key)?.trim())),
@@ -162,6 +160,8 @@ function PromptPage({ prompt, currentLanguage }) {
         {
           "@type": ["Article", "HowTo"],
           headline: seoTitle,
+          commentCount: activeDiscussion?.commentCount,
+          comment: activeDiscussion?.comment.length ? activeDiscussion.comment : undefined,
           description: seoDescription,
           url: canonicalUrl,
           inLanguage: bcp47Locale,
@@ -230,7 +230,7 @@ function PromptPage({ prompt, currentLanguage }) {
       ],
     };
     return toJsonLd(articleSchema);
-  }, [seoTitle, seoDescription, canonicalUrl, bcp47Locale, datePublished, dateModified, siteConfig.url, tags, orgId, websiteId, currentLanguage, promptInfo.prompt, title, faqList, homeUrl]);
+  }, [activeDiscussion, seoTitle, seoDescription, canonicalUrl, bcp47Locale, datePublished, dateModified, siteConfig.url, tags, orgId, websiteId, currentLanguage, promptInfo.prompt, title, faqList, homeUrl]);
 
   return (
     <Layout title={seoTitle} description={seoDescription}>
@@ -259,17 +259,14 @@ function PromptPage({ prompt, currentLanguage }) {
                 <SiteBreadcrumb
                   items={[
                     {
-                      to: "/",
+                      to: "/?view=explore",
                       title: (
                         <>
-                          <HomeOutlined />
-                          <span>
-                            <Translate id="link.home">首页</Translate>
-                          </span>
+                          <BookOutlined aria-hidden />
+                          <Translate id="nav.explore">提示词库</Translate>
                         </>
                       ),
                     },
-                    { title: title },
                   ]}
                   style={{ marginBottom: 12 }}
                 />
@@ -296,14 +293,14 @@ function PromptPage({ prompt, currentLanguage }) {
                         )}
                       </Flex>
 
-                      <Space separator={<Dot />} wrap style={{ fontSize: 11.5, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)" }}>
+                      <Space separator={<Dot />} wrap style={{ fontSize: 13, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)" }}>
                         <span style={monoNum}>
                           <FireFilled style={{ marginRight: 4 }} />
                           {formatCompactNumber(weight as number)}
                         </span>
                         <span style={monoNum}>
                           {/* 用页面 locale（非运行宿主/浏览器 locale）格式化：SSR 与 hydration 两端都确定且一致，避免数字分组失配 */}
-                          {charCount.toLocaleString(bcp47Locale)} <Translate id="prompt.charsLabel">字符</Translate>
+                          <Translate id="prompt.charCount" values={{ count: charCount.toLocaleString(bcp47Locale) }}>{"{count} 字符"}</Translate>
                         </span>
                         <span style={monoNum}>≈ {tokenCount.toLocaleString(bcp47Locale)} tokens</span>
                         {website && (
@@ -356,7 +353,7 @@ function PromptPage({ prompt, currentLanguage }) {
                           <Eyebrow>
                             <Translate id="prompt.translation">译文</Translate>
                           </Eyebrow>
-                          <CopyButton text={filledTranslation} variant="iconOnly" size="small" />
+                          <CopyButton text={filledTranslation} tooltipLabel={translate({ id: "action.copyTranslation", message: "复制译文" })} variant="iconOnly" size="small" />
                         </Flex>
                         <p
                           style={{ margin: "6px 0 0", fontSize: 14, lineHeight: 1.6, color: "var(--ifm-color-content-secondary)", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
@@ -406,7 +403,7 @@ function PromptPage({ prompt, currentLanguage }) {
 
                   <section className="prompt-sidebar-section">
                     <Eyebrow>
-                      <Translate id="action.share">分享</Translate>
+                      <Translate id="action.share">分享链接</Translate>
                     </Eyebrow>
                     <div style={{ marginTop: 10 }}>
                       <SharePopoverButton shareUrl={shareUrl} title={`${title}: ${remark || ""}`} placement="topLeft" block />
@@ -427,7 +424,13 @@ function PromptPage({ prompt, currentLanguage }) {
                       </>
                     )}
                   </Eyebrow>
-                  <DeferredComments pageId={prompt.id} type="page" onCountChange={setCommentCount} />
+                  <DeferredComments
+                    pageId={prompt.id}
+                    type="page"
+                    onCountChange={setCommentCount}
+                    articleUrl={canonicalUrl}
+                    onDiscussionChange={setDiscussion}
+                  />
                 </Flex>
               </Col>
           </Row>

@@ -63,6 +63,7 @@ const CommentThread: React.FC<CommentThreadProps> = ({ comment, logoUrl, replyin
         )
       }
       content={<ReactMarkdown>{comment.content}</ReactMarkdown>}
+      createdAt={comment.content?.trim() ? comment.createdAt : undefined}
       datetime={formatRelativeTime(comment.createdAt, bcp47)}>
       {replyingTo === comment.id && replyFormNode}
       {comment.children &&

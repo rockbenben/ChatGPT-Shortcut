@@ -21,6 +21,14 @@ test("输入框同词不重复入历史，清空及 Unicode 搜索保留其他�
   assert.deepEqual(new URLSearchParams(next).getAll("tags"), ["b", "c"]);
 });
 
+test("搜索入口统一忽略首尾空白，保留词间空格和加号", () => {
+  assert.equal(api.readSearchName("?name=+++"), null);
+  assert.equal(parseFilters("?name=+A++B%2B+", []).searchName, "A  B+");
+  assert.equal(changeName("?name=a&tags=b", "　a "), null);
+  assert.equal(changeName("?name=a&tags=b", " \t　"), "tags=b");
+  assert.equal(changeName("", "　A  B+ "), "name=A++B%2B");
+});
+
 test("社区换词、返回和排序回到第一页，分页保留查询", () => {
   const initial = { currentPage: 3, searchTerm: "abc", sortField: "id" };
   const changed = communityQuery(initial, { searchTerm: "xyz" });

@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "Masuk untuk melihat akun Anda"
   },
+  "action.preview": {
+    "message": "Pratinjau"
+  },
   "action.add": {
     "message": "Tambah"
   },
@@ -24,7 +27,7 @@
     "message": "Tutup"
   },
   "action.convertToPrivate": {
-    "message": "Konversi ke Pribadi"
+    "message": "Simpan sebagai pribadi"
   },
   "action.copy": {
     "message": "Salin"
@@ -78,7 +81,7 @@
     "message": "Kirim Email Reset"
   },
   "action.share": {
-    "message": "Bagikan"
+    "message": "Bagikan tautan"
   },
   "action.showTags": {
     "message": "Tampilkan Tag"
@@ -132,13 +135,13 @@
     "message": "Konfirmasi Hapus"
   },
   "button.export": {
-    "message": "Ekspor Data"
+    "message": "Ekspor"
   },
   "button.exportPrompts": {
     "message": "Ekspor Prompt"
   },
   "button.import": {
-    "message": "Impor Data"
+    "message": "Impor"
   },
   "button.importPrompts": {
     "message": "Impor Prompt"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "Jaringan atau layanan tidak tersedia untuk sementara. Silakan coba lagi nanti."
   },
-  "community.heading": {
-    "message": "Komunitas Prompt AI"
-  },
   "community.loading": {
     "message": "Memuat..."
   },
@@ -201,13 +201,10 @@
     "message": "Prompt tidak ditemukan"
   },
   "community.notFoundDesc": {
-    "message": "Prompt ini mungkin telah dihapus atau disetel ke privat"
+    "message": "Prompt ini mungkin telah dihapus atau dijadikan pribadi"
   },
   "community.seoSuffix": {
     "message": "Prompt Komunitas"
-  },
-  "community.tagline": {
-    "message": "Prompt AI yang dibagikan pengguna. Urutkan berdasarkan terbaru atau terpopuler, dengan pencarian dan filter; setelah login, Anda bisa menyukai dan menyimpan."
   },
   "community.title": {
     "message": "Komunitas Prompt AI"
@@ -239,6 +236,9 @@
   "faq.usage.q": {
     "message": "Bagaimana cara memakai prompt ini?"
   },
+  "feedback.maintainer": {
+    "message": "Pengelola"
+  },
   "feedback.description": {
     "message": "Umpan balik Anda sangat penting bagi kami!"
   },
@@ -248,20 +248,14 @@
   "feedback.responseTime": {
     "message": "Biasanya dibalas dalam 24 jam"
   },
-  "feedback.spec_label": {
-    "message": "Saluran Terbuka"
-  },
-  "feedback.subtitle": {
-    "message": "Laporan bug, permintaan fitur, pertanyaan penggunaan—semua masukan diterima"
-  },
   "feedback.title": {
     "message": "Umpan Balik dan Saran"
   },
   "feedback.type.bug": {
-    "message": "Laporan Bug"
+    "message": "Laporkan masalah"
   },
   "feedback.type.help": {
-    "message": "Bantuan Penggunaan"
+    "message": "Bantuan penggunaan"
   },
   "feedback.type.suggestion": {
     "message": "Saran Fitur"
@@ -281,14 +275,17 @@
   "filter.operator.any.tip": {
     "message": "Tampilkan prompt yang cocok dengan salah satu tag yang dipilih"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} dan lainnya"
-  },
   "homepage.description": {
     "message": "Frustrasi dengan jawaban AI yang tidak relevan? AiShort menyediakan template prompt praktis!"
   },
+  "homepage.allPrompts": {
+    "message": "Semua prompt"
+  },
+  "homepage.featured": {
+    "message": "Pilihan"
+  },
   "homepage.slogan": {
-    "message": "Prompt AI pilihan, siap pakai dengan satu klik"
+    "message": "Prompt yang pas, AI makin paham maksudmu"
   },
   "homepage.title": {
     "message": "Koleksi Prompt AI untuk ChatGPT, Claude, dan Gemini"
@@ -318,10 +315,13 @@
     "message": "Silakan masukkan kode reset Anda"
   },
   "input.search.placeholder": {
-    "message": "menulis, menerjemahkan…"
+    "message": "Cari prompt"
   },
-  "label.agree": {
-    "message": "Setuju"
+  "label.agreement": {
+    "message": "Saya menyetujui {terms} dan {privacy}"
+  },
+  "label.optional": {
+    "message": "opsional"
   },
   "label.promptContent": {
     "message": "Konten Prompt"
@@ -330,13 +330,13 @@
     "message": "Catatan"
   },
   "label.promptRemark": {
-    "message": "Fungsi/Penggunaan"
+    "message": "Kegunaan"
   },
   "label.promptTitle": {
-    "message": "Nama Prompt"
+    "message": "Nama"
   },
   "label.sharePrompt": {
-    "message": "Bagikan ke halaman komunitas — orang lain bisa melihat dan menyimpannya"
+    "message": "Publikasikan ke komunitas"
   },
   "label.shareStatePrivate": {
     "message": "Hanya terlihat oleh Anda"
@@ -389,6 +389,9 @@
   "link.terms": {
     "message": "Ketentuan Layanan"
   },
+  "login.or": {
+    "message": "Atau"
+  },
   "login.google.button": {
     "message": "Masuk dengan Google"
   },
@@ -405,10 +408,10 @@
     "message": "Sudah punya akun?"
   },
   "login.method.code": {
-    "message": "Login Tanpa Kata Sandi"
+    "message": "Tautan email"
   },
   "login.method.password": {
-    "message": "Login dengan Kata Sandi"
+    "message": "Kata sandi"
   },
   "login.passwordless.info": {
     "message": "Tautan login akan dikirim ke email Anda, klik untuk login"
@@ -426,7 +429,7 @@
     "message": "Masuk untuk menjelajahi lebih banyak prompt premium"
   },
   "login.title.forgotPassword": {
-    "message": "Lupa Kata Sandi"
+    "message": "Atur ulang kata sandi"
   },
   "login.title.register": {
     "message": "Bergabung dengan Komunitas"
@@ -444,7 +447,7 @@
     "message": "Gagal mengirim prompt, silakan coba lagi nanti"
   },
   "message.addPrompt.success": {
-    "message": "Prompt terkirim — ada di bagian paling atas Koleksi Saya"
+    "message": "Prompt dibuat"
   },
   "message.cache.clearError": {
     "message": "Gagal menghapus cache, silakan coba lagi nanti"
@@ -459,16 +462,13 @@
     "message": "Konversi gagal, silakan coba lagi nanti"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "Prompt privat dibuat, tetapi favorit asli tidak dapat dihapus. Hapus secara manual untuk menghindari duplikasi."
+    "message": "Prompt pribadi disimpan. Hapus favorit lama secara manual agar tidak rangkap"
   },
   "message.convertToPrivate.success": {
-    "message": "Dikonversi ke prompt pribadi"
+    "message": "Disimpan sebagai prompt pribadi"
   },
   "message.copied": {
     "message": "Disalin"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "Yakin ingin menghapus prompt ini?"
   },
   "message.deletePrompt.confirm.title": {
     "message": "Konfirmasi Hapus"
@@ -522,31 +522,28 @@
     "message": "Diimpor"
   },
   "message.loadFailed": {
-    "message": "Gagal memuat data, silakan coba lagi nanti"
+    "message": "Gagal memuat"
   },
   "message.logout.confirm.content": {
     "message": "Apakah Anda yakin ingin keluar?"
-  },
-  "message.logout.confirm.title": {
-    "message": "Konfirmasi Keluar"
   },
   "message.noComments": {
     "message": "Belum ada komentar, jadilah yang pertama berkomentar"
   },
   "message.noFavorites": {
-    "message": "Belum ada favorit, temukan prompt yang Anda suka"
+    "message": "Belum ada favorit"
   },
   "message.noPrompts": {
-    "message": "Belum ada prompt, buat satu"
+    "message": "Belum ada prompt buatan Anda"
   },
   "message.noSpaceItems": {
-    "message": "Belum ada — buat prompt atau tandai favorit"
+    "message": "Belum ada prompt atau favorit"
   },
   "message.spaceConflict": {
     "message": "Perubahan dari perangkat lain telah dimuat. Coba lagi."
   },
   "message.orderSaveFailed": {
-    "message": "Gagal menyimpan urutan, silakan coba lagi nanti"
+    "message": "Urutan gagal disimpan. Coba lagi"
   },
   "message.orderSaved": {
     "message": "Urutan disimpan"
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "Nama pengguna diperbarui"
   },
-  "modal.clearCache.title": {
-    "message": "Hapus Cache?"
-  },
   "modal.clearCache.warning": {
     "message": "Setelah dihapus, semua data akan dimuat ulang."
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "Lupa Kata Sandi"
-  },
-  "myCollection.header.subtitle": {
-    "message": "Kelola prompt yang dibuat, favorit, dan tag kustom"
   },
   "myCollection.header.title": {
     "message": "Koleksi Saya"
@@ -644,8 +635,11 @@
   "myspace.assignTag": {
     "message": "Tetapkan Tag"
   },
+  "myspace.fallbackFailed": {
+    "message": "Tidak ada hasil di koleksi Anda. Rekomendasi gagal dimuat."
+  },
   "myspace.fallbackHint": {
-    "message": "Tidak ditemukan hasil yang cocok. Rekomendasi:"
+    "message": "Tidak ada hasil di koleksi Anda. Coba prompt berikut"
   },
   "myspace.filter.all": {
     "message": "Semua"
@@ -681,16 +675,16 @@
     "message": "Koleksi Saya"
   },
   "noResults.description": {
-    "message": "Coba kata kunci lain, atau hapus filter tag"
+    "message": "Coba kata kunci lain atau hapus filter"
   },
   "noResults.title": {
-    "message": "Tidak ada prompt yang cocok"
+    "message": "Prompt tidak ditemukan"
   },
   "placeholder.clear": {
     "message": "Hapus"
   },
   "placeholder.comment": {
-    "message": "Masukkan komentar di sini... Mendukung sintaks Markdown dan HTML"
+    "message": "Tulis komentar… Mendukung Markdown"
   },
   "placeholder.confirmPassword": {
     "message": "Konfirmasi kata sandi baru"
@@ -711,16 +705,16 @@
     "message": "Kata sandi"
   },
   "placeholder.promptContent": {
-    "message": "Masukkan konten prompt detail di sini..."
+    "message": "Susun laporan mingguan dari [pekerjaan yang selesai minggu ini]. Cantumkan hasil dan langkah berikutnya."
   },
   "placeholder.promptNotes": {
-    "message": "Sumber prompt, versi dalam bahasa lain, atau catatan tambahan (opsional)"
+    "message": "Sumber, terjemahan, atau catatan tambahan"
   },
   "placeholder.promptRemark": {
-    "message": "Jelaskan singkat fungsi prompt (opsional)"
+    "message": "Merangkum kerja mingguan"
   },
   "placeholder.promptTitle": {
-    "message": "Beri nama prompt Anda"
+    "message": "Asisten laporan mingguan"
   },
   "placeholder.resetPassword.code": {
     "message": "Kode reset"
@@ -731,17 +725,29 @@
   "placeholder.usernameOrEmail": {
     "message": "Nama pengguna/Email"
   },
+  "prompt.createPrivate": {
+    "message": "Buat secara pribadi"
+  },
+  "prompt.publicHint": {
+    "message": "Siapa saja dapat melihat dan menambahkannya ke favorit"
+  },
+  "prompt.privateHint": {
+    "message": "Hanya Anda yang dapat melihatnya"
+  },
+  "prompt.createPublic": {
+    "message": "Buat dan publikasikan"
+  },
   "prompt.authorNote": {
     "message": "Catatan penulis"
   },
-  "prompt.charsLabel": {
-    "message": "karakter"
+  "prompt.charCount": {
+    "message": "{count} karakter"
   },
   "prompt.content": {
     "message": "Konten Prompt"
   },
   "prompt.copyFilled": {
-    "message": "Salin yang terisi"
+    "message": "Salin prompt terisi"
   },
   "prompt.private": {
     "message": "Pribadi"
@@ -933,7 +939,7 @@
     "message": "Bantuan Menulis"
   },
   "showcase.usersList.noResult": {
-    "message": "Tidak ditemukan hasil, coba kata kunci lain"
+    "message": "Tidak ada hasil. Coba kata kunci lain"
   },
   "sidebar.related": {
     "message": "Prompt terkait"
@@ -1299,7 +1305,7 @@
     "message": "Saat ini"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "Level tertinggi tercapai"
   },
   "userPage.level.needMore": {
     "message": "Bagikan {count} lagi untuk membuka"
@@ -1311,7 +1317,7 @@
     "message": "Level naik otomatis sesuai jumlah prompt yang Anda bagikan ke publik"
   },
   "userPage.level.sharedCount": {
-    "message": "{count} prompt dibagikan ke publik"
+    "message": "Prompt publik ({count})"
   },
   "userPage.level.unlocked": {
     "message": "Terbuka"
@@ -1353,7 +1359,7 @@
     "message": "Anda harus menyetujui Ketentuan Layanan dan Kebijakan Privasi sebelum melanjutkan"
   },
   "validation.comment.maxLength": {
-    "message": "Konten komentar tidak boleh melebihi 2000 karakter"
+    "message": "Komentar maksimal 2000 karakter"
   },
   "validation.comment.required": {
     "message": "Silakan masukkan konten komentar"
@@ -1383,7 +1389,7 @@
     "message": "Silakan masukkan konten prompt"
   },
   "validation.promptTitle.required": {
-    "message": "Silakan masukkan judul prompt"
+    "message": "Masukkan nama"
   },
   "validation.replyRequired": {
     "message": "Silakan masukkan konten balasan"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "Berhasil menyukai prompt ini"
+  },
+  "action.copyTranslation": {
+    "message": "Salin terjemahan"
+  },
+  "draft.confirm": {
+    "message": "Buang perubahan yang belum disimpan?"
+  },
+  "draft.continue": {
+    "message": "Lanjutkan mengedit"
+  },
+  "draft.discard": {
+    "message": "Buang perubahan"
+  },
+  "filter.all": {
+    "message": "Semua"
+  },
+  "filter.any": {
+    "message": "Salah satu"
+  },
+  "filter.noMatch": {
+    "message": "Tidak ada hasil yang cocok dengan filter ini"
+  },
+  "placeholder.clearAll": {
+    "message": "Hapus semua"
+  },
+  "tag.required": {
+    "message": "Masukkan nama tag"
+  },
+  "tag.duplicate": {
+    "message": "Nama tag ini sudah digunakan."
   }
 }

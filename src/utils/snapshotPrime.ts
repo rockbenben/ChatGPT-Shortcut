@@ -49,11 +49,11 @@ export type CommunitySortField = "id" | "upvoteDifference";
 
 // Strapi /userprompts 表记录的两层形状，按数据来源严格分层：
 //
-//   CommunityPromptSnapshot —— 构建期 snapshot.byId 实际只有这 10 个字段
+//   CommunityPromptSnapshot —— 构建期 snapshot.byId 使用以下字段
 //   （scripts/communityPromptData.mjs 的 PROMPT_DATA_FIELDS 投影 + 剔除 null/undefined）
 //
 //   CommunityPrompt extends ——— API /userprompts/bulk 响应的全字段（含 tags/
-//   website/copyCount/share/createdAt），以及 getPrompts 在 prompt 不可用时打的
+//   website/copyCount/share），以及 getPrompts 在 prompt 不可用时打的
 //   _unavailable / _noCache 标记。卡片 / 列表 state 用这个宽类型，因为它们可能
 //   收到 snapshot 形状（首屏）也可能收到 API 形状（SWR 后）
 
@@ -69,6 +69,7 @@ export interface CommunityPromptSnapshot {
   upvoteDifference?: number;
   // /userprompts/bulk 响应；snapshot 也透传，runtime 用作列表流的 updatedAt 比对
   updatedAt?: string;
+  createdAt?: string;
 }
 
 export interface CommunityPrompt extends CommunityPromptSnapshot {
@@ -77,7 +78,6 @@ export interface CommunityPrompt extends CommunityPromptSnapshot {
   copyCount?: number;
   website?: string;
   share?: boolean;
-  createdAt?: string;
   // getPrompts 在 prompt 不可用（unshared/deleted）时打的标记
   _unavailable?: boolean;
   _unavailableReason?: string;

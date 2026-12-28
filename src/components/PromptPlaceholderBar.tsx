@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { Button, Input, Typography } from "antd";
 import type { InputRef } from "antd";
-import Translate from "@docusaurus/Translate";
+import Translate, { translate } from "@docusaurus/Translate";
 import { InputClearIcon } from "@site/src/components/InputClearIcon";
 import { getPlaceholderValue } from "@site/src/utils/promptRender";
 
@@ -40,12 +40,12 @@ export const PromptPlaceholderBar: React.FC<PromptPlaceholderBarProps> = ({
     <div className="prompt-fill-bar">
       <div className="prompt-fill-header">
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <Typography.Text style={{ fontSize: 12, fontWeight: 600, color: "var(--ifm-color-content)" }}>
+          <Typography.Text style={{ fontSize: 13, fontWeight: 600, color: "var(--ifm-color-content)" }}>
             <Translate id="placeholder.fillTitle">快速填写变量</Translate>
           </Typography.Text>
-          <span
+          <span hidden={placeholders.length === 1}
             style={{
-              fontSize: 11,
+              fontSize: 13,
               fontFamily: "var(--site-font-mono)",
               fontVariantNumeric: "tabular-nums",
               color: filledCount > 0 ? "var(--site-color-tag-selected-text)" : "var(--site-color-text-tertiary)",
@@ -53,9 +53,9 @@ export const PromptPlaceholderBar: React.FC<PromptPlaceholderBarProps> = ({
             {filledCount}/{placeholders.length}
           </span>
         </div>
-        {filledCount > 0 && (
-          <Button type="link" size="small" onClick={onClear} style={{ padding: 0, height: "auto", fontSize: 12 }}>
-            <Translate id="placeholder.clear">清空</Translate>
+        {placeholders.length > 1 && filledCount > 0 && (
+          <Button type="link" size="small" onClick={onClear} style={{ padding: 0, minHeight: 32, fontSize: 13 }}>
+            <Translate id="placeholder.clearAll">全部清空</Translate>
           </Button>
         )}
       </div>
@@ -72,9 +72,9 @@ export const PromptPlaceholderBar: React.FC<PromptPlaceholderBarProps> = ({
                 else inputRefs.current.delete(key);
               }}
               size="small"
-              allowClear={{ clearIcon: <InputClearIcon /> }}
+              allowClear={{ clearIcon: <InputClearIcon />, label: translate({ id: "placeholder.clear", message: "清空" }) }}
               value={getPlaceholderValue(values, key) ?? ""}
-              placeholder={key}
+              aria-label={key}
               onChange={(e) => onChange(key, e.target.value)}
             />
           </label>

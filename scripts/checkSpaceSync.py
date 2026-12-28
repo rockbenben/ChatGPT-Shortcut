@@ -169,6 +169,12 @@ class SpaceSync(unittest.TestCase):
         expect(fields.nth(1)).to_have_value("Unsaved rename")
         self.assertEqual(self.writes, ["remove", "remote-rename"])
         modal.locator(".ant-modal-close").click()
+        page.get_by_role("button", name="Seguir editando", exact=True).click()
+        expect(fields.first).to_have_value("Unsaved new")
+        expect(fields.nth(1)).to_have_value("Unsaved rename")
+        modal.locator(".ant-modal-close").click()
+        page.get_by_role("button", name="Descartar cambios", exact=True).click()
+        expect(modal).to_have_count(0)
         manage.click()
         expect(fields.nth(1)).to_have_value("Remote")
         expect(fields.first).to_have_value("")
@@ -226,11 +232,11 @@ class SpaceSync(unittest.TestCase):
     @staticmethod
     def queue_favorite_pair(page):
         page.get_by_text("Explorar", exact=True).first.click()
-        cards = page.locator('[role=button]:has(h3 a[href^="/prompt/"])')
+        cards = page.locator('[role=group]:has(h3 a[href^="/prompt/"])')
         with page.expect_request("**/favorites/me") as add:
             cards.get_by_role("button", name="Favoritos", exact=True).first.click()
         key = add.value.post_data_json["loves"]["add"][0]
-        item = page.locator(f'[role=button]:has(h3 a[href="/prompt/{key}"])')
+        item = page.locator(f'[role=group]:has(h3 a[href="/prompt/{key}"])')
         remove = item.get_by_role("button", name="Quitar de favoritos", exact=True).first
         remove.click()
         page.get_by_role("button", name="Eliminar favorito", exact=True).click()

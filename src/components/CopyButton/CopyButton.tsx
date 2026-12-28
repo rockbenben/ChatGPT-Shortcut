@@ -109,7 +109,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
       disabled={disabled}
       icon={icon}
       onClick={handleClick}
-      aria-label={variant === "iconOnly" ? translate({ id: "action.copy", message: "复制" }) : undefined}
+      aria-label={variant === "iconOnly" ? (typeof tooltipLabel === "string" ? tooltipLabel : translate({ id: "action.copy", message: "复制" })) : undefined}
       className={composedClassName}>
       {variant !== "iconOnly" &&
         (copied ? copiedLabel ?? <Translate id="message.copied">已复制</Translate> : children ?? <Translate id="action.copyPrompt">复制提示词</Translate>)}

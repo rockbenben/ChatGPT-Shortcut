@@ -1,0 +1,118 @@
+{
+  "zh-Hant": {
+    "search": "搜尋",
+    "search_no_results_1": "找不到表情符號",
+    "search_no_results_2": "請試試其他關鍵字",
+    "pick": "選擇表情符號…",
+    "add_custom": "新增自訂表情符號",
+    "categories": {
+      "activity": "活動",
+      "custom": "自訂",
+      "flags": "旗幟",
+      "foods": "飲食",
+      "frequent": "常用",
+      "nature": "動物與自然",
+      "objects": "物品",
+      "people": "笑臉與人物",
+      "places": "旅行與地點",
+      "search": "搜尋結果",
+      "symbols": "符號"
+    },
+    "skins": {
+      "choose": "選擇預設膚色",
+      "1": "預設",
+      "2": "淺色",
+      "3": "中淺色",
+      "4": "中等",
+      "5": "中深色",
+      "6": "深色"
+    }
+  },
+  "ind": {
+    "search": "Cari",
+    "search_no_results_1": "Emoji tidak ditemukan",
+    "search_no_results_2": "Coba kata kunci lain",
+    "pick": "Pilih emoji…",
+    "add_custom": "Tambahkan emoji khusus",
+    "categories": {
+      "activity": "Aktivitas",
+      "custom": "Khusus",
+      "flags": "Bendera",
+      "foods": "Makanan dan minuman",
+      "frequent": "Sering digunakan",
+      "nature": "Hewan dan alam",
+      "objects": "Benda",
+      "people": "Wajah dan orang",
+      "places": "Perjalanan dan tempat",
+      "search": "Hasil pencarian",
+      "symbols": "Simbol"
+    },
+    "skins": {
+      "choose": "Pilih warna kulit bawaan",
+      "1": "Bawaan",
+      "2": "Terang",
+      "3": "Agak terang",
+      "4": "Sedang",
+      "5": "Agak gelap",
+      "6": "Gelap"
+    }
+  },
+  "th": {
+    "search": "ค้นหา",
+    "search_no_results_1": "ไม่พบอีโมจิ",
+    "search_no_results_2": "ลองใช้คำค้นอื่น",
+    "pick": "เลือกอีโมจิ…",
+    "add_custom": "เพิ่มอีโมจิที่กำหนดเอง",
+    "categories": {
+      "activity": "กิจกรรม",
+      "custom": "กำหนดเอง",
+      "flags": "ธง",
+      "foods": "อาหารและเครื่องดื่ม",
+      "frequent": "ใช้บ่อย",
+      "nature": "สัตว์และธรรมชาติ",
+      "objects": "สิ่งของ",
+      "people": "ใบหน้าและผู้คน",
+      "places": "การเดินทางและสถานที่",
+      "search": "ผลการค้นหา",
+      "symbols": "สัญลักษณ์"
+    },
+    "skins": {
+      "choose": "เลือกสีผิวเริ่มต้น",
+      "1": "ค่าเริ่มต้น",
+      "2": "อ่อน",
+      "3": "ค่อนข้างอ่อน",
+      "4": "ปานกลาง",
+      "5": "ค่อนข้างเข้ม",
+      "6": "เข้ม"
+    }
+  },
+  "bn": {
+    "search": "খুঁজুন",
+    "search_no_results_1": "ইমোজি পাওয়া যায়নি",
+    "search_no_results_2": "অন্য শব্দ দিয়ে খুঁজুন",
+    "pick": "ইমোজি বেছে নিন…",
+    "add_custom": "নিজস্ব ইমোজি যোগ করুন",
+    "categories": {
+      "activity": "কার্যকলাপ",
+      "custom": "নিজস্ব",
+      "flags": "পতাকা",
+      "foods": "খাবার ও পানীয়",
+      "frequent": "বেশি ব্যবহৃত",
+      "nature": "প্রাণী ও প্রকৃতি",
+      "objects": "বস্তু",
+      "people": "মুখভঙ্গি ও মানুষ",
+      "places": "ভ্রমণ ও স্থান",
+      "search": "অনুসন্ধানের ফলাফল",
+      "symbols": "প্রতীক"
+    },
+    "skins": {
+      "choose": "ত্বকের ডিফল্ট রং বেছে নিন",
+      "1": "ডিফল্ট",
+      "2": "হালকা",
+      "3": "মাঝারি হালকা",
+      "4": "মাঝারি",
+      "5": "মাঝারি গাঢ়",
+      "6": "গাঢ়"
+    }
+  }
+}

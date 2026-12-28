@@ -228,7 +228,7 @@ export function useSpaceItems({ userAuth, currentLanguage, onDataLoaded, message
           failedHashRef.current = currentHash;
           // 标记失败：MySpace 据此渲染「加载失败 + 重试」，而不是「暂无内容」
           setFetchFailed(true);
-          messageApi.error(translate({ id: "message.loadFailed", message: "加载数据失败，请稍后重试" }));
+          messageApi.error(translate({ id: "message.loadFailed", message: "加载失败" }));
         }
       } finally {
         if (isMounted) {

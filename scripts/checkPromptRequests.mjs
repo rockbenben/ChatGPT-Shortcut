@@ -34,7 +34,7 @@ for (const type of ["commus", "userprompts"]) {
     const { getPrompts, posts } = fixture();
     for (const [ids, missing] of [[[11, 22], [11, 22]], [[11, 33], [33]], [[22, 33], []]]) {
       posts.length = 0;
-      const reversed = [...ids].reverse();
+      const reversed = ids.toReversed();
       const result = await Promise.all([getPrompts(type, ids), getPrompts(type, reversed)]);
       assert.deepEqual(posts, missing.length ? [missing] : []);
       assert.deepEqual(result.map((items) => items.map(({ id }) => id)), [ids, reversed]);

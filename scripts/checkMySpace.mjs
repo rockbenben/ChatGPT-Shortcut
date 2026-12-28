@@ -81,9 +81,9 @@ test("标签定义或排序基线落后时拒绝覆盖，基线一致时允许�
   const definitionsEdit = { kind: "definitions", before: definitions, after: [] };
   assert.deepEqual(model.applySpaceEdit(data, definitionsEdit).items[2].tags, []);
   assert.equal(model.applySpaceEdit(data, { ...definitionsEdit, before: [] }), null);
-  const order = { kind: "order", before: items.map(model.itemKey), after: [...items].reverse() };
+  const order = { kind: "order", before: items.map(model.itemKey), after: items.toReversed() };
   assert.deepEqual(model.applySpaceEdit(data, order).items, order.after);
-  assert.equal(model.applySpaceEdit(data, { ...order, before: [...order.before].reverse() }), null);
+  assert.equal(model.applySpaceEdit(data, { ...order, before: order.before.toReversed() }), null);
   assert.equal(model.applySpaceEdit(data, { ...order, before: order.before.slice(1) }), null);
 });
 
@@ -177,7 +177,7 @@ test("合并撤销保留远端同名标签，已完成的标签和拖拽不重�
   ]);
   assert.deepEqual(synced.items, items);
   await api.saveSpaceEdit(assignment, session);
-  await api.saveSpaceEdit({ kind: "order", before: [...items].reverse().map(model.itemKey), after: items }, session);
+  await api.saveSpaceEdit({ kind: "order", before: items.toReversed().map(model.itemKey), after: items }, session);
   assert.deepEqual(synced.items, items);
 });
 

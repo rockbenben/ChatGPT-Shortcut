@@ -4,7 +4,7 @@ import { translate } from "@docusaurus/Translate";
 
 interface SiteBreadcrumbItem {
   title: React.ReactNode;
-  to?: string;
+  to: string;
 }
 
 interface SiteBreadcrumbProps {
@@ -19,29 +19,20 @@ export function SiteBreadcrumb({ items, style }: SiteBreadcrumbProps) {
       className="site-breadcrumb"
       style={style}>
       <ol className="site-breadcrumb-list">
-        {items.map((item, index) => {
-          const isLast = index === items.length - 1;
-          return (
-            <React.Fragment key={index}>
-              {index > 0 && (
-                <li className="site-breadcrumb-sep" aria-hidden="true">
-                  /
-                </li>
-              )}
-              <li className="site-breadcrumb-item">
-                {!isLast && item.to ? (
-                  <Link to={item.to} className="site-breadcrumb-link">
-                    {item.title}
-                  </Link>
-                ) : (
-                  <span className={isLast ? "site-breadcrumb-current" : undefined} aria-current={isLast ? "page" : undefined}>
-                    {item.title}
-                  </span>
-                )}
+        {items.map((item, index) => (
+          <React.Fragment key={item.to}>
+            {index > 0 && (
+              <li className="site-breadcrumb-sep" aria-hidden="true">
+                /
               </li>
-            </React.Fragment>
-          );
-        })}
+            )}
+            <li className="site-breadcrumb-item">
+              <Link to={item.to} className="site-breadcrumb-link">
+                {item.title}
+              </Link>
+            </li>
+          </React.Fragment>
+        ))}
       </ol>
     </nav>
   );

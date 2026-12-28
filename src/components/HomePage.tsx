@@ -8,7 +8,7 @@
  * require（会把 18 份 JSON 全部打进 bundle）。
  */
 import React, { useContext, useState, useMemo, useEffect, useCallback, useRef, Suspense, startTransition } from "react";
-import { ViewModeContext, useViewMode, type ViewMode } from "@site/src/contexts/ViewModeContext";
+import { ViewModeContext, type ViewMode } from "@site/src/contexts/ViewModeContext";
 import clsx from "clsx";
 import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
 import { useHistory, useLocation } from "@docusaurus/router";
@@ -22,7 +22,7 @@ import Head from "@docusaurus/Head";
 
 import { Button, Typography, Flex, Row, Col, Tooltip } from "antd";
 import { useAppFeedback } from "@site/src/contexts/AppFeedbackContext";
-import { DownOutlined, UpOutlined, AppstoreOutlined, HeartOutlined, HeartFilled, EditOutlined, TagOutlined, CloseOutlined, WarningOutlined, StarFilled } from "@ant-design/icons";
+import { DownOutlined, UpOutlined, HeartFilled, CloseOutlined, WarningOutlined, StarFilled } from "@ant-design/icons";
 
 import ShowcaseTagSelect from "@site/src/components/ShowcaseTagSelect";
 import ShowcaseFilterToggle from "@site/src/components/ShowcaseFilterToggle";
@@ -44,7 +44,7 @@ import { AuthContext } from "@site/src/components/AuthContext";
 import { fetchCardsByIds, fetchNextCards, type CardData } from "@site/src/api/homepage";
 
 import { Tags, TagList, type TagType } from "@site/src/data/tags";
-import { SLOGAN, SUPPORTED_AI_TOOLS, TITLE, DESCRIPTION, DEFAULT_FAVORITE_IDS, ALL_IDS, SITE_NAME } from "@site/src/data/constants";
+import { SLOGAN, TITLE, DESCRIPTION, DEFAULT_FAVORITE_IDS, ALL_IDS, SITE_NAME } from "@site/src/data/constants";
 import { toBcp47 } from "@site/src/utils/i18n";
 import { toJsonLd } from "@site/src/utils/jsonLd";
 import { createCardOrder, splitCards } from "@site/src/utils/homeCardOrder";
@@ -54,55 +54,33 @@ import { preloadDetail } from "@site/src/components/PromptCard/preloadDetail";
 import { useFavorite } from "@site/src/hooks/useFavorite";
 import { PromptCardSkeleton } from "@site/src/components/PromptCardSkeleton";
 import { lazyWithRetry } from "@site/src/utils/lazyRetry";
-import { DeferredFloatingShare } from "@site/src/components/DeferredFloatingShare";
 
 const PromptDetailModal = lazyWithRetry(() => import("@site/src/components/PromptDetailModal").then((m) => ({ default: m.PromptDetailModal })));
 // MySpace 仅在 collection 视图 + 登录态下渲染，未登录访客（占大多数流量）不需要
 const MySpace = lazyWithRetry(() => import("@site/src/components/user/MySpace"));
 
-const { Title, Paragraph } = Typography;
+const { Title } = Typography;
 
 // ==================== 页面头部组件 ====================
-const ShowcaseHeader = () => (
-  <section className={clsx("text--center", styles.heroSection)}>
-    <h1 className={styles.heroTitle}>AI Short</h1>
-    <div className="hideOnSmallScreen">
-      <p style={{ fontSize: 16, maxWidth: 560, margin: "0 auto 4px", lineHeight: 1.5, color: "var(--ifm-color-content-secondary)" }}>{SLOGAN}</p>
-      <div
-        aria-label="Supported AI tools"
-        style={{
-          fontSize: 12.5,
-          color: "var(--site-color-text-tertiary)",
-          letterSpacing: "0.02em",
-          marginBottom: 14,
-        }}>
-        <Translate id="hero.supportedAiTools" values={{ tools: SUPPORTED_AI_TOOLS.join(" · ") }}>
-          {"{tools} 等"}
-        </Translate>
-      </div>
-    </div>
-    <p className="showOnSmallScreen mobile-hero-slogan" style={{ fontSize: 13, maxWidth: 320, margin: "0 auto 8px", lineHeight: 1.45, color: "var(--ifm-color-content-secondary)" }}>
-      {SLOGAN}
-    </p>
+const ShowcaseHeader = ({ collection = false }: { collection?: boolean }) => (
+  <header className={clsx("container", styles.heroSection)}>
+    <h1 className={styles.heroTitle}>
+      {collection ? <Translate id="myCollection.header.title">我的收藏</Translate> : SLOGAN}
+    </h1>
     <Flex align="center" justify="center" wrap gap={8} className={styles.heroActions}>
       <UserStatus />
     </Flex>
-  </section>
+  </header>
 );
 
 // 高频核心分类（默认单行显示，其余可点击展开）
 const PRIMARY_TAGS: TagType[] = ["write", "article", "code", "ai", "language", "tool", "pedagogy", "company"];
 
 // ==================== 筛选组件 ====================
-const ShowcaseFilters: React.FC = React.memo(() => {
-  const [showAllTags, setShowAllTags] = useState(false);
+const ShowcaseFilters = React.memo(({ showAllTags, toggleAllTags }: { showAllTags: boolean; toggleAllTags: () => void }) => {
   const location = useLocation();
   const history = useHistory();
   const isBrowser = useIsBrowser();
-
-  const toggleAllTags = useCallback(() => {
-    setShowAllTags((prev) => !prev);
-  }, []);
 
   const modifiedTagList = useMemo(() => {
     return TagList.filter((tag) => tag !== "contribute");
@@ -140,7 +118,7 @@ const ShowcaseFilters: React.FC = React.memo(() => {
     });
   }, [location, history]);
 
-  // 与无结果空状态共用同一份定义：同屏两个「清除筛选」必须清同样的东西、显示同样的数字
+  // 只有关键词时，搜索框自带的清除按钮已足够。
   const { activeFilterCount, clearFilters } = useClearFilters();
 
   return (
@@ -190,34 +168,30 @@ const ShowcaseFilters: React.FC = React.memo(() => {
                 aria-expanded={showAllTags}
                 icon={showAllTags ? <UpOutlined /> : <DownOutlined />}
                 className={styles.moreTagsBtn}>
-                {showAllTags ? (
+                <span className={styles.moreTagsLabel}>{showAllTags ? (
                   <Translate id="filter.lessTags">收起</Translate>
                 ) : (
                   <Translate id="filter.moreTags" values={{ count: extraCount }}>
                     {"更多分类 ({count})"}
                   </Translate>
-                )}
+                )}</span>
               </Button>
             </div>
           )}
         </div>
 
-        {(selectedTags.length >= 2 || activeFilterCount > 0) && (
+        {selectedTags.length > 0 && (
           <div className={styles.filterMetaRow}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              {activeFilterCount > 0 && (
-                <Button
-                  type="link"
-                  size="small"
-                  icon={<CloseOutlined />}
-                  onClick={clearFilters}
-                  style={{ padding: 0, height: "auto", fontSize: 12, color: "var(--site-color-tag-selected-text)" }}>
-                  <Translate id="action.clearFilters" values={{ count: activeFilterCount }}>
-                    {"清除筛选 ({count})"}
-                  </Translate>
-                </Button>
-              )}
-            </div>
+            <Button
+              type="link"
+              size="small"
+              icon={<CloseOutlined aria-hidden />}
+              onClick={clearFilters}
+              style={{ padding: 0, height: "auto", fontSize: 12, color: "var(--site-color-tag-selected-text)" }}>
+              <Translate id="action.clearFilters" values={{ count: activeFilterCount }}>
+                {"清除筛选 ({count})"}
+              </Translate>
+            </Button>
             {selectedTags.length >= 2 && <ShowcaseFilterToggle />}
           </div>
         )}
@@ -258,7 +232,7 @@ const OfficialCardColumn = React.memo(({ card, deferred, enterIndex, ...actions 
     xl={6}
     className={clsx(enterIndex !== undefined && styles.cardEnter, deferred && styles.cardDeferred)}
     style={enterIndex !== undefined ? { animationDelay: `${enterIndex * 0.05}s` } : undefined}>
-    <PromptCard type="data" data={card} copyCount={getWeight(card)} {...actions} />
+    <PromptCard type="data" filterableTags data={card} copyCount={getWeight(card)} {...actions} />
   </Col>
 ));
 
@@ -537,11 +511,8 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
 
   if (isFiltered && filteredCards.length === 0 && filteredCommus.length === 0) {
     return (
-      <section className="margin-top--sm margin-bottom--sm">
+      <section data-search-results="" className="margin-top--sm margin-bottom--sm">
         <div className="container padding-vert--md">
-          <div className={clsx("margin-bottom--md", styles.showcaseFavoriteHeader)}>
-            <SearchBar />
-          </div>
           {isSearching ? (
             <PromptCardSkeleton count={8} />
           ) : searchFailed ? (
@@ -550,7 +521,7 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
             // 没有重试按钮的话，失败态就是死路，用户只能刷新整页。
             <EmptyState
               icon={<WarningOutlined />}
-              title={<Translate id="message.loadFailed">加载数据失败，请稍后重试</Translate>}
+              title={<Translate id="message.loadFailed">加载失败</Translate>}
               action={
                 <Button type="primary" onClick={retrySearch}>
                   <Translate id="action.retry">重试</Translate>
@@ -558,7 +529,7 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
               }
             />
           ) : (
-            <NoResults />
+            <NoResults context="explore" />
           )}
         </div>
       </section>
@@ -569,42 +540,31 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
     <section className="margin-top--sm margin-bottom--sm">
       {!isFiltered ? (
         <>
-          {/* Favorites Section - 仅当有收藏时显示 */}
-          {favoritePrompts.length > 0 ? (
+          {favoritePrompts.length > 0 && (
             <div id="favorites-section" className={styles.showcaseFavorite}>
               <div className="container">
-                <div className={clsx("margin-bottom--md", styles.showcaseFavoriteHeader)}>
-                  {/* 未登录时这里是编辑精选（DEFAULT_FAVORITE_IDS），不是用户的收藏；英文区块标题沿用品牌样式。 */}
+                <div className="margin-bottom--md">
                   <Title
                     level={2}
-                    className="hideOnSmallScreen"
                     style={{ margin: 0, fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em", display: "inline-flex", alignItems: "center", gap: 8 }}>
                     {isLoggedIn ? (
                       <HeartFilled aria-hidden style={{ color: "var(--site-color-svg-icon-favorite)", fontSize: 16 }} />
                     ) : (
                       <StarFilled aria-hidden style={{ color: "var(--ifm-color-primary)", fontSize: 16 }} />
                     )}
-                    {isLoggedIn ? "Favorites" : "Featured"}
+                    {isLoggedIn ? <Translate id="common.favorites">收藏</Translate> : <Translate id="homepage.featured">精选推荐</Translate>}
                   </Title>
-                  <SearchBar />
                 </div>
-                <Row gutter={[16, 16]}>
+                <Row gutter={[16, 16]} className={favoritePrompts.length === 3 ? styles.featuredTrio : undefined}>
                   {favoritePrompts.map((user, index) => renderOfficialCard(user, index))}
                 </Row>
-              </div>
-            </div>
-          ) : (
-            <div className="container">
-              <div className={clsx("margin-bottom--md", styles.showcaseFavoriteHeader)}>
-                <SearchBar />
               </div>
             </div>
           )}
           <div className="container margin-top--md">
             <div style={{ paddingBottom: 10, marginBottom: 16, borderBottom: "1px solid var(--site-color-hairline)" }}>
-              {/* 「All Prompts」同 Favorites，英文区块标题，刻意不译 */}
               <Title level={2} style={{ margin: 0, fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em" }}>
-                All Prompts
+                <Translate id="homepage.allPrompts">全部提示词</Translate>
               </Title>
             </div>
             <Row gutter={[16, 16]}>
@@ -631,7 +591,7 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
               <div role="status">
                 <EmptyState
                   compact
-                  title={<Translate id="message.loadFailed">加载数据失败，请稍后重试</Translate>}
+                  title={<Translate id="message.loadFailed">加载失败</Translate>}
                   action={
                     <Button onClick={() => void loadMoreData()}>
                       <Translate id="action.retry">重试</Translate>
@@ -649,9 +609,6 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
         </>
       ) : (
         <div className="container">
-          <div className={clsx("margin-bottom--md", styles.showcaseFavoriteHeader)}>
-            <SearchBar />
-          </div>
           {isSearching ? (
             // 搜索中：上一轮的结果还留在 filteredCards/filteredCommus 里，直接渲染就是
             // 把上一次查询的卡片摆到新查询下面（与 community-prompts 的 contentQueryKey
@@ -670,7 +627,7 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
                       {isUserPrompt ? (
                         <PromptCard type="user" data={user} onOpenModal={onOpenModal} />
                       ) : (
-                        <PromptCard type="community" data={user} isFavorite={isFavorite} isLoggedIn={isLoggedIn}
+                        <PromptCard type="community" data={user} filterableTags isFavorite={isFavorite} isLoggedIn={isLoggedIn}
                           onToggleFavorite={handleCommToggleFavorite} onVote={vote} onOpenModal={onOpenModal} />
                       )}
                     </Col>
@@ -692,50 +649,12 @@ const ShowcaseCards: React.FC<ShowcaseCardsProps> = React.memo(({ onOpenModal, d
   );
 });
 
-// ==================== 公共提示词浏览视图 ====================
-const ExploreView: React.FC<HomeData & { onOpenModal: OpenPrompt }> = ({ onOpenModal, defaultFavorData, defaultOtherData }) => {
-  return (
-    <>
-      <ShowcaseFilters />
-      <ShowcaseCards onOpenModal={onOpenModal} defaultFavorData={defaultFavorData} defaultOtherData={defaultOtherData} />
-    </>
-  );
-};
-
 // ==================== 个人收藏视图 ====================
-// Stat bar — 单 accent 体系：图标/数字全中性（原 cyan/green/red/blue 四色已收敛），
-// 数字用 content 主色 + mono，和卡片统计同语言；区分靠图标形状 + label。
-const StatItem: React.FC<{ icon: React.ReactNode; label: React.ReactNode; value: number }> = ({ icon, label, value }) => (
-  <div style={{ textAlign: "center", minWidth: 80 }}>
-    <div
-      style={{
-        fontSize: 12,
-        color: "var(--site-color-text-tertiary)",
-        marginBottom: 6,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 6,
-      }}>
-      <span aria-hidden style={{ fontSize: 12 }}>
-        {icon}
-      </span>
-      <span>{label}</span>
-    </div>
-    <div
-      style={{
-        fontSize: 24,
-        fontWeight: 600,
-        lineHeight: 1.1,
-        fontFamily: "var(--site-font-mono)",
-        fontVariantNumeric: "tabular-nums",
-        color: "var(--ifm-color-content)",
-      }}>
-      {value}
-    </div>
-  </div>
+const StatItem = ({ label, value }: { label: React.ReactNode; value: number }) => (
+  <span className={styles.collectionStat}>
+    {label} <strong>{value}</strong>
+  </span>
 );
-
-const StatDivider: React.FC = () => <div style={{ width: 1, height: 40, background: "var(--site-color-hairline)" }} />;
 
 const PageHeader: React.FC<MySpaceStats & {
   userAuth: UserAuth;
@@ -747,103 +666,56 @@ const PageHeader: React.FC<MySpaceStats & {
   const levelInfo = getLevelInfo(sharedCount);
 
   return (
-    /* 移动端整块隐藏：标题 + 副标题 + 等级徽章 + 4 项统计在窄屏会占掉大半首屏，
-       列表本身才是内容。此前 87c9d753 把这个 class 拿掉、只留标题、把徽章和统计
-       重新藏起来 —— 移动端就只剩一个没有任何信息的空标题。现已改回整块隐藏。 */
-    <div style={{ marginBottom: 24 }} className="hideOnSmallScreen">
-      {/* Title and Level Badge Row */}
-      <Flex justify="space-between" align="center" style={{ marginBottom: 16 }}>
-        <div>
-          <Title level={2} style={{ marginBottom: 4, fontSize: 28, fontWeight: 600, letterSpacing: "-0.02em" }}>
-            <Translate id="myCollection.header.title">我的收藏</Translate>
-          </Title>
-          <Paragraph type="secondary" style={{ fontSize: 14, marginBottom: 0 }}>
-            <Translate id="myCollection.header.subtitle">管理你创建的提示词、收藏的内容和自定义标签</Translate>
-          </Paragraph>
-        </div>
-
-        {/* Level Badge - Only show when logged in
-            mini spec chip — 和 /user 的 spec card 一脉相承：accent 色 tinted bg + hairline border
-            + SVG geometric icon + mono "L04" 编号 + level name。
-            放弃原 gradient 满色填充（loud），改为 calm editorial 系统统一语言 */}
-        {userAuth && (
-          <Link
-            to="/user"
-            className={styles.levelBadgeLink}
-            title={translate({ id: "link.myAccount", message: "我的账户" })}
-            style={
-              {
-                "--level-accent": levelInfo.accentColor,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "4px 10px",
-                borderRadius: 12,
-                // accentColor 现在是 var(--site-level-N)，不能再用 `${hex}14` 拼透明度
-                background: `color-mix(in srgb, ${levelInfo.accentColor} 8%, transparent)`,
-                border: `1px solid color-mix(in srgb, ${levelInfo.accentColor} 25%, transparent)`,
-                // LevelIcon 内部把颜色写在 SVG 的 stroke/fill 属性上，presentation attribute 不解析
-                // var()，所以这里给父级设 color，图标走默认的 currentColor 继承下去
-                color: levelInfo.accentColor,
-              } as React.CSSProperties
-            }>
-            <LevelIcon level={levelInfo.level} size={13} strokeWidth={1.5} />
-            <span
-              style={{
-                fontSize: 11,
-                color: levelInfo.accentColor,
-                letterSpacing: "0.12em",
-                fontWeight: 600,
-                fontFamily: "var(--site-font-mono)",
-                fontVariantNumeric: "tabular-nums",
-              }}>
-              L{String(levelInfo.level).padStart(2, "0")}
-            </span>
-            <span
-              style={{
-                fontSize: 12,
-                color: "var(--ifm-color-content)",
-                fontWeight: 500,
-                letterSpacing: "0.01em",
-              }}>
-              <LevelName level={levelInfo.level} />
-            </span>
-          </Link>
-        )}
-      </Flex>
-
-      {userAuth && (
-        <Flex
-          justify="space-around"
-          align="center"
-          wrap="wrap"
-          gap={16}
-          style={{
-            padding: "16px 24px",
-            color: "var(--ant-color-text)",
-            fontSize: "var(--ant-font-size)",
-            lineHeight: "var(--ant-line-height)",
+    <div className={clsx("hideOnSmallScreen", styles.collectionStats)}>
+      <StatItem label={<Translate id="myCollection.stats.total">总计</Translate>} value={totalItems} />
+      <StatItem label={<Translate id="myCollection.stats.prompts">我的提示词</Translate>} value={totalPrompts} />
+      <StatItem label={<Translate id="myCollection.stats.favorites">收藏</Translate>} value={totalFavorites} />
+      <StatItem label={<Translate id="myCollection.stats.tags">自定义标签</Translate>} value={totalTags} />
+      <Link
+        to="/user"
+        className={styles.levelBadgeLink}
+        title={translate({ id: "link.myAccount", message: "我的账户" })}
+        style={
+          {
+            "--level-accent": levelInfo.accentColor,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            padding: "4px 10px",
             borderRadius: 12,
-            border: "1px solid var(--site-color-hairline)",
-            background: "var(--ifm-background-surface-color)",
-            boxShadow: "var(--site-shadow-xs)",
+            background: `color-mix(in srgb, ${levelInfo.accentColor} 8%, transparent)`,
+            border: `1px solid color-mix(in srgb, ${levelInfo.accentColor} 25%, transparent)`,
+            color: levelInfo.accentColor,
+          } as React.CSSProperties
+        }>
+        <LevelIcon level={levelInfo.level} size={13} strokeWidth={1.5} />
+        <span
+          style={{
+            fontSize: 12,
+            color: levelInfo.accentColor,
+            letterSpacing: "0.12em",
+            fontWeight: 600,
+            fontFamily: "var(--site-font-mono)",
+            fontVariantNumeric: "tabular-nums",
           }}>
-          <StatItem icon={<AppstoreOutlined />} label={<Translate id="myCollection.stats.total">总计</Translate>} value={totalItems} />
-          <StatDivider />
-          <StatItem icon={<EditOutlined />} label={<Translate id="myCollection.stats.prompts">我的提示词</Translate>} value={totalPrompts} />
-          <StatDivider />
-          <StatItem icon={<HeartOutlined />} label={<Translate id="myCollection.stats.favorites">收藏</Translate>} value={totalFavorites} />
-          <StatDivider />
-          <StatItem icon={<TagOutlined />} label={<Translate id="myCollection.stats.tags">自定义标签</Translate>} value={totalTags} />
-        </Flex>
-      )}
+          L{String(levelInfo.level).padStart(2, "0")}
+        </span>
+        <span
+          style={{
+            fontSize: 12,
+            color: "var(--ifm-color-content)",
+            fontWeight: 500,
+            letterSpacing: "0.01em",
+          }}>
+          <LevelName level={levelInfo.level} />
+        </span>
+      </Link>
     </div>
   );
 };
 
-const MyCollectionView: React.FC<HomeData & { onOpenModal: OpenPrompt }> = ({ onOpenModal, defaultFavorData, defaultOtherData }) => {
+const MyCollectionView = ({ onOpenModal, searchQuery }: { onOpenModal: OpenPrompt; searchQuery: string }) => {
   const { userAuth } = useContext(AuthContext);
-  const { viewMode } = useViewMode();
 
   // 从缓存初始化 stats，避免刷新时显示 0；用 lazy initializer 让 getCache 只在 mount 时调用一次
   const [stats, setStats] = React.useState<MySpaceStats>(() => {
@@ -858,17 +730,12 @@ const MyCollectionView: React.FC<HomeData & { onOpenModal: OpenPrompt }> = ({ on
     setCache("myspace_stats", newStats, CACHE_TTL.MYSPACE);
   }, []);
 
-  // 如果切换到浏览模式，显示公共浏览
-  if (viewMode === "explore") {
-    return <ExploreView onOpenModal={onOpenModal} defaultFavorData={defaultFavorData} defaultOtherData={defaultOtherData} />;
-  }
-
   // 仅在 collection 模式才显示 MySpace（避免不必要的 API 调用）
   return (
-    <div className={clsx("container", styles.collectionSection)}>
-      <PageHeader userAuth={userAuth} {...stats} />
+    <div className="container">
       <Suspense fallback={<PromptCardSkeleton count={8} />}>
-        <MySpace onOpenModal={onOpenModal} onDataLoaded={handleDataLoaded} />
+        <MySpace searchQuery={searchQuery} onOpenModal={onOpenModal} onDataLoaded={handleDataLoaded}
+          stats={<PageHeader userAuth={userAuth} {...stats} />} />
       </Suspense>
     </div>
   );
@@ -878,8 +745,14 @@ const MyCollectionView: React.FC<HomeData & { onOpenModal: OpenPrompt }> = ({ on
 const ShowcaseContent: React.FC<HomeData> = ({ defaultFavorData, defaultOtherData }) => {
   const { userAuth, authLoading } = useContext(AuthContext);
   const history = useHistory();
+  // 变量只在当前页面和账户内复用，不写入持久存储。
+  const previewDrafts = useMemo(() => new Map<string, Record<string, string>>(), [userAuth?.data?.id]);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalData, setModalData] = useState<PromptDetail | null>(null);
+  const [collectionQuery, setCollectionQuery] = useState("");
+  useEffect(() => setCollectionQuery(""), [userAuth?.data?.id]);
+  const [showAllTags, setShowAllTags] = useState(false);
+  const toggleAllTags = useCallback(() => setShowAllTags((prev) => !prev), []);
   // 同步初始化视图模式（URL > localStorage > 默认值），避免闪烁
   const [viewMode, setViewMode] = useState<ViewMode>(() => {
     if (!ExecutionEnvironment.canUseDOM) return "collection";
@@ -931,6 +804,8 @@ const ShowcaseContent: React.FC<HomeData> = ({ defaultFavorData, defaultOtherDat
       } else {
         searchParams.delete("view");
       }
+      setCollectionQuery("");
+      setShowAllTags(false);
       history.replace({ search: searchParams.toString() });
 
       // 保存到 localStorage
@@ -965,19 +840,30 @@ const ShowcaseContent: React.FC<HomeData> = ({ defaultFavorData, defaultOtherDat
     );
   }
 
+  const collection = !!userAuth && viewMode === "collection";
   return (
     <ViewModeContext.Provider value={{ viewMode, setViewMode: handleViewModeChange }}>
-      <ShowcaseHeader />
+      <ShowcaseHeader collection={collection} />
       <div>
-        {userAuth ? (
-          <MyCollectionView onOpenModal={handleOpenModal} defaultFavorData={defaultFavorData} defaultOtherData={defaultOtherData} />
+        {/* 搜索框始终位于收藏的懒加载和数据加载边界之外。 */}
+        <div className="container margin-bottom--md">
+          <SearchBar
+            collection={collection ? { value: collectionQuery, onSubmit: setCollectionQuery } : undefined}
+            onSearch={() => setShowAllTags(false)}
+          />
+        </div>
+        {collection ? (
+          <MyCollectionView onOpenModal={handleOpenModal} searchQuery={collectionQuery} />
         ) : (
-          <ExploreView onOpenModal={handleOpenModal} defaultFavorData={defaultFavorData} defaultOtherData={defaultOtherData} />
+          <>
+            <ShowcaseFilters showAllTags={showAllTags} toggleAllTags={toggleAllTags} />
+            <ShowcaseCards onOpenModal={handleOpenModal} defaultFavorData={defaultFavorData} defaultOtherData={defaultOtherData} />
+          </>
         )}
       </div>
       {modalData && (
         <Suspense fallback={null}>
-          <PromptDetailModal open={modalOpen} onCancel={() => setModalOpen(false)} afterClose={() => setModalData(null)} data={modalData} />
+          <PromptDetailModal drafts={previewDrafts} open={modalOpen} onCancel={() => setModalOpen(false)} afterClose={() => setModalData(null)} data={modalData} filterableTags={!userAuth || viewMode === "explore"} />
         </Suspense>
       )}
     </ViewModeContext.Provider>
@@ -1071,7 +957,6 @@ export default function HomePage({ defaultFavorData, defaultOtherData }: HomeDat
       <main className={clsx("margin-vert--md", styles.homeMain)}>
         <ShowcaseContent defaultFavorData={defaultFavorData} defaultOtherData={defaultOtherData} />
       </main>
-      <DeferredFloatingShare title={TITLE} />
     </Layout>
   );
 }

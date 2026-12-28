@@ -2,8 +2,7 @@ import React, { useCallback, useMemo } from "react";
 import { Flex } from "antd";
 import clsx from "clsx";
 import { HeartOutlined, HeartFilled, FireOutlined } from "@ant-design/icons";
-import { BasePromptCard, ClampBox, PromptSourceLink } from "./Base";
-import Link from "@docusaurus/Link";
+import { BasePromptCard, CardTitle, ClampBox, PromptSourceLink } from "./Base";
 import { translate } from "@docusaurus/Translate";
 import { IconAction } from "@site/src/components/IconAction";
 import { CopyButton } from "@site/src/components/CopyButton";
@@ -18,13 +17,14 @@ import { PromptCardTag } from "./PromptCardTag";
 interface DataCardProps {
   onOpenModal?: OpenPrompt;
   data: CardData;
+  filterableTags?: boolean;
   copyCount?: number;
   isFavorite?: boolean;
   isLoggedIn?: boolean;
   onToggleFavorite?: (id: number, isComm: boolean) => void;
 }
 
-const DataCardComponent = ({ data: user, copyCount, isFavorite, isLoggedIn, onToggleFavorite, onOpenModal }: DataCardProps) => {
+const DataCardComponent = ({ data: user, filterableTags = false, copyCount, isFavorite, isLoggedIn, onToggleFavorite, onOpenModal }: DataCardProps) => {
   const { i18n } = useDocusaurusContext();
   const currentLanguage = isCardLocale(i18n.currentLocale) ? i18n.currentLocale : "zh-Hans";
 
@@ -74,11 +74,7 @@ const DataCardComponent = ({ data: user, copyCount, isFavorite, isLoggedIn, onTo
   return (
     <BasePromptCard
       title={
-        <h3 className={clsx(styles.cardTitle, styles.clampLines, styles.clamp2)}>
-          <Link href={`/prompt/${user.id}`} className={styles.showcaseCardLink} onClick={(e) => e.stopPropagation()}>
-            {userInfo.title}
-          </Link>
-        </h3>
+        <CardTitle href={`/prompt/${user.id}`}>{userInfo.title}</CardTitle>
       }
       titleExtra={
         copyCount !== undefined && (
@@ -91,7 +87,7 @@ const DataCardComponent = ({ data: user, copyCount, isFavorite, isLoggedIn, onTo
       footer={
         <>
           <Flex align="center" gap={4} style={{ flex: 1, minWidth: 0, overflow: "hidden" }}>
-            <PromptCardTag tags={user.tags} muted maxVisible={2} />
+            <PromptCardTag tags={user.tags} muted clickable={filterableTags} maxVisible={2} />
             <PromptSourceLink href={user.website} />
           </Flex>
           <Flex align="center" gap={4} style={{ flexShrink: 0 }}>
@@ -108,7 +104,7 @@ const DataCardComponent = ({ data: user, copyCount, isFavorite, isLoggedIn, onTo
           </Flex>
         </>
       }
-      onCardClick={handleCardClick}>
+      onCardClick={onOpenModal ? handleCardClick : undefined}>
       <PromptRemark remark={userInfo.remark} />
       <div className={hasRemark ? styles.promptBodyAfterRemark : undefined}>
         <ClampBox>

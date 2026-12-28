@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "로그인하면 계정을 볼 수 있습니다"
   },
+  "action.preview": {
+    "message": "미리보기"
+  },
   "action.add": {
     "message": "추가"
   },
@@ -24,7 +27,7 @@
     "message": "닫기"
   },
   "action.convertToPrivate": {
-    "message": "비공개로 변환"
+    "message": "비공개로 저장"
   },
   "action.copy": {
     "message": "복사"
@@ -78,7 +81,7 @@
     "message": "재설정 이메일 보내기"
   },
   "action.share": {
-    "message": "공유"
+    "message": "링크 공유"
   },
   "action.showTags": {
     "message": "태그 표시"
@@ -132,13 +135,13 @@
     "message": "지우기 확인"
   },
   "button.export": {
-    "message": "데이터 내보내기"
+    "message": "내보내기"
   },
   "button.exportPrompts": {
     "message": "프롬프트 내보내기"
   },
   "button.import": {
-    "message": "데이터 가져오기"
+    "message": "가져오기"
   },
   "button.importPrompts": {
     "message": "프롬프트 가져오기"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "네트워크 또는 서비스가 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요."
   },
-  "community.heading": {
-    "message": "AI 프롬프트 커뮤니티"
-  },
   "community.loading": {
     "message": "로딩 중..."
   },
@@ -201,13 +201,10 @@
     "message": "프롬프트를 찾을 수 없습니다"
   },
   "community.notFoundDesc": {
-    "message": "이 프롬프트는 삭제되었거나 비공개로 설정되었을 수 있습니다"
+    "message": "삭제되었거나 비공개로 변경된 프롬프트일 수 있습니다"
   },
   "community.seoSuffix": {
     "message": "커뮤니티 프롬프트"
-  },
-  "community.tagline": {
-    "message": "사용자가 공유한 AI 프롬프트. 최신순 또는 추천순으로 정렬, 검색·필터 지원, 로그인 후 좋아요와 즐겨찾기 가능."
   },
   "community.title": {
     "message": "AI 프롬프트 커뮤니티 | 발견 및 공유"
@@ -239,6 +236,9 @@
   "faq.usage.q": {
     "message": "이 프롬프트는 어떻게 사용합니까?"
   },
+  "feedback.maintainer": {
+    "message": "관리자"
+  },
   "feedback.description": {
     "message": "보내주신 의견은 서비스 개선에 큰 도움이 됩니다"
   },
@@ -248,20 +248,14 @@
   "feedback.responseTime": {
     "message": "보통 24시간 이내 답변"
   },
-  "feedback.spec_label": {
-    "message": "공개 채널"
-  },
-  "feedback.subtitle": {
-    "message": "버그 신고, 기능 제안, 사용 문의등 모든 의견을 환영합니다"
-  },
   "feedback.title": {
     "message": "피드백 및 제안"
   },
   "feedback.type.bug": {
-    "message": "버그 신고"
+    "message": "문제 신고"
   },
   "feedback.type.help": {
-    "message": "사용 문의"
+    "message": "사용 도움말"
   },
   "feedback.type.suggestion": {
     "message": "기능 제안"
@@ -281,14 +275,17 @@
   "filter.operator.any.tip": {
     "message": "선택한 태그 중 하나라도 일치"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} 등"
-  },
   "homepage.description": {
     "message": "AI 답변이 항상 엉뚱한가요? AiShort는 글쓰기, 코딩, 번역에 유용한 실용적인 프롬프트를 제공합니다. 원클릭 복사로 작업 효율을 두 배로!"
   },
+  "homepage.allPrompts": {
+    "message": "전체 프롬프트"
+  },
+  "homepage.featured": {
+    "message": "추천"
+  },
   "homepage.slogan": {
-    "message": "엄선된 AI 프롬프트, 원클릭으로 바로 사용"
+    "message": "내 의도를 AI에 전하는 프롬프트"
   },
   "homepage.title": {
     "message": "AI 프롬프트 모음 | ChatGPT, Claude, Gemini 템플릿"
@@ -318,10 +315,13 @@
     "message": "재설정 코드를 입력해 주세요"
   },
   "input.search.placeholder": {
-    "message": "작문, 번역…"
+    "message": "프롬프트 검색"
   },
-  "label.agree": {
-    "message": "동의"
+  "label.agreement": {
+    "message": "{terms} 및 {privacy}에 동의합니다"
+  },
+  "label.optional": {
+    "message": "선택"
   },
   "label.promptContent": {
     "message": "프롬프트 내용"
@@ -333,10 +333,10 @@
     "message": "용도"
   },
   "label.promptTitle": {
-    "message": "프롬프트 이름"
+    "message": "이름"
   },
   "label.sharePrompt": {
-    "message": "커뮤니티 페이지에 공유 (다른 사용자가 보고 즐겨찾기할 수 있습니다"
+    "message": "커뮤니티에 공개"
   },
   "label.shareStatePrivate": {
     "message": "나만 볼 수 있습니다"
@@ -389,6 +389,9 @@
   "link.terms": {
     "message": "서비스 약관"
   },
+  "login.or": {
+    "message": "또는"
+  },
   "login.google.button": {
     "message": "Google로 로그인"
   },
@@ -405,10 +408,10 @@
     "message": "이미 계정이 있으신가요?"
   },
   "login.method.code": {
-    "message": "비밀번호 없는 로그인"
+    "message": "이메일 링크"
   },
   "login.method.password": {
-    "message": "비밀번호 로그인"
+    "message": "비밀번호"
   },
   "login.passwordless.info": {
     "message": "로그인 링크가 이메일로 전송됩니다. 링크를 눌러 로그인해 주세요"
@@ -426,7 +429,7 @@
     "message": "로그인하여 더 많은 프리미엄 프롬프트 탐색"
   },
   "login.title.forgotPassword": {
-    "message": "비밀번호 찾기"
+    "message": "비밀번호 재설정"
   },
   "login.title.register": {
     "message": "커뮤니티 가입"
@@ -444,7 +447,7 @@
     "message": "프롬프트 제출 실패, 나중에 다시 시도해 주세요."
   },
   "message.addPrompt.success": {
-    "message": "프롬프트를 작성했습니다. 내 컬렉션 맨 위에서 찾을 수 있습니다"
+    "message": "프롬프트를 만들었습니다"
   },
   "message.cache.clearError": {
     "message": "캐시 지우기 실패, 나중에 다시 시도해 주세요."
@@ -459,16 +462,13 @@
     "message": "변환에 실패했습니다. 나중에 다시 시도해 주세요"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "비공개 프롬프트를 만들었지만 원래 즐겨찾기를 제거하지 못했습니다. 중복을 피하려면 직접 삭제해 주세요."
+    "message": "비공개로 저장했습니다. 중복되지 않도록 기존 즐겨찾기를 직접 삭제하세요"
   },
   "message.convertToPrivate.success": {
-    "message": "비공개 프롬프트로 변환되었습니다"
+    "message": "비공개 프롬프트로 저장했습니다"
   },
   "message.copied": {
     "message": "복사됨"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "이 프롬프트를 삭제하시겠습니까?"
   },
   "message.deletePrompt.confirm.title": {
     "message": "삭제 확인"
@@ -522,34 +522,31 @@
     "message": "가져왔습니다"
   },
   "message.loadFailed": {
-    "message": "데이터를 불러오지 못했습니다. 잠시 후 다시 시도하세요."
+    "message": "불러오지 못했습니다"
   },
   "message.logout.confirm.content": {
     "message": "정말 로그아웃하시겠습니까?"
-  },
-  "message.logout.confirm.title": {
-    "message": "로그아웃 확인"
   },
   "message.noComments": {
     "message": "아직 댓글이 없습니다. 첫 번째 댓글을 남겨보세요"
   },
   "message.noFavorites": {
-    "message": "아직 즐겨찾기가 없습니다. 마음에 드는 프롬프트를 찾아보세요"
+    "message": "아직 즐겨찾기가 없습니다"
   },
   "message.noPrompts": {
-    "message": "아직 프롬프트가 없습니다. 하나 만들어 보세요"
+    "message": "아직 만든 프롬프트가 없습니다"
   },
   "message.noSpaceItems": {
-    "message": "콘텐츠가 없습니다. 프롬프트를 만들거나 즐겨찾기에 추가해보세요"
+    "message": "만든 프롬프트나 즐겨찾기가 없습니다"
   },
   "message.spaceConflict": {
     "message": "다른 기기의 변경 사항을 불러왔습니다. 다시 시도하세요."
   },
   "message.orderSaveFailed": {
-    "message": "정렬 순서 저장 실패, 나중에 다시 시도하십시오."
+    "message": "정렬 순서를 저장하지 못했습니다. 다시 시도하세요"
   },
   "message.orderSaved": {
-    "message": "정렬 순서가 저장되었습니다"
+    "message": "정렬 순서를 저장했습니다"
   },
   "message.postComment.error": {
     "message": "댓글 전송에 실패했습니다. 잠시 후 다시 시도해 주세요."
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "사용자 이름을 변경했습니다"
   },
-  "modal.clearCache.title": {
-    "message": "캐시를 지우시겠습니까?"
-  },
   "modal.clearCache.warning": {
     "message": "지우면 모든 데이터가 다시 로드됩니다."
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "비밀번호 찾기"
-  },
-  "myCollection.header.subtitle": {
-    "message": "작성한 프롬프트, 즐겨찾기, 사용자 지정 태그 관리"
   },
   "myCollection.header.title": {
     "message": "내 컬렉션"
@@ -644,8 +635,11 @@
   "myspace.assignTag": {
     "message": "태그 할당"
   },
+  "myspace.fallbackFailed": {
+    "message": "내 컬렉션에 일치하는 항목이 없습니다. 추천 프롬프트를 불러오지 못했습니다."
+  },
   "myspace.fallbackHint": {
-    "message": "일치하는 결과가 없습니다. 추천:"
+    "message": "내 컬렉션에 일치하는 항목이 없습니다. 이 프롬프트를 사용해 보세요"
   },
   "myspace.filter.all": {
     "message": "전체"
@@ -681,16 +675,16 @@
     "message": "내 컬렉션"
   },
   "noResults.description": {
-    "message": "다른 키워드를 시도하거나 태그 필터를 지워보세요"
+    "message": "다른 키워드로 검색하거나 필터를 해제하세요"
   },
   "noResults.title": {
-    "message": "일치하는 프롬프트를 찾을 수 없습니다"
+    "message": "일치하는 프롬프트가 없습니다"
   },
   "placeholder.clear": {
     "message": "지우기"
   },
   "placeholder.comment": {
-    "message": "여기에 댓글 입력... Markdown 및 HTML 구문 지원"
+    "message": "댓글 작성… Markdown 지원"
   },
   "placeholder.confirmPassword": {
     "message": "새 비밀번호 확인"
@@ -711,16 +705,16 @@
     "message": "비밀번호"
   },
   "placeholder.promptContent": {
-    "message": "여기에 자세한 프롬프트 내용 입력..."
+    "message": "[이번 주에 완료한 일]을 주간 보고서로 정리하고 성과와 다음 계획을 적어 주세요."
   },
   "placeholder.promptNotes": {
-    "message": "프롬프트 출처, 다른 언어 버전 또는 보충 설명 (선택 사항)"
+    "message": "출처, 다른 언어 버전 또는 추가 설명"
   },
   "placeholder.promptRemark": {
-    "message": "프롬프트의 용도를 간략하게 설명하세요 (선택 사항)"
+    "message": "업무 기록을 주간 보고서로 정리"
   },
   "placeholder.promptTitle": {
-    "message": "프롬프트 제목 입력"
+    "message": "주간 보고서 작성 도우미"
   },
   "placeholder.resetPassword.code": {
     "message": "재설정 코드"
@@ -731,17 +725,29 @@
   "placeholder.usernameOrEmail": {
     "message": "사용자 이름/이메일"
   },
+  "prompt.createPrivate": {
+    "message": "비공개로 만들기"
+  },
+  "prompt.publicHint": {
+    "message": "누구나 보고 즐겨찾기에 추가할 수 있습니다"
+  },
+  "prompt.privateHint": {
+    "message": "나만 볼 수 있습니다"
+  },
+  "prompt.createPublic": {
+    "message": "작성 및 공개"
+  },
   "prompt.authorNote": {
     "message": "작성자 메모"
   },
-  "prompt.charsLabel": {
-    "message": "글자"
+  "prompt.charCount": {
+    "message": "{count}자"
   },
   "prompt.content": {
     "message": "프롬프트 내용"
   },
   "prompt.copyFilled": {
-    "message": "채운 내용 복사"
+    "message": "입력한 내용 복사"
   },
   "prompt.private": {
     "message": "비공개"
@@ -933,7 +939,7 @@
     "message": "글쓰기 보조"
   },
   "showcase.usersList.noResult": {
-    "message": "관련 결과를 찾을 수 없습니다. 다른 키워드를 시도해 보세요"
+    "message": "검색 결과가 없습니다. 다른 키워드를 사용해 보세요"
   },
   "sidebar.related": {
     "message": "관련 프롬프트"
@@ -1236,7 +1242,7 @@
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "최종 수정: {atDate}{byUser}",
+    "message": "최종 수정: {atDate} {byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
@@ -1299,7 +1305,7 @@
     "message": "현재"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "최고 레벨 달성"
   },
   "userPage.level.needMore": {
     "message": "{count}개 더 공개하면 달성"
@@ -1311,7 +1317,7 @@
     "message": "공개로 공유한 프롬프트 수에 따라 등급이 자동으로 올라갑니다"
   },
   "userPage.level.sharedCount": {
-    "message": "{count}개의 프롬프트를 공개 공유함"
+    "message": "공개한 프롬프트 {count}개"
   },
   "userPage.level.unlocked": {
     "message": "달성됨"
@@ -1353,7 +1359,7 @@
     "message": "사용하기 전에 서비스 이용약관 및 개인정보처리방침에 동의해 주세요"
   },
   "validation.comment.maxLength": {
-    "message": "댓글 내용은 2000자를 초과할 수 없습니다"
+    "message": "댓글은 2000자까지 입력할 수 있습니다"
   },
   "validation.comment.required": {
     "message": "댓글 내용을 입력해 주세요"
@@ -1383,7 +1389,7 @@
     "message": "프롬프트 내용을 입력해 주세요"
   },
   "validation.promptTitle.required": {
-    "message": "프롬프트 제목을 입력해 주세요"
+    "message": "이름을 입력하세요"
   },
   "validation.replyRequired": {
     "message": "답글 내용을 입력해 주세요"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "추천했습니다"
+  },
+  "action.copyTranslation": {
+    "message": "번역 복사"
+  },
+  "draft.confirm": {
+    "message": "저장하지 않은 변경 사항을 버릴까요?"
+  },
+  "draft.continue": {
+    "message": "계속 편집"
+  },
+  "draft.discard": {
+    "message": "변경 사항 버리기"
+  },
+  "filter.all": {
+    "message": "모두 일치"
+  },
+  "filter.any": {
+    "message": "하나 이상 일치"
+  },
+  "filter.noMatch": {
+    "message": "현재 필터에 맞는 항목이 없습니다"
+  },
+  "placeholder.clearAll": {
+    "message": "모두 지우기"
+  },
+  "tag.required": {
+    "message": "태그 이름을 입력하세요"
+  },
+  "tag.duplicate": {
+    "message": "이미 사용 중인 태그 이름입니다."
   }
 }

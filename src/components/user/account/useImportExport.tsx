@@ -161,7 +161,7 @@ export function useImportExport({ getUserAuth, currentLanguage, refreshUserAuth 
         }
         if (!token || token !== getAuthToken() || !getUserAuth()?.data) {
           setImporting(false);
-          message.error(<Translate id="message.loadFailed">加载数据失败，请稍后重试</Translate>);
+          message.error(<Translate id="message.loadFailed">加载失败</Translate>);
           return;
         }
         // 读权威即时值（refreshUserAuth 走 startTransition，await 后 state 未必已 commit，但 ref 已更新）

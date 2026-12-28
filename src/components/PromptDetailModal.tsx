@@ -1,7 +1,9 @@
 import React, { useMemo, useState, useEffect, useCallback } from "react";
 import { Modal, Typography, Space, Flex } from "antd";
-import { LinkOutlined, InfoCircleOutlined, FireFilled, LikeFilled, UserOutlined, LockOutlined } from "@ant-design/icons";
+import { LinkOutlined, FireFilled, LikeFilled, UserOutlined, LockOutlined } from "@ant-design/icons";
 import Translate, { translate } from "@docusaurus/Translate";
+import { useHistory } from "@docusaurus/router";
+import type { PromptDraft } from "@site/src/hooks/usePromptDraft";
 import { ActionLink } from "@site/src/components/ActionLink";
 import { CopyButton } from "@site/src/components/CopyButton";
 import { PromptPlaceholderBar } from "@site/src/components/PromptPlaceholderBar";
@@ -13,6 +15,8 @@ import modalStyles from "./PromptDetailModal.module.css";
 import { TagType } from "@site/src/data/tags";
 
 interface PromptDetailModalProps {
+  drafts: Map<string, Record<string, string>>;
+  filterableTags?: boolean;
   open: boolean;
   onCancel: () => void;
   /** 退场动画和焦点归还完成后，页面才能卸载弹窗。 */
@@ -35,21 +39,18 @@ interface PromptDetailModalProps {
   };
 }
 
-const Eyebrow = ({ children }: { children: React.ReactNode }) => (
-  <Typography.Text
-    style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)", flexShrink: 0 }}>
-    {children}
-  </Typography.Text>
-);
+const Eyebrow = ({ children }: { children: React.ReactNode }) => <span className="comp-sheet-eyebrow">{children}</span>;
 
-const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, onCancel, afterClose, data }) => {
-  const [placeholderValues, setPlaceholderValues] = useState<Record<string, string>>({});
+const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ drafts, open, onCancel, afterClose, data, filterableTags = false }) => {
+  const history = useHistory();
+  const draftKey = JSON.stringify([data.detailUrl, data.id, data.prompt]);
+  const [placeholderValues, setPlaceholderValues] = useState<Record<string, string>>(() => drafts.get(draftKey) ?? {});
   const [focusState, setFocusState] = useState<{ key: string | null; nonce: number }>({ key: null, nonce: 0 });
 
   useEffect(() => {
-    setPlaceholderValues({});
+    setPlaceholderValues(drafts.get(draftKey) ?? {});
     setFocusState({ key: null, nonce: 0 });
-  }, [data?.id, data?.prompt]);
+  }, [drafts, draftKey]);
 
   const rawPrompt = data?.prompt || "";
   const placeholders = useMemo(() => extractPlaceholders(rawPrompt), [rawPrompt]);
@@ -82,10 +83,24 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
 
   if (!data) return null;
 
+  const openDetail = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!hasFilledValues || !data.detailUrl || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    // Link 已补齐语言前缀。填写内容只随本次导航传递，不放进分享链接。
+    const { pathname, search, hash } = event.currentTarget;
+    const promptDraft: PromptDraft = { detailUrl: data.detailUrl, values: placeholderValues };
+    history.push({ pathname, search, hash, state: { promptDraft } });
+  };
+
   return (
     <Modal
       open={open}
-      onCancel={onCancel}
+      onCancel={() => {
+        if (hasFilledValues) drafts.set(draftKey, placeholderValues);
+        else drafts.delete(draftKey);
+        onCancel();
+      }}
       afterClose={afterClose}
       footer={null}
       width={800}
@@ -122,53 +137,50 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
         },
       }}>
       <Flex vertical style={{ flex: 1, minWidth: 0, minHeight: 0 }}>
-        {/* Header metadata */}
-        <div className={modalStyles.metaStrip}>
-          <Space separator={<span style={{ color: "var(--site-color-hairline)" }}>|</span>} size="small" wrap>
-            {data.share === false && (
-              <Space size={4}>
-                <LockOutlined style={{ color: "var(--site-color-text-tertiary)" }} />
-                <Typography.Text style={{ fontSize: 11, color: "var(--site-color-text-tertiary)" }}>
-                  <Translate id="prompt.private">私密</Translate>
-                </Typography.Text>
-              </Space>
-            )}
-            {data.owner && (
-              <Space size={4}>
-                <UserOutlined style={{ color: "var(--site-color-text-tertiary)" }} />
-                <Typography.Text style={{ fontSize: 11, color: "var(--site-color-text-tertiary)" }}>
-                  {data.owner}
-                </Typography.Text>
-              </Space>
-            )}
-            {data.vote > 0 && (
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)", fontVariantNumeric: "tabular-nums" }}>
-                <LikeFilled aria-hidden style={{ color: "var(--site-color-text-tertiary)" }} />
-                <span>{formatCompactNumber(data.vote)}</span>
-              </span>
-            )}
-            {data.copyCount > 0 && (
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)", fontVariantNumeric: "tabular-nums" }}>
-                <FireFilled aria-hidden style={{ color: "var(--site-color-text-tertiary)" }} />
-                <span>{formatCompactNumber(data.copyCount)}</span>
-              </span>
-            )}
-            {data.website && (
-              <a href={data.website} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: 4, color: "var(--site-color-tag-selected-text)" }}>
-                <LinkOutlined style={{ fontSize: 11 }} />
-                <Typography.Text style={{ fontSize: 11, color: "inherit" }}>
-                  <Translate id="prompt.source">来源</Translate>
-                </Typography.Text>
-              </a>
-            )}
-          </Space>
-        </div>
-
-        {/* Content area */}
-        <div className={modalStyles.scrollBody}>
+        <div className={`${modalStyles.scrollBody} keyboard-scroll`}>
+          <div className={modalStyles.metaStrip}>
+            <Space separator={<span style={{ color: "var(--site-color-hairline)" }}>|</span>} size="small" wrap>
+              {data.share === false && (
+                <Space size={4}>
+                  <LockOutlined style={{ color: "var(--site-color-text-tertiary)" }} />
+                  <Typography.Text style={{ fontSize: 13, color: "var(--site-color-text-tertiary)" }}>
+                    <Translate id="prompt.private">私密</Translate>
+                  </Typography.Text>
+                </Space>
+              )}
+              {data.owner && (
+                <Space size={4}>
+                  <UserOutlined style={{ color: "var(--site-color-text-tertiary)" }} />
+                  <Typography.Text style={{ fontSize: 13, color: "var(--site-color-text-tertiary)" }}>
+                    {data.owner}
+                  </Typography.Text>
+                </Space>
+              )}
+              {data.vote > 0 && (
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 13, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)", fontVariantNumeric: "tabular-nums" }}>
+                  <LikeFilled aria-hidden style={{ color: "var(--site-color-text-tertiary)" }} />
+                  <span>{formatCompactNumber(data.vote)}</span>
+                </span>
+              )}
+              {data.copyCount > 0 && (
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 13, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)", fontVariantNumeric: "tabular-nums" }}>
+                  <FireFilled aria-hidden style={{ color: "var(--site-color-text-tertiary)" }} />
+                  <span>{formatCompactNumber(data.copyCount)}</span>
+                </span>
+              )}
+              {data.website && (
+                <a href={data.website} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: 4, color: "var(--site-color-tag-selected-text)" }}>
+                  <LinkOutlined style={{ fontSize: 11 }} />
+                  <Typography.Text style={{ fontSize: 13, color: "inherit" }}>
+                    <Translate id="prompt.source">来源</Translate>
+                  </Typography.Text>
+                </a>
+              )}
+            </Space>
+          </div>
           <Flex vertical gap={16}>
             {data.remark && (
-              <div
+              <div className={modalStyles.remark}
                 style={{
                   borderInlineStart: "3px solid rgba(var(--ifm-color-primary-rgb), 0.45)",
                   background: "linear-gradient(var(--site-fade-dir), rgba(var(--ifm-color-primary-rgb), 0.06) 0%, transparent 100%)",
@@ -183,15 +195,9 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
 
             {/* Prompt Content Block */}
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <Flex justify="space-between" align="center" wrap gap={10}>
-                <Eyebrow>
-                  <Translate id="prompt.content">提示词内容</Translate>
-                </Eyebrow>
-                <CopyButton text={filledPrompt} trackingId={data.trackingId} variant="primary" size="middle">
-                  {hasFilledValues ? <Translate id="prompt.copyFilled">复制已填内容</Translate> : undefined}
-                </CopyButton>
-              </Flex>
-
+              <Eyebrow>
+                <Translate id="prompt.content">提示词内容</Translate>
+              </Eyebrow>
               <PromptPlaceholderBar
                 placeholders={placeholders}
                 values={placeholderValues}
@@ -215,7 +221,7 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
                   <Eyebrow>
                     <Translate id="prompt.translation">译文</Translate>
                   </Eyebrow>
-                  <CopyButton text={filledTranslation} variant="iconOnly" size="small" />
+                  <CopyButton text={filledTranslation} tooltipLabel={translate({ id: "action.copyTranslation", message: "复制译文" })} variant="iconOnly" size="small" />
                 </Flex>
                 <Typography.Paragraph
                   style={{
@@ -250,23 +256,19 @@ const PromptDetailModalComponent: React.FC<PromptDetailModalProps> = ({ open, on
                 </Typography.Paragraph>
               </div>
             )}
+            {!!data.tags?.length && <PromptCardTag tags={data.tags} clickable={filterableTags} />}
           </Flex>
         </div>
-
-        {/* Footer Section */}
-        {(Boolean(data.tags?.length) || Boolean(data.detailUrl)) && (
-          <div className={modalStyles.modalFooter}>
-            <Flex justify="space-between" align="center" wrap="wrap" gap={12}>
-              <div style={{ flex: 1, minWidth: 0 }}>{data.tags && <PromptCardTag tags={data.tags} />}</div>
-
-              {data.detailUrl && (
-                <ActionLink to={data.detailUrl} variant="plain" icon={<InfoCircleOutlined />}>
-                  <Translate id="action.viewDetails">查看详情</Translate>
-                </ActionLink>
-              )}
-            </Flex>
-          </div>
-        )}
+        <div className={modalStyles.modalFooter}>
+          {data.detailUrl && (
+            <ActionLink to={data.detailUrl} onClick={openDetail} variant="plain">
+              <Translate id="action.viewDetails">查看详情</Translate>
+            </ActionLink>
+          )}
+          <CopyButton text={filledPrompt} trackingId={data.trackingId} variant="primary" size="middle">
+            {hasFilledValues ? <Translate id="prompt.copyFilled">复制已填内容</Translate> : undefined}
+          </CopyButton>
+        </div>
       </Flex>
     </Modal>
   );

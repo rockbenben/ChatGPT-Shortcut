@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "Hesabınızı görmek için giriş yapın"
   },
+  "action.preview": {
+    "message": "Önizleme"
+  },
   "action.add": {
     "message": "Ekle"
   },
@@ -24,7 +27,7 @@
     "message": "Kapat"
   },
   "action.convertToPrivate": {
-    "message": "Özel'e Dönüştür"
+    "message": "Özel kopya kaydet"
   },
   "action.copy": {
     "message": "Kopyala"
@@ -78,7 +81,7 @@
     "message": "Sıfırlama E-postası Gönder"
   },
   "action.share": {
-    "message": "Paylaş"
+    "message": "Bağlantıyı paylaş"
   },
   "action.showTags": {
     "message": "Etiketleri Göster"
@@ -132,13 +135,13 @@
     "message": "Temizlemeyi Onayla"
   },
   "button.export": {
-    "message": "Verileri Dışa Aktar"
+    "message": "Dışa aktar"
   },
   "button.exportPrompts": {
     "message": "Promptları Dışa Aktar"
   },
   "button.import": {
-    "message": "Verileri İçe Aktar"
+    "message": "İçe aktar"
   },
   "button.importPrompts": {
     "message": "Promptları İçe Aktar"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "Ağ veya servis geçici olarak kullanılamıyor. Lütfen birazdan tekrar deneyin."
   },
-  "community.heading": {
-    "message": "AI Prompt Topluluğu"
-  },
   "community.loading": {
     "message": "Yükleniyor..."
   },
@@ -201,13 +201,10 @@
     "message": "Prompt bulunamadı"
   },
   "community.notFoundDesc": {
-    "message": "Bu prompt silinmiş veya özel olarak ayarlanmış olabilir"
+    "message": "Prompt silinmiş veya özel olarak ayarlanmış olabilir"
   },
   "community.seoSuffix": {
     "message": "Topluluk Promptları"
-  },
-  "community.tagline": {
-    "message": "Kullanıcıların paylaştığı AI promptları. En yeni veya en çok beğenilenlere göre sıralayın, arayın ve filtreleyin; giriş yaptıktan sonra beğenin ve kaydedin."
   },
   "community.title": {
     "message": "AI Prompt Topluluğu"
@@ -239,6 +236,9 @@
   "faq.usage.q": {
     "message": "Bu prompt nasıl kullanılır?"
   },
+  "feedback.maintainer": {
+    "message": "Sorumlu"
+  },
   "feedback.description": {
     "message": "Geri bildiriminiz bizim için çok önemli!"
   },
@@ -248,20 +248,14 @@
   "feedback.responseTime": {
     "message": "Genellikle 24 saat içinde yanıt"
   },
-  "feedback.spec_label": {
-    "message": "Açık Kanal"
-  },
-  "feedback.subtitle": {
-    "message": "Hata raporları, özellik istekleri, kullanım soruları — her görüş memnuniyetle karşılanır"
-  },
   "feedback.title": {
     "message": "Geri Bildirim ve Öneriler"
   },
   "feedback.type.bug": {
-    "message": "Hata Raporları"
+    "message": "Sorun bildir"
   },
   "feedback.type.help": {
-    "message": "Yardım"
+    "message": "Kullanım yardımı"
   },
   "feedback.type.suggestion": {
     "message": "Öneriler"
@@ -281,14 +275,17 @@
   "filter.operator.any.tip": {
     "message": "Seçilen etiketlerden herhangi biriyle eşleşen prompt'ları göster"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} ve dahası"
-  },
   "homepage.description": {
     "message": "AI'ın alakasız cevaplarından bıktınız mı? AiShort, yazma, kodlama ve çeviri için pratik prompt şablonları sunar!"
   },
+  "homepage.allPrompts": {
+    "message": "Tüm promptlar"
+  },
+  "homepage.featured": {
+    "message": "Öne çıkanlar"
+  },
   "homepage.slogan": {
-    "message": "Özenle seçilmiş AI promptları, tek tıkla kullanıma hazır"
+    "message": "Doğru komutla yapay zekâ sizi daha iyi anlar"
   },
   "homepage.title": {
     "message": "ChatGPT, Claude ve Gemini için AI Prompt Kütüphanesi"
@@ -318,10 +315,13 @@
     "message": "Lütfen sıfırlama kodunuzu girin"
   },
   "input.search.placeholder": {
-    "message": "yazma, çeviri…"
+    "message": "Prompt ara"
   },
-  "label.agree": {
-    "message": "Kabul ediyorum"
+  "label.agreement": {
+    "message": "{terms} ve {privacy} kabul ediyorum"
+  },
+  "label.optional": {
+    "message": "isteğe bağlı"
   },
   "label.promptContent": {
     "message": "Prompt İçeriği"
@@ -330,13 +330,13 @@
     "message": "Notlar"
   },
   "label.promptRemark": {
-    "message": "İşlev/Kullanım"
+    "message": "Kullanım"
   },
   "label.promptTitle": {
-    "message": "Prompt Adı"
+    "message": "Ad"
   },
   "label.sharePrompt": {
-    "message": "Topluluk sayfasında paylaş — diğerleri görebilir ve favorilerine ekleyebilir"
+    "message": "Toplulukta yayımla"
   },
   "label.shareStatePrivate": {
     "message": "Yalnızca size görünür"
@@ -384,10 +384,13 @@
     "message": "Hesabım"
   },
   "link.privacy": {
-    "message": "Gizlilik Politikası"
+    "message": "Gizlilik Politikası’nı"
   },
   "link.terms": {
-    "message": "Hizmet Şartları"
+    "message": "Hizmet Şartları’nı"
+  },
+  "login.or": {
+    "message": "Veya"
   },
   "login.google.button": {
     "message": "Google ile giriş yap"
@@ -405,10 +408,10 @@
     "message": "Zaten hesabınız var mı?"
   },
   "login.method.code": {
-    "message": "Şifresiz Giriş"
+    "message": "E-posta linki"
   },
   "login.method.password": {
-    "message": "Şifre ile Giriş"
+    "message": "Şifre"
   },
   "login.passwordless.info": {
     "message": "Giriş bağlantısı e-postanıza gönderilecek, giriş yapmak için tıklayın"
@@ -426,7 +429,7 @@
     "message": "Daha fazla premium promptu keşfetmek için giriş yapın"
   },
   "login.title.forgotPassword": {
-    "message": "Şifremi Unuttum"
+    "message": "Şifreyi sıfırla"
   },
   "login.title.register": {
     "message": "Topluluğa Katılın"
@@ -444,7 +447,7 @@
     "message": "Prompt gönderilemedi, lütfen daha sonra tekrar deneyin"
   },
   "message.addPrompt.success": {
-    "message": "İstem gönderildi — Koleksiyonum'un en üstünde bulabilirsin"
+    "message": "Prompt Koleksiyonum’a eklendi"
   },
   "message.cache.clearError": {
     "message": "Önbellek temizlenemedi, lütfen daha sonra tekrar deneyin"
@@ -459,16 +462,13 @@
     "message": "Dönüştürme başarısız, lütfen daha sonra tekrar deneyin"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "Özel prompt oluşturuldu, ancak orijinal favori kaldırılamadı. Yinelenmeyi önlemek için elle silin."
+    "message": "Özel kopya kaydedildi. Asıl promptu favorilerden elle kaldırın"
   },
   "message.convertToPrivate.success": {
-    "message": "Özel prompta dönüştürüldü"
+    "message": "Promptun özel kopyası kaydedildi"
   },
   "message.copied": {
     "message": "Kopyalandı"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "Bu promptu silmek istediğinizden emin misiniz?"
   },
   "message.deletePrompt.confirm.title": {
     "message": "Silmeyi Onayla"
@@ -522,31 +522,28 @@
     "message": "İçe aktarıldı"
   },
   "message.loadFailed": {
-    "message": "Veriler yüklenemedi, lütfen daha sonra tekrar deneyin"
+    "message": "Yüklenemedi"
   },
   "message.logout.confirm.content": {
     "message": "Çıkış yapmak istediğinizden emin misiniz?"
-  },
-  "message.logout.confirm.title": {
-    "message": "Çıkışı Onayla"
   },
   "message.noComments": {
     "message": "Henüz yorum yok, ilk yorumu yapan siz olun"
   },
   "message.noFavorites": {
-    "message": "Henüz favori yok, beğendiğiniz promptları keşfedin"
+    "message": "Henüz favoriniz yok"
   },
   "message.noPrompts": {
-    "message": "Henüz prompt yok, bir tane oluşturun"
+    "message": "Henüz prompt oluşturmadınız"
   },
   "message.noSpaceItems": {
-    "message": "Henüz bir şey yok — bir prompt oluştur veya favorilere ekle"
+    "message": "Henüz prompt oluşturmadınız veya favorilere eklemediniz"
   },
   "message.spaceConflict": {
     "message": "Diğer cihazdaki değişiklikler yüklendi. Lütfen tekrar deneyin."
   },
   "message.orderSaveFailed": {
-    "message": "Sıralama kaydedilemedi, lütfen daha sonra tekrar deneyin"
+    "message": "Sıralama kaydedilemedi. Daha sonra tekrar deneyin"
   },
   "message.orderSaved": {
     "message": "Sıralama kaydedildi"
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "Kullanıcı adı güncellendi"
   },
-  "modal.clearCache.title": {
-    "message": "Önbelleği temizlemek istediğinize emin misiniz?"
-  },
   "modal.clearCache.warning": {
     "message": "Temizledikten sonra, tüm veriler yeniden yüklenecektir."
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "Şifremi Unuttum"
-  },
-  "myCollection.header.subtitle": {
-    "message": "Oluşturduğunuz promptları, favorileri ve özel etiketleri yönetin"
   },
   "myCollection.header.title": {
     "message": "Koleksiyonum"
@@ -644,8 +635,11 @@
   "myspace.assignTag": {
     "message": "Etiket Ata"
   },
+  "myspace.fallbackFailed": {
+    "message": "Koleksiyonunuzda eşleşme yok. Öneriler yüklenemedi."
+  },
   "myspace.fallbackHint": {
-    "message": "Eşleşen sonuç bulunamadı. Önerilen:"
+    "message": "Koleksiyonunuzda eşleşme yok. Bu promptları deneyin"
   },
   "myspace.filter.all": {
     "message": "Tümü"
@@ -681,7 +675,7 @@
     "message": "Koleksiyonum"
   },
   "noResults.description": {
-    "message": "Farklı bir anahtar kelime deneyin veya etiket filtrelerini temizleyin"
+    "message": "Başka sözcükler deneyin veya filtreleri temizleyin"
   },
   "noResults.title": {
     "message": "Eşleşen prompt bulunamadı"
@@ -690,7 +684,7 @@
     "message": "Temizle"
   },
   "placeholder.comment": {
-    "message": "Yorumunuzu buraya girin... Markdown ve HTML sözdizimi desteklenir"
+    "message": "Yorum yazın… Markdown desteklenir"
   },
   "placeholder.confirmPassword": {
     "message": "Yeni şifreyi onayla"
@@ -711,16 +705,16 @@
     "message": "Şifre"
   },
   "placeholder.promptContent": {
-    "message": "Ayrıntılı prompt içeriğini buraya girin..."
+    "message": "[Tamamlanan işler] listesini sonuçları ve sonraki adımları içeren haftalık bir rapora dönüştür."
   },
   "placeholder.promptNotes": {
-    "message": "Prompt kaynağı, diğer dil sürümleri veya ek notlar (isteğe bağlı)"
+    "message": "Kaynak veya ek bilgi"
   },
   "placeholder.promptRemark": {
-    "message": "Promptun işlevini kısaca açıklayın (isteğe bağlı)"
+    "message": "Haftanın işlerini özetle"
   },
   "placeholder.promptTitle": {
-    "message": "Promptunuza bir isim verin"
+    "message": "Haftalık rapor asistanı"
   },
   "placeholder.resetPassword.code": {
     "message": "Sıfırlama kodu"
@@ -731,17 +725,29 @@
   "placeholder.usernameOrEmail": {
     "message": "Kullanıcı adı/E-posta"
   },
+  "prompt.createPrivate": {
+    "message": "Özel olarak oluştur"
+  },
+  "prompt.publicHint": {
+    "message": "Herkes bu promptu görebilir ve favorilerine ekleyebilir"
+  },
+  "prompt.privateHint": {
+    "message": "Bu promptu yalnızca siz görebilirsiniz"
+  },
+  "prompt.createPublic": {
+    "message": "Oluştur ve yayımla"
+  },
   "prompt.authorNote": {
     "message": "Yazarın notu"
   },
-  "prompt.charsLabel": {
-    "message": "karakter"
+  "prompt.charCount": {
+    "message": "{count} karakter"
   },
   "prompt.content": {
     "message": "Prompt İçeriği"
   },
   "prompt.copyFilled": {
-    "message": "Doldurulmuşu kopyala"
+    "message": "Hazır metni kopyala"
   },
   "prompt.private": {
     "message": "Özel"
@@ -765,7 +771,7 @@
     "message": "Kopyala"
   },
   "share.native": {
-    "message": "Sistem ile Paylaş"
+    "message": "Sistem"
   },
   "share.shareOn": {
     "message": "{channel} üzerinden paylaş"
@@ -933,7 +939,7 @@
     "message": "Yazma Yardımı"
   },
   "showcase.usersList.noResult": {
-    "message": "Sonuç bulunamadı, başka anahtar kelimeler deneyin"
+    "message": "Sonuç bulunamadı. Başka sözcükler deneyin"
   },
   "sidebar.related": {
     "message": "İlgili promptlar"
@@ -1284,10 +1290,10 @@
     "message": "Orijinal yazar paylaşımı iptal etti ve yerel önbellek yok"
   },
   "userPage.export.empty": {
-    "message": "Henüz dışa aktarılacak istem veya favori yok"
+    "message": "Henüz dışa aktarılacak prompt veya favori yok"
   },
   "userPage.export.summary": {
-    "message": "{prompts} istem ve {favorites} favori JSON olarak dışa aktarılmaya hazır"
+    "message": "{prompts} prompt ve {favorites} favori JSON olarak dışa aktarılmaya hazır"
   },
   "userPage.import.dropHint": {
     "message": "JSON dosyasını içe aktarmak için bırakın"
@@ -1299,7 +1305,7 @@
     "message": "Mevcut"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "En yüksek seviye"
   },
   "userPage.level.needMore": {
     "message": "Açmak için {count} tane daha paylaşın"
@@ -1308,10 +1314,10 @@
     "message": "{next} için {count} tane daha paylaşın"
   },
   "userPage.level.ruleSummary": {
-    "message": "Seviyeler herkese açık paylaştığınız istem sayısına göre otomatik açılır"
+    "message": "Herkese açık prompt sayınız arttıkça seviyeniz otomatik olarak yükselir"
   },
   "userPage.level.sharedCount": {
-    "message": "{count} istem herkese açık paylaşıldı"
+    "message": "Herkese açık promptlar ({count})"
   },
   "userPage.level.unlocked": {
     "message": "Açıldı"
@@ -1344,7 +1350,7 @@
     "message": "Giriş yöntemi"
   },
   "userPage.signInPrompt": {
-    "message": "Profilinizi, istem yedeklerinizi ve hesap güvenliğinizi yönetmek için giriş yapın"
+    "message": "Profilinizi, prompt yedeklerinizi ve hesap güvenliğinizi yönetmek için giriş yapın"
   },
   "userPage.stats.shared": {
     "message": "Paylaşılan"
@@ -1383,7 +1389,7 @@
     "message": "Lütfen prompt içeriği girin"
   },
   "validation.promptTitle.required": {
-    "message": "Lütfen prompt başlığı girin"
+    "message": "Prompt adını girin"
   },
   "validation.replyRequired": {
     "message": "Lütfen yanıt içeriği girin"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "Beğeni kaydedildi"
+  },
+  "action.copyTranslation": {
+    "message": "Çeviriyi kopyala"
+  },
+  "draft.confirm": {
+    "message": "Kaydedilmemiş değişiklikler silinsin mi?"
+  },
+  "draft.continue": {
+    "message": "Düzenlemeye devam et"
+  },
+  "draft.discard": {
+    "message": "Değişiklikleri sil"
+  },
+  "filter.all": {
+    "message": "Tümü"
+  },
+  "filter.any": {
+    "message": "Herhangi biri"
+  },
+  "filter.noMatch": {
+    "message": "Bu filtrelerle eşleşen sonuç yok"
+  },
+  "placeholder.clearAll": {
+    "message": "Tümünü temizle"
+  },
+  "tag.required": {
+    "message": "Etiket adı girin"
+  },
+  "tag.duplicate": {
+    "message": "Bu etiket adı zaten kullanılıyor."
   }
 }

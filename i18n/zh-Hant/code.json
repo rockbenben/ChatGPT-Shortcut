@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "登入後查看帳戶"
   },
+  "action.preview": {
+    "message": "預覽"
+  },
   "action.add": {
     "message": "新增"
   },
@@ -78,7 +81,7 @@
     "message": "發送重設郵件"
   },
   "action.share": {
-    "message": "分享"
+    "message": "分享連結"
   },
   "action.showTags": {
     "message": "顯示標籤"
@@ -132,13 +135,13 @@
     "message": "確認清除"
   },
   "button.export": {
-    "message": "匯出資料"
+    "message": "匯出"
   },
   "button.exportPrompts": {
     "message": "匯出提示詞"
   },
   "button.import": {
-    "message": "匯入資料"
+    "message": "匯入"
   },
   "button.importPrompts": {
     "message": "匯入提示詞"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "網路或服務暫時無法使用，請稍後重試"
   },
-  "community.heading": {
-    "message": "AI 提示詞社群"
-  },
   "community.loading": {
     "message": "載入中…"
   },
@@ -201,13 +201,10 @@
     "message": "找不到提示詞"
   },
   "community.notFoundDesc": {
-    "message": "該提示詞可能已被刪除或設為私密"
+    "message": "這個提示詞可能已刪除或設為私密"
   },
   "community.seoSuffix": {
     "message": "社群提示詞"
-  },
-  "community.tagline": {
-    "message": "由使用者投稿與分享的 AI 提示詞。按最新發佈或最多讚排序，支援搜尋篩選，登入後可點讚與收藏。"
   },
   "community.title": {
     "message": "AI 提示詞社群 | 發現與分享優質提示詞"
@@ -239,6 +236,9 @@
   "faq.usage.q": {
     "message": "如何使用這個提示詞？"
   },
+  "feedback.maintainer": {
+    "message": "維護者"
+  },
   "feedback.description": {
     "message": "你的回饋對我們很重要！"
   },
@@ -248,20 +248,14 @@
   "feedback.responseTime": {
     "message": "通常 24 小時內回覆"
   },
-  "feedback.spec_label": {
-    "message": "公開回饋"
-  },
-  "feedback.subtitle": {
-    "message": "Bug 回報、功能建議、使用問題——任何意見都歡迎"
-  },
   "feedback.title": {
     "message": "回饋與建議"
   },
   "feedback.type.bug": {
-    "message": "Bug 回報"
+    "message": "回報問題"
   },
   "feedback.type.help": {
-    "message": "使用問題"
+    "message": "使用說明"
   },
   "feedback.type.suggestion": {
     "message": "功能建議"
@@ -281,14 +275,17 @@
   "filter.operator.any.tip": {
     "message": "符合任一標籤即顯示"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} 等"
-  },
   "homepage.description": {
     "message": "AI 總是答非所問？AiShort 收錄論文寫作、程式設計、翻譯等場景的實用提示詞範本，一鍵複製即可讓 AI 精準理解指令，工作效率倍增！"
   },
+  "homepage.allPrompts": {
+    "message": "全部提示詞"
+  },
+  "homepage.featured": {
+    "message": "精選推薦"
+  },
   "homepage.slogan": {
-    "message": "精選 AI 提示詞，一鍵複製即用"
+    "message": "好提示詞，讓 AI 更懂你"
   },
   "homepage.title": {
     "message": "AI 提示詞庫 | ChatGPT、DeepSeek 提示詞範本，一鍵複製"
@@ -318,25 +315,28 @@
     "message": "請輸入重設代碼"
   },
   "input.search.placeholder": {
-    "message": "寫作、翻譯…"
+    "message": "搜尋提示詞"
   },
-  "label.agree": {
-    "message": "同意"
+  "label.agreement": {
+    "message": "我同意{terms}與{privacy}"
+  },
+  "label.optional": {
+    "message": "選填"
   },
   "label.promptContent": {
     "message": "提示詞內容"
   },
   "label.promptNotes": {
-    "message": "備註說明"
+    "message": "備註"
   },
   "label.promptRemark": {
-    "message": "作用/用途"
+    "message": "用途"
   },
   "label.promptTitle": {
-    "message": "提示詞名稱"
+    "message": "名稱"
   },
   "label.sharePrompt": {
-    "message": "分享到社群頁面，其他人可以瀏覽和收藏"
+    "message": "公開到社群"
   },
   "label.shareStatePrivate": {
     "message": "僅自己可見"
@@ -389,6 +389,9 @@
   "link.terms": {
     "message": "服務條款"
   },
+  "login.or": {
+    "message": "或"
+  },
   "login.google.button": {
     "message": "透過 Google 登入"
   },
@@ -405,10 +408,10 @@
     "message": "已有帳號？"
   },
   "login.method.code": {
-    "message": "免密碼登入"
+    "message": "郵件連結"
   },
   "login.method.password": {
-    "message": "密碼登入"
+    "message": "密碼"
   },
   "login.passwordless.info": {
     "message": "登入連結將發送至你的電子信箱，點擊即可登入"
@@ -426,7 +429,7 @@
     "message": "登入探索更多優質提示詞"
   },
   "login.title.forgotPassword": {
-    "message": "找回密碼"
+    "message": "重設密碼"
   },
   "login.title.register": {
     "message": "加入社群"
@@ -444,7 +447,7 @@
     "message": "提示詞提交失敗，請稍後重試"
   },
   "message.addPrompt.success": {
-    "message": "提示詞已提交，在「我的收藏」最前面"
+    "message": "已建立提示詞"
   },
   "message.cache.clearError": {
     "message": "清除快取失敗，請稍後重試"
@@ -459,16 +462,13 @@
     "message": "轉換失敗，請稍後重試"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "已建立私密提示詞，但原收藏未能移除，請手動刪除以免重複"
+    "message": "已建立私密提示詞，請手動移除原收藏以免重複"
   },
   "message.convertToPrivate.success": {
-    "message": "已轉為私密提示詞"
+    "message": "已儲存為私密提示詞"
   },
   "message.copied": {
     "message": "已複製"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "確定要刪除該提示詞嗎？"
   },
   "message.deletePrompt.confirm.title": {
     "message": "確認刪除"
@@ -522,34 +522,31 @@
     "message": "已匯入"
   },
   "message.loadFailed": {
-    "message": "載入資料失敗，請稍後重試"
+    "message": "載入失敗"
   },
   "message.logout.confirm.content": {
     "message": "確定要登出嗎？"
-  },
-  "message.logout.confirm.title": {
-    "message": "確認登出"
   },
   "message.noComments": {
     "message": "暫無評論，成為第一個評論者吧"
   },
   "message.noFavorites": {
-    "message": "暫無收藏，去發現喜歡的提示詞吧"
+    "message": "還沒有收藏"
   },
   "message.noPrompts": {
-    "message": "暫無提示詞，去建立一個吧"
+    "message": "還沒建立提示詞"
   },
   "message.noSpaceItems": {
-    "message": "暫無內容，去建立提示詞或收藏喜歡的吧"
+    "message": "還沒有提示詞或收藏"
   },
   "message.spaceConflict": {
     "message": "其他裝置已修改資料，已載入最新內容，請重新操作。"
   },
   "message.orderSaveFailed": {
-    "message": "排列儲存失敗，請稍後重試"
+    "message": "排序儲存失敗，請重試"
   },
   "message.orderSaved": {
-    "message": "排列已儲存"
+    "message": "已儲存排序"
   },
   "message.postComment.error": {
     "message": "評論發送失敗，請稍後重試"
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "使用者名稱已更新"
   },
-  "modal.clearCache.title": {
-    "message": "確認清除快取？"
-  },
   "modal.clearCache.warning": {
     "message": "清除後將重新載入所有資料"
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "忘記密碼"
-  },
-  "myCollection.header.subtitle": {
-    "message": "管理你建立的提示詞、收藏的內容和自訂標籤"
   },
   "myCollection.header.title": {
     "message": "我的收藏"
@@ -644,8 +635,11 @@
   "myspace.assignTag": {
     "message": "分配標籤"
   },
+  "myspace.fallbackFailed": {
+    "message": "收藏中沒有符合的項目，無法載入推薦提示詞"
+  },
   "myspace.fallbackHint": {
-    "message": "找不到相符結果，為你推薦："
+    "message": "個人收藏中找不到符合的內容，試試這些提示詞"
   },
   "myspace.filter.all": {
     "message": "全部"
@@ -681,16 +675,16 @@
     "message": "我的收藏"
   },
   "noResults.description": {
-    "message": "換個關鍵字，或清除標籤篩選試試"
+    "message": "試試其他關鍵字，或清除篩選條件"
   },
   "noResults.title": {
-    "message": "沒有找到匹配的提示詞"
+    "message": "找不到相關提示詞"
   },
   "placeholder.clear": {
     "message": "清空"
   },
   "placeholder.comment": {
-    "message": "在此輸入評論… 支援使用 Markdown 和 HTML 語法"
+    "message": "寫下留言… 支援 Markdown"
   },
   "placeholder.confirmPassword": {
     "message": "確認新密碼"
@@ -711,16 +705,16 @@
     "message": "密碼"
   },
   "placeholder.promptContent": {
-    "message": "在此輸入詳細的提示詞內容…"
+    "message": "把[本週完成的事項]整理成週報，列出成果和下一步計畫。"
   },
   "placeholder.promptNotes": {
-    "message": "提示詞來源、其他語言版本或補充說明（可選）"
+    "message": "來源、其他語言版本或補充說明"
   },
   "placeholder.promptRemark": {
-    "message": "簡要描述提示詞的作用（可選）"
+    "message": "將工作紀錄整理成週報"
   },
   "placeholder.promptTitle": {
-    "message": "給你的提示詞起個名字"
+    "message": "週報寫作助手"
   },
   "placeholder.resetPassword.code": {
     "message": "重設代碼"
@@ -731,11 +725,23 @@
   "placeholder.usernameOrEmail": {
     "message": "使用者名稱/電子信箱"
   },
+  "prompt.createPrivate": {
+    "message": "私密建立"
+  },
+  "prompt.publicHint": {
+    "message": "所有人都能查看和收藏"
+  },
+  "prompt.privateHint": {
+    "message": "僅自己可見"
+  },
+  "prompt.createPublic": {
+    "message": "建立並公開"
+  },
   "prompt.authorNote": {
     "message": "作者備註"
   },
-  "prompt.charsLabel": {
-    "message": "字元"
+  "prompt.charCount": {
+    "message": "{count} 個字元"
   },
   "prompt.content": {
     "message": "提示詞內容"
@@ -933,7 +939,7 @@
     "message": "寫作輔助"
   },
   "showcase.usersList.noResult": {
-    "message": "找不到相關結果，試試其他關鍵字"
+    "message": "找不到符合的結果，請試試其他關鍵字"
   },
   "sidebar.related": {
     "message": "相關提示詞"
@@ -1299,7 +1305,7 @@
     "message": "目前"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "已達最高等級"
   },
   "userPage.level.needMore": {
     "message": "再公開 {count} 條解鎖"
@@ -1311,7 +1317,7 @@
     "message": "根據已公開分享的提示詞數量自動升級"
   },
   "userPage.level.sharedCount": {
-    "message": "已公開分享 {count} 條提示詞"
+    "message": "已公開 {count} 則提示詞"
   },
   "userPage.level.unlocked": {
     "message": "已解鎖"
@@ -1353,7 +1359,7 @@
     "message": "使用前須同意服務條款和隱私權政策"
   },
   "validation.comment.maxLength": {
-    "message": "評論內容不應超過 2000 個字元"
+    "message": "留言不能超過 2000 字元"
   },
   "validation.comment.required": {
     "message": "請輸入評論內容"
@@ -1383,7 +1389,7 @@
     "message": "請輸入提示詞內容"
   },
   "validation.promptTitle.required": {
-    "message": "請輸入提示詞標題"
+    "message": "請輸入名稱"
   },
   "validation.replyRequired": {
     "message": "請輸入回覆內容"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "已讚"
+  },
+  "action.copyTranslation": {
+    "message": "複製譯文"
+  },
+  "draft.confirm": {
+    "message": "要捨棄未儲存的變更嗎？"
+  },
+  "draft.continue": {
+    "message": "繼續編輯"
+  },
+  "draft.discard": {
+    "message": "捨棄變更"
+  },
+  "filter.all": {
+    "message": "符合全部"
+  },
+  "filter.any": {
+    "message": "符合任一項"
+  },
+  "filter.noMatch": {
+    "message": "目前的篩選條件下沒有相符項目"
+  },
+  "placeholder.clearAll": {
+    "message": "全部清空"
+  },
+  "tag.required": {
+    "message": "請輸入標籤名稱"
+  },
+  "tag.duplicate": {
+    "message": "標籤名稱重複，請換個名稱"
   }
 }

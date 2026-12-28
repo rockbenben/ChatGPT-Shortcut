@@ -5,87 +5,114 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-/* Hero Section — compact workbench header with breathing room below */
 .heroSection {
-  padding: 28px 0 24px;
-  position: relative;
-  overflow: hidden;
-}
-
-.heroSection::before {
-  content: "";
-  position: absolute;
-  top: -20%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  height: 115%;
-  background: radial-gradient(ellipse 65% 65% at 50% 45%, var(--ifm-color-primary-lightest) 0%, transparent 70%);
-  opacity: 0.08;
-  z-index: -1;
-  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px 16px;
 }
 
 .heroTitle {
-  margin: 0 0 6px;
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  margin: 0;
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.heroActions {
+  flex: none;
+  max-width: 50%;
+}
+
+/* 登录态在水合前后使用同一布局，保留可供读屏使用的页面标题。 */
+:global(html:is([data-auth-boot="in"]:not([data-auth-ready]), [data-auth-state="in"])) .heroSection {
+  justify-content: center;
+  padding-block: clamp(8px, 1vw, 14px) 16px;
+}
+
+:global(html:is([data-auth-boot="in"]:not([data-auth-ready]), [data-auth-state="in"])) .heroSection .heroTitle {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+
+:global(html:is([data-auth-boot="in"]:not([data-auth-ready]), [data-auth-state="in"])) .heroActions {
+  max-width: 100%;
+}
+
+.filterSection {
+  margin-bottom: 24px;
+}
+
+.collectionStats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 14px;
+}
+
+.collectionStat {
+  font-size: 14px;
+  color: var(--ifm-color-content-secondary);
+}
+
+.collectionStat strong {
+  margin-inline-start: 4px;
+  font-variant-numeric: tabular-nums;
   color: var(--ifm-color-content);
 }
 
-/* Filter Container */
-.filterSection {
-  padding-top: 8px;
-  margin-bottom: 16px;
-}
-
-.collectionSection {
-  margin-top: 16px;
+.collectionStats .levelBadgeLink {
+  margin-inline-start: auto;
 }
 
 .communityToolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 16px;
   margin-bottom: 20px;
 }
 
-.communitySearchWrap {
-  flex: 1;
-  min-width: 240px;
+.communityToolbar :global(.ant-segmented-item-label) {
+  min-height: 44px;
+  padding-inline: 16px;
 }
 
 @media (max-width: 767px) {
   .heroSection {
-    padding: 6px 0 10px;
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+    padding-block: 4px 12px;
   }
-  /* 手机导航栏已有站名，首页标题仍供读屏按标题导航。 */
-  .heroTitle {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .heroSection .heroTitle {
+    font-size: 18px;
+    margin-bottom: 8px;
   }
   .heroActions {
-    padding-inline: 16px;
+    width: 100%;
+    max-width: 100%;
+  }
+  :global(html:is([data-auth-boot="in"]:not([data-auth-ready]), [data-auth-state="in"])) .heroSection {
+    padding-block: 4px 12px;
   }
   .filterSection {
-    padding-top: 6px;
-    margin-bottom: 12px;
-  }
-  .collectionSection {
-    margin-top: 0;
-    padding-top: 2px;
+    margin-bottom: 16px;
   }
   .homeMain {
-    margin-top: 8px !important;
-    padding-bottom: 52px;
+    margin-top: 0 !important;
   }
   .communityToolbar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
     margin-bottom: 14px;
   }
   .communityToolbar :global(.ant-segmented) {
@@ -101,13 +128,8 @@
   }
   .communityToolbar :global(.ant-segmented-item-label) {
     min-height: 30px;
-    line-height: 30px;
     padding-inline: 10px;
     font-size: 13px;
-  }
-  .communitySearchWrap {
-    width: 100%;
-    min-width: 0;
   }
 }
 .filterBar {
@@ -216,8 +238,19 @@
   }
 
   .moreTagsBtn {
-    height: 34px;
+    min-width: 44px;
+    height: 40px;
     padding-inline: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .moreTagsLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
@@ -278,17 +311,11 @@
   padding: 0;
 }
 
-.showcaseFavoriteHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.showcaseFavoriteHeader > h2,
-.showcaseFavoriteHeader > h3 {
-  margin: 0;
+@media (min-width: 992px) {
+  .featuredTrio > :global(.ant-col) {
+    flex: 1;
+    max-width: none;
+  }
 }
 
 .svgIconFavoriteXs,
@@ -349,4 +376,15 @@
 .levelBadgeLink:focus-visible {
   outline: 2px solid var(--ifm-color-primary);
   outline-offset: 2px;
+}
+
+.communityStatus {
+  min-height: 300px;
+  width: 100%;
+}
+
+@media (max-height: 480px) {
+  .communityStatus {
+    min-height: 0;
+  }
 }
