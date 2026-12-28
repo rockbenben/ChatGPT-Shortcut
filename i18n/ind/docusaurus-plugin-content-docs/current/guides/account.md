@@ -10,15 +10,17 @@ AiShort tetap bisa dipakai tanpa login — tetapi **setelah login** Anda dapat m
 
 ## Metode Login
 
-Klik "**Login**" di kanan atas beranda untuk membuka popup login; tersedia dua metode plus login satu klik Google.
+Klik "**Login**" di bagian atas beranda untuk membuka popup login; tersedia dua metode plus login satu klik Google.
 
 ### Login dengan Kata Sandi
 
-Masuk dengan **nama pengguna atau email terdaftar** + kata sandi. Jika lupa kata sandi, klik "Lupa kata sandi?" di bawah kolom isian.
+Pilih **Kata sandi**, lalu masukkan nama pengguna atau email terdaftar beserta kata sandi. Jika Anda lupa kata sandi, klik **Lupa kata sandi?**.
+
+Saat berganti metode masuk, nama pengguna atau email yang diketik tetap ada. Untuk mengatur ulang kata sandi, masukkan alamat email valid yang terdaftar.
 
 ### Login Tanpa Kata Sandi
 
-1. Beralih ke "**Login Tanpa Kata Sandi**" dan masukkan email terdaftar (nama pengguna juga bisa)
+1. Beralih ke "**Tautan email**" dan masukkan email terdaftar (nama pengguna juga bisa)
 2. Klik "**Dapatkan Tautan Login**" — tautan login akan dikirim ke email Anda
 3. Buka tautan di email untuk login
 
@@ -40,7 +42,7 @@ Klik tombol Google di bagian bawah popup login, lalu setujui otorisasi di jendel
 
 ## Halaman Akun Saya
 
-Setelah login, klik menu pengaturan kanan atas → "**Akun Saya**" untuk membuka halaman akun (bisa juga langsung membuka `/user`). Halaman terbagi tiga bagian:
+Setelah login, klik menu pengaturan di bagian atas beranda → "**Akun Saya**" untuk membuka halaman akun (bisa juga langsung membuka `/user`). Halaman terbagi tiga bagian:
 
 - **Kartu akun**: avatar (huruf pertama nama pengguna), nama pengguna, email, dan jenis akun (Akun Google / Akun email)
 - **Kartu level**: level saat ini, progres naik level, dan petunjuk level berikutnya
@@ -81,7 +83,7 @@ Kartu level menampilkan level saat ini dan progres "bagikan N lagi untuk naik ke
 
 ### Pengaturan Keamanan
 
-- **Ubah Kata Sandi** — membuka jendela ubah kata sandi; akun email perlu memasukkan kata sandi saat ini dulu, akun Google langsung mengatur kata sandi baru
+- **Kata sandi → Ubah** — membuka jendela ubah kata sandi; akun email perlu memasukkan kata sandi saat ini dulu, akun Google langsung mengatur kata sandi baru
 - **Lupa Kata Sandi** — masukkan email terdaftar, klik "Kirim Email Reset", lalu reset melalui tautan di email
 - **Keluar** — keluar dari akun di perangkat ini dan menghapus cache sesi lokal
 

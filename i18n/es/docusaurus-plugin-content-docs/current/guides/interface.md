@@ -6,32 +6,22 @@ description: "Domina la interfaz de AI Short: conoce el diseño de la página de
 
 # Guía de interfaz
 
-La página de inicio de AI Short se divide de arriba abajo en cuatro bloques: **zona de marca**, **barra de filtros por categoría**, **cuadro de búsqueda** y **lista de tarjetas de prompts**. Con la sesión iniciada aparecen además el cambio de vista, la creación de prompts y el menú de cuenta. Esta sección explica cómo usarlos para encontrar rápido lo que buscas.
+La página de inicio muestra la cabecera, el **buscador**, los **filtros de categoría** y las **tarjetas de prompts**, en ese orden.
 
 ![](/img/docs/interface-home.png)
 
-## Zona de marca
+## Cabecera
 
-En la parte superior están el nombre de la marca, un eslogan y los modelos compatibles (ChatGPT, DeepSeek, Claude, Gemini, etc.); debajo, los botones de acceso:
+Las acciones de la cabecera dependen de si has iniciado sesión.
 
 - **Sin sesión**: «Prompts de la comunidad» + «Iniciar sesión»
-- **Con sesión**: cambio de vista («Explorar» ⇄ «Mi colección»), «Crear prompt» y, a la derecha, el menú de ajustes («Mi Cuenta» y «Cerrar sesión»)
+- **Con sesión**: cambio de vista («Explorar» ⇄ «Mi colección»), «Crear prompt» y el menú de ajustes («Mi Cuenta» y «Cerrar sesión»)
 
-> 💡 En AiShort puedes explorar, buscar y copiar todos los prompts seleccionados sin iniciar sesión. La cuenta solo sirve para guardar favoritos, crear, sincronizar y compartir.
+> 💡 Puedes explorar, buscar y copiar prompts seleccionados y compartir enlaces sin iniciar sesión. Inicia sesión para guardar favoritos, crear prompts o sincronizar tu colección.
 
-## Filtros por categoría
+En el móvil, al iniciar sesión verás en una sola fila el selector de vista, el botón de crear (+) y los ajustes. Al buscar, el teclado se oculta y se conserva el texto.
 
-Filtra por área y función del prompt. Por defecto se muestran las 8 categorías más usadas y el resto se agrupa en «**Más (17)**»; al desplegarlo verás las 25 etiquetas completas.
-
-- Pulsa «**Todo**» para quitar el filtro de etiquetas
-- Con una etiqueta seleccionada aparece a la izquierda «**Limpiar filtros (n)**», que borra de una vez etiquetas y palabras clave
-- Al seleccionar **2 etiquetas o más** aparece arriba a la derecha el conmutador **OR / AND**:
-  - **OR** (predeterminado): muestra los prompts que coinciden con cualquiera de las etiquetas
-  - **AND**: solo muestra los que coinciden con todas ellas
-
-En móvil, la fila de etiquetas se desplaza en horizontal y, al desplegar «Más», las etiquetas pasan a varias líneas.
-
-![](/img/docs/interface-filter.png)
+Para compartir un prompt, pulsa el título de la tarjeta y elige **Compartir enlace** en la página de detalles.
 
 ## Búsqueda por palabras clave
 
@@ -43,9 +33,33 @@ Busca en el título, la descripción, el contenido y las notas de los prompts.
 - Los resultados de búsqueda y filtrado se ordenan por **popularidad de copia**
 - Si no hay resultados en la página de inicio, la búsqueda se repite automáticamente en los [prompts de la comunidad](./community); los resultados de la comunidad indican su origen
 
+La barra de búsqueda se mantiene en su sitio al cambiar de vista. Al buscar, la lista de categorías se contrae y conserva tu selección. Pulsa × en el campo para borrar solo el texto.
+
+La búsqueda ignora los espacios al principio y al final, pero conserva los que hay entre palabras. Si solo introduces espacios, se borra la consulta al enviarla.
+
 ![](/img/docs/interface-search.png)
 
-> Un fallo de búsqueda (red o servicio) y «sin resultados» son estados distintos: en caso de fallo se muestra «Error al cargar los datos» y un botón «Reintentar», sin disfrazarlo de búsqueda vacía.
+> Si aparece **No se pudo cargar**, pulsa **Reintentar** para repetir la búsqueda.
+
+En el móvil, los resultados aparecen debajo de los filtros. La página no se desplaza automáticamente. Si no ves los resultados, desplázate hacia abajo.
+
+![Botón para reintentar una búsqueda fallida en la comunidad](/img/docs/search-retry/search-retry-es.png)
+
+## Filtros por categoría
+
+Filtra por área y función del prompt. Por defecto se muestran las 8 categorías más usadas y el resto se agrupa en «**Más (17)**»; al desplegarlo verás las 25 etiquetas completas.
+
+- Pulsa «**Todo**» para quitar el filtro de etiquetas
+- Con una etiqueta seleccionada aparece a la izquierda «**Limpiar filtros (n)**», que borra de una vez etiquetas y palabras clave
+- Al seleccionar **2 etiquetas o más** aparece arriba a la derecha el conmutador **Cualquiera / Todas**:
+  - **Cualquiera** (predeterminado): muestra los prompts que coinciden con cualquiera de las etiquetas
+  - **Todas**: solo muestra los que coinciden con todas ellas
+
+En el móvil, desliza el dedo para ver las categorías o toca la flecha para desplegar o contraer la lista.
+
+![](/img/docs/interface-filter.png)
+
+![En el móvil, desliza el dedo para ver las categorías o toca la flecha para desplegar o contraer la lista.](/img/docs/interface-mobile.png)
 
 ## Tarjetas de prompts
 
@@ -57,14 +71,14 @@ Cada tarjeta muestra el título, la descripción, las etiquetas y el enlace de o
 
 ### Ver detalles
 
-- Pulsa en cualquier parte de la tarjeta para abrir la **ventana de detalles**: contenido completo, traducción y notas, con relleno de variables y copia directa
+- Pulsa en el cuerpo de la tarjeta para abrir la **vista previa**, rellenar variables o copiar el texto. Con el foco en el título, pulsa `Tab` y luego `Enter`.
 - Pulsa el título para entrar en la **página de detalles**: además del contenido, incluye recomendaciones relacionadas, preguntas frecuentes, botón de compartir y zona de debate
 
 ![](/img/docs/prompt-card.webp)
 
 ### Copiar prompt
 
-Pulsa «**Copiar**» en la parte inferior de la tarjeta o en la página de detalles. En los prompts con `[marcadores de posición]` puedes completarlos antes con «Rellenar variables» y luego copiar el resultado con «Copiar relleno».
+Pulsa «**Copiar**» en la parte inferior de la tarjeta o en la página de detalles. En los prompts con `[marcadores de posición]` puedes completarlos antes con «Rellenar variables» y luego copiar el resultado con «Copiar resultado».
 
 ### Guardar en favoritos
 
@@ -72,13 +86,11 @@ Con la sesión iniciada aparece un botón de corazón en la tarjeta; pulsa para 
 
 ## Carga de la lista
 
-La lista de prompts seleccionados **carga más automáticamente al llegar al final**, sin paginación manual. Si falla la carga, en la parte inferior aparecen «Error al cargar los datos» y un botón «Reintentar».
-
-El botón flotante de compartir de la esquina inferior derecha permite recomendar AiShort a tus amigos: compartir con el sistema, copiar el enlace y X, Telegram, LinkedIn, WhatsApp, Facebook y Reddit, además de Weibo.
+La lista de prompts seleccionados **carga más automáticamente al llegar al final**, sin paginación manual. Si falla la carga, en la parte inferior aparecen «No se pudo cargar» y un botón «Reintentar».
 
 ## Vista Mi colección
 
-Con la sesión iniciada, cambia a «**Mi colección**»: el diseño difiere del de la biblioteca de prompts y muestra arriba tus estadísticas y la insignia de nivel, y debajo los filtros por tipo, las etiquetas personalizadas y el cuadro de búsqueda. Encontrarás los detalles en [Mi colección](./my-collection).
+En [Mi colección](./my-collection), usa la barra de búsqueda superior y filtra por tipo o etiqueta personalizada.
 
 ## Documentación relacionada
 

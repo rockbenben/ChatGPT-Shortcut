@@ -6,32 +6,22 @@ description: "Làm chủ giao diện AI Short: bố cục trang chủ, lọc the
 
 # Hướng dẫn giao diện
 
-Trang chủ AiShort được chia thành bốn khối từ trên xuống dưới: **khu thương hiệu**, **thanh lọc danh mục**, **ô tìm kiếm** và **danh sách thẻ prompt**. Sau khi đăng nhập còn có thêm nút chuyển chế độ xem, nút tạo prompt và menu tài khoản. Trang này hướng dẫn cách dùng chúng để nhanh chóng tìm thấy nội dung mong muốn.
+Trang chủ lần lượt hiển thị đầu trang, **ô tìm kiếm**, **bộ lọc danh mục** và **thẻ prompt**.
 
 ![](/img/docs/interface-home.png)
 
-## Khu thương hiệu
+## Đầu trang
 
-Phía trên trang là tên thương hiệu, một câu khẩu hiệu và các mô hình được hỗ trợ (ChatGPT, DeepSeek, Claude, Gemini…); bên dưới là các nút truy cập:
+Các thao tác ở đầu trang thay đổi theo trạng thái đăng nhập.
 
 - **Chưa đăng nhập**: "Prompt Cộng đồng" + "Đăng nhập"
-- **Đã đăng nhập**: chuyển chế độ xem ("Khám phá" ⇄ "Bộ sưu tập của tôi"), "Tạo prompt", và menu cài đặt bên phải ("Tài khoản của tôi", "Đăng xuất")
+- **Đã đăng nhập**: chuyển chế độ xem ("Khám phá" ⇄ "Bộ sưu tập của tôi"), "Tạo prompt", và menu cài đặt ("Tài khoản của tôi", "Đăng xuất")
 
-> 💡 Bạn có thể duyệt, tìm kiếm và sao chép toàn bộ prompt tuyển chọn mà không cần đăng nhập. Đăng nhập chỉ để dùng tính năng yêu thích, tạo prompt, đồng bộ và chia sẻ.
+> 💡 Bạn có thể duyệt, tìm kiếm, sao chép prompt tuyển chọn và chia sẻ liên kết mà không cần đăng nhập. Hãy đăng nhập để lưu mục yêu thích, tạo prompt hoặc đồng bộ bộ sưu tập.
 
-## Lọc theo danh mục
+Trên điện thoại, sau khi đăng nhập, nút chuyển chế độ xem, tạo prompt (+) và cài đặt nằm trên cùng một hàng. Khi tìm kiếm, bàn phím đóng lại và từ khóa được giữ nguyên.
 
-Lọc prompt theo lĩnh vực và chức năng. Mặc định hiển thị 8 danh mục dùng nhiều nhất, các danh mục còn lại được gom trong "**Thêm (17)**": mở ra để thấy toàn bộ 25 thẻ.
-
-- Nhấp "**Tất cả**" để xóa bộ lọc thẻ
-- Sau khi chọn thẻ, bên trái xuất hiện "**Xóa bộ lọc (n)**" để xóa thẻ và từ khóa chỉ với một cú nhấp
-- Khi chọn **từ 2 thẻ trở lên**, góc trên bên phải xuất hiện nút chuyển **OR / AND**:
-  - **OR** (mặc định): hiển thị prompt khớp với bất kỳ thẻ nào
-  - **AND**: chỉ hiển thị prompt khớp với tất cả các thẻ
-
-Trên di động, hàng thẻ có thể vuốt ngang; khi mở rộng, "Thêm (17)" sẽ xuống dòng.
-
-![](/img/docs/interface-filter.png)
+Để chia sẻ prompt, nhấp vào tiêu đề thẻ rồi chọn **Chia sẻ liên kết** trên trang chi tiết.
 
 ## Tìm kiếm từ khóa
 
@@ -43,9 +33,33 @@ Tìm kiếm hỗ trợ tiêu đề, mô tả, nội dung và ghi chú của prom
 - Kết quả tìm kiếm/lọc được sắp xếp theo **độ phổ biến khi sao chép**
 - Nếu trang chủ không tìm thấy kết quả, AiShort tự động tìm thêm trong [Prompt Cộng đồng](./community); kết quả cộng đồng được ghi rõ nguồn
 
+Thanh tìm kiếm giữ nguyên vị trí khi bạn chuyển chế độ xem. Sau khi tìm kiếm, danh sách danh mục thu gọn và vẫn giữ các mục đã chọn. Nhấn × trong ô tìm kiếm để chỉ xóa từ khóa.
+
+Tìm kiếm bỏ qua khoảng trắng ở đầu và cuối, nhưng giữ nguyên khoảng trắng giữa các từ. Nếu chỉ nhập khoảng trắng rồi tìm kiếm, ô tìm kiếm sẽ được xóa.
+
 ![](/img/docs/interface-search.png)
 
-> "Tìm kiếm thất bại" (lỗi mạng hoặc dịch vụ) và "không có kết quả phù hợp" là hai trạng thái khác nhau: khi thất bại bạn sẽ thấy "Không thể tải dữ liệu" và nút "Thử lại", không bị giả vờ là không tìm thấy.
+> Nếu thấy **Không tải được dữ liệu**, hãy chọn **Thử lại**. Nếu thấy **Không tìm thấy prompt phù hợp**, hãy đổi từ khóa hoặc xóa bộ lọc.
+
+Trên điện thoại, kết quả hiển thị bên dưới bộ lọc. Trang không tự cuộn. Nếu chưa thấy kết quả, hãy cuộn xuống.
+
+![Nút thử lại khi tìm kiếm trong cộng đồng gặp lỗi](/img/docs/search-retry/search-retry-vi.png)
+
+## Lọc theo danh mục
+
+Lọc prompt theo lĩnh vực và chức năng. Mặc định hiển thị 8 danh mục dùng nhiều nhất, các danh mục còn lại được gom trong "**Thêm (17)**": mở ra để thấy toàn bộ 25 thẻ.
+
+- Nhấp "**Tất cả**" để xóa bộ lọc thẻ
+- Sau khi chọn thẻ, bên trái xuất hiện "**Xóa bộ lọc (n)**" để xóa thẻ và từ khóa chỉ với một cú nhấp
+- Khi chọn **từ 2 thẻ trở lên**, góc trên bên phải xuất hiện nút chuyển **Khớp bất kỳ / Khớp tất cả**:
+  - **Khớp bất kỳ** (mặc định): hiển thị prompt khớp với bất kỳ thẻ nào
+  - **Khớp tất cả**: chỉ hiển thị prompt khớp với tất cả các thẻ
+
+Trên điện thoại, vuốt ngang để xem các danh mục hoặc chạm vào mũi tên để mở rộng hay thu gọn danh sách.
+
+![](/img/docs/interface-filter.png)
+
+![Trên điện thoại, vuốt ngang để xem các danh mục hoặc chạm vào mũi tên để mở rộng hay thu gọn danh sách.](/img/docs/interface-mobile.png)
 
 ## Thẻ prompt
 
@@ -57,14 +71,14 @@ Mỗi thẻ hiển thị tiêu đề, mô tả, thẻ và liên kết nguồn. B
 
 ### Xem chi tiết
 
-- Nhấp vào bất kỳ vị trí nào trên thẻ để mở **cửa sổ chi tiết**: xem toàn bộ nội dung, bản dịch, ghi chú, điền biến số và sao chép trực tiếp
-- Nhấp tiêu đề thẻ để vào **trang chi tiết**: ngoài nội dung còn có gợi ý liên quan, câu hỏi thường gặp, nút chia sẻ và khu thảo luận
+- Nhấp vào nội dung thẻ để **xem trước**, điền biến hoặc sao chép văn bản. Khi tiêu đề đang được chọn bằng bàn phím, nhấn `Tab` rồi `Enter`.
+- Nhấp tiêu đề thẻ để vào **trang chi tiết**: ngoài nội dung còn có gợi ý liên quan, câu hỏi thường gặp, nút **Chia sẻ liên kết** và khu thảo luận
 
 ![](/img/docs/prompt-card.webp)
 
 ### Sao chép prompt
 
-Nhấp nút "**Sao chép**" ở cuối thẻ hoặc trong trang chi tiết. Với prompt có `[placeholder]`, trong trang chi tiết bạn có thể điền "Điền biến số" trước rồi mới sao chép "nội dung đã điền".
+Chọn **Sao chép** ở cuối thẻ hoặc trên trang chi tiết. Nếu prompt có `[placeholder]`, hãy điền các biến rồi chọn **Sao chép prompt đã điền**.
 
 ### Lưu prompt vào yêu thích
 
@@ -72,13 +86,11 @@ Sau khi đăng nhập, trên mỗi thẻ sẽ có nút hình trái tim: nhấp �
 
 ## Tải danh sách
 
-Danh sách prompt tuyển chọn **tự động tải thêm khi cuộn xuống cuối**, không cần chuyển trang thủ công. Khi tải thất bại, cuối danh sách hiển thị "Không thể tải dữ liệu" và nút "Thử lại".
-
-Nút chia sẻ nổi ở góc dưới bên phải cho phép chia sẻ AiShort với bạn bè: chia sẻ hệ thống, sao chép liên kết và X, Telegram, LinkedIn, WhatsApp, Facebook, Reddit, Weibo.
+Danh sách prompt tuyển chọn **tự động tải thêm khi cuộn xuống cuối**, không cần chuyển trang thủ công. Khi tải thất bại, cuối danh sách hiển thị "Không tải được dữ liệu" và nút "Thử lại".
 
 ## Chế độ xem Bộ sưu tập của tôi
 
-Sau khi đăng nhập, chuyển sang "**Bộ sưu tập của tôi**": bố cục khác với thư viện prompt. Phía trên là thống kê và huy hiệu cấp độ, bên dưới là bộ lọc loại, thẻ tùy chỉnh và ô tìm kiếm. Chi tiết xem tại [Bộ sưu tập của tôi](./my-collection).
+Trong [Bộ sưu tập của tôi](./my-collection), dùng ô tìm kiếm ở trên cùng rồi lọc theo loại hoặc thẻ tùy chỉnh.
 
 ## Tài liệu liên quan
 

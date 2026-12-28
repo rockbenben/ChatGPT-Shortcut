@@ -10,15 +10,17 @@ AiShort works without signing in — but **once you sign in** you can favorite p
 
 ## Sign-in methods
 
-Click "**Sign in**" in the top-right corner of the homepage to open the sign-in dialog, which offers two methods plus one-click Google sign-in.
+Click "**Sign in**" at the top of the homepage to open the sign-in dialog, which offers two methods plus one-click Google sign-in.
 
 ### Password sign-in
 
-Sign in with your **username or registered email** and password. Forgot your password? Click "Forgot password" below the input.
+Select **Password**, then enter your username or registered email and your password. Forgot your password? Click "Forgot password" below the input.
+
+Switching login methods keeps the username or email you entered. Password reset requires a valid registered email address.
 
 ### Passwordless sign-in
 
-1. Switch to "**Passwordless sign-in**" and enter your registered email (a username works too)
+1. Select **Email link** and enter your registered email (a username works too)
 2. Click "**Get sign-in link**" — the sign-in link is sent to your inbox
 3. Open the link from the email to sign in
 
@@ -40,7 +42,7 @@ Click the Google button at the bottom of the sign-in dialog and complete the aut
 
 ## My account page
 
-Once signed in, open the settings menu at the top right → "**My account**" to reach the account page (you can also go straight to `/user`). The page has three parts:
+Once signed in, open the settings menu at the top of the homepage → "**My account**" to reach the account page (you can also go straight to `/user`). The page has three parts:
 
 - **Account card**: avatar (the first letter of your username), username, email, and account type (Google account / email account)
 - **Level card**: your current level, progress to the next one, and a hint about the next level
@@ -81,7 +83,7 @@ The level card shows your current level and the "Share N more for the next level
 
 ### Security settings
 
-- **Change password** — opens the password dialog; email accounts must enter their current password first, while Google accounts simply set a new one
+- **Password → Edit** — opens the password dialog; email accounts must enter their current password first, while Google accounts simply set a new one
 - **Forgot password** — enter your registered email and click "Send reset email", then follow the link in the email
 - **Sign out** — signs out on this device and clears the local session cache
 

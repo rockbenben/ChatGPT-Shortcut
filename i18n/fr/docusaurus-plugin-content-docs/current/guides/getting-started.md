@@ -27,8 +27,9 @@ Les prompts contenant des `[espaces réservés]` affichent une barre « **Rempli
 
 - chaque espace réservé correspond à un champ de saisie ; remplissez ceux dont vous avez besoin
 - cliquez directement sur un espace réservé mis en évidence dans le texte pour placer le focus sur le champ correspondant
-- une fois des valeurs saisies, le bouton de copie devient « **Copier rempli** » : la copie contient alors le prompt finalisé
-- cliquez sur « Effacer » pour vider tous les champs et revenir au modèle d'origine
+- une fois des valeurs saisies, le bouton de copie devient « **Copier le résultat** » : la copie contient alors le prompt finalisé
+- Copiez le texte en bas de l’aperçu. Vos saisies restent disponibles sur la même page jusqu’à son actualisation. Utilisez × pour vider un champ ou **Tout effacer** pour en vider plusieurs.
+- Lorsque vous remplissez les variables sur mobile, le bouton de copie reste en bas de l’aperçu. Masquez le clavier pour lire la description complète.
 
 Les variables ne sont valables que sur la page en cours : elles ne sont pas enregistrées dans votre compte et ne sont pas synchronisées avec le prompt.
 

@@ -10,9 +10,12 @@ Community prompts are shared by users: discover inspiration here, and share your
 
 ![Community prompts page](/img/docs/community-page.png)
 
+On mobile, copy the link at the top of the share sheet. Tap the page number to jump to another page.
+
+Choose a sort order next to the search box or below it on mobile. Each card shows the author below the title.
+
 ## Getting to the community
 
-- Click "**Community prompts**" in the homepage brand header
 - Click "Community prompts" in the top navigation bar
 - Or open `/community-prompts` directly
 
@@ -27,7 +30,7 @@ The pager at the bottom accepts a page number for direct jumps. Search needs no 
 
 ## Prompt cards
 
-Community cards show the author, like/dislike counts, tags, and a content preview. Click the title to open the detail page, or click the card for a preview modal first; once signed in you can favorite or vote.
+Select the title for details or the body for a preview. Tags in the community list and preview describe the topic only. Source links open in a new tab. Sign in to save favorites or vote.
 
 ## How voting works
 
@@ -56,7 +59,13 @@ In the Chinese interface, Chinese prompts in the community automatically adapt t
 
 ## Discussion
 
-The discussion section sits at the bottom of the detail page. Once signed in you can post comments and reply to others (emoji and GIF supported). Comments are paginated, and drafts are saved in the browser automatically, so closing the page by mistake won't lose them.
+Sign in to comment or reply at the bottom of a prompt page. Your browser saves comments and replies as separate drafts when you refresh or switch away. If sending fails, you can keep editing. Sending successfully or canceling a reply clears that draft.
+
+![Comment draft restored after a refresh](/img/docs/community-draft.png)
+
+On mobile, tap the emoji or GIF button to open a panel at the bottom. Your selection goes into the draft. Review your comment before sending it. Emoji and GIFs appear at the cursor and replace any selected text.
+
+![On mobile, tap the emoji or GIF button to open a panel at the bottom](/img/docs/community-emoji.png)
 
 After you post a comment, AiShort's AI assistant may reply automatically, and the page shows an "**AI is replying**" progress hint.
 
@@ -64,7 +73,7 @@ After you post a comment, AiShort's AI assistant may reply automatically, and th
 
 Ideas you would rather not make public can be kept private:
 
-- Turn off "Share on the community page" when creating or editing
+- Turn off **Publish to the community** when creating or editing a prompt.
 - Private prompts are visible only to you
 - You can switch between public and private at any time; once you stop sharing, entries other people favorited show "**Author has stopped sharing**"
 

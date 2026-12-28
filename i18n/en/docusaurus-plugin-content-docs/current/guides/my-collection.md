@@ -27,7 +27,7 @@ The browser remembers your choice and returns to the same view next time. You ca
 
 ## Collection overview
 
-At the top of the My collection view is an overview card:
+On desktop, the top of your collection shows your counts and level badge.
 
 - Four stats: **Total** / **My prompts** / **Favorites** / **Custom tags**
 - A **level badge** (L0–L9, displayed as L00–L09) — it advances with **the number of prompts you have shared publicly**; click the badge to see level details in [My account](./account)
@@ -46,7 +46,9 @@ The toolbar at the top of the collection view helps you locate things fast:
 - Click a custom tag chip to filter by that tag (only one tag applies at a time; click it again to clear)
 - The search box looks up keywords (press **`Ctrl + K`** on desktop to focus, `Esc` to exit)
 
-When nothing matches locally, the page first recommends **curated prompts**, and then **community prompts** if those don't match either — you are never left staring at a bare "not found".
+With no filters applied, if nothing in your collection matches, search checks curated prompts first, then community prompts. If suggestions fail to load, select **Try again** to search again without retyping your query.
+
+![No matches in your collection. Couldn’t load suggestions.](/img/docs/collection-retry/collection-retry-en.png)
 
 ## Custom tags
 
@@ -56,7 +58,7 @@ Tag the prompts you favorite to make them easier to classify.
 
 1. Click "**Manage tags**" in the toolbar
 2. Enter a tag name and pick one of **11 preset colors** by clicking a color dot
-3. Click "**Add**"; once saved, you can filter by that tag in the filter bar
+3. Select **+**, then **Save**. The new tag appears in the filter bar.
 
 ### Managing tags
 
@@ -69,6 +71,12 @@ In the "Manage tags" dialog you can:
 Tag names cannot be empty; while any tag is empty the "**Save**" button stays disabled. Deleting a tag removes only the tag itself — your prompts and favorites are unaffected.
 
 ![Tag management dialog](/img/docs/my-collection-tag.png)
+
+Tag names must be unique. If a filtered search has no matches, clear the filters to keep searching with the same keywords.
+
+Tap the error near Save to jump to a blank or duplicate tag name.
+
+![Tap the error near Save to jump to a blank or duplicate tag name.](/img/docs/tag-validation.png)
 
 ### Assigning tags to prompts
 
@@ -94,7 +102,7 @@ While a filter is active, dragging only adjusts the relative order of the visibl
 
 Click the heart icon on a card to remove it from your favorites. When the original author of a community prompt stops sharing it, the card shows a notice:
 
-- **Convert to private**: copies the prompt's content into a private prompt of your own, then removes it from favorites
+- **Save a private copy** saves the content as your own private prompt and removes the original from your favorites.
 - **Remove from favorites**: removes just this favorite
 
 Unavailable entries with no local cache can only be removed — they cannot be converted.

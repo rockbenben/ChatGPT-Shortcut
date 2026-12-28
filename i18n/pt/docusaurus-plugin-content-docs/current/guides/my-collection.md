@@ -27,7 +27,7 @@ O navegador lembra da sua escolha e volta à última visualização no próximo 
 
 ## Visão geral da coleção
 
-No topo da visualização Minha coleção há um cartão de resumo:
+No computador, as estatísticas e o emblema de nível aparecem no topo da coleção.
 
 - Quatro estatísticas: **Total** / **Meus Prompts** / **Favoritos** / **Tags Personalizadas**
 - Um **selo de nível** (L0–L9, exibido na página como L00–L09): sobe conforme o **número de prompts que você compartilhou publicamente**; clique no selo para abrir [Minha Conta](./account) e ver os detalhes do nível
@@ -46,7 +46,9 @@ A barra de ferramentas no topo da visualização de coleção ajuda a localizar 
 - Clique em uma tag personalizada para filtrar por ela (só uma tag vale por vez; clique de novo para remover)
 - O campo de busca localiza por palavra-chave (no desktop, **`Ctrl + K`** para focar e `Esc` para sair)
 
-Se não houver resultado local, a página recomenda primeiro **prompts selecionados** e, se também não houver, **prompts da comunidade**: você nunca fica diante de um «nada encontrado» seco.
+Se não houver filtros ativos nem resultados na sua coleção, a busca continua nos prompts selecionados e depois nos da comunidade. Se as sugestões não carregarem, toque em **Tentar novamente** para repetir a busca sem digitar de novo.
+
+![Nenhum resultado na sua coleção. Não foi possível carregar as sugestões.](/img/docs/collection-retry/collection-retry-pt.png)
 
 ## Tags personalizadas
 
@@ -69,6 +71,12 @@ Na janela «Gerenciar Tags» você pode:
 O nome não pode ficar vazio: se houver tags sem nome, o botão «Salvar» fica desativado. Excluir uma tag remove apenas a tag em si; os prompts e os favoritos não são afetados.
 
 ![Janela Gerenciar Tags](/img/docs/my-collection-tag.png)
+
+Cada etiqueta deve ter um nome único. Se não houver resultados, remova os filtros para manter as palavras da busca.
+
+Toque no aviso ao lado de Salvar para ir até o nome de etiqueta vazio ou repetido.
+
+![Toque no aviso ao lado de Salvar para ir até o nome de etiqueta vazio ou repetido.](/img/docs/tag-validation.png)
 
 ### Atribuir tags a um prompt
 
@@ -94,7 +102,7 @@ Com um filtro ativo, o arrastar muda apenas a ordem relativa dos cartões visív
 
 Clique no ícone de coração do cartão para remover o favorito. Se o autor original deixar de compartilhar um prompt da comunidade, o cartão mostra um aviso:
 
-- **Converter para Privado**: copia o conteúdo desse prompt como um prompt privado seu e o remove dos favoritos
+- **Salvar cópia privada**: copia o conteúdo desse prompt como um prompt privado seu e o remove dos favoritos
 - **Remover dos favoritos**: remove apenas essa entrada
 
 Itens indisponíveis sem cache local só podem ser removidos; não é possível convertê-los em privados.

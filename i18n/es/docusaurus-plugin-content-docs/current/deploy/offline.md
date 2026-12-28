@@ -62,7 +62,7 @@ Los datos de cada usuario se guardan en el localStorage de **su propio navegador
 :::caution[Atención]
 
 - El almacenamiento local del navegador tiene un límite de unos 5 MB, suficiente para el uso diario.
-- Borrar los datos del navegador hace perder los datos personales: conviene hacer copias periódicas con «Mi Cuenta → Gestión de datos → Exportar datos».
+- Borrar los datos del navegador hace perder los datos personales: conviene hacer copias periódicas con «Mi Cuenta → Gestión de datos → Exportar».
 - Si cambias de ordenador o de navegador tendrás que volver a importar los datos.
 - **El «Borrar caché» de la versión offline elimina permanentemente todos los datos de este navegador** (favoritos, prompts, etiquetas, orden y alias) y no se pueden recuperar. Su significado difiere del «Borrar caché» de la versión online, que solo resincroniza. Haz una exportación de seguridad antes de usarlo.
 
@@ -153,7 +153,7 @@ La versión offline no tiene sistema de cuentas, pero conserva la página «Mi C
 
 ### Exportar
 
-Entra en «Mi Cuenta → Gestión de datos → Exportar datos» para exportar tus favoritos y prompts propios a un archivo JSON. El archivo incluye prompts, favoritos, orden, etiquetas personalizadas y la asignación de etiquetas.
+Entra en «Mi Cuenta → Gestión de datos → Exportar» para exportar tus favoritos y prompts propios a un archivo JSON. El archivo incluye prompts, favoritos, orden, etiquetas personalizadas y la asignación de etiquetas.
 
 ### Importar
 
@@ -192,11 +192,11 @@ Estas operaciones hacen perder los datos personales:
 - Cambiar de ordenador o de navegador
 - Pulsar «Borrar toda la caché» en «Mi Cuenta → Gestión de datos» (en la versión offline elimina directamente todos los datos locales)
 
-Conviene hacer copias periódicas de los datos importantes con «Mi Cuenta → Gestión de datos → Exportar datos» en un archivo JSON.
+Conviene hacer copias periódicas de los datos importantes con «Mi Cuenta → Gestión de datos → Exportar» en un archivo JSON.
 
 ### ¿Se pueden compartir los prompts propios dentro del equipo?
 
-Sí. Basta con que una persona exporte el archivo JSON y los demás lo importen en «Mi Cuenta → Gestión de datos → Importar datos»; se deduplica automáticamente por título y los prompts del archivo de otra persona no sobrescriben las entradas con el mismo nombre que ya tengas.
+Sí. Basta con que una persona exporte el archivo JSON y los demás lo importen en «Mi Cuenta → Gestión de datos → Importar»; se deduplica automáticamente por título y los prompts del archivo de otra persona no sobrescriben las entradas con el mismo nombre que ya tengas.
 
 ### ¿Cómo se actualiza la biblioteca de prompts?
 

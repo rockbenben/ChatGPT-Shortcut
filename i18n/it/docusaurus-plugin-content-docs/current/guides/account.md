@@ -10,15 +10,17 @@ AiShort funziona anche senza accesso, ma **dopo l'accesso** puoi salvare i promp
 
 ## Metodi di accesso
 
-Clicca "**Accedi**" in alto a destra nella home per aprire la finestra di accesso: offre due metodi, più l'accesso con Google in un clic.
+Clicca "**Accedi**" in alto nella home per aprire la finestra di accesso: offre due metodi, più l'accesso con Google in un clic.
 
 ### Accesso con password
 
 Accedi con **nome utente o email registrata** + password. Se hai dimenticato la password, clicca "Password dimenticata" sotto il campo.
 
+Cambiando metodo di accesso, il nome utente o l’email inseriti vengono mantenuti. Per reimpostare la password serve un indirizzo email valido registrato.
+
 ### Accesso senza password
 
-1. Passa a "**Accesso senza password**" e inserisci l'email registrata (è supportato anche il nome utente)
+1. Passa a "**Via email**" e inserisci l'email registrata (è supportato anche il nome utente)
 2. Clicca "**Ottieni link di accesso**": il link viene inviato alla tua casella di posta
 3. Apri il link nell'email per effettuare l'accesso
 
@@ -40,7 +42,7 @@ Clicca il pulsante Google in fondo alla finestra di accesso e completa l'autoriz
 
 ## La pagina Il mio account
 
-Dopo l'accesso clicca il menu impostazioni in alto a destra → "**Il mio account**" per aprire la pagina dell'account (puoi anche aprire direttamente `/user`). La pagina è divisa in tre parti:
+Dopo l'accesso clicca il menu impostazioni in alto → "**Il mio account**" per aprire la pagina dell'account (puoi anche aprire direttamente `/user`). La pagina è divisa in tre parti:
 
 - **Scheda account**: avatar (iniziale del nome utente), nome utente, email e tipo di account (Account Google / Account e-mail)
 - **Scheda livello**: livello attuale, progresso di avanzamento e suggerimento per il livello successivo
@@ -81,7 +83,7 @@ La scheda del livello mostra il livello attuale e il progresso "condividi altri 
 
 ### Impostazioni di sicurezza
 
-- **Cambia password** — apre la finestra di cambio password; per gli account email serve prima la password attuale, per gli account Google si imposta direttamente quella nuova
+- **Password → Modifica** — apre la finestra di cambio password; per gli account email serve prima la password attuale, per gli account Google si imposta direttamente quella nuova
 - **Password dimenticata** — inserisci l'email registrata, clicca "Invia email di reimpostazione" e segui il link nell'email
 - **Disconnetti** — esce dall'account su questo dispositivo e svuota la cache di sessione locale
 

@@ -27,8 +27,9 @@ AI'ın yanıtının kalitesini promptun kalitesi belirler. AiShort çok sayıda 
 
 - Her yer tutucu bir giriş alanına karşılık gelir; gerektiği kadarını doldurun
 - Metindeki vurgulanmış yer tutucuya tıklamak ilgili alana odaklanır
-- Doldurduktan sonra kopyalama düğmesi "**Doldurulmuşu kopyala**"ya dönüşür — değiştirilmiş nihai metin kopyalanır
-- "Temizle" düğmesi girilen her şeyi tek tıkla siler ve orijinal şablona döner
+- Değerleri girdikten sonra promptun son hâlini kopyalamak için **Hazır metni kopyala** düğmesine tıklayın.
+- Önizlemenin altından kopyalayın. Aynı sayfada tekrar açtığınızda girdiler sayfayı yenileyene kadar korunur. Tek bir alan için ×, birden fazla alan için **Tümünü temizle** seçeneğini kullanın.
+- Telefonda değişkenleri doldururken kopyalama düğmesi önizlemenin altında kalır. Açıklamanın tamamını okumak için klavyeyi kapatın.
 
 Değişken değerleri yalnızca geçerli sayfada geçerlidir; hesaba kaydedilmez ve promptla birlikte senkronize edilmez.
 

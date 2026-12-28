@@ -27,7 +27,7 @@ Der Browser merkt sich Ihre Wahl und kehrt beim nächsten Besuch automatisch zur
 
 ## Favoriten-Überblick
 
-Oben in der Ansicht Meine Sammlung steht eine Übersichtskarte:
+Am Desktop stehen die Statistik und das Levelabzeichen oben in der Sammlung.
 
 - vier Statistiken: **Gesamt** / **Meine Prompts** / **Favoriten** / **Benutzerdefinierte Tags**
 - ein **Stufenabzeichen** (L0–L9, angezeigt als L00–L09) — es steigt mit der **Anzahl Ihrer öffentlich geteilten Prompts**; ein Klick darauf öffnet [Mein Konto](./account) mit den Stufendetails
@@ -46,7 +46,9 @@ Die Werkzeugleiste oben in der Favoritenansicht hilft beim schnellen Finden:
 - ein Klick auf einen benutzerdefinierten Tag-Chip filtert nach Tag (immer nur ein Tag aktiv; erneuter Klick hebt die Auswahl auf)
 - das Suchfeld sucht nach Stichwörtern (am Desktop fokussiert **`Strg + K`**, `Esc` verlässt es)
 
-Wenn lokal nichts passt, empfiehlt die Seite zuerst **kuratierte Prompts** und, falls auch dort nichts gefunden wird, **Community-Prompts** — Sie stehen nie vor einem nackten „nichts gefunden".
+Wenn keine Filter aktiv sind und Ihre Sammlung keine Treffer enthält, werden zuerst die ausgewählten Prompts und dann die Community-Prompts durchsucht. Lassen sich die Vorschläge nicht laden, klicken Sie auf **Erneut versuchen**. Ihre Suchanfrage bleibt erhalten.
+
+![Keine Treffer in Ihrer Sammlung. Vorschläge konnten nicht geladen werden.](/img/docs/collection-retry/collection-retry-de.png)
 
 ## Benutzerdefinierte Tags
 
@@ -60,7 +62,7 @@ Versehen Sie Favoriten mit Tags, um sie besser zu ordnen.
 
 ### Tags verwalten
 
-Im Fenster „Benutzerdefinierte Tags verwalten" können Sie:
+Im Fenster „Tags verwalten" können Sie:
 
 - den Namen eines Tags ändern
 - seine Farbe ändern (11 vordefinierte Farben)
@@ -69,6 +71,12 @@ Im Fenster „Benutzerdefinierte Tags verwalten" können Sie:
 Ein Tag-Name darf nicht leer sein; ist ein Tag leer, ist die Schaltfläche „Speichern" deaktiviert. Das Löschen eines Tags entfernt nur den Tag selbst — Prompts und Favoriten bleiben unberührt.
 
 ![Fenster zur Tag-Verwaltung](/img/docs/my-collection-tag.png)
+
+Jeder Tag braucht einen eigenen Namen. Wenn die Suche keine Treffer liefert, können Sie die Filter zurücksetzen und den Suchbegriff behalten.
+
+Tippe auf den Hinweis bei „Speichern“, um zum leeren oder doppelten Tag-Namen zu springen.
+
+![Tippe auf den Hinweis bei „Speichern“, um zum leeren oder doppelten Tag-Namen zu springen.](/img/docs/tag-validation.png)
 
 ### Tags einem Prompt zuweisen
 
@@ -94,7 +102,7 @@ Bei aktivem Filter ändert das Ziehen nur die relative Reihenfolge der sichtbare
 
 Klicken Sie auf das Herz-Symbol einer Karte, um den Favoriten zu entfernen. Wenn der ursprüngliche Autor eines Community-Prompts die Freigabe aufgehoben hat, zeigt die Karte einen Hinweisbalken:
 
-- **In privat umwandeln**: kopiert den Inhalt des Prompts in einen eigenen privaten Prompt und entfernt anschließend den Favoriten
+- **Private Kopie speichern**: kopiert den Inhalt des Prompts in einen eigenen privaten Prompt und entfernt anschließend den Favoriten
 - **Aus den Favoriten entfernen**: entfernt nur diesen Favoriten
 
 Ein ungültiger Eintrag ohne lokalen Cache lässt sich nur entfernen, nicht in privat umwandeln.

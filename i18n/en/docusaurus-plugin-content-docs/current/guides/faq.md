@@ -86,9 +86,9 @@ Don't simply swap the prompt; tune in these directions first:
 ## How do I back up my prompts?
 
 1. Go to "My account" → "Data management"
-2. Click "**Export data**" and the system generates a JSON file for download
+2. Click "**Export**" and the system generates a JSON file for download
 
-The export contains prompts, favorites, ordering, and custom tags. To restore, click "**Import data**" in "Data management" or drag the JSON file in (merge rules in [Custom prompts → Import prompts](./user-prompts#importing-prompts)).
+The export contains prompts, favorites, ordering, and custom tags. To restore, click "**Import**" in "Data management" or drag the JSON file in (merge rules in [Custom prompts → Import prompts](./user-prompts#importing-prompts)).
 
 > The online edition's import restores only prompts and favorites; ordering and tag fields are kept as a backup and never overwrite your current ordering or tags.
 

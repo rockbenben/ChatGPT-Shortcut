@@ -27,8 +27,9 @@ Prompt yang memiliki `[placeholder]` menampilkan bilah "**Isi variabel**" di ata
 
 - Setiap placeholder punya satu kolom isian; isi sesuai kebutuhan
 - Klik placeholder yang disorot di dalam teks untuk memfokuskan kolom isian terkait
-- Setelah ada isinya, tombol salin berubah menjadi "**Salin yang terisi**" — yang disalin adalah teks jadi yang sudah terisi
-- Klik "**Hapus**" untuk menghapus semua isian sekaligus dan kembali ke templat asli
+- Setelah ada isinya, tombol salin berubah menjadi "**Salin prompt terisi**" — yang disalin adalah teks jadi yang sudah terisi
+- Salin teks di bagian bawah pratinjau. Isian tetap ada saat pratinjau dibuka kembali di halaman yang sama hingga halaman dimuat ulang. Gunakan × untuk satu kolom atau **Hapus semua** untuk beberapa kolom.
+- Saat Anda mengisi variabel di ponsel, tombol salin tetap di bawah pratinjau. Tutup papan ketik untuk membaca deskripsi lengkap.
 
 Variabel hanya berlaku di halaman saat ini; tidak disimpan ke akun dan tidak disinkronkan bersama prompt.
 

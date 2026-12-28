@@ -86,9 +86,9 @@ Prompt phù hợp có thể giảm ảo giác của AI.
 ## Làm sao sao lưu prompt của tôi?
 
 1. Vào "Tài khoản của tôi" → khu vực "Quản lý dữ liệu"
-2. Nhấp "Xuất dữ liệu", hệ thống tự động tạo và tải về tệp JSON
+2. Nhấp "Xuất", hệ thống tự động tạo và tải về tệp JSON
 
-Bản xuất bao gồm prompt, yêu thích, thứ tự sắp xếp và thẻ tùy chỉnh. Khi cần phục hồi, trong "Quản lý dữ liệu" nhấp "Nhập dữ liệu" hoặc kéo thả tệp JSON vào (quy tắc hợp nhất xem tại [Prompt tùy chỉnh → Nhập prompt](./user-prompts#nhập-prompt)).
+Bản xuất bao gồm prompt, yêu thích, thứ tự sắp xếp và thẻ tùy chỉnh. Khi cần phục hồi, trong "Quản lý dữ liệu" nhấp "Nhập" hoặc kéo thả tệp JSON vào (quy tắc hợp nhất xem tại [Prompt tùy chỉnh → Nhập prompt](./user-prompts#nhập-prompt)).
 
 > Ở phiên bản trực tuyến, nhập chỉ phục hồi prompt và yêu thích; các trường thứ tự sắp xếp và thẻ được giữ làm bản sao lưu, không ghi đè thứ tự và thẻ hiện tại của bạn.
 

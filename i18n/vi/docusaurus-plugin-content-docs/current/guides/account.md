@@ -10,16 +10,18 @@ AiShort dùng được ngay cả khi không đăng nhập — nhưng **sau khi �
 
 ## Phương thức đăng nhập
 
-Nhấp "**Đăng nhập**" ở góc trên bên phải trang chủ để mở cửa sổ đăng nhập: có hai phương thức cùng với đăng nhập Google một cú nhấp.
+Nhấp "**Đăng nhập**" ở đầu trang chủ để mở cửa sổ đăng nhập: có hai phương thức cùng với đăng nhập Google một cú nhấp.
 
 ### Đăng nhập bằng mật khẩu
 
-Đăng nhập bằng **tên người dùng hoặc email đã đăng ký** + mật khẩu. Nếu quên mật khẩu, nhấp "Quên mật khẩu" bên dưới ô nhập.
+Chọn **Mật khẩu**, nhập tên người dùng hoặc email đã đăng ký và mật khẩu. Nếu không nhớ mật khẩu, hãy chọn **Quên mật khẩu**.
+
+Khi đổi cách đăng nhập, tên người dùng hoặc email đã nhập sẽ được giữ lại. Để đặt lại mật khẩu, hãy nhập địa chỉ email hợp lệ đã đăng ký.
 
 ### Đăng nhập không cần mật khẩu
 
-1. Chuyển sang "**Đăng nhập không cần mật khẩu**", nhập email đã đăng ký (cũng hỗ trợ tên người dùng)
-2. Nhấp "**Nhận Liên kết Đăng nhập**": liên kết đăng nhập sẽ được gửi đến hộp thư của bạn
+1. Chuyển sang "**Liên kết email**", nhập email đã đăng ký (cũng hỗ trợ tên người dùng)
+2. Chọn **Nhận liên kết đăng nhập** để nhận liên kết qua email.
 3. Mở liên kết trong email là có thể đăng nhập
 
 Không cần nhớ mật khẩu, rất phù hợp khi bạn không đăng nhập thường xuyên. Liên kết có thời hạn, hãy mở càng sớm càng tốt sau khi nhận.
@@ -40,7 +42,7 @@ Nhấp nút Google ở cuối cửa sổ đăng nhập và hoàn tất cấp quy
 
 ## Trang Tài khoản của tôi
 
-Sau khi đăng nhập, nhấp menu cài đặt góc trên bên phải → "**Tài khoản của tôi**" để vào trang tài khoản (cũng có thể mở trực tiếp `/user`). Trang được chia thành ba phần:
+Sau khi đăng nhập, nhấp menu cài đặt ở đầu trang chủ → "**Tài khoản của tôi**" để vào trang tài khoản (cũng có thể mở trực tiếp `/user`). Trang được chia thành ba phần:
 
 - **Thẻ tài khoản**: ảnh đại diện (chữ cái đầu của tên người dùng), tên người dùng, email và loại tài khoản (Tài khoản Google / Tài khoản email)
 - **Thẻ cấp độ**: cấp độ hiện tại, tiến độ thăng cấp và gợi ý cho cấp tiếp theo
@@ -81,7 +83,7 @@ Thẻ cấp độ hiển thị cấp hiện tại và tiến độ "chia sẻ th
 
 ### Cài đặt bảo mật
 
-- **Đổi mật khẩu** — mở cửa sổ đổi mật khẩu; tài khoản email cần nhập mật khẩu hiện tại trước, tài khoản Google thì đặt mật khẩu mới trực tiếp
+- **Mật khẩu → Chỉnh sửa** — mở cửa sổ đổi mật khẩu; tài khoản email cần nhập mật khẩu hiện tại trước, tài khoản Google thì đặt mật khẩu mới trực tiếp
 - **Quên mật khẩu** — nhập email đã đăng ký, nhấp "Gửi Email Đặt lại" và làm theo liên kết trong email
 - **Đăng xuất** — thoát trạng thái đăng nhập trên thiết bị này và xóa bộ nhớ đệm phiên cục bộ
 

@@ -10,9 +10,12 @@ Prompt komunitas dibagikan oleh pengguna — di sini Anda dapat menemukan inspir
 
 ![](/img/docs/community-page.png)
 
+Di ponsel, salin tautan di bagian atas panel berbagi. Ketuk nomor halaman untuk beralih ke halaman lain.
+
+Pilih urutan di samping kolom pencarian atau di bawahnya jika menggunakan ponsel. Nama penulis muncul di bawah judul setiap kartu.
+
 ## Masuk ke Komunitas
 
-- Klik "**Prompt Komunitas**" di area merek beranda
 - Klik "Prompt Komunitas" di bilah navigasi atas
 - Buka langsung `/community-prompts`
 
@@ -27,7 +30,7 @@ Paginasi di bagian bawah memungkinkan memasukkan nomor halaman langsung. Pencari
 
 ## Kartu Prompt
 
-Kartu komunitas menampilkan penulis, jumlah suka/tidak suka, tag, dan pratinjau isi. Klik judul untuk masuk ke halaman detail, klik kartu untuk melihat pratinjau popup terlebih dahulu; setelah login Anda dapat menyimpannya ke favorit atau memberikan suara.
+Pilih judul untuk melihat detail atau teks untuk membuka pratinjau. Tag di daftar komunitas dan pratinjau hanya menunjukkan topik. Tautan sumber terbuka di tab baru. Masuk untuk menyimpan favorit atau memberikan suara.
 
 ## Mekanisme Pemberian Suara
 
@@ -49,14 +52,20 @@ Alamat halaman detail berbentuk `/community-prompt?id=123` dan berisi:
 - Judul, penulis, jumlah karakter, dan estimasi token
 - Catatan penulis dan isi prompt lengkap
 - "**Isi variabel**": jika prompt memiliki `[placeholder]`, Anda dapat mengisinya langsung dan menyalin teks yang sudah terisi
-- Tombol suka / tidak suka, koleksi, dan berbagi
+- Tombol suka / tidak suka, koleksi, dan **Bagikan tautan**
 - Area diskusi
 
 Di antarmuka bahasa Mandarin, prompt berbahasa Mandarin di komunitas otomatis disesuaikan tampilannya antara aksara sederhana dan tradisional.
 
 ## Area Diskusi
 
-Di bagian bawah halaman detail ada area diskusi; setelah login Anda dapat berkomentar dan membalas orang lain (mendukung emoji dan GIF). Komentar ditampilkan per halaman, dan draf disimpan otomatis di browser sehingga tidak hilang jika halaman tertutup tak sengaja.
+Masuk untuk menulis komentar atau balasan di bagian bawah halaman detail. Saat Anda memuat ulang halaman atau beralih aplikasi, browser menyimpan draf komentar dan balasan secara terpisah. Jika pengiriman gagal, Anda bisa melanjutkan pengeditan. Draf terkait dihapus setelah pengiriman berhasil atau balasan dibatalkan.
+
+![Draf komentar setelah halaman dimuat ulang](/img/docs/community-draft.png)
+
+Di ponsel, ketuk tombol emoji atau GIF untuk membuka panel di bagian bawah layar. Pilihan Anda akan masuk ke draf. Periksa komentar sebelum mengirimnya. Emoji dan GIF disisipkan di posisi kursor dan menggantikan teks yang dipilih.
+
+![Di ponsel, ketuk tombol emoji atau GIF untuk membuka panel di bagian bawah layar](/img/docs/community-emoji.png)
 
 Setelah berkomentar, asisten AI AiShort mungkin membalas secara otomatis; halaman menampilkan indikator progres "**AI sedang membalas**".
 
@@ -64,7 +73,7 @@ Setelah berkomentar, asisten AI AiShort mungkin membalas secara otomatis; halama
 
 Ide yang tidak ingin dipublikasikan dapat dijadikan pribadi:
 
-- Saat membuat atau mengedit, matikan "Bagikan ke halaman komunitas"
+- Saat membuat atau mengedit, matikan "Publikasikan ke komunitas"
 - Prompt pribadi hanya dapat dilihat oleh Anda
 - Status publik/pribadi dapat diganti kapan saja; setelah berbagi dibatalkan, item yang disimpan orang lain menampilkan "Penulis asli telah membatalkan berbagi"
 
