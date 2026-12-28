@@ -1,4 +1,4 @@
-import React, { Suspense, useContext, useCallback, useMemo, useState, useEffect } from "react";
+import React, { Suspense, useContext, useCallback, useMemo, useState } from "react";
 import { Space, Flex, Button, Skeleton } from "antd";
 import { HeartOutlined, HeartFilled, UserOutlined, UpOutlined, DownOutlined, HomeOutlined, FileSearchOutlined, WarningOutlined } from "@ant-design/icons";
 import Layout from "@theme/Layout";
@@ -7,6 +7,7 @@ import Translate, { translate } from "@docusaurus/Translate";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { CHINESE_LOCALES } from "@site/src/utils/communityDataShards.mjs";
 import { CopyButton } from "@site/src/components/CopyButton";
+import { usePromptDraft } from "@site/src/hooks/usePromptDraft";
 import { PromptPlaceholderBar } from "@site/src/components/PromptPlaceholderBar";
 import { SiteBreadcrumb } from "@site/src/components/SiteBreadcrumb";
 import { TransverseAdSlot } from "@site/src/components/TransverseAdSlot";
@@ -19,6 +20,7 @@ import { EmptyState } from "@site/src/components/EmptyState";
 import { ActionLink } from "@site/src/components/ActionLink";
 import { toBcp47 } from "@site/src/utils/i18n";
 import { lazyWithRetry } from "@site/src/utils/lazyRetry";
+import { ForumContext, publicationDate } from "./forumMarkup";
 import { DeferredComments } from "./DeferredComments";
 
 const LoginModal = lazyWithRetry(() =>
@@ -71,14 +73,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
   const charCount = displayPrompt.length;
   const tokenCount = useMemo(() => estimateTokens(displayPrompt), [displayPrompt]);
 
-  const [placeholderValues, setPlaceholderValues] = useState<Record<string, string>>({});
-  const [focusState, setFocusState] = useState<{ key: string | null; nonce: number }>({ key: null, nonce: 0 });
-
-  useEffect(() => {
-    setPlaceholderValues({});
-    setFocusState({ key: null, nonce: 0 });
-  }, [prompt?.id, displayPrompt]);
-
+  const { placeholderValues, setPlaceholderValues, focusState, setFocusState } = usePromptDraft(`/community-prompt?id=${prompt?.id}`, displayPrompt);
   const placeholders = useMemo(() => extractPlaceholders(displayPrompt), [displayPrompt]);
   const hasFilledValues = useMemo(
     () => placeholders.some((key) => Boolean(getPlaceholderValue(placeholderValues, key)?.trim())),
@@ -206,7 +201,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
             fullPage
             icon={<FileSearchOutlined />}
             title={<Translate id="community.notFound">提示词未找到</Translate>}
-            description={<Translate id="community.notFoundDesc">该提示词可能已被删除或设为私有</Translate>}
+            description={<Translate id="community.notFoundDesc">提示词可能已删除或设为私密</Translate>}
             action={
               <ActionLink to="/community-prompts" variant="primary">
                 <Translate id="community.backToList">返回列表</Translate>
@@ -229,6 +224,9 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
     return `${localeConfig.url}${localeConfig.baseUrl}community-prompt?id=${prompt.id}`;
   };
   const canonicalUrl = promptUrl(i18n.currentLocale);
+  // 只标记资料完整的社区主帖。投票也会改变 updatedAt，不能用它推断发布时间。
+  const published = publicationDate(prompt.createdAt);
+  const forum = Boolean(prompt.owner?.trim() && published && displayPrompt.trim());
   const hasChineseAlternate = prompt.chinese?.alternate && CHINESE_LOCALES.includes(i18n.currentLocale)
     && promptUrl("zh-Hans") !== promptUrl("zh-Hant");
 
@@ -247,7 +245,18 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
         <meta name="twitter:title" content={seoTitle} />
         <meta name="twitter:description" content={seoDescription} />
       </Head>
-      <main className="community-prompt-main" style={{ minHeight: "100vh" }}>
+      <main
+        className="community-prompt-main"
+        style={{ minHeight: "100vh" }}
+        itemScope={forum}
+        itemType={forum ? "https://schema.org/DiscussionForumPosting" : undefined}>
+        {forum && (
+          <>
+            <link itemProp="url" href={canonicalUrl} />
+            <meta itemProp="datePublished" content={published} />
+            <meta itemProp="text" content={[remark, displayPrompt, notes].filter((part) => part?.trim()).join("\n\n")} />
+          </>
+        )}
         <div className="container">
           <SiteBreadcrumb
             items={[
@@ -255,7 +264,7 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
                 to: "/",
                 title: (
                   <>
-                    <HomeOutlined />
+                    <HomeOutlined aria-hidden />
                     <span>
                       <Translate id="link.home">首页</Translate>
                     </span>
@@ -266,7 +275,6 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
                 to: "/community-prompts",
                 title: <Translate id="link.communityPrompts">社区提示词</Translate>,
               },
-              { title },
             ]}
             style={{ marginBottom: 12 }}
           />
@@ -275,17 +283,17 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
             <Flex vertical gap={24}>
               {/* HERO: title + meta line（owner · chars · tokens 用 Space split 串起来） */}
               <Flex vertical gap={10}>
-                <h1 className="comp-sheet-title">{title}</h1>
-                <Space separator={<Dot />} wrap style={{ fontSize: 11.5, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)" }}>
+                <h1 className="comp-sheet-title" itemProp={forum ? "headline" : undefined}>{title}</h1>
+                <Space separator={<Dot />} wrap style={{ fontSize: 13, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)" }}>
                   {prompt.owner && (
-                    <span>
+                    <span itemProp={forum ? "author" : undefined} itemScope={forum} itemType={forum ? "https://schema.org/Person" : undefined}>
                       <UserOutlined style={{ marginInlineEnd: 4 }} />
-                      {prompt.owner}
+                      <span itemProp={forum ? "name" : undefined}>{prompt.owner}</span>
                     </span>
                   )}
                   {/* 显式传页面 locale：裸 toLocaleString() 跟的是宿主 locale，会和界面语言错配 */}
                   <span style={monoNum}>
-                    {charCount.toLocaleString(bcp47Locale)} <Translate id="prompt.charsLabel">字符</Translate>
+                    <Translate id="prompt.charCount" values={{ count: charCount.toLocaleString(bcp47Locale) }}>{"{count} 字符"}</Translate>
                   </span>
                   <span style={monoNum}>≈ {tokenCount.toLocaleString(bcp47Locale)} tokens</span>
                 </Space>
@@ -391,7 +399,9 @@ function CommunityPromptPage({ prompt, loading, error, notFound, onRetry, onVote
                 </>
               )}
             </Eyebrow>
-            <DeferredComments pageId={prompt.id} type="userprompt" onCountChange={setCommentCount} />
+            <ForumContext.Provider value={forum}>
+              <DeferredComments pageId={prompt.id} type="userprompt" onCountChange={setCommentCount} />
+            </ForumContext.Provider>
           </Flex>
         </div>
       </main>

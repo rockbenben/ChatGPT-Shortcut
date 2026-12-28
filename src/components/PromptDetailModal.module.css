@@ -11,6 +11,8 @@
 }
 
 .modalTitle {
+  max-height: 20dvh;
+  overflow: auto;
   margin: 0 !important;
   font-size: 22px !important;
   font-weight: 600 !important;
@@ -20,7 +22,8 @@
 }
 
 .metaStrip {
-  padding: 8px 24px 20px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--site-color-hairline);
 }
 
@@ -29,6 +32,7 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  overflow-anchor: none;
   padding: 20px 24px;
 }
 
@@ -58,6 +62,12 @@
 }
 
 .modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: none;
   padding: 16px 24px;
   border-top: 1px solid var(--site-color-hairline);
 }
@@ -74,12 +84,12 @@
   }
 
   .modalTitle {
+  max-height: 20dvh;
+  overflow: auto;
     font-size: 18px !important;
   }
 
-  .metaStrip {
-    padding: 8px 16px 14px;
-  }
+  .metaStrip:has(> :empty) { display: none; }
 
   .scrollBody {
     padding: 14px 16px;
@@ -102,3 +112,23 @@
     padding: 12px 16px;
   }
 }
+
+.modalFooter > a { margin-inline-end: auto; }
+.modalFooter :global(.ant-btn) {
+  height: auto;
+  min-height: 38px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-height: 480px) {
+  .modalFooter { padding-block: 6px; }
+  .modalTitle { max-height: 14dvh; }
+}
+
+:global(html[data-keyboard]) .modalRoot .modalHeader { padding-block-start: 10px; }
+:global(html[data-keyboard]) .modalTitle { max-height: 1.3em; }
+:global(html[data-keyboard]) .metaStrip,
+:global(html[data-keyboard]) .remark { display: none; }
+:global(html[data-keyboard]) .scrollBody { padding-block: 8px; }
+:global(html[data-keyboard]) .modalFooter { padding-block: 6px; }

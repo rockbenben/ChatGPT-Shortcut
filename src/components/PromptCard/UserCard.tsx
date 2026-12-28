@@ -1,8 +1,7 @@
 import React, { useCallback, ReactNode } from "react";
 import { Flex, Tooltip } from "antd";
 import clsx from "clsx";
-import { BasePromptCard, ClampBox, PromptSourceLink } from "./Base";
-import Link from "@docusaurus/Link";
+import { BasePromptCard, CardTitle, ClampBox, PromptSourceLink } from "./Base";
 import { translate } from "@docusaurus/Translate";
 import { IconAction } from "@site/src/components/IconAction";
 import { CopyButton } from "@site/src/components/CopyButton";
@@ -18,7 +17,7 @@ interface UserCardProps {
   data: CommunityPrompt;
   sortable?: SortableCardProps;
   onEdit?: (data: CommunityPrompt) => void;
-  onDelete?: (id: number) => void;
+  onDelete?: (id: number, title: string) => void;
   onOpenModal?: OpenPrompt;
   extraActions?: ReactNode;
 }
@@ -37,9 +36,9 @@ const UserCardComponent = ({ data: user, sortable, onEdit, onDelete, onOpenModal
   const handleDelete = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation();
-      onDelete?.(user.id);
+      onDelete?.(user.id, user.title);
     },
-    [onDelete, user.id],
+    [onDelete, user.id, user.title],
   );
 
   const handleCardClick = useCallback(() => {
@@ -64,24 +63,15 @@ const UserCardComponent = ({ data: user, sortable, onEdit, onDelete, onOpenModal
     <BasePromptCard
       ref={sortable?.setNodeRef}
       style={{ height: "100%", ...sortable?.style }}
-      {...sortable?.attributes}
       title={
         <Flex align="start" style={{ overflow: "hidden" }}>
           {sortable && (
-            <div {...sortable.listeners} className={styles.dragHandle} onClick={(e) => e.stopPropagation()}>
+            <div {...sortable.attributes} {...sortable.listeners} className={styles.dragHandle} onClick={(e) => e.stopPropagation()}>
               <HolderOutlined />
             </div>
           )}
           <ClampBox>
-            <h3 className={clsx(styles.cardTitle, styles.clampLines, styles.clamp2)}>
-              {user.share ? (
-                <Link href={`/community-prompt?id=${user.id}`} className={styles.showcaseCardLink} onClick={(e) => e.stopPropagation()}>
-                  {user.title}
-                </Link>
-              ) : (
-                <span className={styles.showcaseCardLink}>{user.title}</span>
-              )}
-            </h3>
+            <CardTitle href={user.share ? `/community-prompt?id=${user.id}` : undefined}>{user.title}</CardTitle>
           </ClampBox>
         </Flex>
       }
@@ -115,7 +105,7 @@ const UserCardComponent = ({ data: user, sortable, onEdit, onDelete, onOpenModal
           <CopyButton text={user.description} variant="iconOnly" size="small" />
         </>
       }
-      onCardClick={handleCardClick}>
+      onCardClick={onOpenModal ? handleCardClick : undefined}>
       <PromptRemark remark={user.remark} />
       <div className={hasRemark ? styles.promptBodyAfterRemark : undefined}>
         <ClampBox>
