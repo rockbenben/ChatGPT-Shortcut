@@ -1,4 +1,5 @@
 import React, { useState, useCallback, Suspense } from "react";
+import { flushSync } from "react-dom";
 import { Button, Dropdown, type MenuProps } from "antd";
 import { useViewMode } from "@site/src/contexts/ViewModeContext";
 import { UserOutlined, PlusOutlined, SettingOutlined, BookOutlined, HeartOutlined } from "@ant-design/icons";
@@ -20,11 +21,10 @@ const UserStatus = () => {
 
   const onFinish = useCallback(
     async (values) => {
-      const success = await addPrompt(values, () => {
+      if (await addPrompt(values)) {
+        // 先卸载编辑器并解除草稿保护，再让路由切换到收藏。
+        flushSync(() => setOpen(false));
         setViewMode("collection");
-      });
-      if (success) {
-        setOpen(false);
       }
     },
     [addPrompt, setViewMode]
@@ -59,7 +59,7 @@ const UserStatus = () => {
             icon={<PlusOutlined />}
             aria-label={translate({ id: "link.addprompt", message: "创建提示词" })}
             onClick={() => setOpen(true)}>
-            <span className={styles.createLabel}>
+            <span className={styles.createText}>
               <Translate id="link.addprompt">创建提示词</Translate>
             </span>
           </Button>

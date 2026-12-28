@@ -57,8 +57,8 @@ const DataManagementCard: React.FC<DataManagementCardProps> = ({ canExport, impo
             </Text>
           </div>
         </Flex>
-        <Button icon={<DownloadOutlined />} onClick={onExport} disabled={!canExport}>
-          <Translate id="button.export">导出数据</Translate>
+        <Button icon={<DownloadOutlined aria-hidden />} onClick={onExport} disabled={!canExport}>
+          <Translate id="button.export">导出</Translate>
         </Button>
       </Flex>
 
@@ -78,8 +78,8 @@ const DataManagementCard: React.FC<DataManagementCardProps> = ({ canExport, impo
             </Text>
           </div>
         </Flex>
-        <Button icon={<ImportOutlined />} loading={importing} onClick={onImportClick}>
-          <Translate id="button.import">导入数据</Translate>
+        <Button icon={<ImportOutlined aria-hidden />} loading={importing} onClick={onImportClick}>
+          <Translate id="button.import">导入</Translate>
         </Button>
       </Flex>
 
@@ -109,7 +109,7 @@ const DataManagementCard: React.FC<DataManagementCardProps> = ({ canExport, impo
           cancelText={<Translate id="action.cancel">取消</Translate>}
           styles={{ root: { maxWidth: 340 } }}
           placement="topRight">
-          <Button danger icon={<DeleteOutlined />}>
+          <Button danger icon={<DeleteOutlined aria-hidden />}>
             Delete all
           </Button>
         </Popconfirm>

@@ -110,7 +110,7 @@ const LevelSpecCard: React.FC<{ sharedCount: number }> = ({ sharedCount }) => {
                 color: levelInfo.accentColor,
                 fontWeight: 600,
               }}>
-              <Translate id="userPage.level.maxReached">MAX REACHED</Translate>
+              <Translate id="userPage.level.maxReached">已满级</Translate>
             </span>
             <span style={{ fontSize: 11.5, fontFamily: "var(--site-font-mono)", color: "var(--site-color-text-tertiary)" }}>
               <span style={{ fontVariantNumeric: "tabular-nums" }}>{sharedCount}</span> <Translate id="userPage.level.sharedSuffix">shared</Translate>

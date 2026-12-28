@@ -52,8 +52,8 @@ test("标签定义或排序基线落后时拒绝覆盖，基线一致时允许�
   const definitionsEdit = { kind: "definitions", before: definitions, after: [] };
   assert.deepEqual(model.applySpaceEdit(data, definitionsEdit).items[2].tags, []);
   assert.equal(model.applySpaceEdit(data, { ...definitionsEdit, before: [] }), null);
-  const order = { kind: "order", before: items.map(model.itemKey), after: [...items].reverse() };
+  const order = { kind: "order", before: items.map(model.itemKey), after: items.toReversed() };
   assert.deepEqual(model.applySpaceEdit(data, order).items, order.after);
-  assert.equal(model.applySpaceEdit(data, { ...order, before: [...order.before].reverse() }), null);
+  assert.equal(model.applySpaceEdit(data, { ...order, before: order.before.toReversed() }), null);
   assert.equal(model.applySpaceEdit(data, { ...order, before: order.before.slice(1) }), null);
 });

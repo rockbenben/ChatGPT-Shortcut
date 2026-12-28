@@ -1,12 +1,13 @@
-import React, { useMemo, useState, useEffect, useCallback } from "react";
+import React, { useMemo, useCallback } from "react";
 import { Space, Row, Col, Button, Flex } from "antd";
-import { LinkOutlined, FireFilled, HomeOutlined } from "@ant-design/icons";
+import { LinkOutlined, FireFilled, BookOutlined } from "@ant-design/icons";
 import Layout from "@theme/Layout";
 import Head from "@docusaurus/Head";
 import Link from "@docusaurus/Link";
 import Translate, { translate } from "@docusaurus/Translate";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { CopyButton } from "@site/src/components/CopyButton";
+import { usePromptDraft } from "@site/src/hooks/usePromptDraft";
 import { PromptPlaceholderBar } from "@site/src/components/PromptPlaceholderBar";
 import { SiteBreadcrumb } from "@site/src/components/SiteBreadcrumb";
 import { SharePopoverButton } from "@site/src/components/SharePopoverButton";
@@ -28,7 +29,6 @@ const Dot = () => <span style={{ opacity: 0.5 }}>·</span>;
 function PromptPage({ prompt, currentLanguage }) {
   const { siteConfig, i18n } = useDocusaurusContext();
 
-
   const promptInfo = prompt[currentLanguage] || prompt;
 
   // related 在 CodeUpdateHandler.py 已展开成 [{id, title, remark}, ...]（按当前 lang），
@@ -42,14 +42,7 @@ function PromptPage({ prompt, currentLanguage }) {
   const charCount = useMemo(() => rawPrompt.length, [rawPrompt]);
   const tokenCount = useMemo(() => estimateTokens(rawPrompt), [rawPrompt]);
 
-  const [placeholderValues, setPlaceholderValues] = useState<Record<string, string>>({});
-  const [focusState, setFocusState] = useState<{ key: string | null; nonce: number }>({ key: null, nonce: 0 });
-
-  useEffect(() => {
-    setPlaceholderValues({});
-    setFocusState({ key: null, nonce: 0 });
-  }, [prompt.id, rawPrompt]);
-
+  const { placeholderValues, setPlaceholderValues, focusState, setFocusState } = usePromptDraft(`/prompt/${prompt.id}`, rawPrompt);
   const placeholders = useMemo(() => extractPlaceholders(rawPrompt), [rawPrompt]);
   const hasFilledValues = useMemo(
     () => placeholders.some((key) => Boolean(getPlaceholderValue(placeholderValues, key)?.trim())),
@@ -256,17 +249,14 @@ function PromptPage({ prompt, currentLanguage }) {
                 <SiteBreadcrumb
                   items={[
                     {
-                      to: "/",
+                      to: "/?view=explore",
                       title: (
                         <>
-                          <HomeOutlined />
-                          <span>
-                            <Translate id="link.home">首页</Translate>
-                          </span>
+                          <BookOutlined aria-hidden />
+                          <Translate id="nav.explore">提示词库</Translate>
                         </>
                       ),
                     },
-                    { title: title },
                   ]}
                   style={{ marginBottom: 12 }}
                 />
@@ -293,14 +283,14 @@ function PromptPage({ prompt, currentLanguage }) {
                         )}
                       </Flex>
 
-                      <Space separator={<Dot />} wrap style={{ fontSize: 11.5, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)" }}>
+                      <Space separator={<Dot />} wrap style={{ fontSize: 13, color: "var(--site-color-text-tertiary)", fontFamily: "var(--site-font-mono)" }}>
                         <span style={monoNum}>
                           <FireFilled style={{ marginRight: 4 }} />
                           {formatCompactNumber(weight as number)}
                         </span>
                         <span style={monoNum}>
                           {/* 用页面 locale（非运行宿主/浏览器 locale）格式化：SSR 与 hydration 两端都确定且一致，避免数字分组失配 */}
-                          {charCount.toLocaleString(bcp47Locale)} <Translate id="prompt.charsLabel">字符</Translate>
+                          <Translate id="prompt.charCount" values={{ count: charCount.toLocaleString(bcp47Locale) }}>{"{count} 字符"}</Translate>
                         </span>
                         <span style={monoNum}>≈ {tokenCount.toLocaleString(bcp47Locale)} tokens</span>
                         {website && (
@@ -353,7 +343,7 @@ function PromptPage({ prompt, currentLanguage }) {
                           <Eyebrow>
                             <Translate id="prompt.translation">译文</Translate>
                           </Eyebrow>
-                          <CopyButton text={filledTranslation} variant="iconOnly" size="small" />
+                          <CopyButton text={filledTranslation} tooltipLabel={translate({ id: "action.copyTranslation", message: "复制译文" })} variant="iconOnly" size="small" />
                         </Flex>
                         <p
                           style={{ margin: "6px 0 0", fontSize: 14, lineHeight: 1.6, color: "var(--ifm-color-content-secondary)", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
@@ -403,7 +393,7 @@ function PromptPage({ prompt, currentLanguage }) {
 
                   <section className="prompt-sidebar-section">
                     <Eyebrow>
-                      <Translate id="action.share">分享</Translate>
+                      <Translate id="action.share">分享链接</Translate>
                     </Eyebrow>
                     <div style={{ marginTop: 10 }}>
                       <SharePopoverButton shareUrl={shareUrl} title={`${title}: ${remark || ""}`} placement="topLeft" block />

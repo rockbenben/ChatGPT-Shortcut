@@ -1,0 +1,111 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+}
+
+/* 键盘开合始终使用同一滚动区域。 */
+.fields {
+  flex: none;
+  padding: 8px 4px 0;
+}
+
+.fields :global(.ant-form-item) {
+  margin-bottom: 16px;
+}
+
+/* antd 的过渡会把高度变化延后到焦点定位之后，导致正文或下方备注再次移出视口。 */
+.fields textarea {
+  transition-property: border-color, box-shadow, background-color !important;
+}
+
+/* 保存时保留已填内容和提交状态的可读性。 */
+.form[aria-busy="true"] .fields :is(input, textarea):disabled,
+.promptModal :global(.ant-modal-footer .ant-btn-loading:disabled) {
+  color: var(--ifm-color-content);
+  -webkit-text-fill-color: currentColor;
+}
+
+.optional {
+  margin-inline-start: 0.5em;
+  font-size: 0.9em;
+  font-weight: normal;
+}
+
+.visibility {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-inline: 4px;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  background: linear-gradient(var(--site-color-preview-bg), var(--site-color-preview-bg)), var(--ant-color-bg-elevated, var(--site-color-card-background));
+  box-shadow: 0 8px 0 8px var(--ant-color-bg-elevated, var(--site-color-card-background));
+  border: 1px solid var(--site-color-hairline);
+  cursor: pointer;
+}
+
+.promptModal :global(.ant-modal-footer) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.promptModal :global(.ant-modal-footer .ant-btn) {
+  margin-inline-start: 0;
+  height: auto;
+  min-height: 32px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .visibility {
+    padding-block: 6px;
+    min-height: 44px;
+  }
+
+  .hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .fields :global(.ant-form-item) {
+    margin-bottom: 12px;
+  }
+
+  .promptModal :global(.ant-modal-footer .ant-btn) {
+    flex: 1 1 auto;
+    min-height: 36px;
+    padding-inline: 8px;
+  }
+}
+
+/* 软键盘或横屏压缩可用高度时，让整个表单滚动，操作栏仍可见。 */
+@media (max-height: 480px) {
+  .visibility { position: static; }
+  .promptModal :global(.ant-modal-container) { padding-block: 12px; }
+  .promptModal :global(.ant-modal-footer) { margin-top: 8px; }
+}
+
+:global(html[data-keyboard]) .visibility { position: static; }
+:global(html[data-keyboard]) .promptModal :global(.ant-modal-container) { padding-block: 10px; }
+:global(html[data-keyboard]) .promptModal :global(.ant-modal-footer) { margin-top: 8px; }
+:global(html[data-keyboard]) .fields textarea {
+  min-height: 0 !important;
+  max-height: min(var(--editor-height, 36dvh), 36dvh) !important;
+  overflow-y: auto !important;
+}

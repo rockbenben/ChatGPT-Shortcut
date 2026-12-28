@@ -11,6 +11,11 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
+}
+
+.createBtn {
+  padding-inline: 12px;
 }
 
 @media (max-width: 767px) {

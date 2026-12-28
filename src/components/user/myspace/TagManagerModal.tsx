@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useDiscardChanges } from "../useDiscardChanges";
+import React, { useRef, useState } from "react";
 import Translate, { translate } from "@docusaurus/Translate";
 import { Button, Modal, Input, Flex, Popover } from "antd";
 import { PlusOutlined, DeleteOutlined, TagOutlined } from "@ant-design/icons";
@@ -32,24 +33,42 @@ const ColorSelector = ({
   colorLabel: string;
 }) => {
   const [popoverOpen, setPopoverOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const initialColor = useRef<HTMLButtonElement>(null);
+  const selected = PRESET_TAG_COLORS.find((color) => color === value) ?? PRESET_TAG_COLORS[0];
+  const close = () => {
+    setPopoverOpen(false);
+    trigger.current?.focus();
+  };
 
   return (
     <Popover
       trigger="click"
       open={popoverOpen}
       onOpenChange={setPopoverOpen}
+      afterOpenChange={(open) => {
+        if (open) initialColor.current?.focus();
+      }}
       placement="bottomLeft"
       content={
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 8, padding: 2 }}>
+        <div
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.stopPropagation();
+              close();
+            }
+          }}
+          style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 8, padding: 2 }}>
           {PRESET_TAG_COLORS.map((color) => (
             <button
               key={color}
+              ref={color === selected ? initialColor : undefined}
               type="button"
               aria-label={color}
               aria-pressed={value === color}
               onClick={() => {
                 onChange(color);
-                setPopoverOpen(false);
+                close();
               }}
               style={{
                 background: "none",
@@ -69,6 +88,8 @@ const ColorSelector = ({
       }>
       <button
         type="button"
+        ref={trigger}
+        aria-expanded={popoverOpen}
         aria-label={colorLabel}
         style={{
           background: "transparent",
@@ -109,8 +130,16 @@ const TagManagerModal: React.FC<{
     order: localTags.length,
   });
 
+  const dirty = Boolean(newTagName.trim()) || before.length !== localTags.length ||
+    localTags.some((tag, i) => tag.id !== before[i].id || tag.name !== before[i].name || tag.color !== before[i].color);
+  const requestClose = useDiscardChanges(onClose, dirty);
+  const names = localTags.map((tag) => tag.name.trim().normalize().toLowerCase());
+  const duplicate = (index: number) => !!names[index] && names.indexOf(names[index]) !== names.lastIndexOf(names[index]);
+  const duplicateNew = !!newTagName.trim() && names.includes(newTagName.trim().normalize().toLowerCase());
+  const hasDuplicate = duplicateNew || names.some((_, i) => duplicate(i));
+
   const handleAddTag = () => {
-    if (!newTagName.trim()) return;
+    if (!newTagName.trim() || duplicateNew || saving) return;
     setLocalTags([...localTags, newTag()]);
     setNewTagName("");
     const currentIndex = PRESET_TAG_COLORS.indexOf(newTagColor as (typeof PRESET_TAG_COLORS)[number]);
@@ -132,7 +161,7 @@ const TagManagerModal: React.FC<{
   const hasEmptyTagName = localTags.some((t) => !t.name.trim());
 
   const handleSave = async () => {
-    if (saving || hasEmptyTagName) return;
+    if (saving || hasEmptyTagName || hasDuplicate) return;
     const normalized = localTags.map((t, index) => ({ ...t, name: t.name.trim(), order: index }));
     if (newTagName.trim()) normalized.push(newTag());
     setSaving(true);
@@ -146,15 +175,36 @@ const TagManagerModal: React.FC<{
   return (
     <Modal
       centered
+      className="tag-editor-modal"
+      classNames={{ body: "keyboard-scroll" }}
+      styles={{ header: { paddingInlineEnd: 36, overflowWrap: "anywhere" } }}
       title={<Translate id="myspace.tagManager.title">管理自定义标签</Translate>}
       open
       confirmLoading={saving}
-      okButtonProps={{ disabled: hasEmptyTagName }}
+      footer={(buttons) => (
+        <>
+          {(hasEmptyTagName || hasDuplicate) && (
+            <div role="alert" className="tag-error">
+              <button type="button" onClick={(event) => {
+                const fields = event.currentTarget.closest(".ant-modal")?.querySelectorAll<HTMLInputElement>('input[aria-invalid="true"]');
+                const target = Array.from(fields ?? []).find((field) => !hasEmptyTagName || !field.value.trim());
+                target?.focus();
+              }}>
+                {hasEmptyTagName
+                  ? <Translate id="tag.required">请输入标签名称</Translate>
+                  : <Translate id="tag.duplicate">标签名称重复，请换个名称</Translate>}
+              </button>
+            </div>
+          )}
+          {buttons}
+        </>
+      )}
+      okButtonProps={{ disabled: hasEmptyTagName || hasDuplicate }}
       cancelButtonProps={{ disabled: saving }}
-      mask={{ closable: !saving }}
+      mask={{ closable: !saving && !dirty }}
       keyboard={!saving}
       onCancel={() => {
-        if (!saving) onClose();
+        if (!saving) requestClose();
       }}
       onOk={handleSave}
       okText={<Translate id="action.save">保存</Translate>}
@@ -166,17 +216,28 @@ const TagManagerModal: React.FC<{
             aria-label={translate({ id: "myspace.tagManager.namePlaceholder", message: "标签名称" })}
             placeholder={translate({ id: "myspace.tagManager.namePlaceholder", message: "标签名称" })}
             value={newTagName}
+            aria-invalid={duplicateNew}
+            status={duplicateNew ? "error" : undefined}
             onChange={(e) => setNewTagName(e.target.value)}
             onPressEnter={handleAddTag}
             style={{ flex: 1 }}
           />
-          <Button type="primary" icon={<PlusOutlined />} onClick={handleAddTag} disabled={!newTagName.trim()}>
-            <Translate id="action.add">添加</Translate>
+          <Button
+            type="primary"
+            className="tag-manager-add"
+            icon={<PlusOutlined />}
+            aria-label={translate({ id: "action.add", message: "添加" })}
+            onClick={handleAddTag}
+            disabled={!newTagName.trim() || duplicateNew || saving}
+          >
+            <span className="tag-manager-add-label">
+              <Translate id="action.add">添加</Translate>
+            </span>
           </Button>
         </Flex>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: "min(52vh, 360px)", overflowY: "auto", paddingInlineEnd: 2 }}>
-          {localTags.map((tag) => (
+        <div className="tag-editor-list">
+          {localTags.map((tag, index) => (
             <Flex
               key={tag.id}
               align="center"
@@ -190,7 +251,8 @@ const TagManagerModal: React.FC<{
               <ColorSelector value={tag.color} onChange={(color) => handleUpdateTagColor(tag.id, color)} colorLabel={colorLabel} />
               <Input
                 variant="borderless"
-                status={!tag.name.trim() ? "error" : undefined}
+                aria-invalid={!tag.name.trim() || duplicate(index)}
+                status={!tag.name.trim() || duplicate(index) ? "error" : undefined}
                 value={tag.name}
                 onChange={(e) => handleUpdateTagName(tag.id, e.target.value)}
                 aria-label={translate({ id: "myspace.tagManager.namePlaceholder", message: "标签名称" })}

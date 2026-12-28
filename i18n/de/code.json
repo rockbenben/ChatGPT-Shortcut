@@ -27,13 +27,16 @@
     "message": "Schließen"
   },
   "action.convertToPrivate": {
-    "message": "In privat umwandeln"
+    "message": "Private Kopie speichern"
   },
   "action.copy": {
     "message": "Kopieren"
   },
   "action.copyPrompt": {
     "message": "Prompt kopieren"
+  },
+  "action.copyTranslation": {
+    "message": "Übersetzung kopieren"
   },
   "action.delete": {
     "message": "Löschen"
@@ -55,6 +58,9 @@
   },
   "action.loginInstead": {
     "message": "Direkt anmelden"
+  },
+  "action.preview": {
+    "message": "Vorschau"
   },
   "action.register": {
     "message": "Registrieren"
@@ -81,7 +87,7 @@
     "message": "E-Mail zum Zurücksetzen senden"
   },
   "action.share": {
-    "message": "Teilen"
+    "message": "Link teilen"
   },
   "action.showTags": {
     "message": "Tags anzeigen"
@@ -94,6 +100,9 @@
   },
   "action.viewDetails": {
     "message": "Details anzeigen"
+  },
+  "aria.breadcrumb": {
+    "message": "Breadcrumbs"
   },
   "auth.callback.backHome": {
     "message": "Zur Startseite und anmelden"
@@ -132,13 +141,13 @@
     "message": "Löschen bestätigen"
   },
   "button.export": {
-    "message": "Daten exportieren"
+    "message": "Exportieren"
   },
   "button.exportPrompts": {
     "message": "Prompts exportieren"
   },
   "button.import": {
-    "message": "Daten importieren"
+    "message": "Importieren"
   },
   "button.importPrompts": {
     "message": "Prompts importieren"
@@ -191,9 +200,6 @@
   "community.fetchErrorDesc": {
     "message": "Das Netzwerk oder der Dienst ist vorübergehend nicht verfügbar. Bitte versuche es gleich noch einmal."
   },
-  "community.heading": {
-    "message": "KI-Prompt-Community"
-  },
   "community.loading": {
     "message": "Wird geladen..."
   },
@@ -201,13 +207,10 @@
     "message": "Prompt nicht gefunden"
   },
   "community.notFoundDesc": {
-    "message": "Dieser Prompt wurde möglicherweise gelöscht oder auf privat gesetzt"
+    "message": "Der Prompt wurde möglicherweise gelöscht oder auf privat gestellt."
   },
   "community.seoSuffix": {
     "message": "Community-Prompts"
-  },
-  "community.tagline": {
-    "message": "Von Nutzern geteilte KI-Prompts. Sortieren nach neuesten oder beliebtesten, suchen und filtern; nach Anmeldung bewerten und speichern."
   },
   "community.title": {
     "message": "KI-Prompt-Community | Entdecken & Teilen"
@@ -220,6 +223,15 @@
   },
   "description.importPrompts.short": {
     "message": "Prompts und Favoriten aus einer JSON-Datei importieren"
+  },
+  "draft.confirm": {
+    "message": "Ungespeicherte Änderungen verwerfen?"
+  },
+  "draft.continue": {
+    "message": "Weiter bearbeiten"
+  },
+  "draft.discard": {
+    "message": "Verwerfen"
   },
   "faq.heading": {
     "message": "FAQ"
@@ -245,23 +257,20 @@
   "feedback.description": {
     "message": "Ihr Feedback ist uns wichtig!"
   },
+  "feedback.maintainer": {
+    "message": "Betreut von"
+  },
   "feedback.newIssue": {
     "message": "Neues Issue"
   },
   "feedback.responseTime": {
     "message": "Antwort meist innerhalb von 24 Stunden"
   },
-  "feedback.spec_label": {
-    "message": "Offener Kanal"
-  },
-  "feedback.subtitle": {
-    "message": "Bug-Reports, Feature-Wünsche, Nutzungsfragen – jede Stimme ist willkommen"
-  },
   "feedback.title": {
     "message": "Feedback & Vorschläge"
   },
   "feedback.type.bug": {
-    "message": "Bug-Reports"
+    "message": "Problem melden"
   },
   "feedback.type.help": {
     "message": "Hilfe"
@@ -272,11 +281,20 @@
   "feedback.welcome": {
     "message": "Feedback & Vorschläge"
   },
+  "filter.all": {
+    "message": "Alle"
+  },
+  "filter.any": {
+    "message": "Mindestens eins"
+  },
   "filter.lessTags": {
     "message": "Weniger"
   },
   "filter.moreTags": {
     "message": "Mehr ({count})"
+  },
+  "filter.noMatch": {
+    "message": "Keine Treffer mit diesen Filtern"
   },
   "filter.operator.all.tip": {
     "message": "Prompts anzeigen, die zu allen ausgewählten Tags passen"
@@ -284,14 +302,17 @@
   "filter.operator.any.tip": {
     "message": "Prompts anzeigen, die zu einem beliebigen ausgewählten Tag passen"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} und mehr"
+  "homepage.allPrompts": {
+    "message": "Alle Prompts"
   },
   "homepage.description": {
     "message": "Frustriert über irrelevante KI-Antworten? AiShort bietet praktische Vorlagen für Schreiben, Programmieren und Übersetzen. Mit einem Klick kopieren – für doppelte Effizienz!"
   },
+  "homepage.featured": {
+    "message": "Empfehlungen"
+  },
   "homepage.slogan": {
-    "message": "Kuratierte KI-Prompts, mit einem Klick einsatzbereit"
+    "message": "Mit guten Prompts versteht dich KI besser"
   },
   "homepage.title": {
     "message": "KI-Prompt-Bibliothek für ChatGPT, Claude, Gemini"
@@ -321,25 +342,28 @@
     "message": "Bitte geben Sie Ihren Reset-Code ein"
   },
   "input.search.placeholder": {
-    "message": "Schreiben, Übersetzen…"
+    "message": "Prompts suchen"
   },
-  "label.agree": {
-    "message": "Zustimmen"
+  "label.agreement": {
+    "message": "Ich stimme den {terms} und der {privacy} zu."
+  },
+  "label.optional": {
+    "message": "optional"
   },
   "label.promptContent": {
     "message": "Prompt-Inhalt"
   },
   "label.promptNotes": {
-    "message": "Anmerkungen"
+    "message": "Notizen"
   },
   "label.promptRemark": {
-    "message": "Verwendung"
+    "message": "Zweck"
   },
   "label.promptTitle": {
-    "message": "Prompt-Name"
+    "message": "Name"
   },
   "label.sharePrompt": {
-    "message": "Auf der Community-Seite teilen – andere können ihn ansehen und speichern"
+    "message": "In der Community veröffentlichen"
   },
   "label.shareStatePrivate": {
     "message": "Nur für Sie sichtbar"
@@ -408,13 +432,16 @@
     "message": "Bereits ein Konto?"
   },
   "login.method.code": {
-    "message": "Passwortlose Anmeldung"
+    "message": "E-Mail-Link"
   },
   "login.method.password": {
-    "message": "Passwort-Anmeldung"
+    "message": "Passwort"
+  },
+  "login.or": {
+    "message": "Oder"
   },
   "login.passwordless.info": {
-    "message": "Ein Anmeldelink wird an Ihre E-Mail gesendet, klicken Sie zum Anmelden"
+    "message": "Sie erhalten per E-Mail einen Link zur Anmeldung."
   },
   "login.register.prompt": {
     "message": "Noch kein Konto?"
@@ -429,7 +456,7 @@
     "message": "Anmelden, um mehr Premium-Prompts zu entdecken"
   },
   "login.title.forgotPassword": {
-    "message": "Passwort abrufen"
+    "message": "Passwort zurücksetzen"
   },
   "login.title.register": {
     "message": "Der Community beitreten"
@@ -447,7 +474,7 @@
     "message": "Prompt-Einreichung fehlgeschlagen, bitte versuchen Sie es später erneut"
   },
   "message.addPrompt.success": {
-    "message": "Prompt übermittelt — Sie finden ihn ganz oben in „Meine Sammlung“"
+    "message": "Prompt erstellt"
   },
   "message.cache.clearError": {
     "message": "Cache leeren fehlgeschlagen, bitte versuchen Sie es später erneut"
@@ -462,16 +489,13 @@
     "message": "Umwandlung fehlgeschlagen, bitte später erneut versuchen"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "Privater Prompt erstellt, aber der ursprüngliche Favorit konnte nicht entfernt werden. Bitte löschen Sie ihn manuell, um Duplikate zu vermeiden."
+    "message": "Private Kopie gespeichert. Bitte das Original manuell aus den Favoriten entfernen."
   },
   "message.convertToPrivate.success": {
-    "message": "In privaten Prompt umgewandelt"
+    "message": "Private Kopie gespeichert"
   },
   "message.copied": {
     "message": "Kopiert"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "Sind Sie sicher, dass Sie diesen Prompt löschen möchten?"
   },
   "message.deletePrompt.confirm.title": {
     "message": "Löschen bestätigen"
@@ -525,31 +549,28 @@
     "message": "Importiert"
   },
   "message.loadFailed": {
-    "message": "Daten konnten nicht geladen werden, bitte versuchen Sie es später erneut"
+    "message": "Laden fehlgeschlagen"
   },
   "message.logout.confirm.content": {
     "message": "Sind Sie sicher, dass Sie sich abmelden möchten?"
-  },
-  "message.logout.confirm.title": {
-    "message": "Abmelden bestätigen"
   },
   "message.noComments": {
     "message": "Noch keine Kommentare, Seien Sie der Erste, der kommentiert"
   },
   "message.noFavorites": {
-    "message": "Noch keine Favoriten, entdecken Sie Prompts, die Ihnen gefallen"
+    "message": "Noch keine Favoriten"
   },
   "message.noPrompts": {
-    "message": "Noch keine Prompts, erstellen Sie einen"
+    "message": "Noch keine eigenen Prompts"
   },
   "message.noSpaceItems": {
-    "message": "Noch nichts hier — erstellen Sie einen Prompt oder favorisieren Sie welche"
+    "message": "Noch keine Prompts oder Favoriten"
   },
   "message.orderSaveFailed": {
-    "message": "Speichern der Anordnung fehlgeschlagen, bitte versuchen Sie es später erneut"
+    "message": "Reihenfolge konnte nicht gespeichert werden. Bitte erneut versuchen."
   },
   "message.orderSaved": {
-    "message": "Anordnung gespeichert"
+    "message": "Reihenfolge gespeichert"
   },
   "message.postComment.error": {
     "message": "Kommentar konnte nicht gesendet werden. Bitte versuchen Sie es später erneut."
@@ -611,9 +632,6 @@
   "message.username.updated": {
     "message": "Benutzername aktualisiert"
   },
-  "modal.clearCache.title": {
-    "message": "Cache leeren?"
-  },
   "modal.clearCache.warning": {
     "message": "Nach dem Leeren werden alle Daten neu geladen."
   },
@@ -622,9 +640,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "Passwort vergessen"
-  },
-  "myCollection.header.subtitle": {
-    "message": "Verwalten Sie Ihre erstellten Prompts, Favoriten und benutzerdefinierten Tags"
   },
   "myCollection.header.title": {
     "message": "Meine Sammlung"
@@ -644,8 +659,11 @@
   "myspace.assignTag": {
     "message": "Tags zuweisen"
   },
+  "myspace.fallbackFailed": {
+    "message": "Keine Treffer in Ihrer Sammlung. Vorschläge konnten nicht geladen werden."
+  },
   "myspace.fallbackHint": {
-    "message": "Keine passenden Ergebnisse. Empfohlen:"
+    "message": "Keine Treffer in der Sammlung. Hier sind weitere Vorschläge."
   },
   "myspace.filter.all": {
     "message": "Alle"
@@ -669,10 +687,10 @@
     "message": "Geben Sie oben einen Namen ein, wählen Sie eine Farbe – fertig ist Ihr erster Tag."
   },
   "myspace.tagManager.namePlaceholder": {
-    "message": "Tag-Name"
+    "message": "Tag"
   },
   "myspace.tagManager.title": {
-    "message": "Benutzerdefinierte Tags verwalten"
+    "message": "Tags verwalten"
   },
   "nav.explore": {
     "message": "Entdecken"
@@ -681,16 +699,19 @@
     "message": "Meine Sammlung"
   },
   "noResults.description": {
-    "message": "Versuchen Sie ein anderes Stichwort oder entfernen Sie die Tag-Filter"
+    "message": "Andere Suchbegriffe ausprobieren oder Filter löschen"
   },
   "noResults.title": {
-    "message": "Keine passenden Prompts gefunden"
+    "message": "Keine passenden Prompts"
   },
   "placeholder.clear": {
     "message": "Leeren"
   },
+  "placeholder.clearAll": {
+    "message": "Alle leeren"
+  },
   "placeholder.comment": {
-    "message": "Kommentar hier eingeben... Markdown und HTML-Syntax werden unterstützt"
+    "message": "Kommentar schreiben… Markdown möglich"
   },
   "placeholder.confirmPassword": {
     "message": "Neues Passwort bestätigen"
@@ -711,16 +732,16 @@
     "message": "Passwort"
   },
   "placeholder.promptContent": {
-    "message": "Geben Sie hier den detaillierten Prompt-Inhalt ein..."
+    "message": "Fasse [erledigte Aufgaben] in einem Wochenbericht mit Ergebnissen und nächsten Schritten zusammen."
   },
   "placeholder.promptNotes": {
-    "message": "Quelle des Prompts, Versionen in anderen Sprachen oder ergänzende Anmerkungen (optional)"
+    "message": "Quelle, Übersetzungen oder Hinweise"
   },
   "placeholder.promptRemark": {
-    "message": "Beschreiben Sie kurz die Verwendung dieses Prompts (optional)"
+    "message": "Woche zusammenfassen"
   },
   "placeholder.promptTitle": {
-    "message": "Benennen Sie Ihren Prompt"
+    "message": "Wochenbericht"
   },
   "placeholder.resetPassword.code": {
     "message": "Reset-Code"
@@ -734,17 +755,29 @@
   "prompt.authorNote": {
     "message": "Anmerkung des Autors"
   },
-  "prompt.charsLabel": {
-    "message": "Zeichen"
+  "prompt.charCount": {
+    "message": "Zeichen {count}"
   },
   "prompt.content": {
     "message": "Prompt-Inhalt"
   },
   "prompt.copyFilled": {
-    "message": "Ausgefüllten kopieren"
+    "message": "Ergebnis kopieren"
+  },
+  "prompt.createPrivate": {
+    "message": "Privat erstellen"
+  },
+  "prompt.createPublic": {
+    "message": "Erstellen und veröffentlichen"
   },
   "prompt.private": {
     "message": "Privat"
+  },
+  "prompt.privateHint": {
+    "message": "Nur Sie können diesen Prompt sehen"
+  },
+  "prompt.publicHint": {
+    "message": "Alle können diesen Prompt ansehen und als Favoriten speichern"
   },
   "prompt.source": {
     "message": "Quelle"
@@ -933,16 +966,22 @@
     "message": "Schreibhilfe"
   },
   "showcase.usersList.noResult": {
-    "message": "Keine Ergebnisse gefunden, versuchen Sie andere Suchbegriffe"
+    "message": "Keine Treffer. Bitte andere Suchbegriffe ausprobieren."
   },
   "sidebar.related": {
     "message": "Verwandte Prompts"
   },
   "sort.mostUpvoted": {
-    "message": "Am meisten positiv bewertet"
+    "message": "Meiste Stimmen"
   },
   "sort.newest": {
     "message": "Neueste"
+  },
+  "tag.duplicate": {
+    "message": "Dieser Tag-Name ist bereits vergeben."
+  },
+  "tag.required": {
+    "message": "Tag-Namen eingeben"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
     "message": "Schließen",
@@ -1152,9 +1191,6 @@
     "message": "1 Eintrag|{count} Einträge",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "Breadcrumbs"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "Startseite",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1239,7 +1275,7 @@
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Letztes Update{atDate}{byUser}",
+    "message": "Zuletzt aktualisiert {atDate} {byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
@@ -1290,7 +1326,10 @@
     "message": "Der Autor hat die Freigabe aufgehoben, und es ist kein lokaler Cache verfügbar"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "Höchste Stufe"
+  },
+  "userPage.level.sharedCount": {
+    "message": "Öffentliche Prompts ({count})"
   },
   "userPage.level.sharedSuffix": {
     "message": "geteilt"
@@ -1305,7 +1344,7 @@
     "message": "Sie müssen den Nutzungsbedingungen und der Datenschutzrichtlinie vor der Nutzung zustimmen"
   },
   "validation.comment.maxLength": {
-    "message": "Der Kommentar darf 2.000 Zeichen nicht überschreiten"
+    "message": "Maximal 2.000 Zeichen pro Kommentar"
   },
   "validation.comment.required": {
     "message": "Bitte geben Sie einen Kommentar ein"
@@ -1335,7 +1374,7 @@
     "message": "Bitte geben Sie den Prompt-Inhalt ein"
   },
   "validation.promptTitle.required": {
-    "message": "Bitte geben Sie den Prompt-Titel ein"
+    "message": "Bitte einen Namen eingeben"
   },
   "validation.replyRequired": {
     "message": "Bitte geben Sie eine Antwort ein"

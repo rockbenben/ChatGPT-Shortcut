@@ -21,37 +21,32 @@ export function SiteBreadcrumb({ items, style }: SiteBreadcrumbProps) {
       className="site-breadcrumb"
       style={style}>
       <ol className="site-breadcrumb-list">
-        {items.map((item, index) => {
-          const isLast = index === items.length - 1;
-          return (
-            <React.Fragment key={index}>
-              {index > 0 && (
-                <li className="site-breadcrumb-sep" aria-hidden="true">
-                  /
-                </li>
-              )}
-              <li className="site-breadcrumb-item">
-                {!isLast && item.to ? (
-                  <Link to={item.to} className="site-breadcrumb-link">
-                    {item.title}
-                  </Link>
-                ) : !isLast && item.href ? (
-                  <a
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
-                    className="site-breadcrumb-link">
-                    {item.title}
-                  </a>
-                ) : (
-                  <span className={isLast ? "site-breadcrumb-current" : undefined} aria-current={isLast ? "page" : undefined}>
-                    {item.title}
-                  </span>
-                )}
+        {items.map((item, index) => (
+          <React.Fragment key={item.to ?? item.href ?? index}>
+            {index > 0 && (
+              <li className="site-breadcrumb-sep" aria-hidden="true">
+                /
               </li>
-            </React.Fragment>
-          );
-        })}
+            )}
+            <li className="site-breadcrumb-item">
+              {item.to ? (
+                <Link to={item.to} className="site-breadcrumb-link">
+                  {item.title}
+                </Link>
+              ) : item.href ? (
+                <a
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  className="site-breadcrumb-link">
+                  {item.title}
+                </a>
+              ) : (
+                <span>{item.title}</span>
+              )}
+            </li>
+          </React.Fragment>
+        ))}
       </ol>
     </nav>
   );

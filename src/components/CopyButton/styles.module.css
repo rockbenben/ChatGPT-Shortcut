@@ -43,6 +43,15 @@
 }
 
 /* ── 变体：iconOnly（卡片） ───────────────────────────── */
+.button.iconOnly:global(.ant-btn) {
+  background: color-mix(in srgb, var(--site-color-tag-selected-text) 9%, transparent);
+  color: var(--site-color-tag-selected-text);
+}
+
+.button.iconOnly:global(.ant-btn:hover) {
+  background: color-mix(in srgb, var(--site-color-tag-selected-text) 17%, transparent);
+}
+
 .iconOnly.copied,
 .iconOnly.copied:hover,
 .iconOnly.copied:focus {

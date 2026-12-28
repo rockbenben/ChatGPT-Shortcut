@@ -173,19 +173,12 @@ const UserProfile = () => {
                     to: "/",
                     title: (
                       <>
-                        <HomeOutlined />
+                        <HomeOutlined aria-hidden />
                         <span>
                           <Translate id="link.home">首页</Translate>
                         </span>
                       </>
                     ),
-                  },
-                  {
-                    // 与导航菜单项、Layout title 同名：三处指的都是这一个页面。
-                    // 之前面包屑单独用 link.userCenter「用户中心 / User center」，
-                    // 菜单点进来却写「我的账户」——18 个语言都这么分叉，不是英文独有问题。
-                    // 那个 id 已从本分支各 code.json 移除（每个分支自带一份，互不影响）。
-                    title: <Translate id="link.myAccount">我的账户</Translate>,
                   },
                 ]}
               />
@@ -222,7 +215,7 @@ const UserProfile = () => {
                         <Flex vertical style={{ flex: 1, minWidth: 0 }}>
                           {editUsername ? (
                             <Space.Compact style={{ width: "100%" }}>
-                              <Input value={newUsername} onChange={(e) => setNewUsername(e.target.value)} onPressEnter={submitNewUsername} autoFocus />
+                              <Input aria-label={translate({ id: "placeholder.username", message: "用户名" })} value={newUsername} onChange={(e) => setNewUsername(e.target.value)} onPressEnter={submitNewUsername} autoFocus />
                               <Button type="primary" icon={<SaveOutlined />} onClick={submitNewUsername} loading={loading} aria-label={translate({ id: "action.save", message: "保存" })} />
                               <Button icon={<CloseOutlined />} onClick={() => setEditUsername(false)} aria-label={translate({ id: "action.cancel", message: "取消" })} />
                             </Space.Compact>

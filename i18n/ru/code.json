@@ -27,13 +27,16 @@
     "message": "Закрыть"
   },
   "action.convertToPrivate": {
-    "message": "Сделать приватным"
+    "message": "Сохранить приватную копию"
   },
   "action.copy": {
     "message": "Копировать"
   },
   "action.copyPrompt": {
     "message": "Копировать промпт"
+  },
+  "action.copyTranslation": {
+    "message": "Копировать перевод"
   },
   "action.delete": {
     "message": "Удалить"
@@ -55,6 +58,9 @@
   },
   "action.loginInstead": {
     "message": "Войти напрямую"
+  },
+  "action.preview": {
+    "message": "Предпросмотр"
   },
   "action.register": {
     "message": "Зарегистрироваться"
@@ -81,7 +87,7 @@
     "message": "Отправить письмо для сброса"
   },
   "action.share": {
-    "message": "Поделиться"
+    "message": "Поделиться ссылкой"
   },
   "action.showTags": {
     "message": "Показать теги"
@@ -94,6 +100,9 @@
   },
   "action.viewDetails": {
     "message": "Посмотреть детали"
+  },
+  "aria.breadcrumb": {
+    "message": "Навигационная цепочка текущей страницы"
   },
   "auth.callback.backHome": {
     "message": "На главную, чтобы войти"
@@ -132,13 +141,13 @@
     "message": "Подтвердить очистку"
   },
   "button.export": {
-    "message": "Экспорт данных"
+    "message": "Экспорт"
   },
   "button.exportPrompts": {
     "message": "Экспортировать промпты"
   },
   "button.import": {
-    "message": "Импорт данных"
+    "message": "Импорт"
   },
   "button.importPrompts": {
     "message": "Импортировать промпты"
@@ -191,9 +200,6 @@
   "community.fetchErrorDesc": {
     "message": "Сеть или сервис временно недоступны. Попробуйте ещё раз через мгновение."
   },
-  "community.heading": {
-    "message": "Сообщество ИИ-промптов"
-  },
   "community.loading": {
     "message": "Загрузка..."
   },
@@ -201,13 +207,10 @@
     "message": "Промпт не найден"
   },
   "community.notFoundDesc": {
-    "message": "Этот промпт мог быть удален или сделан приватным"
+    "message": "Возможно, промпт удалён или стал приватным"
   },
   "community.seoSuffix": {
     "message": "Промпты сообщества"
-  },
-  "community.tagline": {
-    "message": "Промпты ИИ, которыми делятся пользователи. Сортировка по новизне или популярности, поиск и фильтры; после входа можно ставить лайк и сохранять."
   },
   "community.title": {
     "message": "Сообщество ИИ-промптов | Находите и делитесь ими"
@@ -220,6 +223,15 @@
   },
   "description.importPrompts.short": {
     "message": "Импорт промптов и избранного из JSON-файла"
+  },
+  "draft.confirm": {
+    "message": "Отменить несохранённые изменения?"
+  },
+  "draft.continue": {
+    "message": "Продолжить правку"
+  },
+  "draft.discard": {
+    "message": "Отменить изменения"
   },
   "faq.heading": {
     "message": "Часто задаваемые вопросы"
@@ -245,26 +257,23 @@
   "feedback.description": {
     "message": "Ваш отзыв важен для нас!"
   },
+  "feedback.maintainer": {
+    "message": "Сопровождает"
+  },
   "feedback.newIssue": {
     "message": "Новый issue"
   },
   "feedback.responseTime": {
     "message": "Обычно отвечаем в течение 24 часов"
   },
-  "feedback.spec_label": {
-    "message": "Открытый канал"
-  },
-  "feedback.subtitle": {
-    "message": "Сообщения об ошибках, предложения функций, вопросы использования — любые отзывы приветствуются"
-  },
   "feedback.title": {
     "message": "Отзывы и предложения"
   },
   "feedback.type.bug": {
-    "message": "Сообщения об ошибках"
+    "message": "Сообщить о проблеме"
   },
   "feedback.type.help": {
-    "message": "Помощь"
+    "message": "Помощь по работе с сайтом"
   },
   "feedback.type.suggestion": {
     "message": "Предложения"
@@ -272,11 +281,20 @@
   "feedback.welcome": {
     "message": "Отзывы и предложения"
   },
+  "filter.all": {
+    "message": "Все"
+  },
+  "filter.any": {
+    "message": "Любая"
+  },
   "filter.lessTags": {
     "message": "Свернуть"
   },
   "filter.moreTags": {
     "message": "Ещё ({count})"
+  },
+  "filter.noMatch": {
+    "message": "По этим фильтрам ничего не найдено"
   },
   "filter.operator.all.tip": {
     "message": "Показать промпты, соответствующие всем выбранным тегам"
@@ -284,14 +302,17 @@
   "filter.operator.any.tip": {
     "message": "Показать промпты, соответствующие любому выбранному тегу"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} и другие"
+  "homepage.allPrompts": {
+    "message": "Все промпты"
   },
   "homepage.description": {
     "message": "Надоели нерелевантные ответы ИИ? AiShort предлагает практичные шаблоны для письма, кода и перевода. Копируйте одним кликом и удвойте эффективность!"
   },
+  "homepage.featured": {
+    "message": "Рекомендуем"
+  },
   "homepage.slogan": {
-    "message": "Отборные ИИ-промпты — копируйте и используйте в один клик"
+    "message": "С точным промптом ИИ лучше вас понимает"
   },
   "homepage.title": {
     "message": "Библиотека ИИ-промптов для ChatGPT, Claude, Gemini"
@@ -321,10 +342,13 @@
     "message": "Пожалуйста, введите код сброса"
   },
   "input.search.placeholder": {
-    "message": "письмо, перевод…"
+    "message": "Поиск промптов"
   },
-  "label.agree": {
-    "message": "Согласен"
+  "label.agreement": {
+    "message": "Я принимаю {terms} и {privacy}"
+  },
+  "label.optional": {
+    "message": "необязательно"
   },
   "label.promptContent": {
     "message": "Содержание промпта"
@@ -333,13 +357,13 @@
     "message": "Примечания"
   },
   "label.promptRemark": {
-    "message": "Использование"
+    "message": "Назначение"
   },
   "label.promptTitle": {
-    "message": "Название промпта"
+    "message": "Название"
   },
   "label.sharePrompt": {
-    "message": "Опубликовать на странице сообщества — другие смогут увидеть и добавить в избранное"
+    "message": "Опубликовать в сообществе"
   },
   "label.shareStatePrivate": {
     "message": "Видно только вам"
@@ -387,7 +411,7 @@
     "message": "Мой аккаунт"
   },
   "link.privacy": {
-    "message": "Политика конфиденциальности"
+    "message": "Политику конфиденциальности"
   },
   "link.terms": {
     "message": "Условия использования"
@@ -408,10 +432,13 @@
     "message": "Уже есть аккаунт?"
   },
   "login.method.code": {
-    "message": "Вход без пароля"
+    "message": "По ссылке"
   },
   "login.method.password": {
-    "message": "Вход по паролю"
+    "message": "Пароль"
+  },
+  "login.or": {
+    "message": "Или"
   },
   "login.passwordless.info": {
     "message": "Ссылка для входа будет отправлена на вашу почту, — откройте её, чтобы войти"
@@ -429,7 +456,7 @@
     "message": "Войдите, чтобы открыть больше премиум-промптов"
   },
   "login.title.forgotPassword": {
-    "message": "Восстановить пароль"
+    "message": "Сброс пароля"
   },
   "login.title.register": {
     "message": "Присоединиться к сообществу"
@@ -447,7 +474,7 @@
     "message": "Не удалось отправить промпт, попробуйте позже"
   },
   "message.addPrompt.success": {
-    "message": "Промпт отправлен — вы найдёте его в самом верху раздела «Моя коллекция»"
+    "message": "Промпт добавлен в раздел «Моя коллекция»"
   },
   "message.cache.clearError": {
     "message": "Ошибка очистки кэша, попробуйте позже"
@@ -462,16 +489,13 @@
     "message": "Не удалось сделать промпт приватным, попробуйте позже"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "Приватный промпт создан, но исходное избранное не удалось удалить. Удалите его вручную, чтобы избежать дублирования."
+    "message": "Приватная копия сохранена. Удалите исходный промпт из избранного вручную"
   },
   "message.convertToPrivate.success": {
-    "message": "Преобразовано в приватный промпт"
+    "message": "Приватная копия промпта сохранена"
   },
   "message.copied": {
     "message": "Скопировано"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "Вы уверены, что хотите удалить этот промпт?"
   },
   "message.deletePrompt.confirm.title": {
     "message": "Подтверждение удаления"
@@ -525,31 +549,28 @@
     "message": "Импортировано"
   },
   "message.loadFailed": {
-    "message": "Не удалось загрузить данные, попробуйте позже"
+    "message": "Не удалось загрузить данные"
   },
   "message.logout.confirm.content": {
     "message": "Вы уверены, что хотите выйти?"
-  },
-  "message.logout.confirm.title": {
-    "message": "Подтверждение выхода"
   },
   "message.noComments": {
     "message": "Пока нет комментариев, будьте первым"
   },
   "message.noFavorites": {
-    "message": "Избранного пока нет — найдите промпты, которые вам понравятся"
+    "message": "В избранном пока пусто"
   },
   "message.noPrompts": {
-    "message": "Промптов пока нет — создайте первый"
+    "message": "Вы пока не создали ни одного промпта"
   },
   "message.noSpaceItems": {
-    "message": "Пока пусто — создайте промпт или добавьте в избранное"
+    "message": "Вы пока не создавали промпты и не добавляли их в избранное"
   },
   "message.orderSaveFailed": {
-    "message": "Не удалось сохранить расположение, попробуйте позже"
+    "message": "Не удалось сохранить порядок. Повторите попытку позже"
   },
   "message.orderSaved": {
-    "message": "Расположение сохранено"
+    "message": "Порядок сохранён"
   },
   "message.postComment.error": {
     "message": "Не удалось отправить комментарий. Повторите попытку позже."
@@ -611,9 +632,6 @@
   "message.username.updated": {
     "message": "Имя пользователя обновлено"
   },
-  "modal.clearCache.title": {
-    "message": "Очистить кэш?"
-  },
   "modal.clearCache.warning": {
     "message": "После очистки все данные будут загружены заново."
   },
@@ -622,9 +640,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "Забыли пароль"
-  },
-  "myCollection.header.subtitle": {
-    "message": "Управление вашими промптами, избранным и тегами"
   },
   "myCollection.header.title": {
     "message": "Моя коллекция"
@@ -644,8 +659,11 @@
   "myspace.assignTag": {
     "message": "Назначить теги"
   },
+  "myspace.fallbackFailed": {
+    "message": "В коллекции ничего не найдено. Не удалось загрузить рекомендации."
+  },
   "myspace.fallbackHint": {
-    "message": "Совпадений не найдено. Рекомендуем:"
+    "message": "В коллекции совпадений нет. Попробуйте эти промпты"
   },
   "myspace.filter.all": {
     "message": "Все"
@@ -681,16 +699,19 @@
     "message": "Моя коллекция"
   },
   "noResults.description": {
-    "message": "Попробуйте другое ключевое слово или очистите фильтры тегов"
+    "message": "Измените запрос или очистите фильтры"
   },
   "noResults.title": {
-    "message": "Подходящих промптов не найдено"
+    "message": "Подходящих промптов нет"
   },
   "placeholder.clear": {
     "message": "Очистить"
   },
+  "placeholder.clearAll": {
+    "message": "Очистить всё"
+  },
   "placeholder.comment": {
-    "message": "Введите комментарий здесь... Поддерживается синтаксис Markdown и HTML"
+    "message": "Напишите комментарий… Поддерживается Markdown"
   },
   "placeholder.confirmPassword": {
     "message": "Подтвердите новый пароль"
@@ -711,16 +732,16 @@
     "message": "Пароль"
   },
   "placeholder.promptContent": {
-    "message": "Введите подробное содержание промпта здесь..."
+    "message": "Составь недельный отчёт по списку [выполненные задачи]. Укажи результаты и следующие шаги."
   },
   "placeholder.promptNotes": {
-    "message": "Источник промпта, версии на других языках или дополнительные пояснения (необязательно)"
+    "message": "Источник или пояснения"
   },
   "placeholder.promptRemark": {
-    "message": "Кратко опишите использование этого промпта (необязательно)"
+    "message": "Подвести итоги недели"
   },
   "placeholder.promptTitle": {
-    "message": "Дайте название вашему промпту"
+    "message": "Недельный отчёт"
   },
   "placeholder.resetPassword.code": {
     "message": "Код сброса"
@@ -734,17 +755,29 @@
   "prompt.authorNote": {
     "message": "Примечание автора"
   },
-  "prompt.charsLabel": {
-    "message": "символов"
+  "prompt.charCount": {
+    "message": "{count} симв."
   },
   "prompt.content": {
     "message": "Содержание промпта"
   },
   "prompt.copyFilled": {
-    "message": "Копировать готовый"
+    "message": "Копировать текст"
+  },
+  "prompt.createPrivate": {
+    "message": "Создать приватный промпт"
+  },
+  "prompt.createPublic": {
+    "message": "Создать и опубликовать"
   },
   "prompt.private": {
     "message": "Приватный"
+  },
+  "prompt.privateHint": {
+    "message": "Промпт виден только вам"
+  },
+  "prompt.publicHint": {
+    "message": "Все смогут увидеть промпт и добавить его в избранное"
   },
   "prompt.source": {
     "message": "Источник"
@@ -933,7 +966,7 @@
     "message": "Помощь с текстами"
   },
   "showcase.usersList.noResult": {
-    "message": "Результатов не найдено, попробуйте другие ключевые слова"
+    "message": "Ничего не найдено. Измените запрос"
   },
   "sidebar.related": {
     "message": "Похожие промпты"
@@ -943,6 +976,12 @@
   },
   "sort.newest": {
     "message": "Новые"
+  },
+  "tag.duplicate": {
+    "message": "Метка с таким названием уже есть."
+  },
+  "tag.required": {
+    "message": "Введите название тега"
   },
   "theme.AnnouncementBar.closeButtonAriaLabel": {
     "message": "Закрыть",
@@ -1152,9 +1191,6 @@
     "message": "{count} элемент|{count} элемента|{count} элементов",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
-  "aria.breadcrumb": {
-    "message": "Навигационная цепочка текущей страницы"
-  },
   "theme.docs.breadcrumbs.home": {
     "message": "Главная страница",
     "description": "The ARIA label for the home page in the breadcrumbs"
@@ -1289,8 +1325,14 @@
   "unavailable.unsharedNoCache": {
     "message": "Автор отменил публикацию, а локального кэша нет"
   },
+  "userPage.export.summary": {
+    "message": "Для экспорта в JSON — промпты ({prompts}), избранное ({favorites})"
+  },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "Высший уровень"
+  },
+  "userPage.level.sharedCount": {
+    "message": "Публичные промпты ({count})"
   },
   "userPage.level.sharedSuffix": {
     "message": "опубликовано"
@@ -1305,7 +1347,7 @@
     "message": "Перед использованием необходимо принять условия использования и политику конфиденциальности"
   },
   "validation.comment.maxLength": {
-    "message": "Содержание комментария не должно превышать 2000 символов"
+    "message": "В комментарии допускается до 2000 символов"
   },
   "validation.comment.required": {
     "message": "Пожалуйста, введите содержание комментария"
@@ -1335,7 +1377,7 @@
     "message": "Пожалуйста, введите содержание промпта"
   },
   "validation.promptTitle.required": {
-    "message": "Пожалуйста, введите название промпта"
+    "message": "Введите название промпта"
   },
   "validation.replyRequired": {
     "message": "Пожалуйста, введите содержание ответа"

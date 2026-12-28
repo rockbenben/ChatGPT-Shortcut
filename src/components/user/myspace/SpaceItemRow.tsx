@@ -23,7 +23,7 @@ interface SpaceItemRowProps {
   setTagManagerOpen: (open: boolean) => void;
   saveTagAssignment: () => void;
   dropdownEditRef: React.MutableRefObject<{ itemId: string; originalTags: string[] } | null>;
-  handleDeletePrompt: (id: number) => void;
+  handleDeletePrompt: (id: number, title: string) => void;
   handleEditPrompt: (data: CommunityPrompt) => void;
   handleRemoveFavorite: (id: number, isComm?: boolean) => void;
   handleConvertToPrivate: (data: FavoriteData) => void;

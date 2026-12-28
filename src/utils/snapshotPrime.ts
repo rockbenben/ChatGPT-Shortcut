@@ -26,6 +26,7 @@ export interface CommunityPromptSnapshot {
   downvotes?: number;
   upvoteDifference?: number;
   updatedAt?: string;
+  createdAt?: string;
 }
 
 export interface CommunityPrompt extends CommunityPromptSnapshot {
@@ -33,7 +34,6 @@ export interface CommunityPrompt extends CommunityPromptSnapshot {
   copyCount?: number;
   website?: string;
   share?: boolean;
-  createdAt?: string;
   _noCache?: boolean;
   _unavailable?: boolean;
   _unavailableReason?: string;

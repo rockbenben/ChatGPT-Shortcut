@@ -1,8 +1,7 @@
 import React, { useCallback, ReactNode } from "react";
 import { Button, Typography, Flex } from "antd";
 import clsx from "clsx";
-import { BasePromptCard, ClampBox, PromptSourceLink } from "./Base";
-import Link from "@docusaurus/Link";
+import { BasePromptCard, CardTitle, ClampBox, PromptSourceLink } from "./Base";
 import Translate, { translate } from "@docusaurus/Translate";
 import { IconAction } from "@site/src/components/IconAction";
 import { CopyButton } from "@site/src/components/CopyButton";
@@ -116,7 +115,7 @@ const FavoriteCardComponent = ({ data: user, sortable, onRemoveFavorite, onOpenM
           <Flex gap="small" justify="end">
             {hasCache && (
               <Button size="small" type="primary" onClick={handleConvertToPrivate} style={{ minWidth: 80 }}>
-                <Translate id="action.convertToPrivate">转为私有</Translate>
+                <Translate id="action.convertToPrivate">转为私密</Translate>
               </Button>
             )}
             <Button size="small" onClick={handleRemove} style={{ minWidth: 80 }}>
@@ -134,26 +133,15 @@ const FavoriteCardComponent = ({ data: user, sortable, onRemoveFavorite, onOpenM
     <BasePromptCard
       ref={sortable?.setNodeRef}
       style={{ height: "100%", ...sortable?.style }}
-      {...sortable?.attributes}
       title={
         <Flex align="start" style={{ overflow: "hidden" }}>
           {sortable && (
-            <div {...sortable.listeners} className={styles.dragHandle} onClick={(e) => e.stopPropagation()}>
+            <div {...sortable.attributes} {...sortable.listeners} className={styles.dragHandle} onClick={(e) => e.stopPropagation()}>
               <HolderOutlined />
             </div>
           )}
           <ClampBox>
-            <h3 className={clsx(styles.cardTitle, styles.clampLines, styles.clamp2)}>
-              {isDataCard ? (
-                <Link href={`/prompt/${user.id}`} className={styles.showcaseCardLink} onClick={(e) => e.stopPropagation()}>
-                  {title}
-                </Link>
-              ) : (
-                <Link href={`/community-prompt?id=${user.id}`} className={styles.showcaseCardLink} onClick={(e) => e.stopPropagation()}>
-                  {title}
-                </Link>
-              )}
-            </h3>
+            <CardTitle href={isDataCard ? `/prompt/${user.id}` : isUnavailable ? undefined : `/community-prompt?id=${user.id}`}>{title}</CardTitle>
           </ClampBox>
         </Flex>
       }
@@ -191,7 +179,7 @@ const FavoriteCardComponent = ({ data: user, sortable, onRemoveFavorite, onOpenM
           </Flex>
         </>
       }
-      onCardClick={handleCardClick}>
+      onCardClick={onOpenModal ? handleCardClick : undefined}>
       {renderUnavailableBanner()}
       <PromptRemark remark={remark} />
       <div className={hasRemark ? styles.promptBodyAfterRemark : undefined}>
@@ -204,7 +192,7 @@ const FavoriteCardComponent = ({ data: user, sortable, onRemoveFavorite, onOpenM
       {(owner || Boolean(tags?.length)) && (
         <Flex align="center" gap={8} wrap="wrap" style={{ marginTop: "auto" }}>
           {owner && (
-            <span style={{ fontSize: 11.5, color: "var(--site-color-text-tertiary)", display: "inline-flex", alignItems: "center", maxWidth: 80, minWidth: 0 }} title={owner}>
+            <span style={{ fontSize: 12, color: "var(--site-color-text-tertiary)", display: "inline-flex", alignItems: "center", maxWidth: 80, minWidth: 0 }} title={owner}>
               <UserOutlined style={{ marginInlineEnd: 4, flexShrink: 0 }} />
               <span className={styles.cardOwnerName}>{owner}</span>
             </span>

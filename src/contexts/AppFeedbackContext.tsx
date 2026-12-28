@@ -116,7 +116,7 @@ export const AppFeedbackProvider: React.FC<{ children: React.ReactNode }> = ({ c
             onClick={() => setLoadFailed(false)}>
             ×
           </button>
-          <Translate id="message.loadFailed">加载数据失败，请稍后重试</Translate>
+          <Translate id="message.loadFailed">加载失败</Translate>
         </div>
       )}
     </AppFeedbackContext.Provider>

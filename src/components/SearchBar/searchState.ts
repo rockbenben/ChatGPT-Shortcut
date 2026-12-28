@@ -5,14 +5,15 @@ import type { CommunityPrompt, CommunitySortField } from "@site/src/utils/snapsh
 
 export const SearchNameQueryKey = "name";
 
-export function readSearchName(search: string) {
-  return new URLSearchParams(search).get(SearchNameQueryKey);
+export function readSearchName(search: string | URLSearchParams) {
+  const params = typeof search === "string" ? new URLSearchParams(search) : search;
+  return params.get(SearchNameQueryKey)?.trim() || null;
 }
 
 // 只比对 name，避免参数顺序变化导致相同查询重复进历史。空串表示清空，null 表示不导航。
 export function changeName(search: string, value: string | null) {
   const params = new URLSearchParams(search);
-  const name = value || null;
+  const name = value?.trim() || null;
   if (params.get(SearchNameQueryKey) === name) return null;
   params.delete(SearchNameQueryKey);
   if (name) params.set(SearchNameQueryKey, name);
@@ -23,7 +24,7 @@ export function parseFilters(search: string, knownTags: readonly TagType[]) {
   const params = new URLSearchParams(search);
   const selectedTags = params.getAll("tags").filter((tag): tag is TagType => knownTags.some((known) => known === tag));
   const operator: Operator = params.get("operator") === "AND" ? "AND" : "OR";
-  return { selectedTags, searchName: params.get(SearchNameQueryKey) || null, operator };
+  return { selectedTags, searchName: readSearchName(params), operator };
 }
 
 type CommunityQuery = { currentPage: number; sortField: CommunitySortField; searchTerm: string };

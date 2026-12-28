@@ -1,10 +1,9 @@
 import React, { useCallback } from "react";
 import { Flex } from "antd";
 import clsx from "clsx";
-import { BasePromptCard, ClampBox, PromptSourceLink } from "./Base";
+import { BasePromptCard, CardTitle, ClampBox, PromptSourceLink } from "./Base";
 import { translate } from "@docusaurus/Translate";
 import { IconAction } from "@site/src/components/IconAction";
-import Link from "@docusaurus/Link";
 import { CopyButton } from "@site/src/components/CopyButton";
 import { HeartOutlined, HeartFilled, UserOutlined, DownOutlined, UpOutlined } from "@ant-design/icons";
 import { PromptRemark } from "./PromptRemark";
@@ -14,6 +13,7 @@ import type { OpenPrompt } from "./types";
 import styles from "./styles.module.css";
 
 interface CommunityCardProps {
+  filterableTags?: boolean;
   onOpenModal?: OpenPrompt;
   data: CommunityPrompt;
   isFavorite?: boolean;
@@ -22,7 +22,7 @@ interface CommunityCardProps {
   onVote?: (id: number, action: "upvote" | "downvote") => void;
 }
 
-const CommunityCardComponent = ({ data: user, isFavorite, isLoggedIn, onToggleFavorite, onVote, onOpenModal }: CommunityCardProps) => {
+const CommunityCardComponent = ({ data: user, filterableTags = false, isFavorite, isLoggedIn, onToggleFavorite, onVote, onOpenModal }: CommunityCardProps) => {
   const handleToggleFavorite = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation();
@@ -55,6 +55,7 @@ const CommunityCardComponent = ({ data: user, isFavorite, isLoggedIn, onToggleFa
       notes: user.notes,
       remark: user.remark,
       tags: user.tags,
+      website: user.website,
       owner: user.owner,
       vote: user.upvoteDifference,
       copyCount: user.copyCount,
@@ -67,18 +68,14 @@ const CommunityCardComponent = ({ data: user, isFavorite, isLoggedIn, onToggleFa
   return (
     <BasePromptCard
       title={
-        <h3 className={clsx(styles.cardTitle, styles.clampLines, styles.clamp2)}>
-          <Link href={`/community-prompt?id=${user.id}`} className={styles.showcaseCardLink} onClick={(e) => e.stopPropagation()}>
-            {user.title}
-          </Link>
-        </h3>
+        <CardTitle href={`/community-prompt?id=${user.id}`}>{user.title}</CardTitle>
       }
-      titleExtra={
-        <span style={{ fontSize: 11, color: "var(--site-color-text-tertiary)", display: "inline-flex", alignItems: "center", gap: 4, maxWidth: 96, minWidth: 0 }} title={user.owner}>
+      titleExtra={user.owner && (
+        <span className={styles.cardAuthor} title={user.owner}>
           <UserOutlined style={{ flexShrink: 0 }} />
-          <span className={styles.cardOwnerName}>{user.owner}</span>
+          <bdi className={styles.cardOwnerName}>{user.owner}</bdi>
         </span>
-      }
+      )}
       footer={
         <>
           <Flex align="center" gap={4} style={{ minWidth: 0 }}>
@@ -113,7 +110,7 @@ const CommunityCardComponent = ({ data: user, isFavorite, isLoggedIn, onToggleFa
           </Flex>
         </>
       }
-      onCardClick={handleCardClick}>
+      onCardClick={onOpenModal ? handleCardClick : undefined}>
       <PromptRemark remark={user.remark} />
       <div className={hasRemark ? styles.promptBodyAfterRemark : undefined}>
         <ClampBox>
@@ -125,7 +122,7 @@ const CommunityCardComponent = ({ data: user, isFavorite, isLoggedIn, onToggleFa
       {(Boolean(user.tags?.length) || user.website) && (
         <Flex justify="space-between" align="center" gap={8} style={{ marginTop: "auto" }}>
           <div style={{ flex: 1, minWidth: 0, overflow: "hidden" }}>
-            {user.tags && <PromptCardTag tags={user.tags} maxVisible={2} />}
+            {user.tags && <PromptCardTag tags={user.tags} clickable={filterableTags} maxVisible={2} />}
           </div>
           <PromptSourceLink href={user.website} />
         </Flex>

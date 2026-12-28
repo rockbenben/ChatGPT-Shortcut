@@ -4,6 +4,7 @@ import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
 import { AuthProvider } from "@site/src/components/AuthContext";
 import { AppFeedbackProvider } from "@site/src/contexts/AppFeedbackContext";
 import { antdThemeFor } from "./antdTokens.mjs";
+import { useKeyboardViewport } from "@site/src/hooks/useKeyboardViewport";
 
 // 明暗双主题 + zero-runtime 静态样式。
 // token 本体在 ./antdTokens.mjs（与 scripts/genAntdCss.mjs 共用），静态样式
@@ -26,6 +27,7 @@ function getInitialDark(): boolean {
 }
 
 export default function Root({ children }) {
+  useKeyboardViewport();
   const [isDarkMode, setIsDarkMode] = useState(getInitialDark);
 
   useLayoutEffect(() => {
