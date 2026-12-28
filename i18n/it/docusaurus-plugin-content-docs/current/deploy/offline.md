@@ -62,7 +62,7 @@ I dati di ogni utente sono salvati nel localStorage del **proprio browser**, ind
 :::caution[Attenzione]
 
 - La memoria locale del browser ha un limite di circa 5MB, sufficiente per l'uso quotidiano.
-- Cancellare i dati del browser fa perdere i dati personali: consigliamo di eseguire backup periodici con "Il mio account → Gestione Dati → Esporta dati".
+- Cancellare i dati del browser fa perdere i dati personali: consigliamo di eseguire backup periodici con "Il mio account → Gestione Dati → Esporta".
 - Cambiando computer o browser i dati vanno importati di nuovo.
 - **Nella versione offline "Svuota cache" elimina in modo permanente tutti i dati di questo browser** (preferiti, prompt, tag, ordinamento, nickname), senza possibilità di recupero. La semantica è diversa dalla "Svuota cache" della versione online, che si limita a risincronizzare. Prima dell'operazione esporta un backup.
 
@@ -153,7 +153,7 @@ La versione offline non ha un sistema di account, ma mantiene la pagina "Il mio 
 
 ### Esportare
 
-Vai a "Il mio account → Gestione Dati → Esporta dati" per esportare preferiti personali e prompt creati in un file JSON. Il file esportato contiene prompt, preferiti, ordinamento, tag personalizzati e appartenenza ai tag.
+Vai a "Il mio account → Gestione Dati → Esporta" per esportare preferiti personali e prompt creati in un file JSON. Il file esportato contiene prompt, preferiti, ordinamento, tag personalizzati e appartenenza ai tag.
 
 ### Importare
 
@@ -192,11 +192,11 @@ Le seguenti operazioni causano la perdita dei dati personali:
 - cambio di computer o browser
 - clic su "Svuota tutta la cache" in "Il mio account → Gestione Dati" (nella versione offline elimina direttamente tutti i dati locali)
 
-Consigliamo di fare backup periodici dei dati importanti in file JSON tramite "Il mio account → Gestione Dati → Esporta dati".
+Consigliamo di fare backup periodici dei dati importanti in file JSON tramite "Il mio account → Gestione Dati → Esporta".
 
 ### Si possono condividere i prompt personalizzati nel team?
 
-Sì. Una persona esporta il file JSON e gli altri membri lo importano da "Il mio account → Gestione Dati → Importa dati": la deduplicazione avviene automaticamente per titolo e l'importazione dei prompt presenti nei file altrui non sovrascrive le voci con lo stesso nome già presenti.
+Sì. Una persona esporta il file JSON e gli altri membri lo importano da "Il mio account → Gestione Dati → Importa": la deduplicazione avviene automaticamente per titolo e l'importazione dei prompt presenti nei file altrui non sovrascrive le voci con lo stesso nome già presenti.
 
 ### Come aggiornare la libreria dei prompt?
 

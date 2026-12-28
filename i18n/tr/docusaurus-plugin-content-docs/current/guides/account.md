@@ -10,15 +10,17 @@ AiShort giriş yapmadan da çalışır — ancak **giriş yaptıktan sonra** be�
 
 ## Giriş Yöntemleri
 
-Ana sayfanın sağ üst köşesindeki "**Giriş Yap**"a tıklayarak giriş penceresini açın: iki yöntem ve ek olarak tek tıkla Google girişi sunulur.
+Ana sayfanın üst kısmındaki "**Giriş Yap**"a tıklayarak giriş penceresini açın: iki yöntem ve ek olarak tek tıkla Google girişi sunulur.
 
 ### Şifre ile Giriş
 
 **Kullanıcı adı veya kayıtlı e-posta** ve şifreyle giriş yapın. Şifrenizi unuttuysanız giriş alanının altındaki "Şifremi unuttum?"a tıklayın.
 
+Giriş yöntemini değiştirdiğinizde girdiğiniz kullanıcı adı veya e-posta adresi korunur. Şifreyi sıfırlamak için kayıtlı ve geçerli bir e-posta adresi gerekir.
+
 ### Şifresiz Giriş
 
-1. "**Şifresiz Giriş**"e geçin ve kayıtlı e-postanızı girin (kullanıcı adı da kabul edilir)
+1. **E-posta linki** seçeneğine geçin ve kayıtlı e-posta adresinizi veya kullanıcı adınızı girin.
 2. "**Giriş Bağlantısı Al**"a tıklayın — giriş bağlantısı e-postanıza gönderilir
 3. E-postadaki bağlantıyı açarak giriş yapın
 
@@ -33,14 +35,14 @@ Giriş penceresinin altındaki Google düğmesine tıklayın ve açılan pencere
 ## Hesap Oluşturma
 
 1. Giriş penceresinde "**Hemen Kaydol**"a tıklayarak kayıt sekmesine geçin
-2. Kullanıcı adı, e-posta ve şifre girin; "Kullanım Koşulları" ve "Gizlilik Politikası"nı kabul edin
+2. Kullanıcı adınızı, e-posta adresinizi ve şifrenizi girin. Hizmet Şartları’nı ve Gizlilik Politikası’nı kabul etmek için kutuyu işaretleyin.
 3. "Kayıt Ol"a tıklayın — başarılı kayıttan sonra otomatik olarak giriş yapılır
 
 ![](/img/docs/account-register.png)
 
 ## "Hesabım" Sayfası
 
-Girişten sonra sağ üstteki ayarlar menüsünden "**Hesabım**"a gidin (doğrudan `/user` adresini de açabilirsiniz). Sayfa üç bölümden oluşur:
+Girişten sonra üstteki ayarlar menüsünden "**Hesabım**"a gidin (doğrudan `/user` adresini de açabilirsiniz). Sayfa üç bölümden oluşur:
 
 - **Hesap kartı**: avatar (kullanıcı adının ilk harfi), kullanıcı adı, e-posta ve hesap türü (Google hesabı / e-posta hesabı)
 - **Seviye kartı**: mevcut seviye, yükselme ilerlemesi ve sonraki seviye ipucu
@@ -81,7 +83,7 @@ Seviye kartı mevcut seviyeyi ve "sonraki seviye için N tane daha paylaşın" b
 
 ### Güvenlik Ayarları
 
-- **Şifre Değiştir** — şifre değiştirme penceresi açılır; e-posta hesapları önce mevcut şifreyi girmelidir, Google hesapları doğrudan yeni şifre belirler
+- **Şifre → Düzenle** — şifre değiştirme penceresi açılır; e-posta hesapları önce mevcut şifreyi girmelidir, Google hesapları doğrudan yeni şifre belirler
 - **Şifremi unuttum?** — kayıtlı e-postayı girin, "Sıfırlama E-postası Gönder"e tıklayın ve e-postadaki bağlantıyı izleyin
 - **Çıkış** — bu cihazdaki oturumu kapatır ve yerel oturum önbelleğini temizler
 

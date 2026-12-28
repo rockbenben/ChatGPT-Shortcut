@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "আপনার অ্যাকাউন্ট দেখতে সাইন ইন করুন"
   },
+  "action.preview": {
+    "message": "পূর্বরূপ"
+  },
   "action.add": {
     "message": "যোগ করুন"
   },
@@ -24,7 +27,7 @@
     "message": "বন্ধ করুন"
   },
   "action.convertToPrivate": {
-    "message": "ব্যক্তিগতে রূপান্তর করুন"
+    "message": "ব্যক্তিগত কপি রাখুন"
   },
   "action.copy": {
     "message": "কপি"
@@ -78,7 +81,7 @@
     "message": "রিসেট ইমেল পাঠান"
   },
   "action.share": {
-    "message": "শেয়ার করুন"
+    "message": "লিংক শেয়ার করুন"
   },
   "action.showTags": {
     "message": "ট্যাগ দেখান"
@@ -132,13 +135,13 @@
     "message": "সাফ করা নিশ্চিত করুন"
   },
   "button.export": {
-    "message": "ডেটা রপ্তানি করুন"
+    "message": "রপ্তানি করুন"
   },
   "button.exportPrompts": {
     "message": "প্রম্পট রপ্তানি করুন"
   },
   "button.import": {
-    "message": "ডেটা আমদানি করুন"
+    "message": "আমদানি করুন"
   },
   "button.importPrompts": {
     "message": "প্রম্পট আমদানি করুন"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "নেটওয়ার্ক বা পরিষেবা সাময়িকভাবে অনুপলব্ধ। একটু পরে আবার চেষ্টা করুন।"
   },
-  "community.heading": {
-    "message": "AI প্রম্পট সম্প্রদায়"
-  },
   "community.loading": {
     "message": "লোড হচ্ছে..."
   },
@@ -201,13 +201,10 @@
     "message": "প্রম্পট পাওয়া যায়নি"
   },
   "community.notFoundDesc": {
-    "message": "এই প্রম্পটটি মুছে ফেলা হয়েছে বা ব্যক্তিগত হিসাবে সেট করা হয়েছে"
+    "message": "প্রম্পটটি হয়তো মুছে ফেলা হয়েছে বা ব্যক্তিগত করা হয়েছে"
   },
   "community.seoSuffix": {
     "message": "কমিউনিটি প্রম্পট"
-  },
-  "community.tagline": {
-    "message": "ব্যবহারকারীদের শেয়ার করা AI প্রম্পট। সর্বশেষ বা সর্বাধিক পছন্দ অনুসারে সাজান, অনুসন্ধান ও ফিল্টার সমর্থিত; লগইন করার পর পছন্দ ও সংরক্ষণ করুন।"
   },
   "community.title": {
     "message": "এআই প্রম্পট কমিউনিটি | আবিষ্কার এবং শেয়ার"
@@ -239,6 +236,9 @@
   "faq.usage.q": {
     "message": "এই প্রম্পট কীভাবে ব্যবহার করব?"
   },
+  "feedback.maintainer": {
+    "message": "রক্ষণাবেক্ষণকারী"
+  },
   "feedback.description": {
     "message": "আপনার মতামত আমাদের কাছে গুরুত্বপূর্ণ!"
   },
@@ -248,20 +248,14 @@
   "feedback.responseTime": {
     "message": "সাধারণত ২৪ ঘণ্টার মধ্যে উত্তর"
   },
-  "feedback.spec_label": {
-    "message": "উন্মুক্ত চ্যানেল"
-  },
-  "feedback.subtitle": {
-    "message": "বাগ রিপোর্ট, ফিচার অনুরোধ, ব্যবহারের প্রশ্ন—সব মত স্বাগত"
-  },
   "feedback.title": {
     "message": "প্রতিক্রিয়া ও পরামর্শ"
   },
   "feedback.type.bug": {
-    "message": "বাগ রিপোর্ট"
+    "message": "সমস্যা জানান"
   },
   "feedback.type.help": {
-    "message": "সাহায্য"
+    "message": "ব্যবহারের সহায়তা"
   },
   "feedback.type.suggestion": {
     "message": "পরামর্শ"
@@ -281,14 +275,17 @@
   "filter.operator.any.tip": {
     "message": "যেকোনো একটি নির্বাচিত ট্যাগের সাথে মিলে এমন প্রম্পট দেখান"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} এবং আরো"
-  },
   "homepage.description": {
     "message": "এআই এর অপ্রাসঙ্গিক উত্তরে হতাশ? AiShort লেখা, কোডিং এবং অনুবাদের জন্য ব্যবহারিক টেমপ্লেট দেয়। এক ক্লিকে কপি করুন এবং দক্ষতা দ্বিগুণ করুন!"
   },
+  "homepage.allPrompts": {
+    "message": "সব প্রম্পট"
+  },
+  "homepage.featured": {
+    "message": "নির্বাচিত প্রম্পট"
+  },
   "homepage.slogan": {
-    "message": "নির্বাচিত AI প্রম্পট, এক ক্লিকে প্রস্তুত"
+    "message": "সঠিক প্রম্পটে AI বুঝুক আপনার মনের কথা"
   },
   "homepage.title": {
     "message": "ChatGPT, Claude, Gemini-এর জন্য AI প্রম্পট লাইব্রেরি"
@@ -318,10 +315,13 @@
     "message": "অনুগ্রহ করে আপনার রিসেট কোড লিখুন"
   },
   "input.search.placeholder": {
-    "message": "লেখা, অনুবাদ…"
+    "message": "প্রম্পট খুঁজুন"
   },
-  "label.agree": {
-    "message": "সম্মত"
+  "label.agreement": {
+    "message": "আমি {terms} ও {privacy} মেনে নিচ্ছি"
+  },
+  "label.optional": {
+    "message": "ঐচ্ছিক"
   },
   "label.promptContent": {
     "message": "প্রম্পট বিষয়বস্তু"
@@ -333,10 +333,10 @@
     "message": "ব্যবহার"
   },
   "label.promptTitle": {
-    "message": "প্রম্পটের নাম"
+    "message": "নাম"
   },
   "label.sharePrompt": {
-    "message": "কমিউনিটি পেজে শেয়ার করুন — অন্যরা এটি দেখতে ও সংরক্ষণ করতে পারবে"
+    "message": "কমিউনিটিতে প্রকাশ করুন"
   },
   "label.shareStatePrivate": {
     "message": "শুধু আপনি দেখতে পাবেন"
@@ -389,6 +389,9 @@
   "link.terms": {
     "message": "পরিষেবার শর্তাবলী"
   },
+  "login.or": {
+    "message": "অথবা"
+  },
   "login.google.button": {
     "message": "Google দিয়ে লগইন করুন"
   },
@@ -405,10 +408,10 @@
     "message": "ইতিমধ্যে একটি অ্যাকাউন্ট আছে?"
   },
   "login.method.code": {
-    "message": "পাসওয়ার্ডহীন লগইন"
+    "message": "ইমেল লিঙ্ক"
   },
   "login.method.password": {
-    "message": "পাসওয়ার্ড লগইন"
+    "message": "পাসওয়ার্ড"
   },
   "login.passwordless.info": {
     "message": "একটি লগইন লিঙ্ক আপনার ইমেলে পাঠানো হবে, লগইন করতে ক্লিক করুন"
@@ -426,7 +429,7 @@
     "message": "আরও প্রিমিয়াম প্রম্পট অন্বেষণ করতে লগইন করুন"
   },
   "login.title.forgotPassword": {
-    "message": "পাসওয়ার্ড পুনরুদ্ধার করুন"
+    "message": "পাসওয়ার্ড রিসেট করুন"
   },
   "login.title.register": {
     "message": "কমিউনিটিতে যোগ দিন"
@@ -444,7 +447,7 @@
     "message": "প্রম্পট জমা দিতে ব্যর্থ, অনুগ্রহ করে পরে আবার চেষ্টা করুন"
   },
   "message.addPrompt.success": {
-    "message": "প্রম্পট জমা হয়েছে — একদম আমার সংগ্রহ-এর উপরে এটি পাবেন"
+    "message": "প্রম্পটটি «আমার সংগ্রহ»-এ যোগ করা হয়েছে"
   },
   "message.cache.clearError": {
     "message": "ক্যাশ সাফ করতে ব্যর্থ, অনুগ্রহ করে পরে আবার চেষ্টা করুন"
@@ -459,16 +462,13 @@
     "message": "রূপান্তর করতে ব্যর্থ হয়েছে, অনুগ্রহ করে পরে আবার চেষ্টা করুন"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "ব্যক্তিগত প্রম্পট তৈরি হয়েছে, কিন্তু মূল পছন্দসই সরানো যায়নি। ডুপ্লিকেট এড়াতে এটি নিজে মুছে ফেলুন।"
+    "message": "ব্যক্তিগত কপি রাখা হয়েছে। মূল প্রম্পটটি পছন্দের তালিকা থেকে নিজে সরান"
   },
   "message.convertToPrivate.success": {
-    "message": "ব্যক্তিগত প্রম্পটে রূপান্তর করা হয়েছে"
+    "message": "প্রম্পটের ব্যক্তিগত কপি রাখা হয়েছে"
   },
   "message.copied": {
     "message": "কপি করা হয়েছে"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "আপনি কি নিশ্চিত যে আপনি এই প্রম্পটটি মুছতে চান?"
   },
   "message.deletePrompt.confirm.title": {
     "message": "মুছে ফেলা নিশ্চিত করুন"
@@ -522,34 +522,31 @@
     "message": "আমদানি করা হয়েছে"
   },
   "message.loadFailed": {
-    "message": "ডেটা লোড করতে ব্যর্থ, অনুগ্রহ করে পরে আবার চেষ্টা করুন"
+    "message": "লোড করা যায়নি"
   },
   "message.logout.confirm.content": {
     "message": "আপনি কি নিশ্চিত যে আপনি লগআউট করতে চান?"
-  },
-  "message.logout.confirm.title": {
-    "message": "লগআউট নিশ্চিত করুন"
   },
   "message.noComments": {
     "message": "এখনও কোনো মন্তব্য নেই, প্রথম মন্তব্যকারী হোন"
   },
   "message.noFavorites": {
-    "message": "এখনও কোনো পছন্দ নেই, আপনার পছন্দের প্রম্পট খুঁজুন"
+    "message": "পছন্দের তালিকা খালি"
   },
   "message.noPrompts": {
-    "message": "এখনও কোনো প্রম্পট নেই, একটি তৈরি করুন"
+    "message": "এখনও কোনো প্রম্পট তৈরি করেননি"
   },
   "message.noSpaceItems": {
-    "message": "এখনও কিছু নেই — একটি প্রম্পট তৈরি করুন বা পছন্দ করুন"
+    "message": "এখনও কোনো প্রম্পট তৈরি করেননি বা পছন্দের তালিকায় যোগ করেননি"
   },
   "message.spaceConflict": {
     "message": "অন্য ডিভাইসের পরিবর্তনগুলো লোড হয়েছে। আবার চেষ্টা করুন।"
   },
   "message.orderSaveFailed": {
-    "message": "বিন্যাস সংরক্ষণে ব্যর্থ, অনুগ্রহ করে পরে আবার চেষ্টা করুন"
+    "message": "ক্রম সংরক্ষণ করা যায়নি। পরে আবার চেষ্টা করুন"
   },
   "message.orderSaved": {
-    "message": "বিন্যাস সংরক্ষিত হয়েছে"
+    "message": "ক্রম সংরক্ষিত হয়েছে"
   },
   "message.postComment.error": {
     "message": "মন্তব্য পাঠাতে ব্যর্থ হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "ব্যবহারকারীর নাম আপডেট হয়েছে"
   },
-  "modal.clearCache.title": {
-    "message": "ক্যাশ সাফ করবেন?"
-  },
   "modal.clearCache.warning": {
     "message": "সাফ করলে সমস্ত ডেটা পুনরায় লোড হবে।"
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "পাসওয়ার্ড ভুলে গেছেন"
-  },
-  "myCollection.header.subtitle": {
-    "message": "আপনার তৈরি প্রম্পট, পছন্দ এবং কাস্টম ট্যাগ পরিচালনা করুন"
   },
   "myCollection.header.title": {
     "message": "আমার সংগ্রহ"
@@ -644,8 +635,11 @@
   "myspace.assignTag": {
     "message": "ট্যাগ বরাদ্দ করুন"
   },
+  "myspace.fallbackFailed": {
+    "message": "আপনার সংগ্রহে কোনো মিল পাওয়া যায়নি। পরামর্শগুলো লোড করা যায়নি।"
+  },
   "myspace.fallbackHint": {
-    "message": "কোনো ফলাফল মেলেনি। আপনার জন্য সুপারিশ:"
+    "message": "আপনার সংগ্রহে কিছু মেলেনি। এই প্রম্পটগুলো দেখুন"
   },
   "myspace.filter.all": {
     "message": "সব"
@@ -681,16 +675,16 @@
     "message": "আমার সংগ্রহ"
   },
   "noResults.description": {
-    "message": "অন্য কীওয়ার্ড চেষ্টা করুন, বা ট্যাগ ফিল্টার সাফ করুন"
+    "message": "অন্য শব্দ দিয়ে খুঁজুন বা ফিল্টার সাফ করুন"
   },
   "noResults.title": {
-    "message": "মিলিত প্রম্পট পাওয়া যায়নি"
+    "message": "কোনো প্রম্পট মেলেনি"
   },
   "placeholder.clear": {
     "message": "মুছুন"
   },
   "placeholder.comment": {
-    "message": "এখানে মন্তব্য লিখুন... মার্কডাউন এবং HTML সিনট্যাক্স সমর্থিত"
+    "message": "মন্তব্য লিখুন… Markdown সমর্থিত"
   },
   "placeholder.confirmPassword": {
     "message": "নতুন পাসওয়ার্ড নিশ্চিত করুন"
@@ -711,16 +705,16 @@
     "message": "পাসওয়ার্ড"
   },
   "placeholder.promptContent": {
-    "message": "এখানে বিস্তারিত প্রম্পট বিষয়বস্তু লিখুন..."
+    "message": "[সম্পন্ন কাজ] থেকে ফলাফল ও পরবর্তী পদক্ষেপসহ সাপ্তাহিক প্রতিবেদন তৈরি করুন।"
   },
   "placeholder.promptNotes": {
-    "message": "প্রম্পটের উৎস, অন্য ভাষার সংস্করণ বা সম্পূরক নোট (ঐচ্ছিক)"
+    "message": "উৎস বা বাড়তি তথ্য"
   },
   "placeholder.promptRemark": {
-    "message": "সংক্ষেপে এই প্রম্পটটি কীভাবে ব্যবহার করবেন তা বর্ণনা করুন (ঐচ্ছিক)"
+    "message": "সপ্তাহের কাজের সারাংশ"
   },
   "placeholder.promptTitle": {
-    "message": "আপনার প্রম্পটের নাম দিন"
+    "message": "সাপ্তাহিক রিপোর্ট সহায়ক"
   },
   "placeholder.resetPassword.code": {
     "message": "রিসেট কোড"
@@ -731,17 +725,29 @@
   "placeholder.usernameOrEmail": {
     "message": "ব্যবহারকারীর নাম/ইমেল"
   },
+  "prompt.createPrivate": {
+    "message": "ব্যক্তিগতভাবে তৈরি করুন"
+  },
+  "prompt.publicHint": {
+    "message": "সবাই এই প্রম্পট দেখতে ও পছন্দের তালিকায় যোগ করতে পারবেন"
+  },
+  "prompt.privateHint": {
+    "message": "শুধু আপনিই এই প্রম্পট দেখতে পারবেন"
+  },
+  "prompt.createPublic": {
+    "message": "তৈরি ও প্রকাশ করুন"
+  },
   "prompt.authorNote": {
     "message": "লেখকের নোট"
   },
-  "prompt.charsLabel": {
-    "message": "অক্ষর"
+  "prompt.charCount": {
+    "message": "{count}টি অক্ষর"
   },
   "prompt.content": {
     "message": "প্রম্পট বিষয়বস্তু"
   },
   "prompt.copyFilled": {
-    "message": "পূরণকৃত কপি করুন"
+    "message": "পূর্ণ প্রম্পট কপি করুন"
   },
   "prompt.private": {
     "message": "ব্যক্তিগত"
@@ -933,7 +939,7 @@
     "message": "লেখা সহায়ক"
   },
   "showcase.usersList.noResult": {
-    "message": "কোনো ফলাফল পাওয়া যায়নি, অন্য কীওয়ার্ড চেষ্টা করুন"
+    "message": "কিছু মেলেনি। অন্য শব্দ দিয়ে খুঁজুন"
   },
   "sidebar.related": {
     "message": "সম্পর্কিত প্রম্পট"
@@ -1287,7 +1293,7 @@
     "message": "এক্সপোর্ট করার মতো কোনো প্রম্পট বা পছন্দের আইটেম নেই"
   },
   "userPage.export.summary": {
-    "message": "{prompts}টি প্রম্পট এবং {favorites}টি পছন্দের তালিকা JSON হিসেবে এক্সপোর্টের জন্য প্রস্তুত"
+    "message": "{prompts}টি প্রম্পট ও পছন্দের তালিকায় থাকা {favorites}টি প্রম্পট JSON ফাইলে রপ্তানির জন্য প্রস্তুত"
   },
   "userPage.import.dropHint": {
     "message": "JSON ফাইল ইম্পোর্ট করতে ছেড়ে দিন"
@@ -1299,7 +1305,7 @@
     "message": "বর্তমান"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "সর্বোচ্চ স্তর"
   },
   "userPage.level.needMore": {
     "message": "আনলক করতে আরও {count}টি শেয়ার করুন"
@@ -1311,7 +1317,7 @@
     "message": "প্রকাশ্যে শেয়ার করা প্রম্পটের সংখ্যার ভিত্তিতে স্তর স্বয়ংক্রিয়ভাবে বাড়ে"
   },
   "userPage.level.sharedCount": {
-    "message": "{count}টি প্রম্পট প্রকাশ্যে শেয়ার করা হয়েছে"
+    "message": "প্রকাশিত প্রম্পট ({count})"
   },
   "userPage.level.unlocked": {
     "message": "আনলক করা হয়েছে"
@@ -1353,7 +1359,7 @@
     "message": "ব্যবহারের আগে আপনাকে অবশ্যই পরিষেবার শর্তাবলী এবং গোপনীয়তা নীতিতে সম্মত হতে হবে"
   },
   "validation.comment.maxLength": {
-    "message": "মন্তব্যের বিষয়বস্তু ২০০০ অক্ষরের বেশি হওয়া উচিত নয়"
+    "message": "মন্তব্য সর্বোচ্চ ২০০০ অক্ষরের হতে পারে"
   },
   "validation.comment.required": {
     "message": "অনুগ্রহ করে মন্তব্যের বিষয়বস্তু লিখুন"
@@ -1383,7 +1389,7 @@
     "message": "অনুগ্রহ করে প্রম্পট বিষয়বস্তু লিখুন"
   },
   "validation.promptTitle.required": {
-    "message": "অনুগ্রহ করে প্রম্পট শিরোনাম লিখুন"
+    "message": "প্রম্পটের নাম দিন"
   },
   "validation.replyRequired": {
     "message": "অনুগ্রহ করে উত্তরের বিষয়বস্তু লিখুন"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "লাইক করা হয়েছে"
+  },
+  "action.copyTranslation": {
+    "message": "অনুবাদ কপি করুন"
+  },
+  "draft.confirm": {
+    "message": "সংরক্ষণ না করা পরিবর্তনগুলো বাতিল করবেন?"
+  },
+  "draft.continue": {
+    "message": "সম্পাদনা চালিয়ে যান"
+  },
+  "draft.discard": {
+    "message": "পরিবর্তন বাতিল করুন"
+  },
+  "filter.all": {
+    "message": "সবগুলো"
+  },
+  "filter.any": {
+    "message": "যেকোনো একটি"
+  },
+  "filter.noMatch": {
+    "message": "এই ফিল্টারে কোনো ফল পাওয়া যায়নি"
+  },
+  "placeholder.clearAll": {
+    "message": "সব মুছুন"
+  },
+  "tag.required": {
+    "message": "ট্যাগের নাম লিখুন"
+  },
+  "tag.duplicate": {
+    "message": "এই নামে একটি ট্যাগ ইতিমধ্যেই আছে।"
   }
 }

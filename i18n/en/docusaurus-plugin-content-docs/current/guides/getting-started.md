@@ -28,7 +28,8 @@ Prompts that contain [placeholders] show a **Fill placeholders** bar above the c
 - Each placeholder gets its own input box — fill in as many as you need
 - Click a highlighted placeholder in the body to focus its input box
 - Once you've typed something, the copy button becomes **Copy filled prompt** — what you get is the finished, substituted version
-- Click **Clear** to wipe every value and go back to the original template
+- Copy from the bottom of the preview. Reopening it on the same page keeps your entries until you refresh. Use × to clear one field or **Clear all** for multiple fields.
+- When you fill in placeholders on your phone, the copy button stays at the bottom of the preview. Dismiss the keyboard to see the full description.
 
 Variable values only live on the current page: they aren't saved to your account and don't sync with the prompt.
 

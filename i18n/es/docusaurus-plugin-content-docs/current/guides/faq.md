@@ -86,9 +86,9 @@ No cambies de prompt sin más: ajusta primero por estas vías:
 ## ¿Cómo hago una copia de seguridad de mis prompts?
 
 1. Entra en «Mi Cuenta» → «Gestión de datos»
-2. Pulsa «Exportar datos» y el sistema genera y descarga automáticamente un archivo JSON
+2. Pulsa «Exportar» y el sistema genera y descarga automáticamente un archivo JSON
 
-La exportación incluye prompts, favoritos, orden y etiquetas personalizadas. Para restaurar, en «Gestión de datos» pulsa «Importar datos» o arrastra el archivo JSON (las reglas de combinación están en [Prompts personalizados → Importar prompts](./user-prompts#importar-prompts)).
+La exportación incluye prompts, favoritos, orden y etiquetas personalizadas. Para restaurar, en «Gestión de datos» pulsa «Importar» o arrastra el archivo JSON (las reglas de combinación están en [Prompts personalizados → Importar prompts](./user-prompts#importar-prompts)).
 
 > La importación de la versión online solo restaura prompts y favoritos; los campos de orden y etiquetas se conservan como copia de seguridad y no sobrescriben tu orden ni tus etiquetas actuales.
 

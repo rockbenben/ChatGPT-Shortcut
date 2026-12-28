@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "เข้าสู่ระบบเพื่อดูบัญชีของคุณ"
   },
+  "action.preview": {
+    "message": "ดูตัวอย่าง"
+  },
   "action.add": {
     "message": "เพิ่ม"
   },
@@ -24,7 +27,7 @@
     "message": "ปิด"
   },
   "action.convertToPrivate": {
-    "message": "แปลงเป็นส่วนตัว"
+    "message": "บันทึกเป็นส่วนตัว"
   },
   "action.copy": {
     "message": "คัดลอก"
@@ -78,7 +81,7 @@
     "message": "ส่งอีเมลรีเซ็ต"
   },
   "action.share": {
-    "message": "แชร์"
+    "message": "แชร์ลิงก์"
   },
   "action.showTags": {
     "message": "แสดงแท็ก"
@@ -132,13 +135,13 @@
     "message": "ยืนยันการล้าง"
   },
   "button.export": {
-    "message": "ส่งออกข้อมูล"
+    "message": "ส่งออก"
   },
   "button.exportPrompts": {
     "message": "ส่งออกพรอมต์"
   },
   "button.import": {
-    "message": "นำเข้าข้อมูล"
+    "message": "นำเข้า"
   },
   "button.importPrompts": {
     "message": "นำเข้าพรอมต์"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "เครือข่ายหรือบริการใช้งานไม่ได้ชั่วคราว กรุณาลองใหม่อีกครั้ง"
   },
-  "community.heading": {
-    "message": "ชุมชนพรอมต์ AI"
-  },
   "community.loading": {
     "message": "กำลังโหลด..."
   },
@@ -201,13 +201,10 @@
     "message": "ไม่พบพรอมต์"
   },
   "community.notFoundDesc": {
-    "message": "พรอมต์นี้อาจถูกลบหรือตั้งค่าเป็นส่วนตัว"
+    "message": "พรอมต์นี้อาจถูกลบหรือตั้งเป็นส่วนตัว"
   },
   "community.seoSuffix": {
     "message": "พรอมต์ชุมชน"
-  },
-  "community.tagline": {
-    "message": "พรอมต์ AI ที่ผู้ใช้แบ่งปัน เรียงตามล่าสุดหรือยอดถูกใจสูงสุด รองรับการค้นหาและกรอง เข้าสู่ระบบเพื่อกดถูกใจและบันทึก"
   },
   "community.title": {
     "message": "ชุมชนพรอมต์ AI | ค้นพบและแบ่งปันพรอมต์พรีเมียม"
@@ -239,6 +236,9 @@
   "faq.usage.q": {
     "message": "ใช้พรอมต์นี้อย่างไร?"
   },
+  "feedback.maintainer": {
+    "message": "ผู้ดูแล"
+  },
   "feedback.description": {
     "message": "ข้อเสนอแนะของคุณสำคัญมากสำหรับเรา!"
   },
@@ -248,20 +248,14 @@
   "feedback.responseTime": {
     "message": "มักตอบภายใน 24 ชั่วโมง"
   },
-  "feedback.spec_label": {
-    "message": "ข้อเสนอแนะสาธารณะ"
-  },
-  "feedback.subtitle": {
-    "message": "รายงานบั๊ก ข้อเสนอแนะฟีเจอร์ คำถามการใช้งาน—ยินดีต้อนรับทุกข้อความ"
-  },
   "feedback.title": {
     "message": "ข้อเสนอแนะและคำแนะนำ"
   },
   "feedback.type.bug": {
-    "message": "รายงานบั๊ก"
+    "message": "รายงานปัญหา"
   },
   "feedback.type.help": {
-    "message": "ความช่วยเหลือ"
+    "message": "วิธีใช้งาน"
   },
   "feedback.type.suggestion": {
     "message": "ข้อเสนอแนะ"
@@ -281,14 +275,17 @@
   "filter.operator.any.tip": {
     "message": "แสดงพรอมต์ที่ตรงกับแท็กที่เลือกอย่างน้อยหนึ่งรายการ"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} และอื่น ๆ"
-  },
   "homepage.description": {
     "message": "หงุดหงิดกับคำตอบ AI ที่ไม่เกี่ยวข้อง? AiShort มีเทมเพลตพรอมต์สำหรับการเขียน การเขียนโค้ด และการแปล!"
   },
+  "homepage.allPrompts": {
+    "message": "พรอมต์ทั้งหมด"
+  },
+  "homepage.featured": {
+    "message": "แนะนำ"
+  },
   "homepage.slogan": {
-    "message": "พรอมต์ AI ที่คัดสรรแล้ว พร้อมใช้ในคลิกเดียว"
+    "message": "พรอมต์ตรงใจ ให้ AI เข้าใจคุณมากขึ้น"
   },
   "homepage.title": {
     "message": "ไลบรารีพรอมต์ AI สำหรับ ChatGPT, Claude, Gemini"
@@ -318,10 +315,13 @@
     "message": "กรุณากรอกรหัสรีเซ็ต"
   },
   "input.search.placeholder": {
-    "message": "การเขียน การแปล…"
+    "message": "ค้นหาพรอมต์"
   },
-  "label.agree": {
-    "message": "ยอมรับ"
+  "label.agreement": {
+    "message": "ฉันยอมรับ{terms}และ{privacy}"
+  },
+  "label.optional": {
+    "message": "ไม่บังคับ"
   },
   "label.promptContent": {
     "message": "เนื้อหาพรอมต์"
@@ -330,13 +330,13 @@
     "message": "หมายเหตุ"
   },
   "label.promptRemark": {
-    "message": "หน้าที่/การใช้งาน"
+    "message": "จุดประสงค์"
   },
   "label.promptTitle": {
-    "message": "ชื่อพรอมต์"
+    "message": "ชื่อ"
   },
   "label.sharePrompt": {
-    "message": "แชร์ไปยังหน้าชุมชน ผู้อื่นสามารถดูและบันทึกได้"
+    "message": "เผยแพร่ในชุมชน"
   },
   "label.shareStatePrivate": {
     "message": "แสดงเฉพาะคุณเท่านั้น"
@@ -389,6 +389,9 @@
   "link.terms": {
     "message": "ข้อกำหนดการให้บริการ"
   },
+  "login.or": {
+    "message": "หรือ"
+  },
   "login.google.button": {
     "message": "เข้าสู่ระบบด้วย Google"
   },
@@ -405,10 +408,10 @@
     "message": "มีบัญชีแล้ว?"
   },
   "login.method.code": {
-    "message": "เข้าสู่ระบบแบบไม่ใช้รหัสผ่าน"
+    "message": "ลิงก์อีเมล"
   },
   "login.method.password": {
-    "message": "เข้าสู่ระบบด้วยรหัสผ่าน"
+    "message": "รหัสผ่าน"
   },
   "login.passwordless.info": {
     "message": "ลิงก์เข้าสู่ระบบจะถูกส่งไปยังอีเมลของคุณ คลิกเพื่อเข้าสู่ระบบ"
@@ -426,7 +429,7 @@
     "message": "เข้าสู่ระบบเพื่อสำรวจพรอมต์พรีเมียมเพิ่มเติม"
   },
   "login.title.forgotPassword": {
-    "message": "ลืมรหัสผ่าน"
+    "message": "รีเซ็ตรหัสผ่าน"
   },
   "login.title.register": {
     "message": "เข้าร่วมชุมชน"
@@ -444,7 +447,7 @@
     "message": "ไม่สามารถส่งพรอมต์ได้ โปรดลองอีกครั้ง"
   },
   "message.addPrompt.success": {
-    "message": "ส่งพรอมต์แล้ว คุณจะพบรายการนี้ที่ด้านบนสุดของ คอลเลกชันของฉัน"
+    "message": "สร้างพรอมต์แล้ว"
   },
   "message.cache.clearError": {
     "message": "ล้างแคชล้มเหลว โปรดลองอีกครั้ง"
@@ -459,16 +462,13 @@
     "message": "การแปลงล้มเหลว กรุณาลองอีกครั้งในภายหลัง"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "สร้างพรอมต์ส่วนตัวแล้ว แต่ไม่สามารถลบรายการโปรดเดิมได้ กรุณาลบด้วยตนเองเพื่อไม่ให้ซ้ำ"
+    "message": "บันทึกพรอมต์ส่วนตัวแล้ว โปรดลบรายการโปรดเดิมด้วยตนเองเพื่อไม่ให้ซ้ำ"
   },
   "message.convertToPrivate.success": {
-    "message": "แปลงเป็นพรอมต์ส่วนตัวแล้ว"
+    "message": "บันทึกเป็นพรอมต์ส่วนตัวแล้ว"
   },
   "message.copied": {
     "message": "คัดลอกแล้ว"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "คุณแน่ใจหรือไม่ว่าต้องการลบพรอมต์นี้?"
   },
   "message.deletePrompt.confirm.title": {
     "message": "ยืนยันการลบ"
@@ -522,34 +522,31 @@
     "message": "นำเข้าแล้ว"
   },
   "message.loadFailed": {
-    "message": "โหลดข้อมูลไม่สำเร็จ โปรดลองอีกครั้ง"
+    "message": "โหลดไม่สำเร็จ"
   },
   "message.logout.confirm.content": {
     "message": "คุณแน่ใจหรือไม่ว่าต้องการออกจากระบบ?"
-  },
-  "message.logout.confirm.title": {
-    "message": "ยืนยันออกจากระบบ"
   },
   "message.noComments": {
     "message": "ยังไม่มีความคิดเห็น เป็นคนแรกที่แสดงความคิดเห็นกันเถอะ"
   },
   "message.noFavorites": {
-    "message": "ยังไม่มีรายการโปรด ไปค้นหาพรอมต์ที่ชอบกันเถอะ"
+    "message": "ยังไม่มีรายการโปรด"
   },
   "message.noPrompts": {
-    "message": "ยังไม่มีพรอมต์ ไปสร้างกันเถอะ"
+    "message": "คุณยังไม่ได้สร้างพรอมต์"
   },
   "message.noSpaceItems": {
-    "message": "ยังไม่มีอะไร — สร้างพรอมต์หรือทำเครื่องหมายเป็นรายการโปรด"
+    "message": "ยังไม่มีพรอมต์หรือรายการโปรด"
   },
   "message.spaceConflict": {
     "message": "โหลดการเปลี่ยนแปลงจากอุปกรณ์อื่นแล้ว โปรดลองอีกครั้ง"
   },
   "message.orderSaveFailed": {
-    "message": "บันทึกการจัดเรียงล้มเหลว โปรดลองอีกครั้ง"
+    "message": "บันทึกลำดับไม่สำเร็จ โปรดลองอีกครั้ง"
   },
   "message.orderSaved": {
-    "message": "บันทึกการจัดเรียงแล้ว"
+    "message": "บันทึกลำดับแล้ว"
   },
   "message.postComment.error": {
     "message": "ส่งความคิดเห็นไม่สำเร็จ โปรดลองอีกครั้งในภายหลัง"
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "อัปเดตชื่อผู้ใช้แล้ว"
   },
-  "modal.clearCache.title": {
-    "message": "ยืนยันล้างแคช?"
-  },
   "modal.clearCache.warning": {
     "message": "หลังจากล้าง ข้อมูลทั้งหมดจะถูกโหลดใหม่"
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "ลืมรหัสผ่าน"
-  },
-  "myCollection.header.subtitle": {
-    "message": "จัดการพรอมต์ที่สร้าง รายการโปรด และแท็กที่กำหนดเอง"
   },
   "myCollection.header.title": {
     "message": "คอลเลกชันของฉัน"
@@ -644,8 +635,11 @@
   "myspace.assignTag": {
     "message": "กำหนดแท็ก"
   },
+  "myspace.fallbackFailed": {
+    "message": "ไม่พบผลลัพธ์ในคอลเลกชันของคุณ โหลดคำแนะนำไม่สำเร็จ"
+  },
   "myspace.fallbackHint": {
-    "message": "ไม่พบผลลัพธ์ที่ตรงกัน แนะนำสำหรับคุณ:"
+    "message": "ไม่พบผลลัพธ์ในคอลเลกชัน ลองใช้พรอมต์เหล่านี้"
   },
   "myspace.filter.all": {
     "message": "ทั้งหมด"
@@ -681,7 +675,7 @@
     "message": "คอลเลกชันของฉัน"
   },
   "noResults.description": {
-    "message": "ลองคำสำคัญอื่น หรือล้างตัวกรองแท็ก"
+    "message": "ลองใช้คำค้นอื่นหรือล้างตัวกรอง"
   },
   "noResults.title": {
     "message": "ไม่พบพรอมต์ที่ตรงกัน"
@@ -690,7 +684,7 @@
     "message": "ล้าง"
   },
   "placeholder.comment": {
-    "message": "พิมพ์ความคิดเห็นที่นี่... รองรับไวยากรณ์ Markdown และ HTML"
+    "message": "เขียนความคิดเห็น… รองรับ Markdown"
   },
   "placeholder.confirmPassword": {
     "message": "ยืนยันรหัสผ่านใหม่"
@@ -711,16 +705,16 @@
     "message": "รหัสผ่าน"
   },
   "placeholder.promptContent": {
-    "message": "พิมพ์เนื้อหาพรอมต์โดยละเอียดที่นี่..."
+    "message": "สรุป[งานที่ทำเสร็จในสัปดาห์นี้]เป็นรายงานประจำสัปดาห์ พร้อมระบุผลลัพธ์และแผนถัดไป"
   },
   "placeholder.promptNotes": {
-    "message": "แหล่งที่มาของพรอมต์, เวอร์ชันภาษาอื่น หรือหมายเหตุเพิ่มเติม (ไม่บังคับ)"
+    "message": "ที่มา เวอร์ชันภาษาอื่น หรือข้อมูลเพิ่มเติม"
   },
   "placeholder.promptRemark": {
-    "message": "อธิบายสั้นๆ เกี่ยวกับหน้าที่ของพรอมต์ (ไม่บังคับ)"
+    "message": "สรุปงานประจำสัปดาห์"
   },
   "placeholder.promptTitle": {
-    "message": "ตั้งชื่อให้พรอมต์ของคุณ"
+    "message": "ผู้ช่วยเขียนรายงาน"
   },
   "placeholder.resetPassword.code": {
     "message": "รหัสรีเซ็ต"
@@ -731,17 +725,29 @@
   "placeholder.usernameOrEmail": {
     "message": "ชื่อผู้ใช้/อีเมล"
   },
+  "prompt.createPrivate": {
+    "message": "สร้างแบบส่วนตัว"
+  },
+  "prompt.publicHint": {
+    "message": "ทุกคนสามารถดูและเพิ่มในรายการโปรดได้"
+  },
+  "prompt.privateHint": {
+    "message": "คุณเท่านั้นที่มองเห็น"
+  },
+  "prompt.createPublic": {
+    "message": "สร้างและเผยแพร่"
+  },
   "prompt.authorNote": {
     "message": "หมายเหตุของผู้เขียน"
   },
-  "prompt.charsLabel": {
-    "message": "ตัวอักษร"
+  "prompt.charCount": {
+    "message": "{count} ตัวอักษร"
   },
   "prompt.content": {
     "message": "เนื้อหาพรอมต์"
   },
   "prompt.copyFilled": {
-    "message": "คัดลอกที่กรอกแล้ว"
+    "message": "คัดลอกข้อความที่กรอกแล้ว"
   },
   "prompt.private": {
     "message": "ส่วนตัว"
@@ -933,7 +939,7 @@
     "message": "ช่วยเขียน"
   },
   "showcase.usersList.noResult": {
-    "message": "ไม่พบผลลัพธ์ ลองใช้คำค้นหาอื่น"
+    "message": "ไม่พบผลลัพธ์ ลองใช้คำค้นอื่น"
   },
   "sidebar.related": {
     "message": "พรอมต์ที่เกี่ยวข้อง"
@@ -1236,7 +1242,7 @@
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "อัปเดตล่าสุด{atDate}{byUser}",
+    "message": "อัปเดตล่าสุด {atDate} {byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
@@ -1299,7 +1305,7 @@
     "message": "ปัจจุบัน"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "ถึงระดับสูงสุดแล้ว"
   },
   "userPage.level.needMore": {
     "message": "แชร์อีก {count} รายการเพื่อปลดล็อก"
@@ -1311,7 +1317,7 @@
     "message": "ระดับจะเลื่อนขึ้นอัตโนมัติตามจำนวนพรอมต์ที่คุณแชร์เป็นสาธารณะ"
   },
   "userPage.level.sharedCount": {
-    "message": "แชร์พรอมต์สาธารณะแล้ว {count} รายการ"
+    "message": "พรอมต์ที่เผยแพร่ {count} รายการ"
   },
   "userPage.level.unlocked": {
     "message": "ปลดล็อกแล้ว"
@@ -1353,7 +1359,7 @@
     "message": "คุณต้องยอมรับข้อกำหนดการให้บริการและนโยบายความเป็นส่วนตัวก่อนใช้งาน"
   },
   "validation.comment.maxLength": {
-    "message": "เนื้อหาความคิดเห็นไม่ควรเกิน 2000 ตัวอักษร"
+    "message": "ความคิดเห็นยาวได้ไม่เกิน 2000 อักขระ"
   },
   "validation.comment.required": {
     "message": "กรุณากรอกเนื้อหาความคิดเห็น"
@@ -1383,7 +1389,7 @@
     "message": "กรุณากรอกเนื้อหาพรอมต์"
   },
   "validation.promptTitle.required": {
-    "message": "กรุณากรอกหัวข้อพรอมต์"
+    "message": "กรุณาระบุชื่อ"
   },
   "validation.replyRequired": {
     "message": "กรุณากรอกเนื้อหาตอบกลับ"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "บันทึกการกดชอบแล้ว"
+  },
+  "action.copyTranslation": {
+    "message": "คัดลอกคำแปล"
+  },
+  "draft.confirm": {
+    "message": "ทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกไหม"
+  },
+  "draft.continue": {
+    "message": "แก้ไขต่อ"
+  },
+  "draft.discard": {
+    "message": "ทิ้งการเปลี่ยนแปลง"
+  },
+  "filter.all": {
+    "message": "ตรงกับทุกแท็ก"
+  },
+  "filter.any": {
+    "message": "ตรงกับบางแท็ก"
+  },
+  "filter.noMatch": {
+    "message": "ไม่พบผลลัพธ์ที่ตรงกับตัวกรองนี้"
+  },
+  "placeholder.clearAll": {
+    "message": "ล้างทั้งหมด"
+  },
+  "tag.required": {
+    "message": "ป้อนชื่อแท็ก"
+  },
+  "tag.duplicate": {
+    "message": "มีแท็กชื่อนี้อยู่แล้ว"
   }
 }

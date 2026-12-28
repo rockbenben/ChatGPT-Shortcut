@@ -10,15 +10,17 @@ AiShort lässt sich auch ohne Anmeldung nutzen — **nach der Anmeldung** könne
 
 ## Anmeldemethoden
 
-Klicken Sie oben rechts auf der Startseite auf „**Anmelden**", um das Anmeldefenster zu öffnen: Es bietet zwei Methoden sowie die Anmeldung mit einem Klick über Google.
+Klicken Sie oben auf der Startseite auf „**Anmelden**", um das Anmeldefenster zu öffnen: Es bietet zwei Methoden sowie die Anmeldung mit einem Klick über Google.
 
 ### Passwort-Anmeldung
 
 Melden Sie sich mit **Benutzername oder registrierter E-Mail-Adresse** und Passwort an. Bei vergessenem Passwort klicken Sie unter dem Eingabefeld auf „Passwort vergessen".
 
+Beim Wechsel der Anmeldemethode bleibt der Benutzername oder die E-Mail-Adresse erhalten. Zum Zurücksetzen des Passworts ist eine gültige registrierte E-Mail-Adresse erforderlich.
+
 ### Passwortlose Anmeldung
 
-1. Wechseln Sie zu „**Passwortlose Anmeldung**" und geben Sie Ihre registrierte E-Mail-Adresse ein (Benutzername funktioniert ebenfalls)
+1. Wechseln Sie zu „**E-Mail-Link**" und geben Sie Ihre registrierte E-Mail-Adresse ein (Benutzername funktioniert ebenfalls)
 2. Klicken Sie auf „**Anmeldelink erhalten**" — ein Anmeldelink wird an Ihre E-Mail-Adresse gesendet
 3. Öffnen Sie den Link in der E-Mail, um sich anzumelden
 
@@ -40,7 +42,7 @@ Klicken Sie auf die Google-Schaltfläche unten im Anmeldefenster und erteilen Si
 
 ## Seite Mein Konto
 
-Nach der Anmeldung öffnen Sie oben rechts das Einstellungsmenü → „**Mein Konto**", um zur Kontoseite zu gelangen (Sie können auch direkt `/user` aufrufen). Die Seite besteht aus drei Teilen:
+Nach der Anmeldung öffnen Sie oben das Einstellungsmenü → „**Mein Konto**", um zur Kontoseite zu gelangen (Sie können auch direkt `/user` aufrufen). Die Seite besteht aus drei Teilen:
 
 - **Kontokarte**: Avatar (Anfangsbuchstabe des Benutzernamens), Benutzername, E-Mail-Adresse und Kontotyp (Google-Konto / E-Mail-Konto)
 - **Stufenkarte**: aktuelle Stufe, Fortschritt und Hinweis zur nächsten Stufe
@@ -81,7 +83,7 @@ Die Stufenkarte zeigt die aktuelle Stufe und den Fortschritt „Noch N teilen f�
 
 ### Sicherheitseinstellungen
 
-- **Passwort ändern** — öffnet das Fenster zum Passwortwechsel; E-Mail-Konten müssen zuerst das aktuelle Passwort eingeben, Google-Konten setzen direkt ein neues Passwort
+- **Passwort → Bearbeiten** — öffnet das Fenster zum Passwortwechsel; E-Mail-Konten müssen zuerst das aktuelle Passwort eingeben, Google-Konten setzen direkt ein neues Passwort
 - **Passwort vergessen** — geben Sie Ihre registrierte E-Mail-Adresse ein, klicken Sie auf „E-Mail zum Zurücksetzen senden" und folgen Sie dem Link in der E-Mail
 - **Abmelden** — meldet dieses Gerät ab und leert den lokalen Sitzungs-Cache
 

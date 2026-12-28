@@ -12,20 +12,22 @@ Dopo l'accesso puoi creare i tuoi prompt, salvarli nell'account e richiamarli qu
 
 1. Dopo l'accesso clicca il pulsante "**Crea prompt**" in cima alla pagina
 2. Compila il modulo nella finestra "Crea prompt":
-   - **Nome del prompt** (obbligatorio): dai un nome al prompt
+   - **Nome** (obbligatorio): dai un nome al prompt
    - **Contenuto del prompt** (obbligatorio): il testo del prompt; le parti tra parentesi quadre `[...]` vengono riconosciute come variabili
-   - **Utilizzo** (facoltativo): descrivi brevemente a cosa serve il prompt, massimo 100 caratteri
+   - **Uso** (facoltativo): descrivi brevemente a cosa serve il prompt, massimo 100 caratteri
    - **Note** (facoltativo): fonte, versioni in altre lingue o annotazioni aggiuntive, massimo 2000 caratteri
-3. Sotto il campo del contenuto vengono mostrati in tempo reale i **tag delle variabili**, il numero di caratteri e una stima dei token; se il contenuto è molto lungo ricevi un avviso per accorciarlo o suddividerlo
-4. L'interruttore di condivisione in fondo è attivo per default: disattivalo per rendere il prompt visibile solo a te
-5. Clicca "Crea prompt" per inviare
+3. Tocca il conteggio dei caratteri sotto il prompt per vedere le variabili e la stima dei token. Se il testo è molto lungo, compare un avviso automatico.
+4. L’opzione **Pubblica nella community** è attiva per impostazione predefinita. Disattivala per rendere il prompt visibile solo a te.
+5. In base alla visibilità scelta, conferma con **Crea e pubblica** o **Crea in privato**.
 
 ![Finestra di creazione di un prompt](/img/docs/user-prompts-create.png)
 
+Se chiudi o torni indietro senza salvare, puoi continuare a modificare o scartare le modifiche. Il browser potrebbe chiederti conferma.
+
 > 💡 **Esempio** — un prompt "Assistente per il report settimanale":
-> - **Nome del prompt**: Assistente per il report settimanale
+> - **Nome**: Assistente per il report settimanale
 > - **Contenuto del prompt**: Sei un assistente di scrittura professionale. Scrivi il report settimanale del mio lavoro partendo da queste note, con struttura chiara e punti salienti in evidenza: [attività completate questa settimana]
-> - **Utilizzo**: trasformare un elenco disordinato in un report settimanale strutturato
+> - **Uso**: trasformare un elenco disordinato in un report settimanale strutturato
 > - **Note**: lo uso ogni lunedì mattina
 
 ## Modificare un prompt
@@ -33,12 +35,22 @@ Dopo l'accesso puoi creare i tuoi prompt, salvarli nell'account e richiamarli qu
 Nella vista La Mia Collezione, clicca il pulsante di modifica (matita) sulla scheda di un prompt che hai creato per aprire la finestra "Modifica Prompt", dove puoi:
 
 - Modificare nome, contenuto, utilizzo e note
-- Attivare o disattivare la condivisione (pubblico/privato)
+- Per rendere privato il prompt, disattiva **Pubblica nella community**.
 - Cliccare "Salva" per aggiornare
 
 Se il prompt è già condiviso pubblicamente, le modifiche aggiornano anche il contenuto nella community.
 
 ![Interfaccia di modifica del prompt](/img/docs/user-prompts-edit.png)
+
+Sul telefono puoi scorrere i campi con la tastiera aperta. Il pulsante di invio resta visibile in basso.
+
+![Sul telefono puoi scorrere i campi con la tastiera aperta. Il pulsante di invio resta visibile in basso.](/img/docs/user-prompts-mobile.png)
+
+Sul telefono, il modulo mantiene la posizione quando cambi campo o nascondi la tastiera. Tocca il conteggio dei caratteri per mostrare o nascondere i dettagli.
+
+Durante il salvataggio non puoi modificare il contenuto o la visibilità. Se il salvataggio non riesce, entrambi vengono conservati e puoi modificarli e riprovare.
+
+![Salvataggio del prompt](/img/docs/user-prompts-saving.png)
 
 ## Eliminare un prompt
 
@@ -46,7 +58,7 @@ Nella vista La Mia Collezione, clicca il pulsante di eliminazione (cestino) sull
 
 ## Condividere nella community
 
-In creazione e modifica, l'interruttore di condivisione in fondo controlla la visibilità:
+L’opzione **Pubblica nella community** determina chi può vedere il prompt.
 
 - **Attivo (predefinito)**: il prompt compare nella pagina [Prompt della Community](./community); gli altri utenti possono vederlo, votarlo e salvarlo
 - **Disattivo**: prompt privato, visibile solo a te; accanto al titolo della scheda compare l'icona a lucchetto
@@ -57,14 +69,13 @@ Lo stato di condivisione si può cambiare in qualsiasi momento. I prompt pubblic
 
 Nel contenuto del prompt racchiudi tra parentesi quadre le parti che l'utente deve completare, ad esempio `[argomento]` o `[pubblico di riferimento]`:
 
-- In creazione e modifica vengono elencate come **tag delle variabili** sotto il campo di input
 - Nella pagina di dettaglio diventano campi "Compila variabili": dopo la compilazione puoi copiare direttamente il testo finale
 - Usa nomi di variabile brevi e chiari, facili da capire per chi userà il prompt
 
 ## Esportare un backup
 
 1. Vai a "Il mio account" → "Gestione Dati"
-2. Clicca il pulsante "**Esporta dati**"
+2. Clicca il pulsante "**Esporta**"
 3. Il sistema genera un file JSON e lo scarica automaticamente
 
 L'esportazione include:
@@ -80,7 +91,7 @@ Ti consigliamo di esportare periodicamente un backup per evitare perdite di dati
 Per importare prompt e preferiti da un file JSON:
 
 1. Vai a "Il mio account" → "Gestione Dati"
-2. Clicca il pulsante "Importa dati" e scegli il file, oppure trascina il file JSON direttamente su quella riga
+2. Clicca il pulsante "Importa" e scegli il file, oppure trascina il file JSON direttamente su quella riga
 3. Il sistema unisce i dati automaticamente:
    - **Stesso ID** di un prompt esistente: se il contenuto è cambiato viene aggiornato, se è identico viene saltato
    - **Nessun ID**: importato come nuovo prompt (con lo stato di condivisione indicato nel file; se assente, pubblico)
@@ -96,7 +107,7 @@ Flusso consigliato per condividere prompt all'interno di un team:
 
 1. **Filtrare e condividere**: dopo l'esportazione elimina manualmente i preferiti che non servono, oppure conserva solo i prompt da condividere, e invia il file ai membri del team
 2. **Importare**: i membri importano da "Il mio account → Gestione Dati"; i prompt con ID di altre persone diventano automaticamente privati e i dati di ciascuno restano indipendenti
-3. **Tutela della privacy**: l'importazione non pubblica nulla; quando serve rendere pubblico qualcosa, ogni membro attiva autonomamente l'interruttore di condivisione
+3. Controlla la visibilità prima di importare. Per mantenere privati i prompt senza ID, imposta `"share": false`.
 
 ## Documentazione correlata
 

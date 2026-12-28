@@ -10,15 +10,17 @@ AiShort se puede usar sin iniciar sesión, pero **con la sesión iniciada** pued
 
 ## Métodos de inicio de sesión
 
-Pulsa «**Iniciar sesión**» en la esquina superior derecha de la página de inicio para abrir la ventana de inicio de sesión. Ofrece dos modos y, además, el inicio de sesión con Google en un clic.
+Pulsa «**Iniciar sesión**» en la parte superior de la página de inicio para abrir la ventana de inicio de sesión. Ofrece dos modos y, además, el inicio de sesión con Google en un clic.
 
 ### Inicio de sesión con contraseña
 
 Inicia sesión con tu **nombre de usuario o correo registrado** junto con tu contraseña. Si olvidaste la contraseña, pulsa «Olvidé mi contraseña» debajo del campo.
 
+Al cambiar de método de inicio de sesión se conserva el nombre de usuario o correo introducido. Para restablecer la contraseña necesitas una dirección de correo válida registrada.
+
 ### Inicio de sesión sin contraseña
 
-1. Cambia a «**Inicio de sesión sin contraseña**» e introduce tu correo registrado (también admite nombre de usuario)
+1. Cambia a «**Por correo**» e introduce tu correo registrado (también admite nombre de usuario)
 2. Pulsa «**Obtener enlace de inicio de sesión**»: el enlace se envía a tu correo
 3. Abre el enlace del correo para iniciar sesión
 
@@ -40,7 +42,7 @@ Pulsa el botón de Google al pie de la ventana de inicio de sesión y completa l
 
 ## Página Mi Cuenta
 
-Con la sesión iniciada, pulsa el menú de ajustes de la esquina superior derecha → «**Mi Cuenta**» para entrar en la página de la cuenta (también puedes abrir `/user` directamente). La página se divide en tres partes:
+Con la sesión iniciada, pulsa el menú de ajustes de la página de inicio → «**Mi Cuenta**» para entrar en la página de la cuenta (también puedes abrir `/user` directamente). La página se divide en tres partes:
 
 - **Tarjeta de cuenta**: avatar (inicial del nombre de usuario), nombre de usuario, correo y tipo de cuenta (cuenta de Google / cuenta de correo)
 - **Tarjeta de nivel**: nivel actual, progreso de subida y pista sobre el siguiente nivel
@@ -81,7 +83,7 @@ La tarjeta de nivel muestra tu nivel actual y el progreso «comparte N más para
 
 ### Configuración de seguridad
 
-- **Cambiar contraseña** — abre la ventana de cambio; las cuentas de correo deben introducir primero la contraseña actual, mientras que las cuentas de Google solo definen la nueva contraseña
+- **Contraseña → Editar** — abre la ventana de cambio; las cuentas de correo deben introducir primero la contraseña actual, mientras que las cuentas de Google solo definen la nueva contraseña
 - **Olvidé mi contraseña** — introduce tu correo registrado, pulsa «Enviar correo de restablecimiento» y sigue el enlace del correo
 - **Cerrar sesión** — cierra la sesión en este dispositivo y limpia la caché de sesión local
 

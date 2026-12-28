@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "अपना अकाउंट देखने के लिए साइन इन करें"
   },
+  "action.preview": {
+    "message": "पूर्वावलोकन"
+  },
   "action.add": {
     "message": "जोड़ें"
   },
@@ -24,7 +27,7 @@
     "message": "बंद करें"
   },
   "action.convertToPrivate": {
-    "message": "निजी में बदलें"
+    "message": "निजी कॉपी सहेजें"
   },
   "action.copy": {
     "message": "कॉपी"
@@ -78,7 +81,7 @@
     "message": "रीसेट ईमेल भेजें"
   },
   "action.share": {
-    "message": "शेयर करें"
+    "message": "लिंक साझा करें"
   },
   "action.showTags": {
     "message": "टैग दिखाएं"
@@ -132,13 +135,13 @@
     "message": "साफ़ करने की पुष्टि करें"
   },
   "button.export": {
-    "message": "डेटा निर्यात करें"
+    "message": "निर्यात करें"
   },
   "button.exportPrompts": {
     "message": "प्रॉम्प्ट निर्यात करें"
   },
   "button.import": {
-    "message": "डेटा आयात करें"
+    "message": "आयात करें"
   },
   "button.importPrompts": {
     "message": "प्रॉम्प्ट आयात करें"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "नेटवर्क या सेवा अस्थायी रूप से उपलब्ध नहीं है। कृपया कुछ देर बाद फिर से प्रयास करें।"
   },
-  "community.heading": {
-    "message": "AI प्रॉम्प्ट समुदाय"
-  },
   "community.loading": {
     "message": "लोड हो रहा है..."
   },
@@ -201,13 +201,10 @@
     "message": "प्रॉम्प्ट नहीं मिला"
   },
   "community.notFoundDesc": {
-    "message": "यह प्रॉम्प्ट हटा दिया गया हो सकता है या निजी पर सेट किया गया हो सकता है"
+    "message": "हो सकता है कि प्रॉम्प्ट हटा दिया गया हो या निजी कर दिया गया हो"
   },
   "community.seoSuffix": {
     "message": "समुदाय प्रॉम्प्ट्स"
-  },
-  "community.tagline": {
-    "message": "उपयोगकर्ताओं द्वारा साझा किए गए AI प्रॉम्प्ट। नवीनतम या सबसे लोकप्रिय के अनुसार क्रमबद्ध करें, खोजें और फ़िल्टर करें; लॉगिन के बाद लाइक और सहेजें।"
   },
   "community.title": {
     "message": "AI प्रॉम्प्ट समुदाय | खोजें और साझा करें"
@@ -239,6 +236,9 @@
   "faq.usage.q": {
     "message": "मैं इस प्रॉम्प्ट का उपयोग कैसे करूँ?"
   },
+  "feedback.maintainer": {
+    "message": "रखरखावकर्ता"
+  },
   "feedback.description": {
     "message": "आपकी प्रतिक्रिया हमारे लिए महत्वपूर्ण है!"
   },
@@ -248,20 +248,14 @@
   "feedback.responseTime": {
     "message": "आमतौर पर 24 घंटे में जवाब"
   },
-  "feedback.spec_label": {
-    "message": "पब्लिक चैनल"
-  },
-  "feedback.subtitle": {
-    "message": "बग रिपोर्ट, फीचर सुझाव, उपयोग संबंधी प्रश्न — हर सुझाव का स्वागत है"
-  },
   "feedback.title": {
     "message": "प्रतिक्रिया और सुझाव"
   },
   "feedback.type.bug": {
-    "message": "बग रिपोर्ट"
+    "message": "समस्या की सूचना दें"
   },
   "feedback.type.help": {
-    "message": "उपयोग सहायता"
+    "message": "उपयोग में मदद"
   },
   "feedback.type.suggestion": {
     "message": "फीचर सुझाव"
@@ -281,14 +275,17 @@
   "filter.operator.any.tip": {
     "message": "किसी भी चयनित टैग से मेल खाने वाले प्रॉम्प्ट दिखाएँ"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} और भी ज़्यादा"
-  },
   "homepage.description": {
     "message": "AI के बेहूदे जवाबों से परेशान? AiShort लेखन, कोडिंग और अनुवाद के लिए व्यावहारिक टेम्पलेट प्रदान करता है। एक क्लिक में कॉपी करें और दक्षता दोगुनी करें!"
   },
+  "homepage.allPrompts": {
+    "message": "सभी प्रॉम्प्ट"
+  },
+  "homepage.featured": {
+    "message": "चुनिंदा प्रॉम्प्ट"
+  },
   "homepage.slogan": {
-    "message": "चुनिंदा AI प्रॉम्प्ट, एक क्लिक में उपयोग के लिए तैयार"
+    "message": "सही प्रॉम्प्ट से AI समझे आपकी बात"
   },
   "homepage.title": {
     "message": "ChatGPT, Claude, Gemini के लिए AI प्रॉम्प्ट लाइब्रेरी"
@@ -318,10 +315,13 @@
     "message": "कृपया अपना रीसेट कोड दर्ज करें"
   },
   "input.search.placeholder": {
-    "message": "लेखन, अनुवाद…"
+    "message": "प्रॉम्प्ट खोजें"
   },
-  "label.agree": {
-    "message": "सहमत"
+  "label.agreement": {
+    "message": "मुझे {terms} और {privacy} स्वीकार हैं"
+  },
+  "label.optional": {
+    "message": "वैकल्पिक"
   },
   "label.promptContent": {
     "message": "प्रॉम्प्ट सामग्री"
@@ -333,10 +333,10 @@
     "message": "उपयोग"
   },
   "label.promptTitle": {
-    "message": "प्रॉम्प्ट का नाम"
+    "message": "नाम"
   },
   "label.sharePrompt": {
-    "message": "कम्युनिटी पेज पर साझा करें — दूसरे लोग इसे देख और सहेज सकेंगे"
+    "message": "समुदाय में प्रकाशित करें"
   },
   "label.shareStatePrivate": {
     "message": "केवल आपको दिखाई देता है"
@@ -389,6 +389,9 @@
   "link.terms": {
     "message": "सेवा की शर्तें"
   },
+  "login.or": {
+    "message": "या"
+  },
   "login.google.button": {
     "message": "Google से लॉगिन करें"
   },
@@ -405,10 +408,10 @@
     "message": "पहले से ही एक खाता है?"
   },
   "login.method.code": {
-    "message": "पासवर्ड रहित लॉगिन"
+    "message": "ईमेल लिंक"
   },
   "login.method.password": {
-    "message": "पासवर्ड लॉगिन"
+    "message": "पासवर्ड"
   },
   "login.passwordless.info": {
     "message": "एक लॉगिन लिंक आपके ईमेल पर भेजा जाएगा, लॉगिन करने के लिए क्लिक करें"
@@ -426,7 +429,7 @@
     "message": "और प्रीमियम प्रॉम्प्ट्स देखने के लिए लॉगिन करें"
   },
   "login.title.forgotPassword": {
-    "message": "पासवर्ड पुनर्प्राप्त करें"
+    "message": "पासवर्ड रीसेट करें"
   },
   "login.title.register": {
     "message": "समुदाय में शामिल हों"
@@ -444,7 +447,7 @@
     "message": "प्रॉम्प्ट सबमिट करने में विफल, कृपया बाद में पुनः प्रयास करें"
   },
   "message.addPrompt.success": {
-    "message": "प्रॉम्प्ट जमा हो गया — यह मेरा संग्रह के सबसे ऊपर मिलेगा"
+    "message": "प्रॉम्प्ट “मेरा संग्रह” में जोड़ा गया"
   },
   "message.cache.clearError": {
     "message": "कैश साफ़ करने में विफल, कृपया बाद में पुनः प्रयास करें"
@@ -459,16 +462,13 @@
     "message": "बदलने में विफल, कृपया बाद में पुनः प्रयास करें"
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "निजी प्रॉम्प्ट बन गया, लेकिन मूल पसंदीदा हटाया नहीं जा सका। दोहराव से बचने के लिए इसे मैन्युअल रूप से हटाएँ।"
+    "message": "निजी कॉपी सहेजी गई। मूल प्रॉम्प्ट को पसंदीदा से खुद हटाएँ"
   },
   "message.convertToPrivate.success": {
-    "message": "निजी प्रॉम्प्ट में बदल दिया गया"
+    "message": "प्रॉम्प्ट की निजी कॉपी सहेजी गई"
   },
   "message.copied": {
     "message": "कॉपी किया गया"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "क्या आप वाकई इस प्रॉम्प्ट को हटाना चाहते हैं?"
   },
   "message.deletePrompt.confirm.title": {
     "message": "हटाने की पुष्टि करें"
@@ -522,31 +522,28 @@
     "message": "आयात किया गया"
   },
   "message.loadFailed": {
-    "message": "डेटा लोड करने में विफल, कृपया बाद में पुनः प्रयास करें"
+    "message": "लोड नहीं हो सका"
   },
   "message.logout.confirm.content": {
     "message": "क्या आप वाकई लॉगआउट करना चाहते हैं?"
-  },
-  "message.logout.confirm.title": {
-    "message": "लॉगआउट की पुष्टि करें"
   },
   "message.noComments": {
     "message": "अभी तक कोई टिप्पणी नहीं, पहली टिप्पणी आप करें"
   },
   "message.noFavorites": {
-    "message": "अभी तक कोई पसंदीदा नहीं, पसंद के प्रॉम्प्ट खोजें"
+    "message": "पसंदीदा सूची खाली है"
   },
   "message.noPrompts": {
-    "message": "अभी तक कोई प्रॉम्प्ट नहीं, एक बनाएं"
+    "message": "आपने अभी तक कोई प्रॉम्प्ट नहीं बनाया है"
   },
   "message.noSpaceItems": {
-    "message": "अभी कुछ नहीं — एक प्रॉम्प्ट बनाएँ या किसी को पसंदीदा बनाएँ"
+    "message": "अभी तक कोई प्रॉम्प्ट नहीं बनाया या पसंदीदा में नहीं जोड़ा गया है"
   },
   "message.spaceConflict": {
     "message": "दूसरे डिवाइस के बदलाव लोड हो गए हैं। फिर से कोशिश करें।"
   },
   "message.orderSaveFailed": {
-    "message": "क्रम सहेजने में विफल, कृपया बाद में पुनः प्रयास करें"
+    "message": "क्रम नहीं सहेजा जा सका। बाद में फिर कोशिश करें"
   },
   "message.orderSaved": {
     "message": "क्रम सहेजा गया"
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "उपयोगकर्ता नाम अपडेट हो गया"
   },
-  "modal.clearCache.title": {
-    "message": "कैश साफ़ करें?"
-  },
   "modal.clearCache.warning": {
     "message": "साफ़ करने से सभी डेटा फिर से लोड हो जाएगा।"
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "पासवर्ड भूल गए"
-  },
-  "myCollection.header.subtitle": {
-    "message": "अपने बनाए गए प्रॉम्प्ट्स, पसंदीदा और कस्टम टैग प्रबंधित करें"
   },
   "myCollection.header.title": {
     "message": "मेरा संग्रह"
@@ -644,8 +635,11 @@
   "myspace.assignTag": {
     "message": "टैग लगाएँ"
   },
+  "myspace.fallbackFailed": {
+    "message": "आपके संग्रह में कोई मिलान नहीं मिला। सुझाव लोड नहीं हो सके।"
+  },
   "myspace.fallbackHint": {
-    "message": "कोई मिलान नहीं मिला। आपके लिए सुझाए गए:"
+    "message": "आपके संग्रह में कुछ नहीं मिला। ये प्रॉम्प्ट आज़माएँ"
   },
   "myspace.filter.all": {
     "message": "सभी"
@@ -681,16 +675,16 @@
     "message": "मेरा संग्रह"
   },
   "noResults.description": {
-    "message": "अलग कीवर्ड आज़माएँ या टैग फ़िल्टर हटाएँ"
+    "message": "दूसरे शब्दों से खोजें या फ़िल्टर साफ़ करें"
   },
   "noResults.title": {
-    "message": "कोई मेल खाता प्रॉम्प्ट नहीं मिला"
+    "message": "कोई प्रॉम्प्ट नहीं मिला"
   },
   "placeholder.clear": {
     "message": "साफ़ करें"
   },
   "placeholder.comment": {
-    "message": "यहाँ टिप्पणी दर्ज करें... मार्कडाउन और HTML सिंटैक्स समर्थित"
+    "message": "टिप्पणी लिखें… Markdown समर्थित है"
   },
   "placeholder.confirmPassword": {
     "message": "नया पासवर्ड पुष्टि करें"
@@ -711,16 +705,16 @@
     "message": "पासवर्ड"
   },
   "placeholder.promptContent": {
-    "message": "यहाँ विस्तृत प्रॉम्प्ट सामग्री दर्ज करें..."
+    "message": "[पूरे किए गए काम] के आधार पर साप्ताहिक रिपोर्ट बनाएँ। नतीजे और अगले कदम शामिल करें।"
   },
   "placeholder.promptNotes": {
-    "message": "प्रॉम्प्ट का स्रोत, अन्य भाषा संस्करण या पूरक नोट्स (वैकल्पिक)"
+    "message": "स्रोत या अतिरिक्त जानकारी"
   },
   "placeholder.promptRemark": {
-    "message": "संक्षेप में बताएं कि इस प्रॉम्प्ट का उपयोग कैसे करें (वैकल्पिक)"
+    "message": "हफ़्ते के काम का सारांश"
   },
   "placeholder.promptTitle": {
-    "message": "अपने प्रॉम्प्ट को एक नाम दें"
+    "message": "साप्ताहिक रिपोर्ट सहायक"
   },
   "placeholder.resetPassword.code": {
     "message": "रीसेट कोड"
@@ -731,17 +725,29 @@
   "placeholder.usernameOrEmail": {
     "message": "उपयोगकर्ता नाम/ईमेल"
   },
+  "prompt.createPrivate": {
+    "message": "निजी तौर पर बनाएँ"
+  },
+  "prompt.publicHint": {
+    "message": "सभी लोग यह प्रॉम्प्ट देख सकते हैं और पसंदीदा में जोड़ सकते हैं"
+  },
+  "prompt.privateHint": {
+    "message": "केवल आप यह प्रॉम्प्ट देख सकते हैं"
+  },
+  "prompt.createPublic": {
+    "message": "बनाएँ और प्रकाशित करें"
+  },
   "prompt.authorNote": {
     "message": "लेखक की टिप्पणी"
   },
-  "prompt.charsLabel": {
-    "message": "वर्ण"
+  "prompt.charCount": {
+    "message": "{count} वर्ण"
   },
   "prompt.content": {
     "message": "प्रॉम्प्ट सामग्री"
   },
   "prompt.copyFilled": {
-    "message": "भरा हुआ कॉपी करें"
+    "message": "भरा हुआ प्रॉम्प्ट कॉपी करें"
   },
   "prompt.private": {
     "message": "निजी"
@@ -765,7 +771,7 @@
     "message": "कॉपी"
   },
   "share.native": {
-    "message": "सिस्टम शेयर"
+    "message": "सिस्टम"
   },
   "share.shareOn": {
     "message": "{channel} पर शेयर करें"
@@ -933,7 +939,7 @@
     "message": "लेखन सहायक"
   },
   "showcase.usersList.noResult": {
-    "message": "कोई परिणाम नहीं मिला, अन्य कीवर्ड आज़माएं"
+    "message": "कोई नतीजा नहीं मिला। दूसरे शब्दों से खोजें"
   },
   "sidebar.related": {
     "message": "संबंधित प्रॉम्प्ट"
@@ -1299,7 +1305,7 @@
     "message": "वर्तमान"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "उच्चतम स्तर"
   },
   "userPage.level.needMore": {
     "message": "अनलॉक करने के लिए {count} और साझा करें"
@@ -1311,7 +1317,7 @@
     "message": "सार्वजनिक रूप से साझा किए गए प्रॉम्प्ट की संख्या के अनुसार स्तर अपने आप बढ़ते हैं"
   },
   "userPage.level.sharedCount": {
-    "message": "{count} प्रॉम्प्ट सार्वजनिक रूप से साझा किए गए"
+    "message": "सार्वजनिक प्रॉम्प्ट ({count})"
   },
   "userPage.level.unlocked": {
     "message": "अनलॉक"
@@ -1353,7 +1359,7 @@
     "message": "कृपया आगे बढ़ने से पहले सेवा की शर्तों और गोपनीयता नीति से सहमत हों"
   },
   "validation.comment.maxLength": {
-    "message": "टिप्पणी सामग्री 2000 वर्णों से अधिक नहीं होनी चाहिए"
+    "message": "टिप्पणी में अधिकतम 2000 वर्ण हो सकते हैं"
   },
   "validation.comment.required": {
     "message": "कृपया टिप्पणी सामग्री दर्ज करें"
@@ -1383,7 +1389,7 @@
     "message": "कृपया प्रॉम्प्ट सामग्री दर्ज करें"
   },
   "validation.promptTitle.required": {
-    "message": "कृपया प्रॉम्प्ट शीर्षक दर्ज करें"
+    "message": "प्रॉम्प्ट का नाम लिखें"
   },
   "validation.replyRequired": {
     "message": "कृपया उत्तर सामग्री दर्ज करें"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "पसंद किया गया"
+  },
+  "action.copyTranslation": {
+    "message": "अनुवाद कॉपी करें"
+  },
+  "draft.confirm": {
+    "message": "बिना सहेजे बदलाव हटाएँ?"
+  },
+  "draft.continue": {
+    "message": "संपादन जारी रखें"
+  },
+  "draft.discard": {
+    "message": "बदलाव हटाएँ"
+  },
+  "filter.all": {
+    "message": "सभी"
+  },
+  "filter.any": {
+    "message": "कोई एक"
+  },
+  "filter.noMatch": {
+    "message": "इन फ़िल्टर से कोई नतीजा नहीं मिला"
+  },
+  "placeholder.clearAll": {
+    "message": "सभी साफ़ करें"
+  },
+  "tag.required": {
+    "message": "टैग का नाम दर्ज करें"
+  },
+  "tag.duplicate": {
+    "message": "इस नाम का टैग पहले से मौजूद है।"
   }
 }

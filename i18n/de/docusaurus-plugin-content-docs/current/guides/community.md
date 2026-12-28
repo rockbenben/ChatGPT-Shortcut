@@ -10,9 +10,12 @@ Community-Prompts werden von Nutzern geteilt — hier finden Sie Inspiration und
 
 ![](/img/docs/community-page.png)
 
+Auf dem Smartphone können Sie den Link oben im Teilen-Menü kopieren. Tippen Sie auf die Seitenzahl, um zu einer anderen Seite zu springen.
+
+Die Sortierung finden Sie neben dem Suchfeld, auf dem Smartphone darunter. Unter dem Kartentitel steht der Name des Autors.
+
 ## Community aufrufen
 
-- Klicken Sie im Markenbereich der Startseite auf „**Community-Prompts**"
 - Oder in der oberen Navigationsleiste auf „Community-Prompts"
 - Oder öffnen Sie direkt `/community-prompts`
 
@@ -21,13 +24,13 @@ Community-Prompts werden von Nutzern geteilt — hier finden Sie Inspiration und
 Die Liste zeigt 16 Einträge pro Seite, mit zwei Sortierungen:
 
 - **Neueste**: die neuesten Beiträge ansehen (Standard)
-- **Am meisten positiv bewertet**: die Prompts mit den meisten positiven Stimmen ansehen
+- **Meiste Stimmen**: die Prompts mit den meisten positiven Stimmen ansehen
 
 Mit der Seitennummerierung unten lässt sich direkt eine Seitenzahl eingeben. Die Suche ist ohne Anmeldung möglich und umfasst alle öffentlichen Prompts der Community.
 
 ## Prompt-Karten
 
-Community-Karten zeigen Autor, positive und negative Stimmen, Tags und eine Inhaltsvorschau. Ein Klick auf den Titel öffnet die Detailseite, ein Klick auf die Karte zunächst das Vorschaufenster; nach der Anmeldung können Sie favorisieren oder abstimmen.
+Der Titel öffnet die Detailseite, der Text die Vorschau. Tags in der Community-Liste und der Vorschau zeigen nur das Thema an. Quellen öffnen sich in einem neuen Tab. Melde dich an, um Favoriten zu speichern oder abzustimmen.
 
 ## Abstimmungsmechanismus
 
@@ -56,7 +59,13 @@ In der chinesischen Oberfläche werden chinesische Community-Prompts je nach Fal
 
 ## Diskussionsbereich
 
-Unten auf der Detailseite befindet sich der Diskussionsbereich: Nach der Anmeldung können Sie Kommentare veröffentlichen und auf andere antworten (Emojis und GIFs werden unterstützt). Die Kommentare sind paginiert, und Entwürfe werden automatisch im Browser gespeichert — ein versehentliches Schließen der Seite geht nicht verloren.
+Nach der Anmeldung kannst du unten auf der Detailseite kommentieren und antworten. Beim Neuladen oder Wechseln der App speichert dein Browser beide Entwürfe getrennt. Schlägt das Senden fehl, kannst du weiterschreiben. Nach erfolgreichem Senden oder Abbrechen einer Antwort wird der jeweilige Entwurf gelöscht.
+
+![Wiederhergestellter Kommentarentwurf](/img/docs/community-draft.png)
+
+Tippen Sie auf dem Smartphone auf das Emoji- oder GIF-Symbol. Im unteren Bereich öffnet sich die Auswahl. Das gewählte Bild wird in den Entwurf eingefügt. Prüfen Sie den Kommentar vor dem Absenden. Emojis und GIFs werden an der Cursorposition eingefügt und ersetzen markierten Text.
+
+![Tippen Sie auf dem Smartphone auf das Emoji- oder GIF-Symbol](/img/docs/community-emoji.png)
 
 Nach dem Absenden eines Kommentars kann der KI-Assistent von AiShort automatisch antworten; die Seite zeigt dann den Fortschritt „KI antwortet".
 
@@ -64,7 +73,7 @@ Nach dem Absenden eines Kommentars kann der KI-Assistent von AiShort automatisch
 
 Ideen, die Sie nicht veröffentlichen möchten, können Sie privat halten:
 
-- deaktivieren Sie beim Erstellen oder Bearbeiten „In der Community teilen"
+- Deaktivieren Sie **In der Community veröffentlichen** beim Erstellen oder Bearbeiten des Prompts.
 - ein privater Prompt ist nur für Sie sichtbar
 - der Status öffentlich/privat lässt sich jederzeit wechseln; nach dem Aufheben der Freigabe zeigen die Favoriten anderer Nutzer „Der Autor hat die Freigabe aufgehoben"
 

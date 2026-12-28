@@ -18,7 +18,7 @@ export const ALL_IDS = [
 
 export const SLOGAN = translate({
   id: "homepage.slogan",
-  message: "精选 AI 提示词",
+  message: "好提示词，让 AI 更懂你",
 });
 
 export const TITLE = translate({

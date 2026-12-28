@@ -77,7 +77,7 @@ Prompt yang tepat dapat mengurangi halusinasi AI.
 
 Jangan langsung mengganti prompt; coba perbaiki dari arah berikut:
 
-1. **Isi variabel dengan lebih spesifik dulu** — lengkapi `[placeholder]` dalam prompt lewat "Isi variabel" di halaman detail, tambahkan detail seperti gaya, panjang, bidang, dan profil pembaca, lalu salin "Salin yang terisi"
+1. **Isi variabel dengan lebih spesifik dulu** — lengkapi `[placeholder]` dalam prompt lewat "Isi variabel" di halaman detail, tambahkan detail seperti gaya, panjang, bidang, dan profil pembaca, lalu salin "Salin prompt terisi"
 2. **Minta AI menyempurnakan**: pada jawaban yang kurang memuaskan, minta "tolong ubah menjadi lebih X" atau "tolong tulis ulang dengan gaya Y"; AI biasanya mendekati tujuan dalam satu atau dua iterasi. Anda juga dapat meminta AI menilai jawabannya sendiri lalu memperbaikinya
 3. **Bandingkan dengan model lain**: coba prompt yang sama di model lain (Claude / ChatGPT / Gemini / DeepSeek, dll); setiap model punya keunggulannya sendiri dan perbedaannya bisa cukup besar
 4. **Coba komunitas**: di [Prompt komunitas](./community) mungkin ada versi yang lebih cocok — Anda juga dipersilakan membagikan prompt bagus Anda di sana
@@ -86,9 +86,9 @@ Jangan langsung mengganti prompt; coba perbaiki dari arah berikut:
 ## Bagaimana mencadangkan prompt saya?
 
 1. Masuk ke "**Akun Saya**" → area "Manajemen Data"
-2. Klik "**Ekspor Prompt**"; sistem otomatis membuat dan mengunduh file JSON
+2. Klik "**Ekspor**"; sistem otomatis membuat dan mengunduh file JSON
 
-Ekspor mencakup prompt, koleksi, urutan, dan tag kustom. Untuk memulihkan, klik "Impor Prompt" di "Manajemen Data" atau seret file JSON ke sana (aturan penggabungan lihat [Prompt kustom → Impor Prompt](./user-prompts#mengimpor-prompt)).
+Ekspor mencakup prompt, koleksi, urutan, dan tag kustom. Untuk memulihkan, klik "Impor" di "Manajemen Data" atau seret file JSON ke sana (aturan penggabungan lihat [Prompt kustom → Impor Prompt](./user-prompts#mengimpor-prompt)).
 
 > Di versi online, impor hanya memulihkan prompt dan koleksi; bidang urutan dan tag disimpan sebagai cadangan dan tidak menimpa urutan serta tag Anda saat ini.
 

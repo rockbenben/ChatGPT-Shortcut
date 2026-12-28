@@ -10,9 +10,12 @@ Topluluk promptlarını kullanıcılar paylaşır: burada ilham bulabilir, kendi
 
 ![](/img/docs/community-page.png)
 
+Telefonda bağlantıyı paylaşım panelinin üst kısmından kopyalayın. Başka bir sayfaya geçmek için sayfa numarasına dokunun.
+
+Sıralama seçenekleri arama kutusunun yanında, telefonda ise altında yer alır. Yazarın adı her kartın başlığının altında görünür.
+
 ## Topluluğa Giriş
 
-- Ana sayfanın marka bölümünde "**Topluluk Promptları**"na tıklayın
 - Üst gezinme çubuğunda "Topluluk Promptları"na tıklayın
 - Veya doğrudan `/community-prompts` adresini açın
 
@@ -27,7 +30,7 @@ Alttaki sayfalayıcıda sayfa numarasını doğrudan girerek geçiş yapabilirsi
 
 ## Prompt Kartları
 
-Topluluk kartları yazarı, beğeni/beğenmeme sayısını, etiketleri ve içerik önizlemesini gösterir. Başlığa tıklamak prompt sayfasını açar, karta tıklamak ise önizleme penceresini gösterir; girişten sonra promptu favorilere ekleyebilir veya oy verebilirsiniz.
+Ayrıntılar için başlığı, önizleme için metni seçin. Topluluk listesinde ve önizlemede etiketler yalnızca konuyu belirtir. Kaynak bağlantıları yeni sekmede açılır. Favorilere eklemek veya oy vermek için giriş yapın.
 
 ## Oylama Mekanizması
 
@@ -56,7 +59,13 @@ Prompt sayfasının adresi `/community-prompt?id=123` biçimindedir ve şunları
 
 ## Tartışma Bölümü
 
-Prompt sayfasının altında tartışma bölümü vardır; girişten sonra yorum yapabilir ve yanıt verebilirsiniz (emoji ve GIF desteklenir). Yorumlar sayfalanır, taslaklar tarayıcıda otomatik saklanır; sayfa yanlışlıkla kapatılsa da kaybolmaz.
+Ayrıntı sayfasının altında yorum yazmak veya yanıt vermek için oturum açın. Sayfayı yenilediğinizde veya uygulama değiştirdiğinizde tarayıcı, yorum ve yanıt taslaklarını ayrı ayrı kaydeder. Gönderim başarısız olursa düzenlemeye devam edebilirsiniz. Gönderim başarılı olduğunda veya yanıtı iptal ettiğinizde ilgili taslak silinir.
+
+![Sayfa yenilendikten sonra geri yüklenen yorum taslağı](/img/docs/community-draft.png)
+
+Telefonda emoji veya GIF düğmesine dokunduğunuzda ekranın altında bir panel açılır. Seçiminiz taslağa eklenir. Göndermeden önce yorumunuzu kontrol edin. Emojiler ve GIF’ler imlecin bulunduğu yere eklenir ve seçili metnin yerini alır.
+
+![Telefonda emoji veya GIF düğmesine dokunduğunuzda ekranın altında bir panel açılır](/img/docs/community-emoji.png)
 
 Yorum gönderdikten sonra AiShort'un AI asistanı otomatik yanıt verebilir ve sayfada "AI yanıtlıyor" ilerleme göstergesi çıkar.
 
@@ -64,7 +73,7 @@ Yorum gönderdikten sonra AiShort'un AI asistanı otomatik yanıt verebilir ve s
 
 Herkese açık olmasını istemediğiniz fikirleri özel yapabilirsiniz:
 
-- oluştururken veya düzenlerken "Toplulukta paylaşma" anahtarını kapatın
+- oluştururken veya düzenlerken **Toplulukta yayımla** anahtarını kapatın
 - özel prompt yalnızca size görünür
 - durum her zaman değiştirilebilir; paylaşım iptal edildikten sonra favorilere ekleyenlerde "Orijinal yazar paylaşımı iptal etti" notu görünür
 

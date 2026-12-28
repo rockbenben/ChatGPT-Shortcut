@@ -27,8 +27,9 @@ Os prompts que contêm `[marcadores]` exibem a barra «**Preencher variáveis**�
 
 - Cada marcador tem seu próprio campo de entrada; preencha apenas o que precisar
 - Ao clicar em um marcador destacado no texto, o foco vai para o campo correspondente
-- Depois de preencher, o botão de copiar vira «**Copiar preenchido**»: o que você copia é o resultado já personalizado
-- Clique em «Limpar» para apagar tudo o que foi preenchido e voltar ao modelo original
+- Depois de preencher, o botão de copiar vira «**Copiar resultado**»: o que você copia é o resultado já personalizado
+- Copie o texto na parte inferior da prévia. Ao reabri-la na mesma página, os valores são mantidos até a página ser recarregada. Use × para limpar um campo ou **Limpar tudo** para limpar vários.
+- Ao preencher as variáveis no celular, o botão de copiar fica na parte inferior da prévia. Feche o teclado para ler a descrição completa.
 
 As variáveis valem apenas na página atual: não são salvas na conta nem sincronizadas com o prompt.
 

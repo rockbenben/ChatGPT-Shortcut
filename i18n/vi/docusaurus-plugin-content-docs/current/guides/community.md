@@ -10,9 +10,12 @@ Prompt cộng đồng do người dùng chia sẻ: tại đây bạn có thể t
 
 ![](/img/docs/community-page.png)
 
+Trên điện thoại, sao chép liên kết ở đầu bảng chia sẻ. Nhấn số trang để chuyển đến trang khác.
+
+Chọn cách sắp xếp bên cạnh ô tìm kiếm. Trên điện thoại, các tùy chọn này nằm dưới ô tìm kiếm. Tên tác giả hiển thị dưới tiêu đề mỗi thẻ.
+
 ## Truy cập cộng đồng
 
-- Trong khu thương hiệu trang chủ, nhấp "**Prompt Cộng đồng**"
 - Trên thanh điều hướng phía trên, nhấp "Prompt Cộng đồng"
 - Hoặc mở trực tiếp `/community-prompts`
 
@@ -27,7 +30,7 @@ Thanh phân trang ở cuối cho phép nhập trực tiếp số trang để chu
 
 ## Thẻ prompt
 
-Thẻ cộng đồng hiển thị tác giả, số lượt thích/không thích, thẻ và bản xem trước nội dung. Nhấp tiêu đề để vào trang chi tiết, nhấp thẻ để xem cửa sổ xem trước; sau khi đăng nhập có thể lưu yêu thích hoặc bỏ phiếu.
+Chọn tiêu đề để xem chi tiết hoặc phần nội dung để xem trước. Thẻ trong danh sách cộng đồng và bản xem trước chỉ cho biết chủ đề. Liên kết nguồn mở trong thẻ mới. Đăng nhập để lưu mục yêu thích hoặc bình chọn.
 
 ## Cơ chế bỏ phiếu
 
@@ -49,14 +52,20 @@ Lượt thích/không thích quyết định độ phủ của prompt:
 - Tiêu đề, tác giả, số ký tự và ước lượng token
 - Ghi chú của tác giả và toàn bộ nội dung prompt
 - "**Điền biến số**": khi prompt có `[placeholder]` có thể điền trực tiếp và sao chép nội dung đã điền
-- Nút thích / không thích, yêu thích, chia sẻ
+- Nút thích / không thích, yêu thích, **Chia sẻ liên kết**
 - Khu thảo luận
 
 Khi giao diện ở chế độ tiếng Trung, các prompt tiếng Trung trong cộng đồng tự động hiển thị dạng giản thể hoặc phồn thể phù hợp.
 
 ## Khu thảo luận
 
-Cuối trang chi tiết là khu thảo luận: sau khi đăng nhập bạn có thể bình luận và trả lời người khác (hỗ trợ emoji và GIF). Bình luận hiển thị theo trang, bản nháp được tự động lưu trong trình duyệt nên lỡ đóng trang cũng không mất.
+Đăng nhập để bình luận hoặc trả lời ở cuối trang chi tiết. Khi bạn tải lại trang hoặc chuyển ứng dụng, trình duyệt lưu riêng bản nháp bình luận và câu trả lời. Nếu gửi không thành công, bạn có thể tiếp tục chỉnh sửa. Bản nháp tương ứng sẽ bị xóa khi gửi thành công hoặc khi bạn hủy trả lời.
+
+![Bản nháp bình luận sau khi tải lại trang](/img/docs/community-draft.png)
+
+Trên điện thoại, nhấn nút biểu tượng cảm xúc hoặc GIF để mở bảng chọn ở cuối màn hình. Mục đã chọn sẽ được thêm vào bản nháp. Hãy kiểm tra bình luận trước khi gửi. Emoji và GIF được chèn tại con trỏ và thay thế văn bản đang chọn.
+
+![Trên điện thoại, nhấn nút biểu tượng cảm xúc hoặc GIF để mở bảng chọn ở cuối màn hình](/img/docs/community-emoji.png)
 
 Sau khi bạn gửi bình luận, trợ lý AI của AiShort có thể tự động trả lời và trang sẽ hiển thị tiến trình "AI đang trả lời".
 
@@ -64,7 +73,7 @@ Sau khi bạn gửi bình luận, trợ lý AI của AiShort có thể tự đ�
 
 Những ý tưởng không muốn công khai có thể đặt riêng tư:
 
-- Khi tạo hoặc chỉnh sửa, tắt "Chia sẻ lên trang cộng đồng"
+- Khi tạo hoặc chỉnh sửa, tắt "Đăng công khai lên cộng đồng"
 - Prompt riêng tư chỉ mình bạn nhìn thấy
 - Có thể chuyển đổi công khai/riêng tư bất cứ lúc nào; sau khi tắt chia sẻ, mục đã được người khác lưu sẽ hiển thị "Tác giả đã ngừng chia sẻ"
 

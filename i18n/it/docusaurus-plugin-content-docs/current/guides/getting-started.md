@@ -27,8 +27,9 @@ I prompt che contengono `[segnaposto]` mostrano sopra il contenuto la barra "**C
 
 - A ogni segnaposto corrisponde un campo di input: compila quelli che ti servono
 - Clicca un segnaposto evidenziato nel testo per portare il focus sul campo corrispondente
-- Dopo aver compilato, il pulsante di copia diventa "**Copia compilato**": il testo copiato è già la versione finale
-- Con "**Cancella**" rimuovi tutto il contenuto inserito e torni al modello originale
+- Dopo aver compilato, il pulsante di copia diventa "**Copia risultato**": il testo copiato è già la versione finale
+- Copia il testo in fondo all’anteprima. Riaprendola nella stessa pagina ritrovi i dati fino al successivo aggiornamento. Usa × per svuotare un campo o **Cancella tutto** per svuotarli tutti.
+- Quando compili le variabili sul telefono, il pulsante per copiare rimane in fondo all’anteprima. Nascondi la tastiera per leggere tutta la descrizione.
 
 Le variabili valgono solo per la pagina corrente: non vengono salvate nell'account né sincronizzate con il prompt.
 

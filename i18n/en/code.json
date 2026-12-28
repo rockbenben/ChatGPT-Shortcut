@@ -2,6 +2,9 @@
   "account.signInRequired": {
     "message": "Sign in to view your account"
   },
+  "action.preview": {
+    "message": "Preview"
+  },
   "action.add": {
     "message": "Add"
   },
@@ -24,7 +27,7 @@
     "message": "Close"
   },
   "action.convertToPrivate": {
-    "message": "Convert to private"
+    "message": "Save a private copy"
   },
   "action.copy": {
     "message": "Copy"
@@ -78,7 +81,7 @@
     "message": "Send reset email"
   },
   "action.share": {
-    "message": "Share"
+    "message": "Share link"
   },
   "action.showTags": {
     "message": "Show tags"
@@ -132,13 +135,13 @@
     "message": "Clear"
   },
   "button.export": {
-    "message": "Export data"
+    "message": "Export"
   },
   "button.exportPrompts": {
     "message": "Export prompts"
   },
   "button.import": {
-    "message": "Import data"
+    "message": "Import"
   },
   "button.importPrompts": {
     "message": "Import prompts"
@@ -191,9 +194,6 @@
   "community.fetchErrorDesc": {
     "message": "The network or service is temporarily unavailable. Please try again."
   },
-  "community.heading": {
-    "message": "AI prompt community"
-  },
   "community.loading": {
     "message": "Loading…"
   },
@@ -201,13 +201,10 @@
     "message": "Prompt not found"
   },
   "community.notFoundDesc": {
-    "message": "This prompt may have been deleted or set to private"
+    "message": "This prompt may be private or deleted."
   },
   "community.seoSuffix": {
     "message": "Community Prompts"
-  },
-  "community.tagline": {
-    "message": "User-contributed AI prompts. Sort by newest or most-liked, search and filter; like and save after signing in."
   },
   "community.title": {
     "message": "AI Prompt Community - Discover & Share"
@@ -239,6 +236,9 @@
   "faq.usage.q": {
     "message": "How do I use this prompt?"
   },
+  "feedback.maintainer": {
+    "message": "Maintainer"
+  },
   "feedback.description": {
     "message": "Your feedback is important to us!"
   },
@@ -248,20 +248,14 @@
   "feedback.responseTime": {
     "message": "Replies usually within 24h"
   },
-  "feedback.spec_label": {
-    "message": "Feedback channels"
-  },
-  "feedback.subtitle": {
-    "message": "Bug reports, feature requests, usage questions — we'd love to hear from you"
-  },
   "feedback.title": {
     "message": "Feedback & suggestions"
   },
   "feedback.type.bug": {
-    "message": "Bug reports"
+    "message": "Report a bug"
   },
   "feedback.type.help": {
-    "message": "Usage help"
+    "message": "Get help"
   },
   "feedback.type.suggestion": {
     "message": "Feature requests"
@@ -281,14 +275,17 @@
   "filter.operator.any.tip": {
     "message": "Show prompts matching any selected tag"
   },
-  "hero.supportedAiTools": {
-    "message": "{tools} & more"
-  },
   "homepage.description": {
     "message": "Curated AI prompt templates for writing, coding, and translation. One-click copy to ChatGPT, Claude, Gemini, or DeepSeek for precise, ready-to-use output."
   },
+  "homepage.allPrompts": {
+    "message": "All Prompts"
+  },
+  "homepage.featured": {
+    "message": "Featured"
+  },
   "homepage.slogan": {
-    "message": "Curated AI prompts, ready to copy and use."
+    "message": "Better prompts. AI that gets you."
   },
   "homepage.title": {
     "message": "AI Prompt Library for ChatGPT, Claude, Gemini & DeepSeek"
@@ -318,10 +315,13 @@
     "message": "Enter your reset code"
   },
   "input.search.placeholder": {
-    "message": "writing, translation…"
+    "message": "Search prompts"
   },
-  "label.agree": {
-    "message": "Agree"
+  "label.optional": {
+    "message": "optional"
+  },
+  "label.agreement": {
+    "message": "I agree to the {terms} and {privacy}."
   },
   "label.promptContent": {
     "message": "Prompt content"
@@ -330,13 +330,13 @@
     "message": "Notes"
   },
   "label.promptRemark": {
-    "message": "Usage"
+    "message": "Purpose"
   },
   "label.promptTitle": {
-    "message": "Prompt name"
+    "message": "Name"
   },
   "label.sharePrompt": {
-    "message": "Share on the community page — others can browse and favorite it"
+    "message": "Publish to the community"
   },
   "label.shareStatePrivate": {
     "message": "Only visible to you"
@@ -389,6 +389,9 @@
   "link.terms": {
     "message": "Terms of Service"
   },
+  "login.or": {
+    "message": "Or"
+  },
   "login.google.button": {
     "message": "Sign in with Google"
   },
@@ -405,10 +408,10 @@
     "message": "Already have an account?"
   },
   "login.method.code": {
-    "message": "Passwordless sign-in"
+    "message": "Email link"
   },
   "login.method.password": {
-    "message": "Password sign-in"
+    "message": "Password"
   },
   "login.passwordless.info": {
     "message": "We'll email you a sign-in link. Click it to sign in."
@@ -444,7 +447,7 @@
     "message": "Couldn't submit the prompt. Try again in a moment."
   },
   "message.addPrompt.success": {
-    "message": "Prompt submitted — you'll find it at the top of My collection"
+    "message": "Prompt saved to My collection"
   },
   "message.cache.clearError": {
     "message": "Couldn't clear the cache. Try again in a moment."
@@ -459,16 +462,13 @@
     "message": "Couldn't convert the prompt. Try again in a moment."
   },
   "message.convertToPrivate.favoriteKept": {
-    "message": "Private prompt created, but the original favorite couldn't be removed — delete it manually to avoid duplicates."
+    "message": "Private copy saved. Remove the original from your favorites manually."
   },
   "message.convertToPrivate.success": {
-    "message": "Converted to a private prompt"
+    "message": "Private copy saved"
   },
   "message.copied": {
     "message": "Copied"
-  },
-  "message.deletePrompt.confirm.content": {
-    "message": "Are you sure you want to delete this prompt?"
   },
   "message.deletePrompt.confirm.title": {
     "message": "Delete prompt?"
@@ -522,34 +522,31 @@
     "message": "Imported"
   },
   "message.loadFailed": {
-    "message": "Couldn't load the data. Try again in a moment."
+    "message": "Couldn’t load data"
   },
   "message.logout.confirm.content": {
     "message": "Are you sure you want to sign out?"
-  },
-  "message.logout.confirm.title": {
-    "message": "Sign out?"
   },
   "message.noComments": {
     "message": "No comments yet. Be the first to comment."
   },
   "message.noFavorites": {
-    "message": "No favorites yet — find prompts you like"
+    "message": "No favorites yet"
   },
   "message.noPrompts": {
-    "message": "No prompts yet — create your first one"
+    "message": "You haven’t created any prompts yet"
   },
   "message.noSpaceItems": {
-    "message": "Nothing here yet — create a prompt or favorite some"
+    "message": "No prompts or favorites yet"
   },
   "message.spaceConflict": {
     "message": "Changes from another device were loaded. Please try again."
   },
   "message.orderSaveFailed": {
-    "message": "Couldn't save the layout. Try again in a moment."
+    "message": "Couldn’t save the order. Try again."
   },
   "message.orderSaved": {
-    "message": "Layout saved"
+    "message": "Order saved"
   },
   "message.postComment.error": {
     "message": "Couldn't post the comment. Try again in a moment."
@@ -611,9 +608,6 @@
   "message.username.updated": {
     "message": "Username updated"
   },
-  "modal.clearCache.title": {
-    "message": "Clear cache?"
-  },
   "modal.clearCache.warning": {
     "message": "Clearing will reload all data."
   },
@@ -622,9 +616,6 @@
   },
   "modal.forgotPassword.title": {
     "message": "Reset password"
-  },
-  "myCollection.header.subtitle": {
-    "message": "Manage your created prompts, favorites, and custom tags"
   },
   "myCollection.header.title": {
     "message": "My collection"
@@ -644,8 +635,11 @@
   "myspace.assignTag": {
     "message": "Assign tags"
   },
+  "myspace.fallbackFailed": {
+    "message": "No matches in your collection. Couldn’t load suggestions."
+  },
   "myspace.fallbackHint": {
-    "message": "No matching results found. Recommended for you:"
+    "message": "No matches in your collection. Try these prompts."
   },
   "myspace.filter.all": {
     "message": "All"
@@ -681,16 +675,16 @@
     "message": "My collection"
   },
   "noResults.description": {
-    "message": "Try a different keyword, or clear tag filters"
+    "message": "Try another keyword or clear the filters."
   },
   "noResults.title": {
-    "message": "No matching prompts found"
+    "message": "No matching prompts"
   },
   "placeholder.clear": {
     "message": "Clear"
   },
   "placeholder.comment": {
-    "message": "Write a comment… Markdown and HTML supported"
+    "message": "Write a comment… Markdown supported"
   },
   "placeholder.confirmPassword": {
     "message": "Confirm new password"
@@ -711,16 +705,16 @@
     "message": "Password"
   },
   "placeholder.promptContent": {
-    "message": "Enter detailed prompt content here…"
+    "message": "Turn [completed tasks] into a weekly report with results and next steps."
   },
   "placeholder.promptNotes": {
-    "message": "Prompt source, other language versions, or supplementary notes (optional)"
+    "message": "Source, translations or other notes"
   },
   "placeholder.promptRemark": {
-    "message": "Briefly describe how to use this prompt (optional)"
+    "message": "Summarize weekly tasks"
   },
   "placeholder.promptTitle": {
-    "message": "Name your prompt"
+    "message": "Weekly report assistant"
   },
   "placeholder.resetPassword.code": {
     "message": "Reset code"
@@ -731,11 +725,23 @@
   "placeholder.usernameOrEmail": {
     "message": "Username or email"
   },
+  "prompt.createPrivate": {
+    "message": "Create privately"
+  },
+  "prompt.publicHint": {
+    "message": "Anyone can view and favorite this prompt."
+  },
+  "prompt.privateHint": {
+    "message": "Only you can see this prompt."
+  },
+  "prompt.createPublic": {
+    "message": "Create and publish"
+  },
   "prompt.authorNote": {
     "message": "Author's note"
   },
-  "prompt.charsLabel": {
-    "message": "chars"
+  "prompt.charCount": {
+    "message": "Characters {count}"
   },
   "prompt.content": {
     "message": "Prompt content"
@@ -933,7 +939,7 @@
     "message": "Writing Aid"
   },
   "showcase.usersList.noResult": {
-    "message": "No results found. Try different keywords."
+    "message": "No matching prompts. Try another keyword."
   },
   "sidebar.related": {
     "message": "Related prompts"
@@ -1236,7 +1242,7 @@
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "Last updated{atDate}{byUser}",
+    "message": "Last updated {atDate} {byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
@@ -1299,7 +1305,7 @@
     "message": "Current"
   },
   "userPage.level.maxReached": {
-    "message": "MAX REACHED"
+    "message": "Highest level"
   },
   "userPage.level.needMore": {
     "message": "Share {count} more to unlock"
@@ -1311,7 +1317,7 @@
     "message": "Levels unlock automatically as you share prompts publicly"
   },
   "userPage.level.sharedCount": {
-    "message": "{count} prompts shared publicly"
+    "message": "Public prompts ({count})"
   },
   "userPage.level.unlocked": {
     "message": "Unlocked"
@@ -1353,7 +1359,7 @@
     "message": "Agree to the Terms of Service and Privacy Policy to continue"
   },
   "validation.comment.maxLength": {
-    "message": "Comments can't be longer than 2,000 characters"
+    "message": "Comments can be up to 2,000 characters."
   },
   "validation.comment.required": {
     "message": "Enter a comment"
@@ -1383,7 +1389,7 @@
     "message": "Enter the prompt content"
   },
   "validation.promptTitle.required": {
-    "message": "Enter the prompt name"
+    "message": "Enter a name"
   },
   "validation.replyRequired": {
     "message": "Enter a reply"
@@ -1414,5 +1420,35 @@
   },
   "vote.upvote.success": {
     "message": "Liked"
+  },
+  "action.copyTranslation": {
+    "message": "Copy translation"
+  },
+  "draft.confirm": {
+    "message": "Discard unsaved changes?"
+  },
+  "draft.continue": {
+    "message": "Keep editing"
+  },
+  "draft.discard": {
+    "message": "Discard changes"
+  },
+  "filter.all": {
+    "message": "Match all"
+  },
+  "filter.any": {
+    "message": "Match any"
+  },
+  "filter.noMatch": {
+    "message": "No matches with these filters"
+  },
+  "placeholder.clearAll": {
+    "message": "Clear all"
+  },
+  "tag.required": {
+    "message": "Enter a tag name"
+  },
+  "tag.duplicate": {
+    "message": "This tag name is already in use."
   }
 }

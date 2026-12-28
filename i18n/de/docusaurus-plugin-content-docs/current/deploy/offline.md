@@ -62,7 +62,7 @@ Die Daten jedes Nutzers liegen im localStorage **seines eigenen Browsers**, unab
 :::caution[Achtung]
 
 - Der lokale Browserspeicher ist auf etwa 5 MB begrenzt — für den täglichen Gebrauch ausreichend.
-- Das Löschen der Browserdaten führt zum Verlust persönlicher Daten — sichern Sie regelmäßig über „Mein Konto → Datenverwaltung → Daten exportieren".
+- Das Löschen der Browserdaten führt zum Verlust persönlicher Daten — sichern Sie regelmäßig über „Mein Konto → Datenverwaltung → Exportieren".
 - Nach einem Wechsel von Computer oder Browser müssen die Daten erneut importiert werden.
 - **„Cache leeren" in der Offline-Variante löscht dauerhaft alle Daten in diesem Browser** (Favoriten, Prompts, Tags, Sortierung, Name) und ist nicht wiederherstellbar. Die Bedeutung unterscheidet sich von der Online-Version, in der „Cache leeren" lediglich neu synchronisiert. Exportieren Sie vor der Operation ein Backup.
 
@@ -153,7 +153,7 @@ Die Offline-Variante hat kein Kontosystem, behält aber die Seite „Mein Konto"
 
 ### Export
 
-Öffnen Sie „Mein Konto → Datenverwaltung → Daten exportieren", um persönliche Favoriten und eigene Prompts als JSON-Datei zu exportieren. Die Datei enthält Prompts, Favoriten, Sortierung, benutzerdefinierte Tags und Tag-Zuordnungen.
+Öffnen Sie „Mein Konto → Datenverwaltung → Exportieren", um persönliche Favoriten und eigene Prompts als JSON-Datei zu exportieren. Die Datei enthält Prompts, Favoriten, Sortierung, benutzerdefinierte Tags und Tag-Zuordnungen.
 
 ### Import
 
@@ -192,11 +192,11 @@ Folgende Vorgänge führen zum Verlust persönlicher Daten:
 - Wechsel von Computer oder Browser
 - Klick auf „Gesamten Cache leeren" in „Mein Konto → Datenverwaltung" (die Offline-Variante löscht dabei direkt alle lokalen Daten)
 
-Es empfiehlt sich, wichtige Daten regelmäßig als JSON-Datei über „Mein Konto → Datenverwaltung → Daten exportieren" zu sichern.
+Es empfiehlt sich, wichtige Daten regelmäßig als JSON-Datei über „Mein Konto → Datenverwaltung → Exportieren" zu sichern.
 
 ### Lassen sich selbst erstellte Prompts im Team teilen?
 
-Ja. Eine Person exportiert die JSON-Datei, die anderen Mitglieder importieren sie über „Mein Konto → Datenverwaltung → Daten importieren"; die Deduplizierung nach Titel erfolgt automatisch, und aus der Datei anderer importierte Prompts überschreiben Ihre gleichnamigen Einträge nicht.
+Ja. Eine Person exportiert die JSON-Datei, die anderen Mitglieder importieren sie über „Mein Konto → Datenverwaltung → Importieren"; die Deduplizierung nach Titel erfolgt automatisch, und aus der Datei anderer importierte Prompts überschreiben Ihre gleichnamigen Einträge nicht.
 
 ### Wie wird die Prompt-Bibliothek aktualisiert?
 

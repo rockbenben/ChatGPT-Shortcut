@@ -6,32 +6,22 @@ description: Master the AI Short interface! Learn the homepage layout, tag filte
 
 # Interface Guide
 
-The AI Short homepage is divided top to bottom into four blocks: the **brand header**, the **category filter bar**, the **search box**, and the **prompt card list**. Once you sign in, a view switcher, prompt creation, and an account menu appear as well. This section explains how to use them to find what you want quickly.
+The homepage shows the header, **search box**, **category filters**, and **prompt cards**, in that order.
 
 ![AiShort homepage](/img/docs/interface-home.png)
 
-## Brand header
+## Page header
 
-The top of the page shows the brand name, a tagline, and the supported models (ChatGPT, DeepSeek, Claude, Gemini, and more); the entry buttons sit right below:
+The actions in the header depend on whether you’re signed in.
 
 - **Signed out**: "**Community prompts**" + "**Sign in**"
-- **Signed in**: the view switcher ("**Explore**" ⇄ "**My collection**"), "**Create prompt**", and a settings menu on the right ("**My account**", "**Sign out**")
+- **Signed in**: the view switcher ("**Explore**" ⇄ "**My collection**"), "**Create prompt**", and a settings menu ("**My account**", "**Sign out**")
 
-> 💡 You can browse, search, and copy every curated prompt without signing in. Signing in is only needed for favorites, creating, syncing, and sharing.
+> 💡 You can browse, search, copy curated prompts, and share links as a guest. Sign in to save favorites, create prompts, or sync your collection.
 
-## Category filters
+On mobile, the view switcher, create button (+), and settings appear in one row after you sign in. Submitting a search closes the keyboard and keeps your query.
 
-Filter prompts by domain and function. The 8 most-used categories show by default; the rest are tucked under "**More (17)**", which expands to reveal all 25 tags.
-
-- Click "**All**" to clear the tag filter
-- Once a tag is selected, "**Clear filters (n)**" appears on the left and wipes both tags and keywords in one click
-- With **2 or more tags** selected, an **OR / AND** switcher appears at the top right:
-  - **OR** (default): show prompts matching any of the selected tags
-  - **AND**: show only prompts matching all selected tags
-
-On mobile the tag row scrolls horizontally, and "More" wraps onto new lines when expanded.
-
-![Tag filters](/img/docs/interface-filter.png)
+To share a prompt, select its card title, then choose **Share link** on the details page.
 
 ## Keyword search
 
@@ -43,9 +33,33 @@ Searches prompt titles, descriptions, content, and notes.
 - Search and filter results are sorted by **copy popularity**
 - When the homepage finds nothing, it automatically searches [Community prompts](./community) again; community results are labelled with their source
 
+The search bar stays in place when you switch views. Searching collapses the category list and keeps your selections. Use × in the search field to clear just the keywords.
+
+Search ignores spaces at the start and end of your query and keeps spaces between words. Submitting only spaces clears the query.
+
 ![Keyword search](/img/docs/interface-search.png)
 
-> A search failure (network or service error) and "no matching results" are two different states: a failure shows "Couldn't load the data" with a **Try again** button instead of pretending that nothing matched.
+> If you see “No matching prompts”, try another keyword or clear the filters. If you see “Couldn’t load data”, select **Try again**.
+
+On mobile, results appear below the filters. The page stays in place, so scroll down if needed.
+
+![Retry button after a community search fails](/img/docs/search-retry/search-retry-en.png)
+
+## Category filters
+
+Filter prompts by domain and function. The 8 most-used categories show by default; the rest are tucked under "**More (17)**", which expands to reveal all 25 tags.
+
+- Click "**All**" to clear the tag filter
+- Once a tag is selected, "**Clear filters (n)**" appears on the left and wipes both tags and keywords in one click
+- With **2 or more tags** selected, an **Match any / Match all** switcher appears at the top right:
+  - **Match any** (default): show prompts matching any of the selected tags
+  - **Match all**: show only prompts matching all selected tags
+
+On mobile, swipe through categories or tap the arrow to expand or collapse the list.
+
+![Tag filters](/img/docs/interface-filter.png)
+
+![On mobile, swipe through categories or tap the arrow to expand or collapse the list.](/img/docs/interface-mobile.png)
 
 ## Prompt cards
 
@@ -57,7 +71,7 @@ Each card shows the title, description, tags, and source link. The flame icon an
 
 ### View details
 
-- Click anywhere on a card to open the **detail modal**: read the full content, translation, and notes, and fill in variables and copy right there
+- Click the card body to **preview** the full prompt, fill in variables, or copy it. With the title focused, press `Tab` then `Enter` to open the preview.
 - Click the card title to open the **detail page**: besides the content you get related prompts, FAQs, share buttons, and a discussion section
 
 ![Prompt card](/img/docs/prompt-card.webp)
@@ -72,13 +86,11 @@ Once signed in, a heart button appears on each card — click it to add the prom
 
 ## List loading
 
-The curated prompt list **loads more automatically as you scroll to the bottom** — no manual paging. If loading fails, "Couldn't load the data" and a **Try again** button appear at the bottom of the list.
-
-The floating share button in the bottom-right corner lets you share AiShort with friends — through the system share sheet, by copying the link, and on X, Telegram, LinkedIn, WhatsApp, Facebook, Reddit, and Weibo.
+More prompts load automatically as you scroll. If you see “Couldn’t load data”, select **Try again**.
 
 ## My collection view
 
-Once signed in, switch to "**My collection**" — the layout differs from the prompt library: your stats and level badge are at the top, followed by a type filter, custom tags, and a search box. See [My collection](./my-collection) for details.
+In [My collection](./my-collection), use the search bar at the top, then filter by type or custom tag.
 
 ## Related Documentation
 

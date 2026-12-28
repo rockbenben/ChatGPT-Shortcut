@@ -27,7 +27,7 @@ Tarayıcı seçiminizi hatırlar ve bir sonraki ziyarette otomatik olarak son g�
 
 ## Koleksiyon Özeti
 
-"Koleksiyonum" görünümünün üstünde bir özet kartı bulunur:
+Masaüstünde istatistikler ve seviye rozeti koleksiyonun üstünde görünür.
 
 - Dört istatistik: **Toplam** / **Promptlarım** / **Favoriler** / **Özel Etiketler**
 - Bir **seviye rozeti** (L0–L9, sayfada L00–L09 olarak gösterilir) — **herkese açık paylaştığınız prompt sayısına** göre yükselir; rozete tıklayarak [Hesabım](./account) sayfasında seviye ayrıntılarını görebilirsiniz
@@ -46,7 +46,9 @@ Koleksiyon görünümünün üstündeki araç çubuğu içeriği hızla bulmanı
 - Özel etiket çipine tıklamak o etikete göre filtreler (aynı anda yalnızca bir etiket etkindir; tekrar tıklamak seçimi kaldırır)
 - Arama kutusu anahtar kelimeyle arar (masaüstünde `Ctrl + K` odaklanır, `Esc` çıkar)
 
-Yerelde eşleşme yoksa sayfa önce **seçilmiş promptları**, orada da yoksa **topluluk promptlarını** önerir — sizi soğuk bir "sonuç bulunamadı" mesajıyla baş başa bırakmaz.
+Filtreler kapalıyken koleksiyonunuzda eşleşme bulunamazsa önce seçilmiş istemler, ardından topluluk istemleri aranır. Öneriler yüklenemezse **Tekrar dene** düğmesine dokunun. Arama metnini yeniden yazmanız gerekmez.
+
+![Koleksiyonunuzda eşleşme yok. Öneriler yüklenemedi.](/img/docs/collection-retry/collection-retry-tr.png)
 
 ## Özel Etiketler
 
@@ -69,6 +71,12 @@ Favori promptlara etiket ekleyerek kolayca sınıflandırın.
 Etiket adı boş olamaz; boş etiket olduğunda "Kaydet" düğmesi devre dışı kalır. Etiketi silmek yalnızca etiketin kendisini kaldırır; promptlar ve favoriler etkilenmez.
 
 ![Etiket yönetimi penceresi](/img/docs/my-collection-tag.png)
+
+Etiket adları benzersiz olmalıdır. Sonuç yoksa arama sözcüklerini koruyarak filtreleri temizleyebilirsiniz.
+
+Boş veya yinelenen etiket adına gitmek için Kaydet düğmesinin yanındaki uyarıya dokunun.
+
+![Boş veya yinelenen etiket adına gitmek için Kaydet düğmesinin yanındaki uyarıya dokunun.](/img/docs/tag-validation.png)
 
 ### Promptlara Etiket Atama
 
@@ -94,7 +102,7 @@ Filtre etkinken sürükleme yalnızca görünen kartların göreli sırasını d
 
 Karttaki kalp simgesine tıklayarak promptu favorilerden çıkarın. Bir topluluk promptunun yazarı paylaşımı iptal ederse kartta bir bilgi çubuğu görünür:
 
-- **Özel'e Dönüştür**: prompt içeriğini kendi özel promptunuz olarak kopyalayıp bu öğeyi favorilerden çıkarır
+- **Özel kopya kaydet**: prompt içeriğini kendi özel promptunuz olarak kopyalayıp bu öğeyi favorilerden çıkarır
 - **Favorilerden Çıkar**: yalnızca bu favoriyi kaldırır
 
 Yerel önbelleği olmayan kullanılamayan öğeler yalnızca kaldırılabilir, özele dönüştürülemez.

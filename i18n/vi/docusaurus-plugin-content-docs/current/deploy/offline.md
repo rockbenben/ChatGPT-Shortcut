@@ -62,7 +62,7 @@ Dữ liệu của mỗi người được lưu trong localStorage của **trình
 :::caution[Chú ý]
 
 - Bộ nhớ cục bộ của trình duyệt có giới hạn khoảng 5MB, đủ cho nhu cầu hằng ngày.
-- Xóa dữ liệu trình duyệt sẽ mất dữ liệu cá nhân — khuyến nghị sao lưu định kỳ qua "Tài khoản của tôi → Quản lý dữ liệu → Xuất dữ liệu".
+- Xóa dữ liệu trình duyệt sẽ mất dữ liệu cá nhân — khuyến nghị sao lưu định kỳ qua "Tài khoản của tôi → Quản lý dữ liệu → Xuất".
 - Khi đổi máy tính hoặc trình duyệt cần nhập lại dữ liệu.
 - **"Xóa Cache" của phiên bản ngoại tuyến sẽ xóa vĩnh viễn toàn bộ dữ liệu trong trình duyệt này** (yêu thích, prompt, thẻ, thứ tự, tên hiển thị), không thể khôi phục. Ý nghĩa khác với "Xóa Cache" của phiên bản trực tuyến — bản trực tuyến chỉ đồng bộ lại. Hãy xuất bản sao lưu trước khi thao tác.
 
@@ -153,7 +153,7 @@ Phiên bản ngoại tuyến không có hệ thống tài khoản, nhưng vẫn 
 
 ### Xuất
 
-Vào "Tài khoản của tôi → Quản lý dữ liệu → Xuất dữ liệu" để xuất mục yêu thích cá nhân và prompt tự tạo ra tệp JSON. Tệp xuất bao gồm prompt, yêu thích, thứ tự sắp xếp, thẻ tùy chỉnh và phân loại thẻ.
+Vào "Tài khoản của tôi → Quản lý dữ liệu → Xuất" để xuất mục yêu thích cá nhân và prompt tự tạo ra tệp JSON. Tệp xuất bao gồm prompt, yêu thích, thứ tự sắp xếp, thẻ tùy chỉnh và phân loại thẻ.
 
 ### Nhập
 
@@ -192,11 +192,11 @@ Các thao tác sau sẽ làm mất dữ liệu cá nhân:
 - Đổi máy tính hoặc trình duyệt
 - Nhấp "Xóa Tất cả Cache" trong "Tài khoản của tôi → Quản lý dữ liệu" (phiên bản ngoại tuyến xóa thẳng toàn bộ dữ liệu cục bộ)
 
-Khuyến nghị sao lưu dữ liệu quan trọng định kỳ thành tệp JSON qua "Tài khoản của tôi → Quản lý dữ liệu → Xuất dữ liệu".
+Khuyến nghị sao lưu dữ liệu quan trọng định kỳ thành tệp JSON qua "Tài khoản của tôi → Quản lý dữ liệu → Xuất".
 
 ### Có thể chia sẻ prompt tự tạo trong nhóm không?
 
-Có. Một người xuất tệp JSON, các thành viên khác nhập vào "Tài khoản của tôi → Quản lý dữ liệu → Nhập dữ liệu", hệ thống tự động loại trùng theo tiêu đề; nhập prompt từ tệp của người khác không ghi đè mục cùng tên bạn đã có.
+Có. Một người xuất tệp JSON, các thành viên khác nhập vào "Tài khoản của tôi → Quản lý dữ liệu → Nhập", hệ thống tự động loại trùng theo tiêu đề; nhập prompt từ tệp của người khác không ghi đè mục cùng tên bạn đã có.
 
 ### Cách cập nhật thư viện prompt?
 
