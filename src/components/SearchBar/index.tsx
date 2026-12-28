@@ -7,7 +7,7 @@ import { useHistory, useLocation } from "@docusaurus/router";
 import { translate } from "@docusaurus/Translate";
 
 import { Input, Button, type InputRef } from "antd";
-import { SearchOutlined, ArrowRightOutlined } from "@ant-design/icons";
+import { SearchOutlined } from "@ant-design/icons";
 
 import { AuthContext } from "@site/src/components/AuthContext";
 import { InputClearIcon } from "@site/src/components/InputClearIcon";
@@ -22,14 +22,12 @@ import styles from "./styles.module.css";
 import { SearchShortcutHint } from "./SearchShortcutHint";
 
 type UserState = {
-  scrollTopPosition: number;
   focusedElementId: string | undefined;
 };
 
 export function prepareUserState(): UserState | undefined {
   if (ExecutionEnvironment.canUseDOM) {
     return {
-      scrollTopPosition: window.scrollY,
       focusedElementId: document.activeElement?.id,
     };
   }
@@ -149,7 +147,7 @@ export function useFilteredPrompts(searchMode: "default" | "myfavor" | "myprompt
   return {
     filteredCommus: result.status === "success" ? result.commus : NO_COMMUS,
     filteredCards: result.status === "success" ? result.cards : NO_CARDS,
-    isFiltered: result.status !== "idle",
+    isFiltered: selectedTags.length > 0 || !!searchName,
     isSearching: result.status === "loading",
     searchFailed: result.status === "failed",
     retry,
@@ -169,7 +167,7 @@ export function useClearFilters() {
   const activeFilterCount = React.useMemo(() => {
     if (!isBrowser) return 0;
     const params = new URLSearchParams(location.search);
-    return params.getAll("tags").length + (params.get(SearchNameQueryKey) ? 1 : 0);
+    return params.getAll("tags").length + (readSearchName(params) ? 1 : 0);
   }, [isBrowser, location.search]);
 
   const clearFilters = useCallback(() => {
@@ -183,95 +181,98 @@ export function useClearFilters() {
   return { activeFilterCount, clearFilters };
 }
 
-interface SearchBarProps {
-  beforeSearch?: (value: string | null) => boolean | void;
+interface SearchFieldProps {
+  value: string;
+  onSubmit: (query: string) => void;
 }
 
-function SearchBar({ beforeSearch }: SearchBarProps) {
+interface SearchBarProps {
+  collection?: SearchFieldProps;
+  onSearch?: () => void;
+}
+
+export default function SearchBar({ collection, onSearch }: SearchBarProps) {
   const history = useHistory();
   const location = useLocation<UserState>();
-  const [value, setValue] = useState<string | null>(null);
-  const inputRef = useRef<InputRef>(null);
-
+  const local = !!collection;
+  const value = collection?.value ?? readSearchName(location.search) ?? "";
+  const searchLabel = translate({ id: "search.submit", message: "搜索" });
+  const [draft, setDraft] = useState(value);
+  const ref = useRef<InputRef>(null);
   useEffect(() => {
-    setValue(readSearchName(location.search));
-  }, [location]);
+    if (!local && location.state?.focusedElementId === "searchbar") ref.current?.focus();
+  }, [location.state, local]);
 
-  useEffect(() => {
-    if (location.state?.focusedElementId === "searchbar" && inputRef.current) {
-      inputRef.current.focus();
+  const onSubmit = (query: string) => {
+    if (query) onSearch?.();
+    if (collection) return collection.onSubmit(query);
+    const search = changeName(location.search, query);
+    if (search === null) return;
+    history.push({ ...location, search, state: prepareUserState() });
+  };
+
+  const submit = (click?: React.MouseEvent) => {
+    // 输入过程中保留空格和输入法组合文本，提交时再去掉首尾空白。
+    const query = draft.trim();
+    setDraft(query);
+    const input = ref.current?.input;
+    if (input && window.matchMedia("(max-width: 767px), (pointer: coarse)").matches) {
+      // antd 输入框外层会在后缀按钮的点击冒泡时重新聚焦。
+      click?.stopPropagation();
+      // 在写入路由的焦点快照之前失焦，否则导航后会重新打开键盘。
+      input.blur();
     }
-  }, [location.state]);
+    onSubmit(query);
+  };
+
+  React.useLayoutEffect(() => {
+    setDraft(value);
+  }, [value, local]);
 
   // Ctrl+K / ⌘K 聚焦搜索框（终端 command palette 惯例，与 suffix 键帽提示对应）
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof Element && e.target.closest('[role="dialog"]')) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        inputRef.current?.focus();
+        ref.current?.focus();
       }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  const handleSearch = useCallback(() => {
-    if (beforeSearch && beforeSearch(value) === false) {
-      return;
-    }
-    const search = changeName(location.search, value);
-    if (search === null) return;
-    history.push({
-      ...location,
-      search,
-      state: prepareUserState(),
-    });
-  }, [value, location, history, beforeSearch]);
-
-  useEffect(() => {
-    if (value === "") {
-      handleSearch();
-    }
-  }, [value, handleSearch]);
-
-  const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setValue(e.target.value);
-  };
+  }, [ref]);
 
   return (
     <div className={styles.searchInput}>
       <Input
-        ref={inputRef}
+        ref={ref}
         id="searchbar"
-        aria-label={translate({ id: "search.submit", message: "搜索" })}
-        placeholder={translate({
-          message: "写作、翻译…",
-          id: "input.search.placeholder",
-        })}
-        value={value ?? undefined}
-        onChange={handleInput}
-        onPressEnter={handleSearch}
-        onKeyDown={(e) => {
-          // Esc 退出聚焦（与 Ctrl+K 进入对应）。isComposing 守卫避免打断输入法候选词
-          if (e.key === "Escape" && !e.nativeEvent.isComposing) (e.target as HTMLInputElement).blur();
+        enterKeyHint="search"
+        aria-label={searchLabel}
+        placeholder={translate({ id: "input.search.placeholder", message: "搜索提示词" })}
+        value={draft}
+        onChange={(e) => {
+          const next = e.target.value;
+          setDraft(next);
+          if (!next) onSubmit("");
         }}
-        allowClear={{ clearIcon: <InputClearIcon /> }}
+        onPressEnter={(e) => {
+          if (!e.nativeEvent.isComposing && e.nativeEvent.keyCode !== 229) submit();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && !e.nativeEvent.isComposing) e.currentTarget.blur();
+        }}
+        allowClear={{ clearIcon: <InputClearIcon />, label: translate({ id: "placeholder.clear", message: "清空" }) }}
         prefix={<SearchOutlined className={styles.searchIcon} aria-hidden />}
         suffix={
           <>
             <SearchShortcutHint />
-            <Button
-              icon={<ArrowRightOutlined />}
-              onClick={handleSearch}
-              type="text"
-              size="small"
-              aria-label={translate({ id: "search.submit", message: "搜索" })}
-            />
+            <Button onClick={submit} type="primary" aria-label={searchLabel}>
+              {searchLabel}
+            </Button>
           </>
         }
       />
     </div>
   );
 }
-
-export default SearchBar;

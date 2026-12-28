@@ -3,18 +3,17 @@
  */
 
 .searchInput {
-  margin-inline-start: auto;
-  width: 340px;
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
 }
 
 .searchInput :global(.ant-input-affix-wrapper) {
-  border-radius: 10px;
-  height: 36px;
-  padding-inline: 12px 8px;
+  border-radius: 15px;
+  height: 50px;
+  padding-inline: 16px 6px;
   border-color: var(--site-color-hairline);
   background: var(--ifm-background-surface-color);
-  box-shadow: var(--site-shadow-xs);
+  box-shadow: var(--site-shadow-sm);
   transition:
     border-color 0.16s var(--site-motion-emphasized),
     box-shadow 0.16s var(--site-motion-emphasized),
@@ -34,7 +33,7 @@
 .searchInput :global(.ant-input) {
   background: transparent;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 16px;
   caret-color: var(--site-color-tag-selected-text);
 }
 
@@ -54,11 +53,9 @@
 }
 
 .searchInput :global(.ant-btn) {
-  color: var(--site-color-text-tertiary);
-}
-
-.searchInput :global(.ant-btn:hover) {
-  color: var(--site-color-tag-selected-text);
+  height: 38px;
+  border-radius: 10px;
+  margin-inline-start: 6px;
 }
 
 .searchInput :global(.ant-input-clear-icon:hover) {
@@ -84,30 +81,26 @@
   display: none;
 }
 
-@media (max-width: 767px) {
-  .searchInput {
-    margin-inline-start: 0;
-    width: 100%;
-  }
-
-  .searchInput :global(.ant-input-affix-wrapper) {
-    height: 42px;
-    border-radius: 11px;
-    padding-inline: 14px 6px;
-  }
-
-  .searchInput :global(.ant-input) {
-    font-size: 16px;
-  }
-
+@media (max-width: 420px) {
   .searchInput :global(.ant-btn) {
-    min-width: 36px;
-    height: 36px;
+    padding-inline: 10px;
+    gap: 4px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .searchInput :global(.ant-input-affix-wrapper) {
     transition: none;
+  }
+}
+
+/* 横屏及短窗口优先保留提示正文和操作。覆盖 EmptyState 的默认内联间距。 */
+@media (max-height: 480px) {
+  :global([data-search-results] [data-empty-state]) {
+    padding: 12px !important;
+  }
+
+  :global([data-search-results] [data-empty-state] > [aria-hidden]) {
+    display: none !important;
   }
 }

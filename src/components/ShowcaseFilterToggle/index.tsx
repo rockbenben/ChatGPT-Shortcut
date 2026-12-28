@@ -58,7 +58,7 @@ export default function ShowcaseFilterToggle(): React.ReactElement {
           value: "OR",
           label: (
             <Tooltip placement={placement} styles={tooltipStyles} title={<Translate id="filter.operator.any.tip">命中任一标签即显示</Translate>}>
-              <span>OR</span>
+              <span><Translate id="filter.any">任一匹配</Translate></span>
             </Tooltip>
           ),
         },
@@ -66,12 +66,12 @@ export default function ShowcaseFilterToggle(): React.ReactElement {
           value: "AND",
           label: (
             <Tooltip placement={placement} styles={tooltipStyles} title={<Translate id="filter.operator.all.tip">必须同时命中所有标签</Translate>}>
-              <span>AND</span>
+              <span><Translate id="filter.all">全部匹配</Translate></span>
             </Tooltip>
           ),
         },
       ]}
-      size="small"
+      className="site-choice"
     />
   );
 }
