@@ -2,19 +2,16 @@ import React, { useEffect, useState } from "react";
 import data from "@emoji-mart/data";
 import Picker from "@emoji-mart/react";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+// emoji-mart 未提供的界面语言包随选择器一起按需加载。
+import localPacks from "./emojiLocales.json";
 
 interface Props {
   isDarkMode: boolean;
   onEmojiSelect: (emoji: any) => void;
 }
 
-/**
- * Docusaurus locale → `@emoji-mart/data/i18n/<name>.json`。不映射的话整个选择器都是英文。
- * emoji-mart 只带 14 种能对上的语言包；bn/ind/th 没有，留空回落英文，zh-Hant 借用 zh。
- */
 const EMOJI_LOCALE: Record<string, string> = {
   "zh-Hans": "zh",
-  "zh-Hant": "zh",
   en: "en",
   ja: "ja",
   ko: "ko",
@@ -34,6 +31,7 @@ const EMOJI_LOCALE: Record<string, string> = {
 // 仅用户点 😀 才被 CommentForm.tsx 通过 lazyOptional 触发下载。
 const EmojiPickerLazy: React.FC<Props> = ({ isDarkMode, onEmojiSelect }) => {
   const { i18n: siteI18n } = useDocusaurusContext();
+  const localPack = localPacks[siteI18n.currentLocale as keyof typeof localPacks];
   const localeName = EMOJI_LOCALE[siteI18n.currentLocale];
   // en 是 emoji-mart 的内建默认，不需要额外拉一份；没映射到的语言同样直接渲染
   const needsPack = !!localeName && localeName !== "en";
@@ -64,7 +62,7 @@ const EmojiPickerLazy: React.FC<Props> = ({ isDarkMode, onEmojiSelect }) => {
 
   if (!pack.ready) return null;
 
-  return <Picker data={data} i18n={pack.i18n} theme={isDarkMode ? "dark" : "light"} onEmojiSelect={onEmojiSelect} />;
+  return <Picker dynamicWidth data={data} i18n={localPack ?? pack.i18n} previewPosition="none" theme={isDarkMode ? "dark" : "light"} onEmojiSelect={onEmojiSelect} />;
 };
 
 export default EmojiPickerLazy;

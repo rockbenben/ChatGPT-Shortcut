@@ -35,7 +35,7 @@ const CommentEditor: React.FC<CommentEditorProps> = ({ value, onChange, onSubmit
   };
 
   return (
-    <div
+    <div className="comment-editor-input"
       style={{
         border: `1px solid ${focused ? "var(--site-color-tag-selected-border)" : "var(--site-color-hairline)"}`,
         borderRadius: 10,
@@ -48,6 +48,7 @@ const CommentEditor: React.FC<CommentEditorProps> = ({ value, onChange, onSubmit
         {...fieldProps}
         aria-label={onCancel ? translate({ id: "action.reply", message: "回复" }) : translate({ id: "comment.add", message: "提交评论" })}
         aria-keyshortcuts={isLoggedIn ? "Control+Enter Meta+Enter" : undefined}
+        readOnly={submitting}
         value={value}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
@@ -76,8 +77,8 @@ const CommentEditor: React.FC<CommentEditorProps> = ({ value, onChange, onSubmit
           backgroundColor: "var(--site-color-preview-bg)",
         }}>
         <div style={{ display: "flex", gap: 6 }}>
-          <IconAction size="small" label={translate({ id: "comments.emoji.label", message: "插入表情" })} icon={<SmileOutlined />} onClick={onEmojiToggle} />
-          <IconAction size="small" label={translate({ id: "comments.gif.label", message: "插入 GIF" })} icon={<GifOutlined />} onClick={onGifToggle} />
+          <IconAction disabled={submitting} size="small" label={translate({ id: "comments.emoji.label", message: "插入表情" })} icon={<SmileOutlined />} onClick={onEmojiToggle} />
+          <IconAction disabled={submitting} size="small" label={translate({ id: "comments.gif.label", message: "插入 GIF" })} icon={<GifOutlined />} onClick={onGifToggle} />
         </div>
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end", marginInlineStart: "auto", gap: 8 }}>
           {isLoggedIn && (
@@ -102,7 +103,7 @@ const CommentEditor: React.FC<CommentEditorProps> = ({ value, onChange, onSubmit
             </Button>
           )}
           {isLoggedIn ? (
-            <Button type="primary" size="small" icon={<SendOutlined />} onClick={onSubmit} loading={submitting}>
+            <Button type="primary" size="small" icon={<SendOutlined />} onClick={onSubmit} disabled={submitting} loading={submitting}>
               {onCancel ? <Translate id="action.reply">回复</Translate> : <Translate id="comment.add">提交评论</Translate>}
             </Button>
           ) : (

@@ -1,3 +1,4 @@
+import { articleComments, type ArticleCommentProps } from "./CommentComponent/articleComments";
 import React, { Suspense, useEffect, useState, useCallback, memo, useRef } from "react";
 import Translate, { translate } from "@docusaurus/Translate";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
@@ -20,14 +21,14 @@ const LoginModal = lazyWithRetry(() => import("@site/src/components/user/LoginMo
 
 const pageSize = 12;
 
-interface CommentsProps {
+interface CommentsProps extends ArticleCommentProps {
   pageId: any;
   type: any;
   onCountChange?: (count: number) => void;
   loadingSkeletonRows?: number;
 }
 
-const Comments = ({ pageId, type, onCountChange, loadingSkeletonRows = 10 }: CommentsProps) => {
+const Comments = ({ pageId, type, onCountChange, articleUrl, onDiscussionChange, loadingSkeletonRows = 10 }: CommentsProps) => {
   const logoUrl = useBaseUrl("/img/logo.svg");
   const { colorMode } = useColorMode();
   const isDarkMode = colorMode === "dark";
@@ -77,6 +78,15 @@ const Comments = ({ pageId, type, onCountChange, loadingSkeletonRows = 10 }: Com
   useEffect(() => {
     onCountChange?.(totalCommentsCount);
   }, [totalCommentsCount, onCountChange]);
+
+  useEffect(() => {
+    if (!articleUrl || !onDiscussionChange) return;
+    onDiscussionChange(isLoading || fetchFailed ? undefined : {
+      pageId,
+      commentCount: totalCommentsCount,
+      comment: articleComments(comments, articleUrl),
+    });
+  }, [articleUrl, onDiscussionChange, pageId, comments, totalCommentsCount, isLoading, fetchFailed]);
 
   // Get current user ID from localStorage
   useEffect(() => {
@@ -166,6 +176,7 @@ const Comments = ({ pageId, type, onCountChange, loadingSkeletonRows = 10 }: Com
       }
       if (submittingRef.current) return false;
       submittingRef.current = true;
+      setActivePanel(null);
       setSubmitting(true);
       try {
         // 顶部主评论框始终发顶级评论（threadOf=null）。不能用 replyingTo：用户点过某条
@@ -208,6 +219,7 @@ const Comments = ({ pageId, type, onCountChange, loadingSkeletonRows = 10 }: Com
       }
       if (submittingRef.current) return false;
       submittingRef.current = true;
+      setActivePanel(null);
       setSubmitting(true);
       try {
         await postComment(pageId, text, replyingTo, type, currentLocale);
@@ -238,6 +250,7 @@ const Comments = ({ pageId, type, onCountChange, loadingSkeletonRows = 10 }: Com
   const replyFormNode =
     replyingTo == null ? null : (
       <CommentForm
+        key={`${listIdentity}|${replyingTo}`}
         draftKey={`draft_reply_${pageId}_${replyingTo}`}
         requiredMessage={translate({
           id: "validation.replyRequired",
@@ -264,6 +277,7 @@ const Comments = ({ pageId, type, onCountChange, loadingSkeletonRows = 10 }: Com
       {type !== "author" && (
         <div style={{ marginTop: 12 }}>
           <CommentForm
+            key={listIdentity}
             draftKey={`draft_comment_${pageId}`}
             requiredMessage={translate({
               id: "validation.comment.required",
@@ -304,7 +318,7 @@ const Comments = ({ pageId, type, onCountChange, loadingSkeletonRows = 10 }: Com
           <EmptyState
             compact
             icon={<WarningOutlined />}
-            title={<Translate id="message.loadFailed">加载数据失败，请稍后重试</Translate>}
+            title={<Translate id="message.loadFailed">加载失败</Translate>}
             action={
               <Button type="primary" onClick={() => void fetchComments()}>
                 <Translate id="action.retry">重试</Translate>
