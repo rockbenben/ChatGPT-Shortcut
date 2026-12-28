@@ -62,7 +62,7 @@ Les données de chaque utilisateur sont stockées dans le localStorage de **son 
 :::caution[Attention]
 
 - Le stockage local du navigateur est limité à environ 5 Mo, ce qui suffit à un usage courant.
-- Effacer les données du navigateur entraîne la perte des données personnelles — pensez à faire une sauvegarde régulière via « Mon Compte → Gestion des données → Exporter les données ».
+- Effacer les données du navigateur entraîne la perte des données personnelles — pensez à faire une sauvegarde régulière via « Mon Compte → Gestion des données → Exporter ».
 - Après un changement d'ordinateur ou de navigateur, les données doivent être réimportées.
 - **Dans la version hors ligne, « Vider le cache » supprime définitivement toutes les données de ce navigateur** (favoris, prompts, étiquettes, ordres de tri, nom) sans possibilité de récupération. La sémantique diffère de la version en ligne, où « Vider le cache » ne fait que resynchroniser. Exportez une sauvegarde avant l'opération.
 
@@ -153,7 +153,7 @@ La version hors ligne n'a pas de système de comptes, mais conserve la page « M
 
 ### Exporter
 
-Ouvrez « Mon Compte → Gestion des données → Exporter les données » pour exporter vos favoris personnels et vos prompts personnels dans un fichier JSON. Le fichier exporté contient les prompts, les favoris, l'ordre de tri, les étiquettes personnalisées et l'appartenance des étiquettes.
+Ouvrez « Mon Compte → Gestion des données → Exporter » pour exporter vos favoris personnels et vos prompts personnels dans un fichier JSON. Le fichier exporté contient les prompts, les favoris, l'ordre de tri, les étiquettes personnalisées et l'appartenance des étiquettes.
 
 ### Importer
 
@@ -192,11 +192,11 @@ Les opérations suivantes entraînent une perte de données personnelles :
 - changement d'ordinateur ou de navigateur
 - clic sur « Effacer tout le cache » dans « Mon Compte → Gestion des données » (la version hors ligne supprime directement toutes les données locales)
 
-Il est conseillé de sauvegarder régulièrement les données importantes au format JSON via « Mon Compte → Gestion des données → Exporter les données ».
+Il est conseillé de sauvegarder régulièrement les données importantes au format JSON via « Mon Compte → Gestion des données → Exporter ».
 
 ### Peut-on partager des prompts personnels au sein de l'équipe ?
 
-Oui. Une personne exporte le fichier JSON, les autres membres l'importent via « Mon Compte → Gestion des données → Importer les données » ; la déduplication par titre est automatique, et les prompts importés depuis le fichier d'un autre n'écrasent pas vos entrées de même nom.
+Oui. Une personne exporte le fichier JSON, les autres membres l'importent via « Mon Compte → Gestion des données → Importer » ; la déduplication par titre est automatique, et les prompts importés depuis le fichier d'un autre n'écrasent pas vos entrées de même nom.
 
 ### Comment mettre à jour la bibliothèque de prompts ?
 

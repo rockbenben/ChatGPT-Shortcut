@@ -62,7 +62,7 @@ Her kullanıcının verileri **kendi tarayıcısının** localStorage'ında sakl
 :::caution[Dikkat]
 
 - Tarayıcı yerel depolamasının kapasitesi yaklaşık 5 MB'tır; günlük kullanım için yeterlidir.
-- Tarayıcı verilerini temizlemek kişisel verileri kaybettirir — düzenli olarak "Hesabım → Veri Yönetimi → Verileri Dışa Aktar" ile yedek almanızı öneririz.
+- Tarayıcı verilerini temizlemek kişisel verileri kaybettirir — düzenli olarak "Hesabım → Veri Yönetimi → Dışa aktar" ile yedek almanızı öneririz.
 - Bilgisayar veya tarayıcı değiştirdiğinizde verileri yeniden içe aktarmanız gerekir.
 - **Çevrimdışı sürümde "Önbelleği Temizle" bu tarayıcıdaki tüm verileri kalıcı olarak siler** (favoriler, promptlar, etiketler, sıralama, ad); geri alınamaz. Çevrimiçi sürümdeki "Önbelleği Temizle" yalnızca yeniden senkronize eder, anlamı farklıdır. İşlemden önce yedek alın.
 
@@ -153,7 +153,7 @@ Vercel, Cloudflare Pages gibi platformlarda dağıtırken `offline` dalını se�
 
 ### Dışa Aktarma
 
-"Hesabım → Veri Yönetimi → Verileri Dışa Aktar" bölümüne giderek kişisel favorileri ve özel promptları JSON dosyası olarak dışa aktarın. Dosya promptları, favorileri, sıralamayı, özel etiketleri ve etiket aidiyetini içerir.
+"Hesabım → Veri Yönetimi → Dışa aktar" bölümüne giderek kişisel favorileri ve özel promptları JSON dosyası olarak dışa aktarın. Dosya promptları, favorileri, sıralamayı, özel etiketleri ve etiket aidiyetini içerir.
 
 ### İçe Aktarma
 
@@ -192,11 +192,11 @@ Aşağıdaki işlemler kişisel veri kaybına yol açar:
 - bilgisayarı veya tarayıcıyı değiştirmek
 - "Hesabım → Veri Yönetimi" bölümünde "Tüm Önbelleği Temizle"ye tıklamak (çevrimdışı sürümde tüm yerel verileri doğrudan siler)
 
-Önemli verileri düzenli olarak "Hesabım → Veri Yönetimi → Verileri Dışa Aktar" ile JSON dosyası olarak yedeklemenizi öneririz.
+Önemli verileri düzenli olarak "Hesabım → Veri Yönetimi → Dışa aktar" ile JSON dosyası olarak yedeklemenizi öneririz.
 
 ### Ekipte özel promptlar paylaşılabilir mi?
 
-Evet. Bir kişi JSON dosyasını dışa aktardıktan sonra diğer üyeler "Hesabım → Veri Yönetimi → Verileri İçe Aktar" ile içe aktarır; başlığa göre yinelenenler otomatik ayıklanır; başkalarının dosyalarını içe aktarmak sizin aynı adlı öğelerinizin üzerine yazmaz.
+Evet. Bir kişi JSON dosyasını dışa aktardıktan sonra diğer üyeler "Hesabım → Veri Yönetimi → İçe aktar" ile içe aktarır; başlığa göre yinelenenler otomatik ayıklanır; başkalarının dosyalarını içe aktarmak sizin aynı adlı öğelerinizin üzerine yazmaz.
 
 ### Prompt kütüphanesi nasıl güncellenir?
 

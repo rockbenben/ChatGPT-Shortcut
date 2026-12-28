@@ -27,8 +27,9 @@ Prompts mit `[Platzhaltern]` zeigen oberhalb des Inhalts die Leiste „**Platzha
 
 - jeder Platzhalter entspricht einem Eingabefeld; füllen Sie aus, was Sie brauchen
 - ein Klick auf einen hervorgehobenen Platzhalter im Text setzt den Fokus auf das zugehörige Eingabefeld
-- nach der Eingabe wird aus der Kopierschaltfläche „**Ausgefüllten kopieren**" — kopiert wird dann der fertig ausgefüllte Prompt
-- mit „Leeren" werden alle Eingaben auf einmal entfernt und die ursprüngliche Vorlage wiederhergestellt
+- nach der Eingabe wird aus der Kopierschaltfläche „**Ergebnis kopieren**" — kopiert wird dann der fertig ausgefüllte Prompt
+- Kopieren Sie den Text unten in der Vorschau. Eingaben bleiben beim erneuten Öffnen auf derselben Seite bis zum Neuladen erhalten. Mit × leeren Sie ein Feld, mit **Alle leeren** mehrere.
+- Beim Ausfüllen der Platzhalter bleibt die Kopierschaltfläche unten in der Vorschau sichtbar. Blenden Sie die Tastatur aus, um die vollständige Beschreibung zu lesen.
 
 Variablen gelten nur auf der aktuellen Seite: Sie werden nicht im Konto gespeichert und nicht mit dem Prompt synchronisiert.
 

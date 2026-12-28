@@ -10,15 +10,17 @@ O AiShort pode ser usado sem login, mas **com a conta conectada** você pode fav
 
 ## Métodos de login
 
-Clique em «**Entrar**» no canto superior direito da página inicial para abrir a janela de login. Ela oferece dois modos e, além deles, o login com Google em um clique.
+Clique em «**Entrar**» na parte superior da página inicial para abrir a janela de login. Ela oferece dois modos e, além deles, o login com Google em um clique.
 
 ### Login com senha
 
 Entre com seu **nome de usuário ou e-mail cadastrado** mais a senha. Se esqueceu a senha, clique em «Esqueceu a senha?» abaixo do campo.
 
+Ao trocar o método de login, o nome de usuário ou e-mail digitado é mantido. Para redefinir a senha, use um e-mail válido cadastrado na conta.
+
 ### Login sem senha
 
-1. Alterne para «**Login sem senha**» e insira o e-mail cadastrado (também aceita nome de usuário)
+1. Alterne para «**Por e-mail**» e insira o e-mail cadastrado (também aceita nome de usuário)
 2. Clique em «**Obter link de login**»: o link é enviado para o seu e-mail
 3. Abra o link do e-mail para entrar
 
@@ -40,7 +42,7 @@ Clique no botão do Google na parte inferior da janela de login e conclua a auto
 
 ## Página Minha Conta
 
-Com a conta conectada, clique no menu de ajustes do canto superior direito → «**Minha Conta**» para abrir a página da conta (você também pode acessar `/user` diretamente). A página se divide em três partes:
+Com a conta conectada, clique no menu de ajustes da página inicial → «**Minha Conta**» para abrir a página da conta (você também pode acessar `/user` diretamente). A página se divide em três partes:
 
 - **Cartão da conta**: avatar (inicial do nome de usuário), nome de usuário, e-mail e tipo de conta (Conta Google / Conta de e-mail)
 - **Cartão de nível**: nível atual, progresso de subida e dica sobre o próximo nível
@@ -81,7 +83,7 @@ O cartão de nível mostra o nível atual e o progresso «compartilhe mais N par
 
 ### Configurações de segurança
 
-- **Alterar senha** — abre a janela de alteração; contas de e-mail precisam informar a senha atual primeiro, enquanto contas do Google apenas definem a nova senha
+- **Senha → Editar** — abre a janela de alteração; contas de e-mail precisam informar a senha atual primeiro, enquanto contas do Google apenas definem a nova senha
 - **Esqueceu a senha?** — insira o e-mail cadastrado, clique em «Enviar e-mail de redefinição» e siga o link do e-mail
 - **Sair** — encerra a sessão neste dispositivo e limpa o cache de sessão local
 

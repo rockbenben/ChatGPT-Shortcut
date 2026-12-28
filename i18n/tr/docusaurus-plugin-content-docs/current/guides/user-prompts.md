@@ -12,20 +12,22 @@ Giriş yaptıktan sonra kendi promptlarınızı oluşturabilir, hesabınıza kay
 
 1. Giriş yaptıktan sonra sayfanın üstündeki "**Prompt Oluştur**" düğmesine tıklayın
 2. Açılan "Prompt Oluştur" penceresinde formu doldurun:
-   - **Prompt Adı** (zorunlu): promptunuza bir ad verin
+   - **Ad** (zorunlu): promptunuza bir ad verin
    - **Prompt İçeriği** (zorunlu): prompt metni; köşeli parantezler `[...]` değişken olarak tanınır
-   - **İşlev/Kullanım** (isteğe bağlı): promptun ne yaptığını kısaca açıklayın, en fazla 100 karakter
+   - **Kullanım** (isteğe bağlı): promptun ne yaptığını kısaca açıklayın, en fazla 100 karakter
    - **Notlar** (isteğe bağlı): kaynak, diğer dil sürümleri veya ek açıklamalar, en fazla 2000 karakter
-3. İçerik alanının altında **değişken etiketleri**, karakter sayısı ve token tahmini anlık gösterilir; metin çok uzunsa kısaltma veya bölme uyarısı çıkar
-4. Alttaki paylaşma anahtarı varsayılan olarak açıktır — kapatırsanız prompt yalnızca size görünür
-5. Göndermek için "Prompt Oluştur"a tıklayın
+3. Değişkenleri ve tahmini token sayısını görmek için istemin altındaki karakter sayısına dokunun. Metin çok uzunsa otomatik olarak bir uyarı görünür.
+4. **Toplulukta yayımla** varsayılan olarak açıktır. Herkes bu promptu görebilir ve favorilerine ekleyebilir.
+5. Toplulukla paylaşmak için **Oluştur ve yayımla**, özel tutmak için **Özel olarak oluştur** seçeneğini kullanın.
 
 ![Prompt oluşturma penceresi](/img/docs/user-prompts-create.png)
 
+Kaydetmeden kapatır veya geri dönerseniz düzenlemeye devam edebilir ya da değişiklikleri silebilirsiniz. Tarayıcı onay isteyebilir.
+
 > 💡 **Doldurma örneği** — "Haftalık rapor yardımcısı" promptu:
-> - **Prompt Adı**: Haftalık rapor yardımcısı
+> - **Ad**: Haftalık rapor yardımcısı
 > - **Prompt İçeriği**: Sen profesyonel bir iş yazışması asistanısın. Aşağıdaki malzemelere dayanarak bu haftanın iş raporunu yaz; düzenli ve önemli noktaları öne çıkaran bir yapıda olsun: [bu hafta tamamlananlar]
-> - **İşlev/Kullanım**: yapılacaklar listesini düzenli bir haftalık rapora dönüştürmek
+> - **Kullanım**: yapılacaklar listesini düzenli bir haftalık rapora dönüştürmek
 > - **Notlar**: her pazartesi sabahı bir kez kullanıyorum
 
 ## Promptu Düzenleme
@@ -33,12 +35,22 @@ Giriş yaptıktan sonra kendi promptlarınızı oluşturabilir, hesabınıza kay
 "Koleksiyonum" görünümünde oluşturduğunuz promptun kartındaki düzenleme (kalem) düğmesine tıklayarak "Promptu düzenle" penceresini açın; burada şunları yapabilirsiniz:
 
 - adı, içeriği, işlevi ve notları değiştirme
-- paylaşma durumunu değiştirme (herkese açık/özel)
+- Promptu gizlemek için “Toplulukta yayımla” seçeneğini kapatın.
 - güncellemek için "Kaydet"e tıklama
 
 Prompt toplulukta herkese açık paylaşılmışsa, değişiklikler topluluktaki sürümüne de yansır.
 
 ![Prompt düzenleme penceresi](/img/docs/user-prompts-edit.png)
+
+Telefonda klavye açıkken formu kaydırabilirsiniz. Gönder düğmesi altta görünür kalır.
+
+![Telefonda klavye açıkken formu kaydırabilirsiniz. Gönder düğmesi altta görünür kalır.](/img/docs/user-prompts-mobile.png)
+
+Telefonda alan değiştirirken veya klavyeyi kapatırken formdaki konumunuz korunur. Ayrıntıları göstermek veya gizlemek için karakter sayısına dokunun.
+
+Kaydetme sırasında içerik ve görünürlük değiştirilemez. Kayıt başarısız olursa metin ve ayarlar korunur. Düzenleyip tekrar deneyebilirsiniz.
+
+![Prompt kaydediliyor](/img/docs/user-prompts-saving.png)
 
 ## Promptu Silme
 
@@ -57,14 +69,13 @@ Paylaşma durumu her zaman değiştirilebilir. Herkese açık promptlar beğenil
 
 Kullanıcının tamamlaması gereken kısmı köşeli parantez içine alın; örneğin `[konu]` veya `[hedef kitle]`:
 
-- oluşturma ve düzenlemede giriş alanının altında "değişken etiketleri" olarak listelenir
 - prompt sayfasında "Değişkenleri doldur" alanlarına dönüşür; doldurduktan sonra nihai metni doğrudan kopyalayabilirsiniz
 - değişken adlarını mümkün olduğunca kısa ve açık tutun ki kullanıcılar anlayabilsin
 
 ## Dışa Aktarma ve Yedekleme
 
 1. "Hesabım" → "Veri Yönetimi" bölümüne gidin
-2. "**Verileri Dışa Aktar**" düğmesine tıklayın
+2. "**Dışa aktar**" düğmesine tıklayın
 3. Sistem bir JSON dosyası oluşturur ve otomatik olarak indirir
 
 Dışa aktarma şunları içerir:
@@ -80,7 +91,7 @@ Veri kaybını önlemek için düzenli olarak yedek almanız önerilir.
 JSON dosyasından prompt ve favori içe aktarma:
 
 1. "Hesabım" → "Veri Yönetimi" bölümüne gidin
-2. "Verileri İçe Aktar" düğmesine tıklayıp bir dosya seçin veya JSON dosyasını doğrudan bu satıra sürükleyin
+2. "İçe aktar" düğmesine tıklayıp bir dosya seçin veya JSON dosyasını doğrudan bu satıra sürükleyin
 3. Sistem verileri otomatik birleştirir:
    - **Mevcut bir promptla aynı ID**: içerik değişmişse güncellenir, birebir aynıysa atlanır
    - **ID yok**: yeni prompt olarak içe aktarılır (dosyadaki paylaşma durumuna göre, varsayılan herkese açık)
@@ -96,7 +107,7 @@ Ekip içinde prompt paylaşımı için önerilen akış:
 
 1. **Seçme ve paylaşma**: dışa aktardıktan sonra gereksiz favorileri elle silin veya yalnızca paylaşılacak promptları bırakıp dosyayı ekip üyelerine gönderin
 2. **İçe aktarma**: üyeler dosyayı "Hesabım → Veri Yönetimi" bölümünden içe aktarır; başka ID'lere ait promptlar otomatik olarak özel yapılır, her üyenin verisi birbirine karışmaz
-3. **Gizlilik**: içe aktarma hiçbir içeriği herkese açık yapmaz; herkese açık hâle getirmek isteyen üye paylaşma anahtarını kendisi açar
+3. İçe aktarmadan önce paylaşım ayarlarını kontrol edin. Kimliği olmayan özel promptlar için `"share": false` değerini açıkça belirtin.
 
 ## İlgili Belgeler
 

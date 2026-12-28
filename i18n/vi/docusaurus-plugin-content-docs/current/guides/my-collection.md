@@ -27,7 +27,7 @@ Trình duyệt ghi nhớ lựa chọn của bạn và tự động quay lại ch
 
 ## Tổng quan bộ sưu tập
 
-Phía trên chế độ xem Bộ sưu tập của tôi có một thẻ tổng quan:
+Trên máy tính, số liệu thống kê và huy hiệu cấp độ nằm ở đầu bộ sưu tập.
 
 - Bốn chỉ số: **Tổng** / **Prompt của tôi** / **Yêu thích** / **Thẻ tùy chỉnh**
 - Một **huy hiệu cấp độ** (L0–L9, hiển thị là L00–L09) — tăng theo **số prompt bạn đã chia sẻ công khai**; nhấp vào huy hiệu để mở [Tài khoản của tôi](./account) xem chi tiết cấp độ
@@ -46,7 +46,9 @@ Thanh công cụ ở đầu chế độ xem bộ sưu tập giúp nhanh chóng x
 - Nhấp chip thẻ tùy chỉnh để lọc theo thẻ (mỗi lần chỉ một thẻ có hiệu lực, nhấp lại để bỏ)
 - Ô tìm kiếm theo từ khóa (trên máy tính nhấn **`Ctrl + K`** để đặt con trỏ, **`Esc`** để thoát)
 
-Khi cục bộ không có kết quả phù hợp, trang sẽ gợi ý trước **prompt tuyển chọn**, nếu vẫn không có thì gợi ý **prompt cộng đồng** — bạn không bao giờ phải đối diện với một câu "không tìm thấy" lạnh lùng.
+Khi không bật bộ lọc và bộ sưu tập không có kết quả phù hợp, hệ thống sẽ tìm trong các prompt tuyển chọn trước, rồi đến prompt cộng đồng. Nếu không tải được gợi ý, nhấn **Thử lại** để tìm lại mà không cần nhập lại từ khóa.
+
+![Không có kết quả trong bộ sưu tập. Không tải được gợi ý.](/img/docs/collection-retry/collection-retry-vi.png)
 
 ## Thẻ tùy chỉnh
 
@@ -69,6 +71,12 @@ Trong cửa sổ "Quản lý thẻ tùy chỉnh" bạn có thể:
 Tên thẻ không được để trống; nếu có thẻ chưa đặt tên, nút "Lưu" sẽ bị vô hiệu hóa. Xóa thẻ chỉ xóa bản thân thẻ, không ảnh hưởng đến prompt và mục yêu thích.
 
 ![Cửa sổ quản lý thẻ](/img/docs/my-collection-tag.png)
+
+Tên thẻ không được trùng nhau. Nếu không có kết quả, hãy bỏ bộ lọc để tìm tiếp với cùng từ khóa.
+
+Chạm vào thông báo gần nút Lưu để chuyển đến tên thẻ bị trống hoặc trùng.
+
+![Chạm vào thông báo gần nút Lưu để chuyển đến tên thẻ bị trống hoặc trùng.](/img/docs/tag-validation.png)
 
 ### Gán thẻ cho prompt
 
@@ -94,7 +102,7 @@ Khi đang lọc, kéo thả chỉ điều chỉnh thứ tự tương đối gi�
 
 Nhấp biểu tượng hình trái tim trên thẻ để bỏ yêu thích. Khi tác giả của một prompt cộng đồng ngừng chia sẻ, thẻ sẽ hiển thị thông báo:
 
-- **Chuyển thành Riêng tư**: sao chép nội dung prompt đó thành một prompt riêng tư của bạn, rồi xóa khỏi yêu thích
+- **Lưu riêng tư**: sao chép nội dung prompt đó thành một prompt riêng tư của bạn, rồi xóa khỏi yêu thích
 - **Bỏ khỏi yêu thích**: chỉ xóa mục yêu thích này
 
 Những mục không còn khả dụng và không có bộ nhớ đệm cục bộ chỉ có thể xóa, không thể chuyển thành riêng tư.

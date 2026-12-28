@@ -27,8 +27,9 @@ Los prompts que contienen `[marcadores de posición]` muestran la barra «**Rell
 
 - Cada marcador tiene su campo de entrada; rellena solo los que necesites
 - Si pulsas un marcador resaltado en el texto, el foco pasa a su campo correspondiente
-- Cuando has rellenado algo, el botón de copiar pasa a «**Copiar relleno**»: lo que copias es el resultado ya personalizado
-- Pulsa «Limpiar» para borrar todo lo rellenado y volver a la plantilla original
+- Cuando has rellenado algo, el botón de copiar pasa a «**Copiar resultado**»: lo que copias es el resultado ya personalizado
+- Copia desde la parte inferior de la vista previa. Los datos se conservan al volver a abrirla en la misma página hasta que la recargues. Usa × para borrar un campo o **Limpiar todo** si hay varios.
+- Al rellenar variables en el móvil, el botón para copiar sigue al pie de la vista previa. Oculta el teclado para leer la descripción completa.
 
 Las variables solo están activas en la página actual: no se guardan en la cuenta ni se sincronizan con el prompt.
 

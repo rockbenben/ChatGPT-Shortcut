@@ -86,9 +86,9 @@ Wechseln Sie nicht sofort den Prompt, sondern justieren Sie zuerst in diesen Ric
 ## Wie sichere ich meine Prompts?
 
 1. Öffnen Sie „Mein Konto" → Bereich „Datenverwaltung"
-2. Klicken Sie auf „Daten exportieren": Eine JSON-Datei wird automatisch erzeugt und heruntergeladen
+2. Klicken Sie auf „Exportieren": Eine JSON-Datei wird automatisch erzeugt und heruntergeladen
 
-Der Export enthält Prompts, Favoriten, Sortierung und benutzerdefinierte Tags. Zum Wiederherstellen klicken Sie in der „Datenverwaltung" auf „Daten importieren" oder ziehen die JSON-Datei hinein (Fusionsregeln unter [Eigene Prompts → Prompts importieren](./user-prompts#prompts-importieren)).
+Der Export enthält Prompts, Favoriten, Sortierung und benutzerdefinierte Tags. Zum Wiederherstellen klicken Sie in der „Datenverwaltung" auf „Importieren" oder ziehen die JSON-Datei hinein (Fusionsregeln unter [Eigene Prompts → Prompts importieren](./user-prompts#prompts-importieren)).
 
 > In der Online-Version stellt der Import nur Prompts und Favoriten wieder her; Sortierungs- und Tag-Felder bleiben als Backup erhalten und überschreiben weder Ihre aktuelle Sortierung noch Ihre Tags.
 

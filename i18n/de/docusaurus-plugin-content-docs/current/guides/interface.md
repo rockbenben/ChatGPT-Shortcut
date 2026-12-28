@@ -6,32 +6,22 @@ description: "Beherrschen Sie die AI Short-Oberfläche: Startseiten-Layout, Tag-
 
 # Schnittstellen-Leitfaden
 
-Die Startseite von AI Short gliedert sich von oben nach unten in vier Bereiche: **Markenbereich**, **Kategoriefilter-Leiste**, **Suchfeld** und **Liste der Prompt-Karten**. Nach der Anmeldung kommen die Ansichtsumschaltung, das Erstellen von Prompts und das Kontomenü hinzu. Dieser Abschnitt zeigt, wie Sie damit schnell finden, was Sie suchen.
+Auf der Startseite folgen unter der Kopfzeile das **Suchfeld**, die **Kategoriefilter** und die **Prompt-Karten**.
 
 ![](/img/docs/interface-home.png)
 
-## Markenbereich
+## Kopfzeile
 
-Oben auf der Seite stehen Markenname, ein Slogan und die unterstützten Modelle (ChatGPT, DeepSeek, Claude, Gemini usw.); darunter die Einstiegsschaltflächen:
+Welche Aktionen in der Kopfzeile verfügbar sind, hängt davon ab, ob du angemeldet bist.
 
 - **Nicht angemeldet**: „Community-Prompts" + „Anmelden"
-- **Angemeldet**: Ansichtsumschaltung („Entdecken" ⇄ „Meine Sammlung"), „Prompt erstellen", und rechts das Einstellungsmenü („Mein Konto", „Abmelden")
+- **Angemeldet**: Ansichtsumschaltung („Entdecken" ⇄ „Meine Sammlung"), „Prompt erstellen", und das Einstellungsmenü („Mein Konto", „Abmelden")
 
-> 💡 AiShort lässt alle kuratierten Prompts ohne Anmeldung durchsuchen, suchen und kopieren. Die Anmeldung dient nur dem Sammeln, Erstellen, Synchronisieren und Teilen.
+> 💡 Auch als Gast kannst du ausgewählte Prompts durchsuchen, kopieren und Links teilen. Für Favoriten, eigene Prompts und die Synchronisierung musst du dich anmelden.
 
-## Kategoriefilter
+Auf dem Smartphone findest du nach der Anmeldung den Ansichtswechsel, das Pluszeichen zum Erstellen und die Einstellungen in einer Zeile. Nach der Suche schließt sich die Tastatur und der Suchbegriff bleibt erhalten.
 
-Filtert Prompts nach Themengebiet und Funktion. Standardmäßig werden die 8 meistgenutzten Kategorien angezeigt; der Rest verbirgt sich unter „**Mehr (17)**", und ein Klick zeigt alle 25 Tags.
-
-- Ein Klick auf „**Alle**" hebt den Tag-Filter auf
-- Nach Auswahl eines Tags erscheint links „**Filter löschen (n)**", mit dem sich Tags und Stichwörter auf einmal zurücksetzen lassen
-- Sind **2 Tags oder mehr** ausgewählt, erscheint oben rechts der Umschalter **OR / AND**:
-  - **OR** (Standard): zeigt Prompts, die auf mindestens einen Tag passen
-  - **AND**: zeigt nur Prompts, die auf alle Tags passen
-
-Auf Mobilgeräten lässt sich die Tag-Zeile horizontal scrollen; nach dem Aufklappen von „Mehr" werden die Tags in Zeilen umgebrochen.
-
-![](/img/docs/interface-filter.png)
+Um einen Prompt zu teilen, klicken Sie auf den Kartentitel und wählen Sie auf der Detailseite **Link teilen**.
 
 ## Stichwortsuche
 
@@ -43,9 +33,33 @@ Durchsucht Titel, Beschreibung, Inhalt und Anmerkungen der Prompts.
 - Suchergebnisse und Filterergebnisse werden nach **Kopierhäufigkeit** sortiert
 - Findet die Startseite nichts, wird automatisch zusätzlich in den [Community-Prompts](./community) gesucht; Ergebnisse aus der Community werden als solche gekennzeichnet
 
+Beim Wechsel der Ansicht bleibt das Suchfeld an derselben Stelle. Nach der Suche klappt die Kategorienliste ein. Ihre Auswahl bleibt erhalten. Mit × im Suchfeld löschen Sie nur den Suchtext.
+
+Leerzeichen am Anfang und Ende der Sucheingabe werden ignoriert. Leerzeichen zwischen Wörtern bleiben erhalten. Eine Eingabe aus Leerzeichen leert beim Absenden das Suchfeld.
+
 ![](/img/docs/interface-search.png)
 
-> Eine fehlgeschlagene Suche (Netzwerk- oder Dienstfehler) und „keine Treffer" sind zwei verschiedene Zustände: Bei einem Fehler erscheinen „Daten konnten nicht geladen werden" und die Schaltfläche „Erneut versuchen" — es wird nicht so getan, als gäbe es keine Treffer.
+> Bei der Meldung **Laden fehlgeschlagen** startet **Erneut versuchen** die Suche neu.
+
+Auf dem Smartphone erscheinen die Ergebnisse unter den Filtern. Die Seite scrollt nicht automatisch. Scrolle bei Bedarf nach unten.
+
+![Schaltfläche zum Wiederholen einer fehlgeschlagenen Suche in der Community](/img/docs/search-retry/search-retry-de.png)
+
+## Kategoriefilter
+
+Filtert Prompts nach Themengebiet und Funktion. Standardmäßig werden die 8 meistgenutzten Kategorien angezeigt; der Rest verbirgt sich unter „**Mehr (17)**", und ein Klick zeigt alle 25 Tags.
+
+- Ein Klick auf „**Alle**" hebt den Tag-Filter auf
+- Nach Auswahl eines Tags erscheint links „**Filter löschen (n)**", mit dem sich Tags und Stichwörter auf einmal zurücksetzen lassen
+- Sind **2 Tags oder mehr** ausgewählt, erscheint oben rechts der Umschalter **Mindestens eins / Alle**:
+  - **Mindestens eins** (Standard): zeigt Prompts, die auf mindestens einen Tag passen
+  - **Alle**: zeigt nur Prompts, die auf alle Tags passen
+
+Wische auf dem Smartphone durch die Kategorien oder tippe auf den Pfeil, um die Liste ein- oder auszuklappen.
+
+![](/img/docs/interface-filter.png)
+
+![Wische auf dem Smartphone durch die Kategorien oder tippe auf den Pfeil, um die Liste ein- oder auszuklappen.](/img/docs/interface-mobile.png)
 
 ## Prompt-Karten
 
@@ -57,14 +71,14 @@ Jede Karte zeigt Titel, Beschreibung, Tags und Quellenlink. Das Flammen-Symbol m
 
 ### Details ansehen
 
-- Ein Klick auf eine beliebige Stelle der Karte öffnet das **Detailfenster**: vollständiger Inhalt, Übersetzung, Anmerkungen sowie direktes Ausfüllen der Variablen und Kopieren
+- Klicke auf den Kartentext, um die **Vorschau** zu öffnen, Variablen auszufüllen oder den Prompt zu kopieren. Ist der Titel fokussiert, drücke `Tab` und dann `Enter`.
 - Ein Klick auf den Kartentitel öffnet die **Detailseite**: neben dem Inhalt auch Empfehlungen, FAQ, Teilen-Schaltfläche und Diskussionsbereich
 
 ![](/img/docs/prompt-card.webp)
 
 ### Prompt kopieren
 
-Klicken Sie auf „**Kopieren**" am unteren Rand der Karte oder auf der Detailseite. Bei Prompts mit `[Platzhaltern]` können Sie zuerst über „Platzhalter ausfüllen" ergänzen und dann „Ausgefüllten kopieren" verwenden.
+Klicken Sie auf „**Kopieren**" am unteren Rand der Karte oder auf der Detailseite. Bei Prompts mit `[Platzhaltern]` können Sie zuerst über „Platzhalter ausfüllen" ergänzen und dann „Ergebnis kopieren" verwenden.
 
 ### Prompt zu Favoriten hinzufügen
 
@@ -72,13 +86,11 @@ Nach der Anmeldung erscheint auf jeder Karte eine Herz-Schaltfläche — ein Kli
 
 ## Listenladen
 
-Die Liste der kuratierten Prompts lädt **beim Scrollen ans Ende automatisch nach**, ohne manuelles Umblättern. Bei einem Ladefehler erscheinen am Listenende „Daten konnten nicht geladen werden" und die Schaltfläche „Erneut versuchen".
-
-Die schwebende Teilen-Schaltfläche unten rechts auf der Seite empfiehlt AiShort an Freunde — Systemfreigabe, Link kopieren sowie X, Telegram, LinkedIn, WhatsApp, Facebook, Reddit und Weibo.
+Die Liste der kuratierten Prompts lädt **beim Scrollen ans Ende automatisch nach**, ohne manuelles Umblättern. Bei einem Ladefehler erscheinen am Listenende „Laden fehlgeschlagen" und die Schaltfläche „Erneut versuchen".
 
 ## Ansicht Meine Sammlung
 
-Nach der Anmeldung wechseln Sie zu „**Meine Sammlung**": Das Layout unterscheidet sich von „Entdecken". Oben stehen Ihre Statistiken und das Stufenabzeichen, darunter Typfilter, benutzerdefinierte Tags und Suchfeld. Details unter [Meine Sammlung](./my-collection).
+In [Meine Sammlung](./my-collection) kannst du oben suchen und anschließend nach Typ oder eigenem Tag filtern.
 
 ## Verwandte Dokumentation
 

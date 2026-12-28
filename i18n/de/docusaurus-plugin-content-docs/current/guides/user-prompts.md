@@ -12,33 +12,45 @@ Nach der Anmeldung können Sie eigene Prompts erstellen und im Konto speichern, 
 
 1. Klicken Sie nach der Anmeldung oben auf der Seite auf „**Prompt erstellen**"
 2. Füllen Sie das Formular im Fenster „Prompt erstellen" aus:
-   - **Prompt-Name** (Pflichtfeld): Geben Sie dem Prompt einen Namen
+   - **Name** (Pflichtfeld): Geben Sie dem Prompt einen Namen
    - **Prompt-Inhalt** (Pflichtfeld): der Prompt-Text; eckige Klammern `[...]` werden als Variablen erkannt
-   - **Verwendung** (optional): kurze Beschreibung, wofür der Prompt dient, maximal 100 Zeichen
-   - **Anmerkungen** (optional): Quelle, Versionen in anderen Sprachen oder ergänzende Hinweise, maximal 2 000 Zeichen
-3. Unter dem Inhaltsfeld werden live die **Variablen-Tags**, die Zeichenzahl und eine Token-Schätzung angezeigt; bei besonders langem Inhalt erscheint ein Hinweis zum Kürzen oder Aufteilen
-4. Der Teilen-Schalter unten ist standardmäßig aktiviert — deaktivieren Sie ihn, damit der Prompt nur für Sie sichtbar ist
-5. Klicken Sie auf „Prompt erstellen", um abzusenden
+   - **Zweck** (optional): kurze Beschreibung, wofür der Prompt dient, maximal 100 Zeichen
+   - **Notizen** (optional): Quelle, Versionen in anderen Sprachen oder ergänzende Hinweise, maximal 2 000 Zeichen
+3. Tippen Sie auf die Zeichenanzahl unter dem Prompt, um die Platzhalter und die geschätzte Tokenanzahl zu sehen. Bei sehr langen Prompts erscheint automatisch ein Hinweis.
+4. **In der Community veröffentlichen** ist standardmäßig aktiviert. Deaktiviere diese Option, wenn nur du den Prompt sehen sollst.
+5. Bestätigen Sie je nach Sichtbarkeit mit **Erstellen und veröffentlichen** oder **Privat erstellen**.
 
 ![Fenster zum Erstellen eines Prompts](/img/docs/user-prompts-create.png)
 
+Beim Schließen oder Zurückgehen kannst du ungespeicherte Änderungen verwerfen oder weiterbearbeiten. Eventuell fragt dein Browser nach.
+
 > 💡 **Beispiel** — ein Prompt „Assistent für Wochenberichte":
-> - **Prompt-Name**: Assistent für Wochenberichte
+> - **Name**: Assistent für Wochenberichte
 > - **Prompt-Inhalt**: Sie sind ein professioneller Schreibassistent. Erstellen Sie aus dem folgenden Inhalt den Wochenbericht dieser Woche — klar gegliedert und mit hervorgehobenen Kernpunkten: [diese Woche erledigte Aufgaben]
-> - **Verwendung**: eine reine Auflistung in einen strukturierten Wochenbericht verwandeln
-> - **Anmerkungen**: einmal pro Woche am Montagmorgen verwenden
+> - **Zweck**: eine reine Auflistung in einen strukturierten Wochenbericht verwandeln
+> - **Notizen**: einmal pro Woche am Montagmorgen verwenden
 
 ## Prompt bearbeiten
 
 In der Ansicht Meine Sammlung öffnen Sie über die Bearbeiten-Schaltfläche (Stift) auf der Karte eines selbst erstellten Prompts das Fenster „Prompt bearbeiten" und können:
 
 - Name, Inhalt, Verwendung und Anmerkungen ändern
-- den Freigabestatus wechseln (öffentlich/privat)
+- Deaktiviere **In der Community veröffentlichen**, um den Prompt privat zu machen.
 - mit „Speichern" aktualisieren
 
 Ist der Prompt bereits öffentlich geteilt, werden Änderungen auch in der Community aktualisiert.
 
 ![Oberfläche zum Bearbeiten eines Prompts](/img/docs/user-prompts-edit.png)
+
+Auf dem Smartphone können Sie bei geöffneter Tastatur durch die Felder scrollen. Die Schaltfläche zum Absenden bleibt unten sichtbar.
+
+![Auf dem Smartphone können Sie bei geöffneter Tastatur durch die Felder scrollen. Die Schaltfläche zum Absenden bleibt unten sichtbar.](/img/docs/user-prompts-mobile.png)
+
+Beim Feldwechsel oder Ausblenden der Tastatur bleibt Ihre Position im Formular erhalten. Tippen Sie auf die Zeichenanzahl, um die Details ein- oder auszublenden.
+
+Während des Speicherns kannst du Inhalt und Sichtbarkeit nicht ändern. Schlägt das Speichern fehl, bleiben beide erhalten. Du kannst sie bearbeiten und es erneut versuchen.
+
+![Prompt wird gespeichert](/img/docs/user-prompts-saving.png)
 
 ## Prompt löschen
 
@@ -46,7 +58,7 @@ In der Ansicht Meine Sammlung klicken Sie auf die Löschen-Schaltfläche (Papier
 
 ## In der Community teilen
 
-Beim Erstellen oder Bearbeiten steuert der Teilen-Schalter unten die Sichtbarkeit:
+Die Option **In der Community veröffentlichen** legt fest, wer den Prompt sehen kann.
 
 - **Aktiviert (Standard)**: Der Prompt erscheint auf der Seite [Community-Prompts](./community), andere Nutzer können ihn sehen, abstimmen und favorisieren
 - **Deaktiviert**: privater Prompt, nur für Sie sichtbar; neben dem Kartentitel erscheint ein Schloss-Symbol
@@ -57,14 +69,13 @@ Der Freigabestatus kann jederzeit gewechselt werden. Öffentliche Prompts sammel
 
 Setzen Sie im Prompt-Inhalt die Teile in eckige Klammern, die Nutzer ergänzen sollen, z. B. `[Thema]`, `[Zielgruppe]`:
 
-- beim Erstellen/Bearbeiten werden sie unter dem Eingabefeld als „Variablen-Tags" aufgelistet
 - die Detailseite macht daraus Eingabefelder zum „Platzhalter ausfüllen"; nach dem Ausfüllen lässt sich das fertige Ergebnis direkt kopieren
 - wählen Sie kurze, eindeutige Variablennamen, damit Nutzer sie leicht verstehen
 
 ## Backup exportieren
 
 1. Öffnen Sie „Mein Konto" → Bereich „Datenverwaltung"
-2. Klicken Sie auf „**Daten exportieren**"
+2. Klicken Sie auf „**Exportieren**"
 3. Eine JSON-Datei wird erzeugt und automatisch heruntergeladen
 
 Der Export enthält:
@@ -80,7 +91,7 @@ Regelmäßige Exporte als Backup werden empfohlen, um Datenverlust vorzubeugen.
 Importieren Sie Prompts und Favoriten aus einer JSON-Datei:
 
 1. Öffnen Sie „Mein Konto" → Bereich „Datenverwaltung"
-2. Klicken Sie auf „Daten importieren", um eine Datei auszuwählen, oder ziehen Sie die JSON-Datei direkt auf diese Zeile
+2. Klicken Sie auf „Importieren", um eine Datei auszuwählen, oder ziehen Sie die JSON-Datei direkt auf diese Zeile
 3. Die Daten werden automatisch zusammengeführt:
    - **gleiche ID** wie ein vorhandener Prompt: bei geändertem Inhalt aktualisiert, bei identischem Inhalt übersprungen
    - **keine ID**: als neuer Prompt importiert (gemäß dem Freigabestatus in der Datei, standardmäßig öffentlich)
@@ -96,7 +107,7 @@ Empfohlener Ablauf zum Teilen von Prompts im Team:
 
 1. **Filtern und teilen**: Löschen Sie nach dem Export nicht benötigte Favoriten oder behalten Sie nur die zu teilenden Prompts und senden Sie die Datei an die Teammitglieder
 2. **Importieren**: Mitglieder importieren über „Mein Konto → Datenverwaltung"; Prompts mit fremder ID werden automatisch privat, die Daten der Mitglieder bleiben getrennt
-3. **Datenschutz**: Der Import macht nichts öffentlich; wer veröffentlichen möchte, aktiviert selbst den Teilen-Schalter
+3. Prüfe vor dem Import die Freigabe. Setze bei privaten Prompts ohne ID ausdrücklich `"share": false`.
 
 ## Verwandte Dokumentation
 

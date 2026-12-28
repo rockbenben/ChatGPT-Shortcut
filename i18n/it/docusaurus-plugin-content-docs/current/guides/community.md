@@ -10,9 +10,12 @@ I prompt della community sono condivisi dagli utenti: qui puoi trovare ispirazio
 
 ![](/img/docs/community-page.png)
 
+Sul telefono puoi copiare il link in alto nel pannello di condivisione. Tocca il numero di pagina per passare a un’altra pagina.
+
+Scegli l’ordine accanto al campo di ricerca o, sul telefono, sotto il campo. Il nome dell’autore appare sotto il titolo di ogni scheda.
+
 ## Entrare nella community
 
-- Nell'area brand della home clicca "**Prompt della Community**"
 - Nella barra di navigazione in alto clicca "Prompt della Community"
 - Oppure apri direttamente `/community-prompts`
 
@@ -27,7 +30,7 @@ Il paginatore in fondo permette di inserire direttamente il numero di pagina. La
 
 ## Schede dei prompt
 
-Le schede della community mostrano autore, numero di voti positivi/negativi, tag e un'anteprima del contenuto. Clicca il titolo per aprire la pagina di dettaglio, clicca la scheda per vedere prima il popup di anteprima; dopo l'accesso puoi salvare nei preferiti o votare.
+Seleziona il titolo per i dettagli o il testo per l’anteprima. Nell’elenco della community e nell’anteprima i tag indicano solo l’argomento. I link alle fonti si aprono in una nuova scheda. Accedi per salvare i preferiti o votare.
 
 ## Meccanismo di voto
 
@@ -56,7 +59,13 @@ Con l'interfaccia in cinese, i prompt cinesi della community vengono mostrati au
 
 ## Discussione
 
-In fondo alla pagina di dettaglio c'è la discussione: dopo l'accesso puoi pubblicare commenti e rispondere agli altri (con supporto a emoji e GIF). I commenti sono paginati e le bozze vengono salvate automaticamente nel browser, così non le perdi se chiudi la pagina per errore.
+Accedi per commentare o rispondere in fondo alla pagina dei dettagli. Quando ricarichi la pagina o cambi app, il browser salva le bozze separatamente. Se l’invio non riesce, puoi continuare a scrivere. Dopo l’invio o l’annullamento di una risposta, la relativa bozza viene eliminata.
+
+![Bozza ripristinata dopo il caricamento](/img/docs/community-draft.png)
+
+Sul telefono, tocca il pulsante delle emoji o delle GIF per aprire il pannello in basso. La selezione viene aggiunta alla bozza. Rileggi il commento prima di inviarlo. Emoji e GIF vengono inseriti nella posizione del cursore e sostituiscono il testo selezionato.
+
+![Sul telefono, tocca il pulsante delle emoji o delle GIF per aprire il pannello in basso](/img/docs/community-emoji.png)
 
 Dopo che pubblichi un commento, l'assistente IA di AiShort può rispondere automaticamente e la pagina mostra l'avanzamento "L'IA sta rispondendo".
 
@@ -64,7 +73,7 @@ Dopo che pubblichi un commento, l'assistente IA di AiShort può rispondere autom
 
 Le idee che non vuoi pubblicare possono essere rese private:
 
-- In creazione o modifica disattiva "Condividi nella pagina della community"
+- Disattiva **Pubblica nella community** quando crei o modifichi il prompt.
 - Un prompt privato è visibile solo a te
 - Puoi passare da pubblico a privato e viceversa in qualsiasi momento; dopo aver disattivato la condivisione, le voci salvate da altri mostrano "L'autore ha smesso di condividere"
 

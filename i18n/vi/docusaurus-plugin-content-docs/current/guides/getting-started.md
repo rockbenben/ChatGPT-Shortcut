@@ -27,8 +27,9 @@ Những prompt chứa `[placeholder]` sẽ hiển thị thanh "**Điền biến 
 
 - Mỗi placeholder tương ứng một ô nhập, điền theo nhu cầu là được
 - Nhấp trực tiếp vào placeholder được tô sáng trong nội dung để chuyển con trỏ đến ô tương ứng
-- Sau khi đã điền, nút sao chép đổi thành "**Sao chép đã điền**" — nội dung sao chép ra là bản đã thay thế hoàn chỉnh
-- Nhấp "**Xóa**" để xóa toàn bộ nội dung đã điền và trở về mẫu gốc
+- Sau khi đã điền, nút sao chép đổi thành "**Sao chép prompt đã điền**" — nội dung sao chép ra là bản đã thay thế hoàn chỉnh
+- Sao chép ở cuối bản xem trước. Khi mở lại trên cùng trang, nội dung đã nhập vẫn còn cho đến khi tải lại trang. Nhấn × để xóa một ô hoặc **Xóa tất cả** nếu có nhiều ô.
+- Khi bạn điền biến trên điện thoại, nút sao chép vẫn nằm ở cuối phần xem trước. Đóng bàn phím để đọc toàn bộ mô tả.
 
 Biến số chỉ có hiệu lực trên trang hiện tại, không lưu vào tài khoản và không được đồng bộ cùng prompt.
 

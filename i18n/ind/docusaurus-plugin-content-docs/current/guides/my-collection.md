@@ -27,7 +27,7 @@ Browser mengingat pilihan Anda, dan kunjungan berikutnya otomatis membuka tampil
 
 ## Ringkasan Koleksi
 
-Di atas tampilan Koleksi Saya ada kartu ringkasan:
+Di desktop, statistik dan lencana level muncul di bagian atas koleksi.
 
 - **Total** / **Prompt Saya** / **Favorit** / **Tag Kustom** — empat statistik
 - Satu **lencana level** (L0–L9, ditampilkan sebagai L00–L09) — naik berdasarkan **jumlah prompt yang Anda bagikan secara publik**; klik lencana untuk melihat detail level di [Akun Saya](./account)
@@ -46,7 +46,9 @@ Bilah alat di atas tampilan koleksi membantu menemukan konten dengan cepat:
 - Klik chip tag kustom untuk menyaring berdasarkan tag (hanya satu tag berlaku pada satu waktu; klik lagi untuk melepas)
 - Cari kata kunci di kotak pencarian (di desktop tekan **`Ctrl + K`** untuk fokus, `Esc` untuk keluar)
 
-Jika tidak ada hasil yang cocok secara lokal, halaman lebih dulu merekomendasikan **prompt pilihan**, lalu **prompt komunitas** jika tetap tidak ada — Anda tidak akan dihadapkan pada pesan "tidak ditemukan" yang dingin.
+Jika tidak ada filter aktif dan koleksi Anda tidak memuat hasil yang cocok, pencarian dilanjutkan ke prompt pilihan, lalu ke prompt komunitas. Jika rekomendasi gagal dimuat, ketuk **Coba lagi** untuk mencari lagi tanpa mengetik ulang kata kunci.
+
+![Tidak ada hasil di koleksi Anda. Rekomendasi gagal dimuat.](/img/docs/collection-retry/collection-retry-ind.png)
 
 ## Tag Kustom
 
@@ -69,6 +71,12 @@ Di popup "Kelola Tag" Anda dapat:
 Nama tag tidak boleh kosong; jika ada tag kosong, tombol "Simpan" dinonaktifkan. Menghapus tag hanya menghapus tag itu sendiri; prompt dan koleksi tidak terpengaruh.
 
 ![Popup kelola tag](/img/docs/my-collection-tag.png)
+
+Nama tag harus unik. Jika tidak ada hasil, hapus filter tanpa menghapus kata kunci.
+
+Ketuk pesan di dekat tombol Simpan untuk menuju nama tag yang kosong atau duplikat.
+
+![Ketuk pesan di dekat tombol Simpan untuk menuju nama tag yang kosong atau duplikat.](/img/docs/tag-validation.png)
 
 ### Memberi Tag pada Prompt
 
@@ -94,7 +102,7 @@ Saat filter aktif, seret-lepas hanya mengubah urutan relatif kartu yang terlihat
 
 Klik ikon hati pada kartu untuk menghapus dari favorit. Jika penulis asli sebuah prompt komunitas berhenti membagikannya, kartu menampilkan bilah informasi:
 
-- **Konversi ke Pribadi**: salin isi prompt tersebut menjadi prompt pribadi milik Anda, lalu hapus dari favorit
+- **Simpan sebagai pribadi**: salin isi prompt tersebut menjadi prompt pribadi milik Anda, lalu hapus dari favorit
 - **Hapus dari favorit**: hapus hanya favorit ini
 
 Item tidak valid yang tidak memiliki cache lokal hanya dapat dihapus, tidak dapat dikonversi ke pribadi.

@@ -10,9 +10,12 @@ Los prompts de la comunidad los comparten los propios usuarios: aquí puedes enc
 
 ![](/img/docs/community-page.png)
 
+En el móvil, copia el enlace en la parte superior del panel para compartir. Toca el número de página para ir a otra.
+
+Elige el orden junto al buscador o debajo de él en el móvil. El nombre del autor aparece bajo el título de cada tarjeta.
+
 ## Entrar en la comunidad
 
-- En la zona de marca de la página de inicio, pulsa «**Prompts de la comunidad**»
 - En la barra de navegación superior, pulsa «Prompts de la comunidad»
 - Abre directamente `/community-prompts`
 
@@ -20,14 +23,14 @@ Los prompts de la comunidad los comparten los propios usuarios: aquí puedes enc
 
 La lista muestra 16 elementos por página y admite dos criterios de orden:
 
-- **Más recientes**: los últimos compartidos (predeterminado)
+- **Recientes**: los últimos compartidos (predeterminado)
 - **Más votados**: los prompts con más votos positivos
 
 El paginador inferior permite saltar a una página escribiendo el número. La búsqueda no requiere iniciar sesión y busca entre todos los prompts públicos de la comunidad.
 
 ## Tarjetas de prompts
 
-Las tarjetas de la comunidad muestran el autor, los votos positivos y negativos, las etiquetas y una vista previa del contenido. Pulsa el título para entrar en la página de detalles; al pulsar la tarjeta puedes ver primero una ventana de vista previa. Con la sesión iniciada puedes guardar en favoritos o votar.
+Pulsa el título para ver los detalles o el texto para abrir la vista previa. Las etiquetas de la lista de la comunidad y de la vista previa solo indican el tema. Los enlaces a las fuentes se abren en otra pestaña. Inicia sesión para guardar favoritos y votar.
 
 ## Mecanismo de votación
 
@@ -56,7 +59,13 @@ En la interfaz en chino, los prompts chinos de la comunidad se adaptan automáti
 
 ## Zona de debate
 
-Al pie de la página de detalles está la zona de debate: con la sesión iniciada puedes publicar comentarios y responder a otras personas (admite emojis y GIF). Los comentarios se paginan y los borradores se guardan automáticamente en el navegador, así que no se pierden si cierras la página por error.
+Inicia sesión para comentar o responder al final de la página de detalles. Al recargar la página o cambiar de aplicación, el navegador guarda los borradores por separado. Si falla el envío, puedes seguir escribiendo. Al enviar correctamente o cancelar una respuesta, se elimina el borrador correspondiente.
+
+![Borrador recuperado al recargar la página](/img/docs/community-draft.png)
+
+En el móvil, pulsa el botón de emojis o GIF para abrir el panel inferior. Lo que elijas se añadirá al borrador. Revisa el comentario antes de enviarlo. Los emojis y GIF se insertan donde está el cursor y sustituyen el texto seleccionado.
+
+![En el móvil, pulsa el botón de emojis o GIF para abrir el panel inferior](/img/docs/community-emoji.png)
 
 Tras publicar un comentario, el asistente de IA de AiShort puede responder automáticamente; la página muestra un aviso de progreso «La IA está respondiendo».
 
@@ -64,7 +73,7 @@ Tras publicar un comentario, el asistente de IA de AiShort puede responder autom
 
 Si no quieres publicar una idea, puedes hacerla privada:
 
-- Al crear o editar, desactiva «Compartir en la página de la comunidad»
+- Al crear o editar el prompt, desactiva **Publicar en la comunidad**.
 - Un prompt privado solo lo ves tú
 - Puedes alternar entre público y privado cuando quieras; al dejar de compartir, las entradas guardadas por otras personas muestran «el autor ha dejado de compartir»
 

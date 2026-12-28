@@ -62,7 +62,7 @@ Each user's data is kept in **their own browser's** localStorage, independent of
 :::caution[Caution]
 
 - Browser local storage tops out at about 5 MB, which is enough for everyday use.
-- Clearing browser data will lose personal data — back up regularly through "My account → Data management → Export data".
+- Clearing browser data will lose personal data — back up regularly through "My account → Data management → Export".
 - Changing computers or browsers means importing the data again.
 - **Offline-edition "Clear cache" permanently deletes all data in this browser** (favorites, prompts, tags, ordering, nickname) with no way to recover it. It does not mean the same thing as the online edition's "Clear cache", which merely re-syncs. Export a backup before using it.
 
@@ -153,7 +153,7 @@ The offline edition has no account system, but it keeps the "My account" page fo
 
 ### Export
 
-Go to "My account → Data management → Export data" to export your favorites and self-created prompts as a JSON file. The exported file contains prompts, favorites, ordering, custom tags, and tag assignments.
+Go to "My account → Data management → Export" to export your favorites and self-created prompts as a JSON file. The exported file contains prompts, favorites, ordering, custom tags, and tag assignments.
 
 ### Import
 
@@ -192,11 +192,11 @@ The following actions cause personal data loss:
 - Changing computers or browsers
 - Clicking "Clear all cache" in "My account → Data management" (the offline edition deletes all local data outright)
 
-We recommend backing up important data regularly as a JSON file via "My account → Data management → Export data".
+We recommend backing up important data regularly as a JSON file via "My account → Data management → Export".
 
 ### Can self-created prompts be shared across the team?
 
-Yes. After one person exports a JSON file, other members import it via "My account → Data management → Import data"; duplicates are removed automatically by title, and importing someone else's file never overwrites your existing entries with the same title.
+Yes. After one person exports a JSON file, other members import it via "My account → Data management → Import"; duplicates are removed automatically by title, and importing someone else's file never overwrites your existing entries with the same title.
 
 ### How do I update the prompt library?
 

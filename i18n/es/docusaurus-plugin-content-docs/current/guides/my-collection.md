@@ -27,7 +27,7 @@ El navegador recuerda tu elección y la próxima vez vuelve a la última vista. 
 
 ## Resumen de la colección
 
-En la parte superior de la vista Mi colección hay una tarjeta de resumen:
+En la versión de escritorio, las estadísticas y la insignia de nivel aparecen en la parte superior de la colección.
 
 - Cuatro estadísticas: **Total** / **Mis prompts** / **Favoritos** / **Etiquetas personalizadas**
 - Una **insignia de nivel** (L0–L9, que en la página se muestra como L00–L09): sube según el **número de prompts que has compartido públicamente**; pulsa la insignia para abrir [Mi Cuenta](./account) y ver los detalles del nivel
@@ -46,7 +46,9 @@ La barra de herramientas de la parte superior de la vista de colección permite 
 - Pulsa una etiqueta personalizada para filtrar por ella (solo hay una etiqueta activa a la vez; púlsala de nuevo para quitarla)
 - El cuadro de búsqueda encuentra por palabra clave (en escritorio, **`Ctrl + K`** para enfocar y `Esc` para salir)
 
-Si no hay resultados locales, la página recomienda primero **prompts seleccionados** y, si tampoco hay, **prompts de la comunidad**: nunca te deja delante de un frío «no se encontró».
+Si no hay filtros activos ni coincidencias en tu colección, se buscan sugerencias primero en los prompts seleccionados y después en los de la comunidad. Si no se cargan, pulsa **Reintentar** para repetir la búsqueda sin volver a escribirla.
+
+![Sin coincidencias en tu colección. No se pudieron cargar las sugerencias.](/img/docs/collection-retry/collection-retry-es.png)
 
 ## Etiquetas personalizadas
 
@@ -69,6 +71,12 @@ En la ventana «Administrar etiquetas» puedes:
 El nombre no puede quedar vacío: si hay etiquetas sin nombre, el botón «Guardar» se desactiva. Al eliminar una etiqueta solo se elimina la etiqueta en sí; los prompts y los favoritos no se ven afectados.
 
 ![Ventana Administrar etiquetas](/img/docs/my-collection-tag.png)
+
+Los nombres de las etiquetas no se pueden repetir. Si no hay resultados, quita los filtros para mantener la búsqueda con las mismas palabras.
+
+Toca el aviso junto a Guardar para ir al nombre de etiqueta vacío o duplicado.
+
+![Toca el aviso junto a Guardar para ir al nombre de etiqueta vacío o duplicado.](/img/docs/tag-validation.png)
 
 ### Asignar etiquetas a un prompt
 
@@ -94,7 +102,7 @@ Con un filtro activo, el arrastre solo cambia el orden relativo de las tarjetas 
 
 Pulsa el icono de corazón de la tarjeta para quitar el favorito. Si el autor original deja de compartir un prompt de la comunidad, la tarjeta muestra un aviso:
 
-- **Convertir a privado**: copia el contenido de ese prompt como un prompt privado propio y lo quita de los favoritos
+- **Guardar copia privada**: copia el contenido de ese prompt como un prompt privado propio y lo quita de los favoritos
 - **Quitar de favoritos**: solo elimina esa entrada
 
 Las entradas no disponibles sin caché local solo se pueden quitar; no se pueden convertir a privado.

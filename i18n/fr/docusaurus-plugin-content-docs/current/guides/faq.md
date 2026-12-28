@@ -86,9 +86,9 @@ Ne changez pas immédiatement de prompt : commencez par ajuster dans ces directi
 ## Comment sauvegarder mes prompts ?
 
 1. Ouvrez « Mon Compte » → section « Gestion des données »
-2. Cliquez sur « Exporter les données » : un fichier JSON est généré et téléchargé automatiquement
+2. Cliquez sur « Exporter » : un fichier JSON est généré et téléchargé automatiquement
 
-L'export contient les prompts, les favoris, l'ordre de tri et les étiquettes personnalisées. Pour restaurer, cliquez sur « Importer les données » dans « Gestion des données » ou glissez le fichier JSON (règles de fusion dans [Prompts personnalisés → Importer des prompts](./user-prompts#importer-des-prompts)).
+L'export contient les prompts, les favoris, l'ordre de tri et les étiquettes personnalisées. Pour restaurer, cliquez sur « Importer » dans « Gestion des données » ou glissez le fichier JSON (règles de fusion dans [Prompts personnalisés → Importer des prompts](./user-prompts#importer-des-prompts)).
 
 > Dans la version en ligne, l'import ne restaure que les prompts et les favoris ; les champs d'ordre de tri et d'étiquettes sont conservés comme sauvegarde et n'écrasent pas votre tri ni vos étiquettes actuels.
 

@@ -10,15 +10,17 @@ AiShort s'utilise sans se connecter — mais **une fois connecté**, vous pouvez
 
 ## Méthodes de connexion
 
-Cliquez sur « **Se connecter** » en haut à droite de la page d'accueil pour ouvrir la fenêtre de connexion : deux méthodes vous sont proposées, auxquelles s'ajoute la connexion en un clic avec Google.
+Cliquez sur « **Se connecter** » en haut de la page d'accueil pour ouvrir la fenêtre de connexion : deux méthodes vous sont proposées, auxquelles s'ajoute la connexion en un clic avec Google.
 
 ### Connexion par mot de passe
 
 Connectez-vous avec votre **nom d'utilisateur ou votre adresse e-mail d'inscription** et votre mot de passe. En cas d'oubli, cliquez sur « Mot de passe oublié » sous le champ.
 
+Changer de méthode de connexion conserve le nom d’utilisateur ou l’adresse e-mail saisis. La réinitialisation du mot de passe nécessite une adresse e-mail valide associée au compte.
+
 ### Connexion sans mot de passe
 
-1. Basculez sur « **Connexion sans mot de passe** » et saisissez votre adresse e-mail d'inscription (le nom d'utilisateur fonctionne aussi)
+1. Basculez sur « **Par e-mail** » et saisissez votre adresse e-mail d'inscription (le nom d'utilisateur fonctionne aussi)
 2. Cliquez sur « **Obtenir le lien de connexion** » — un lien de connexion est envoyé à votre adresse e-mail
 3. Ouvrez le lien reçu par e-mail pour vous connecter
 
@@ -40,7 +42,7 @@ Cliquez sur le bouton Google en bas de la fenêtre de connexion et autorisez l'a
 
 ## Page Mon Compte
 
-Une fois connecté, ouvrez le menu de paramètres en haut à droite → « **Mon Compte** » pour accéder à la page de compte (vous pouvez aussi ouvrir directement `/user`). La page se divise en trois parties :
+Une fois connecté, ouvrez le menu de paramètres en haut → « **Mon Compte** » pour accéder à la page de compte (vous pouvez aussi ouvrir directement `/user`). La page se divise en trois parties :
 
 - **Carte de compte** : avatar (initiale du nom d'utilisateur), nom d'utilisateur, adresse e-mail et type de compte (compte Google / compte e-mail)
 - **Carte de niveau** : niveau actuel, progression et indication du niveau suivant
@@ -81,7 +83,7 @@ La carte de niveau affiche le niveau actuel et la progression « Plus que N à p
 
 ### Paramètres de sécurité
 
-- **Changer le mot de passe** — ouvre la fenêtre de changement de mot de passe ; les comptes e-mail doivent d'abord saisir le mot de passe actuel, les comptes Google définissent directement un nouveau mot de passe
+- **Mot de passe → Modifier** — ouvre la fenêtre de changement de mot de passe ; les comptes e-mail doivent d'abord saisir le mot de passe actuel, les comptes Google définissent directement un nouveau mot de passe
 - **Mot de passe oublié** — saisissez votre adresse e-mail d'inscription, cliquez sur « Envoyer l'email de réinitialisation » et suivez le lien reçu
 - **Se déconnecter** — déconnecte cet appareil et vide le cache de session local
 

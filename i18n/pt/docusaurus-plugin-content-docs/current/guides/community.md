@@ -10,9 +10,12 @@ Os prompts da comunidade são compartilhados pelos próprios usuários: aqui voc
 
 ![](/img/docs/community-page.png)
 
+No celular, copie o link no topo do painel de compartilhamento. Toque no número da página para ir a outra.
+
+Escolha a ordem ao lado do campo de busca ou, no celular, abaixo dele. O nome do autor aparece abaixo do título de cada cartão.
+
 ## Entrar na comunidade
 
-- Na área da marca da página inicial, clique em «**Prompts da comunidade**»
 - Na barra de navegação superior, clique em «Prompts da comunidade»
 - Acesse diretamente `/community-prompts`
 
@@ -20,14 +23,14 @@ Os prompts da comunidade são compartilhados pelos próprios usuários: aqui voc
 
 A lista mostra 16 itens por página e aceita dois critérios de ordem:
 
-- **Mais recentes**: os últimos compartilhados (padrão)
-- **Mais curtidos**: os prompts com mais votos positivos
+- **Recentes**: os últimos compartilhados (padrão)
+- **Mais votados**: os prompts com mais votos positivos
 
 O paginador na parte inferior permite ir direto a uma página digitando o número. A busca não exige login e pesquisa entre todos os prompts públicos da comunidade.
 
 ## Cartões de prompts
 
-Os cartões da comunidade mostram o autor, os votos positivos e negativos, as tags e uma prévia do conteúdo. Clique no título para abrir a página de detalhes; ao clicar no cartão, você pode ver primeiro uma janela de pré-visualização. Com login, é possível favoritar ou votar.
+Selecione o título para ver os detalhes ou o texto para abrir a prévia. Na lista da comunidade e na prévia, as tags apenas indicam o assunto. Os links das fontes abrem em uma nova aba. Entre para salvar favoritos ou votar.
 
 ## Mecanismo de votação
 
@@ -56,7 +59,13 @@ Na interface em chinês, os prompts chineses da comunidade se adaptam automatica
 
 ## Área de discussão
 
-No rodapé da página de detalhes fica a área de discussão: com login, você pode publicar comentários e responder a outras pessoas (com suporte a emojis e GIFs). Os comentários são paginados e os rascunhos são salvos automaticamente no navegador, então não se perdem se a página for fechada por engano.
+Entre na sua conta para comentar ou responder no fim da página de detalhes. Ao recarregar a página ou trocar de aplicativo, o navegador salva os rascunhos separadamente. Se o envio falhar, você pode continuar editando. O envio bem-sucedido ou o cancelamento de uma resposta apaga o respectivo rascunho.
+
+![Rascunho restaurado após recarregar a página](/img/docs/community-draft.png)
+
+No celular, toque no botão de emojis ou GIFs para abrir o painel na parte inferior da tela. Sua escolha será adicionada ao rascunho. Revise o comentário antes de enviar. Emojis e GIFs são inseridos na posição do cursor e substituem o texto selecionado.
+
+![No celular, toque no botão de emojis ou GIFs para abrir o painel na parte inferior da tela](/img/docs/community-emoji.png)
 
 Depois de publicar um comentário, o assistente de IA do AiShort pode responder automaticamente; a página mostra o aviso de progresso «A IA está respondendo».
 
@@ -64,7 +73,7 @@ Depois de publicar um comentário, o assistente de IA do AiShort pode responder 
 
 Se não quiser publicar uma ideia, você pode torná-la privada:
 
-- Ao criar ou editar, desative «Compartilhar na página da comunidade»
+- Ao criar ou editar o prompt, desative **Publicar na comunidade**.
 - Um prompt privado fica visível só para você
 - É possível alternar entre público e privado quando quiser; ao deixar de compartilhar, as entradas favoritadas por outras pessoas mostram «o autor parou de compartilhar»
 

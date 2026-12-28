@@ -6,32 +6,22 @@ description: Kuasai antarmuka AI Short! Pelajari tata letak beranda, filter tag,
 
 # Panduan Antarmuka
 
-Beranda AI Short terbagi dari atas ke bawah menjadi empat bagian: **area merek**, **bilah filter kategori**, **kotak pencarian**, dan **daftar kartu prompt**. Setelah login, muncul juga pengalih tampilan, tombol buat prompt, dan menu akun. Bagian ini menjelaskan cara memakainya untuk menemukan konten yang Anda inginkan dengan cepat.
+Halaman utama menampilkan bagian atas, **kotak pencarian**, **filter kategori**, lalu **kartu prompt**.
 
 ![](/img/docs/interface-home.png)
 
-## Area Merek
+## Bagian atas halaman
 
-Bagian paling atas halaman menampilkan nama merek, satu slogan, dan model yang didukung (ChatGPT, DeepSeek, Claude, Gemini, dll.), di bawahnya ada tombol masuk:
+Tindakan yang tersedia bergantung pada apakah Anda sudah masuk.
 
 - **Belum login**: "Prompt Komunitas" + "Login"
-- **Sudah login**: pengalih tampilan ("Jelajahi" ⇄ "Koleksi Saya"), "Buat Prompt", serta menu pengaturan di kanan ("Akun Saya" "Keluar")
+- **Sudah login**: pengalih tampilan ("Jelajahi" ⇄ "Koleksi Saya"), "Buat Prompt", serta menu pengaturan ("Akun Saya" "Keluar")
 
-> 💡 AiShort dapat menjelajah, mencari, dan menyalin semua prompt pilihan tanpa login. Login hanya diperlukan untuk koleksi, pembuatan, sinkronisasi, dan berbagi.
+> 💡 Anda bisa menjelajahi, mencari, dan menyalin prompt pilihan serta membagikan tautan tanpa masuk. Masuk untuk menyimpan favorit, membuat prompt, atau menyinkronkan koleksi.
 
-## Filter Kategori
+Di ponsel, setelah masuk, Anda dapat beralih tampilan, membuat prompt (+), dan membuka pengaturan dari satu baris. Setelah pencarian, papan ketik ditutup dan kata kunci tetap terlihat.
 
-Saring prompt berdasarkan bidang dan fungsinya. Secara default ditampilkan 8 kategori yang paling sering dipakai, sisanya dikumpulkan di "**Lainnya (17)**"; klik untuk melihat semua 25 tag.
-
-- Klik "**Semua**" untuk menghapus filter tag
-- Setelah memilih tag, di kiri muncul "**Hapus filter (n)**" yang menghapus tag dan kata kunci sekaligus
-- Saat memilih **2 tag atau lebih**, muncul pengalih **OR / AND** di kanan atas:
-  - **OR** (default): tampil jika cocok dengan salah satu tag
-  - **AND**: harus cocok dengan semua tag
-
-Di ponsel, baris tag dapat digeser menyamping; setelah "Lainnya" dibuka, tag ditampilkan dalam baris baru.
-
-![](/img/docs/interface-filter.png)
+Untuk membagikan prompt, pilih judul kartu, lalu pilih **Bagikan tautan** di halaman detail.
 
 ## Pencarian Kata Kunci
 
@@ -43,9 +33,33 @@ Mendukung pencarian judul, deskripsi, isi, dan catatan prompt.
 - Hasil pencarian/filter diurutkan berdasarkan **popularitas salin**
 - Jika tidak ada hasil di beranda, sistem otomatis mencari lagi di [Prompt komunitas](./community); hasil komunitas diberi tanda sumbernya
 
+Posisi kolom pencarian tetap sama saat Anda beralih tampilan. Setelah pencarian, daftar kategori akan diciutkan dan pilihan Anda tetap berlaku. Ketuk × di kolom pencarian untuk menghapus kata kunci saja.
+
+Spasi di awal dan akhir teks pencarian diabaikan. Spasi antarkata tetap dipertahankan. Jika Anda hanya memasukkan spasi lalu mencari, kolom pencarian akan dikosongkan.
+
 ![](/img/docs/interface-search.png)
 
-> Pencarian gagal (masalah jaringan atau layanan) dan "tidak ada hasil yang cocok" adalah dua keadaan berbeda: jika gagal, muncul "Gagal memuat data" dan tombol "Coba lagi", bukan seolah-olah tidak ditemukan.
+> Jika muncul **Gagal memuat**, pilih **Coba lagi**. Jika muncul **Prompt tidak ditemukan**, ubah kata kunci atau hapus filter.
+
+Di ponsel, hasil pencarian muncul di bawah filter. Halaman tidak bergulir otomatis. Gulir ke bawah jika hasilnya belum terlihat.
+
+![Tombol untuk mencoba lagi jika pencarian di komunitas gagal](/img/docs/search-retry/search-retry-ind.png)
+
+## Filter Kategori
+
+Saring prompt berdasarkan bidang dan fungsinya. Secara default ditampilkan 8 kategori yang paling sering dipakai, sisanya dikumpulkan di "**Lainnya (17)**"; klik untuk melihat semua 25 tag.
+
+- Klik "**Semua**" untuk menghapus filter tag
+- Setelah memilih tag, di kiri muncul "**Hapus filter (n)**" yang menghapus tag dan kata kunci sekaligus
+- Saat memilih **2 tag atau lebih**, muncul pengalih **Salah satu / Semua** di kanan atas:
+  - **Salah satu** (default): tampil jika cocok dengan salah satu tag
+  - **Semua**: harus cocok dengan semua tag
+
+Di ponsel, geser ke samping untuk melihat kategori atau ketuk panah untuk membuka dan menutup daftar.
+
+![](/img/docs/interface-filter.png)
+
+![Di ponsel, geser ke samping untuk melihat kategori atau ketuk panah untuk membuka dan menutup daftar.](/img/docs/interface-mobile.png)
 
 ## Kartu Prompt
 
@@ -57,14 +71,14 @@ Setiap kartu menampilkan judul, deskripsi, tag, dan tautan sumber. Ikon api dan 
 
 ### Melihat Detail
 
-- Klik di mana saja pada kartu untuk membuka **popup detail**: lihat isi lengkap, terjemahan, dan catatan, serta langsung isi variabel dan salin
-- Klik judul kartu untuk masuk ke **halaman detail**: selain isi, ada rekomendasi terkait, pertanyaan umum, tombol berbagi, dan area diskusi
+- Klik isi kartu untuk membuka **pratinjau**, mengisi variabel, atau menyalin teks. Saat fokus berada pada judul, tekan `Tab` lalu `Enter`.
+- Klik judul kartu untuk masuk ke **halaman detail**: selain isi, ada rekomendasi terkait, pertanyaan umum, tombol **Bagikan tautan**, dan area diskusi
 
 ![](/img/docs/prompt-card.webp)
 
 ### Menyalin Prompt
 
-Klik tombol "**Salin**" di bagian bawah kartu atau di halaman detail. Untuk prompt dengan `[placeholder]`, isi dulu lewat "Isi variabel" di halaman detail, lalu salin dengan "Salin yang terisi".
+Klik tombol "**Salin**" di bagian bawah kartu atau di halaman detail. Untuk prompt dengan `[placeholder]`, isi dulu lewat "Isi variabel" di halaman detail, lalu salin dengan "Salin prompt terisi".
 
 ### Menyimpan Prompt ke Favorit
 
@@ -72,13 +86,11 @@ Setelah login, kartu menampilkan tombol hati; klik untuk menambahkannya ke [Kole
 
 ## Pemuatan Daftar
 
-Daftar prompt pilihan **memuat lebih banyak otomatis saat digulir ke bawah**, tanpa perlu membalik halaman manual. Jika pemuatan gagal, di bagian bawah daftar muncul "Gagal memuat data" dan tombol "Coba lagi".
-
-Tombol berbagi mengambang di kanan bawah halaman dapat membagikan AiShort ke teman — mendukung berbagi sistem, salin tautan, serta X, Telegram, LinkedIn, WhatsApp, Facebook, Reddit, dan Weibo.
+Daftar prompt pilihan **memuat lebih banyak otomatis saat digulir ke bawah**, tanpa perlu membalik halaman manual. Jika pemuatan gagal, di bagian bawah daftar muncul "Gagal memuat" dan tombol "Coba lagi".
 
 ## Tampilan Koleksi Saya
 
-Setelah login, beralih ke "**Koleksi Saya**"; tata letaknya berbeda dari perpustakaan prompt: di atas ada statistik dan lencana level Anda, di bawahnya filter jenis, tag kustom, dan kotak pencarian. Penjelasan lengkap ada di [Koleksi Saya](./my-collection).
+Di [Koleksi Saya](./my-collection), gunakan kolom pencarian di atas, lalu filter berdasarkan jenis atau tag khusus.
 
 ## Dokumentasi Terkait
 

@@ -27,7 +27,7 @@ Il browser ricorda la tua scelta e alla visita successiva torna automaticamente 
 
 ## Panoramica della collezione
 
-In cima alla vista La Mia Collezione c'è una scheda riepilogativa:
+Su desktop, le statistiche e il badge del livello appaiono in cima alla raccolta.
 
 - Quattro statistiche: **Totale** / **I miei prompt** / **Preferiti** / **Tag personalizzati**
 - Un **badge di livello** (L0–L9, visualizzato come L00–L09): sale in base al **numero di prompt che hai condiviso pubblicamente**. Clicca il badge per aprire [Il mio account](./account) e vedere i dettagli del livello
@@ -46,7 +46,9 @@ La barra degli strumenti in cima alla vista della collezione permette di trovare
 - Clicca un chip di tag personalizzato per filtrare per tag (ne vale uno alla volta; cliccando di nuovo lo annulli)
 - Cerca per parola chiave (su desktop **`Ctrl + K`** per portare il focus, **`Esc`** per uscire)
 
-Se localmente non ci sono risultati, la pagina ti consiglia prima i **prompt curati** e poi, se anche questi non bastano, i **prompt della community**: non ti lascia mai davanti a un freddo "nessun risultato".
+Se non hai impostato filtri e la raccolta non contiene risultati, la ricerca passa prima ai prompt selezionati e poi a quelli della community. Se i suggerimenti non si caricano, seleziona **Riprova** per ripetere la ricerca senza riscrivere il testo.
+
+![Nessun risultato nella tua raccolta. Impossibile caricare i suggerimenti.](/img/docs/collection-retry/collection-retry-it.png)
 
 ## Tag personalizzati
 
@@ -69,6 +71,12 @@ Nella finestra "Gestisci Tag" puoi:
 Il nome del tag non può essere vuoto: se ci sono tag senza nome, il pulsante "Salva" è disabilitato. Eliminare un tag rimuove solo il tag: prompt e preferiti non vengono toccati.
 
 ![Finestra di gestione dei tag](/img/docs/my-collection-tag.png)
+
+Ogni tag deve avere un nome univoco. Se non trovi risultati, rimuovi i filtri per mantenere le parole chiave.
+
+Tocca l’avviso accanto a Salva per passare al nome del tag mancante o duplicato.
+
+![Tocca l’avviso accanto a Salva per passare al nome del tag mancante o duplicato.](/img/docs/tag-validation.png)
 
 ### Assegnare i tag ai prompt
 
@@ -94,7 +102,7 @@ Quando è attivo un filtro, il trascinamento cambia solo l'ordine relativo delle
 
 Clicca l'icona a cuore sulla scheda per rimuovere il prompt dai preferiti. Se l'autore di un prompt della community smette di condividerlo, la scheda mostra un avviso:
 
-- **Converti in privato**: copia il contenuto del prompt in un tuo prompt privato e poi rimuovilo dai preferiti
+- **Salva copia privata**: copia il contenuto del prompt in un tuo prompt privato e poi rimuovilo dai preferiti
 - **Rimuovi dai preferiti**: rimuove solo questa voce
 
 Le voci non più disponibili e senza cache locale possono essere solo rimosse, non convertite in private.

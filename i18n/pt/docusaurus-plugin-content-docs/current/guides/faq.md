@@ -86,9 +86,9 @@ Não troque de prompt de imediato: ajuste primeiro por estes caminhos:
 ## Como faço backup dos meus prompts?
 
 1. Entre em «Minha Conta» → «Gerenciamento de Dados»
-2. Clique em «Exportar Dados» e o sistema gera e baixa automaticamente um arquivo JSON
+2. Clique em «Exportar» e o sistema gera e baixa automaticamente um arquivo JSON
 
-A exportação inclui prompts, favoritos, ordenação e tags personalizadas. Para restaurar, em «Gerenciamento de Dados» clique em «Importar dados» ou arraste o arquivo JSON (as regras de mesclagem estão em [Prompts personalizados → Importar prompts](./user-prompts#importar-prompts)).
+A exportação inclui prompts, favoritos, ordenação e tags personalizadas. Para restaurar, em «Gerenciamento de Dados» clique em «Importar» ou arraste o arquivo JSON (as regras de mesclagem estão em [Prompts personalizados → Importar prompts](./user-prompts#importar-prompts)).
 
 > A importação da versão online restaura apenas prompts e favoritos; os campos de ordenação e tags são mantidos como backup e não sobrescrevem sua ordenação nem suas tags atuais.
 

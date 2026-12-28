@@ -86,9 +86,9 @@ Promptu hemen değiştirmeyin; önce şu yönleri deneyin:
 ## Promptlarımı nasıl yedeklerim?
 
 1. "Hesabım" → "Veri Yönetimi" bölümüne gidin
-2. "Verileri Dışa Aktar"a tıklayın — sistem bir JSON dosyası oluşturup indirir
+2. "Dışa aktar"a tıklayın — sistem bir JSON dosyası oluşturup indirir
 
-Dışa aktarma promptları, favorileri, sıralamayı ve özel etiketleri içerir. Geri yüklemek için "Veri Yönetimi"nde "Verileri İçe Aktar"a tıklayın veya JSON dosyasını oraya sürükleyin (birleştirme kuralları için bkz. [Özel Promptlar → Promptları içe aktarma](./user-prompts#promptları-içe-aktarma)).
+Dışa aktarma promptları, favorileri, sıralamayı ve özel etiketleri içerir. Geri yüklemek için "Veri Yönetimi"nde "İçe aktar"a tıklayın veya JSON dosyasını oraya sürükleyin (birleştirme kuralları için bkz. [Özel Promptlar → Promptları içe aktarma](./user-prompts#promptları-içe-aktarma)).
 
 > Çevrimiçi sürümde içe aktarma yalnızca promptları ve favorileri geri yükler; sıralama ve etiket alanları yedek olarak saklanır, mevcut sıralamanızı ve etiketlerinizi değiştirmez.
 
