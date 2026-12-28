@@ -43,15 +43,9 @@ const DATA_DIR = path.join(PROJECT_ROOT, "src/data/community");
 const MANIFEST_PATH = path.join(DATA_DIR, "_manifest.json");
 
 async function fetchJson(url, init = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-  try {
-    const res = await fetch(url, { ...init, signal: controller.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText} for ${url}`);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
+  const res = await fetch(url, { ...init, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText} for ${url}`);
+  return await res.json();
 }
 
 /** 固定并发跑一批任务，保序返回。不引入 p-limit：全项目就这一处需要。 */

@@ -151,7 +151,7 @@ def measure(browser, origin, mode, card_count):
               .every(link => performance.getEntriesByName(link.href).length)""")
         elif mode == "saveData":
             assert not any(e["kind"] == "link" and e["network"] for e in cold)
-            page.locator('[role=button]:has(h3 a)').first.focus()
+            page.locator('[role=group]:has(h3 a) button[aria-haspopup=dialog]').first.focus()
             page.keyboard.press("Enter")
             page.locator('[role=dialog]').first.wait_for()
         else:

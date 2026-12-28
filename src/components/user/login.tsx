@@ -171,7 +171,6 @@ const LoginPage = ({ viewState, setViewState }: { viewState: LoginView; setViewS
 
       // Avoid deprecated Document.write(). Build a minimal loading page via DOM instead.
       const doc = popup.document;
-      doc.title = "Google Login";
 
       const metaViewport = doc.createElement("meta");
       metaViewport.name = "viewport";
@@ -193,10 +192,8 @@ const LoginPage = ({ viewState, setViewState }: { viewState: LoginView; setViewS
         doc.documentElement.appendChild(doc.createElement("body"));
       }
 
-      doc.head.innerHTML = "";
-      doc.body.innerHTML = "";
-      doc.head.appendChild(metaViewport);
-      doc.head.appendChild(styleEl);
+      doc.head.replaceChildren(metaViewport, styleEl);
+      doc.title = "Google Login";
 
       const wrapper = doc.createElement("div");
       wrapper.className = "wrapper";
@@ -209,7 +206,7 @@ const LoginPage = ({ viewState, setViewState }: { viewState: LoginView; setViewS
 
       wrapper.appendChild(spinner);
       wrapper.appendChild(text);
-      doc.body.appendChild(wrapper);
+      doc.body.replaceChildren(wrapper);
 
       const url = await getGoogleAuthUrl();
       if (!url) {
