@@ -25,6 +25,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({ icon, title, description
   const Heading = fullPage ? "h1" : "h3";
   const content = (
     <div
+      data-empty-state=""
       style={{
         textAlign: "center",
         padding: compact ? "32px 24px" : "64px 24px",

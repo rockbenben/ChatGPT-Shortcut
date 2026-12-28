@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useCallback, useId, useRef } from "react";
-import { Button, FloatButton, Flex, Popover, Typography } from "antd";
+import React, { useState, useEffect, useCallback } from "react";
+import { Button, Flex, Typography } from "antd";
 import {
-  ShareAltOutlined,
   LinkOutlined,
   CheckOutlined,
   MobileOutlined,
@@ -19,7 +18,6 @@ import { useCopyToClipboard } from "@site/src/hooks/useCopyToClipboard";
 interface ShareButtonsProps {
   shareUrl: string;
   title: string;
-  popOver?: boolean;
 }
 
 // 检测 Web Share API 是否可用 — SSR 安全（serverside 返回 false 避免 hydration mismatch）
@@ -53,12 +51,10 @@ const CHANNELS: Channel[] = [
 const tertiary: React.CSSProperties = { color: "var(--site-color-text-tertiary)" };
 const monoFont: React.CSSProperties = { fontFamily: "var(--site-font-mono)" };
 const channelLabelStyle: React.CSSProperties = {
-  fontSize: 11.5,
+  fontSize: 13,
   fontFamily: "inherit",
   whiteSpace: "nowrap",
 };
-
-// === popOver=true 子组件 === //
 
 function CopyLinkBar({ url }: { url: string }) {
   const { copied, copyText } = useCopyToClipboard();
@@ -84,7 +80,7 @@ function CopyLinkBar({ url }: { url: string }) {
         aria-label={translate({ id: "share.copy", message: "复制" })}
         style={{
           flexShrink: 0,
-          height: 26,
+          height: "var(--share-copy-height, 26px)",
           fontSize: 12,
           color: copied ? "var(--site-color-tag-selected-text)" : undefined,
         }}>
@@ -158,53 +154,9 @@ const openShareWindow = (key: Channel["key"], url: string, title: string) => {
   window.open(SHARE_URL_BUILDERS[key](url, title), "_blank", "noopener,noreferrer,width=600,height=500");
 };
 
-function SharePopover({ children }: { children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const triggerRef = useRef<React.ComponentRef<typeof FloatButton>>(null);
-  const panelId = useId();
-
-  useEffect(() => {
-    if (!open) return;
-
-    const dismissOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented) return;
-      if (document.getElementById(panelId)?.contains(document.activeElement)) {
-        triggerRef.current?.focus();
-      }
-      setOpen(false);
-    };
-    document.addEventListener("keydown", dismissOnEscape);
-    return () => document.removeEventListener("keydown", dismissOnEscape);
-  }, [open, panelId]);
-
+export default function ShareButtons({ shareUrl, title }: ShareButtonsProps) {
   return (
-    <div>
-      <Popover
-        trigger={["hover", "click"]}
-        mouseLeaveDelay={0.2}
-        placement="topRight"
-        open={open}
-        onOpenChange={setOpen}
-        getPopupContainer={(trigger) => trigger.parentElement ?? document.body}
-        content={<div id={panelId}>{children}</div>}>
-        <FloatButton
-          ref={triggerRef}
-          type="primary"
-          className="share-float-btn"
-          icon={<ShareAltOutlined />}
-          aria-label={translate({ id: "action.share", message: "分享" })}
-          aria-expanded={open}
-          aria-controls={open ? panelId : undefined}
-        />
-      </Popover>
-    </div>
-  );
-}
-
-function ShareButtons({ shareUrl, title, popOver }: ShareButtonsProps) {
-  const panel = (
-    <Flex vertical gap={6} style={{ minWidth: 240, maxWidth: "min(300px, calc(100vw - 48px))" }}>
-      <span className="comp-sheet-eyebrow">URL</span>
+    <Flex vertical gap={6} style={{ width: "var(--share-width, 280px)", minWidth: 0 }}>
       <CopyLinkBar url={shareUrl} />
       <span className="comp-sheet-eyebrow" style={{ marginTop: 8 }}>
         <Translate id="share.shareTo">分享到</Translate>
@@ -212,8 +164,4 @@ function ShareButtons({ shareUrl, title, popOver }: ShareButtonsProps) {
       <ChannelsGrid shareUrl={shareUrl} title={title} />
     </Flex>
   );
-
-  return popOver ? panel : <SharePopover>{panel}</SharePopover>;
 }
-
-export default ShareButtons;
