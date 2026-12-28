@@ -20,7 +20,7 @@
 - [AI Short よくある質問｜使い方、最適化、商用利用、データプライバシー](https://www.aishort.top/ja/docs/guides/faq): AiShort は無料？モデルをまたいで使える？商用利用は可能？本ガイドでは 14 項目のよくある質問を、使い方、最適化、レベル、商用ライセンス、データプライバシーまで網羅して解説します。
 - [AI Short 入門ガイド｜プロンプトを ChatGPT/DeepSeek で使う](https://www.aishort.top/ja/docs/guides/getting-started): 30 秒ですぐ始められる！プロンプトを ChatGPT、Gemini、DeepSeek などの AI モデルにコピーし、変数を埋めるだけで回答の質と作業効率がすぐに上がります。
 - [AI Short インターフェースガイド｜タグ絞り込みとスマート検索](https://www.aishort.top/ja/docs/guides/interface): AI Short のホーム画面を隅々まで使いこなす！エリア構成、タグ絞り込み、キーワード検索、カード詳細と変数の入力方法をわかりやすく解説し、目的のプロンプトをすぐに見つけられるようにします。
-- [AI Short マイコレクション｜タグ分類とドラッグ並べ替え](https://www.aishort.top/ja/docs/guides/my-collection): お気に入りの AI プロンプトをコレクションし、カスタムタグで分類・管理。ドラッグ並べ替えと検索に対応し、自分だけのプロンプトライブラリを作れます。
+- [AI Short マイコレクション｜タグ分類とドラッグ並べ替え](https://www.aishort.top/ja/docs/guides/my-collection): お気に入りの AI プロンプトをお気に入りに追加し、カスタムタグで分類・管理。ドラッグ並べ替えと検索に対応し、自分だけのプロンプトライブラリを作れます。
 - [AI Short カスタムプロンプト｜作成・編集・共有](https://www.aishort.top/ja/docs/guides/user-prompts): 自分だけの AI プロンプトを作成し、アカウントに保存していつでも呼び出し。コミュニティへの共有や非公開設定、ワンクリックのデータ書き出しによるバックアップにも対応します。
 - [AI Short Privacy Policy](https://www.aishort.top/ja/docs/privacy-policy): AI Short Privacy Policy Last updated December 4, 2026 This privacy notice for aishort.top ("we," "us," or "our") describes how and why we might collect, store, use,...
 - [Terms of Service](https://www.aishort.top/ja/docs/terms-of-service): Terms of Service Last updated May 25, 2023 1. Introduction These Terms of Service ("Terms") govern your access to and use of the website, products, and services (collectively,...
