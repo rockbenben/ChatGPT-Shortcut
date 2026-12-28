@@ -19,6 +19,8 @@ export function LoginModal({ open, onCancel }: { open: boolean; onCancel: () => 
   return (
     <Modal
       open={open}
+      className="auth-editor-modal"
+      classNames={{ body: "keyboard-scroll" }}
       onCancel={onCancel}
       centered
       width={440}

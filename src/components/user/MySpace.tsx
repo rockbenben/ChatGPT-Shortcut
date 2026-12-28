@@ -33,11 +33,13 @@ import type { OpenPrompt } from "@site/src/components/PromptCard/types";
 import type { CustomTag, FilterType, MySpaceStats, FavoriteData } from "./myspace/types";
 
 interface MySpaceProps {
+  stats: React.ReactNode;
+  searchQuery: string;
   onOpenModal?: OpenPrompt;
   onDataLoaded?: (data: MySpaceStats) => void;
 }
 
-const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
+const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded, stats, searchQuery }) => {
   const { i18n } = useDocusaurusContext();
   const currentLanguage = i18n.currentLocale;
   const { userAuth, getUserAuth, syncMySpaceState, refreshUserAuth, authLoading } = useContext(AuthContext);
@@ -51,7 +53,6 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
   const [filter, setFilter] = useState<FilterType>("all");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [tagManagerOpen, setTagManagerOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
 
   // 编辑提示词弹窗
   const [editModalOpen, setEditModalOpen] = useState(false);
@@ -107,7 +108,7 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
     }
 
     // 搜索筛选
-    if (searchQuery.trim()) {
+    if (searchQuery) {
       const query = searchQuery.toLowerCase();
       const langKeys = SUPPORTED_LANGUAGES;
 
@@ -137,7 +138,13 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
   }, [spaceItems, filter, selectedTags, searchQuery]);
 
   // 降级搜索：本地无结果时推荐精选/社区提示词
-  const { fallbackCards, fallbackSource, isFallbackLoading } = useFallbackSearch({ filteredCount: filteredItems.length, searchQuery, currentLanguage });
+  const filterCount = selectedTags.length + Number(filter !== "all");
+  const showFilterReset = selectedTags.length > 0 || (filter !== "all" && !!searchQuery);
+  const { fallbackCards, fallbackSource, isFallbackLoading, fallbackFailed, retryFallback } = useFallbackSearch({
+    filteredCount: filteredItems.length,
+    searchQuery: filterCount || authLoading || dataProcessing || fetchFailed ? "" : searchQuery,
+    currentLanguage,
+  });
 
   const savingOrder = useRef(false);
   const conflictMessage = <Translate id="message.spaceConflict">其他设备已修改数据，已载入最新内容，请重新操作。</Translate>;
@@ -175,13 +182,13 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
         }));
         await saveSpaceEdit({ kind: "order", before: spaceItems.map((item) => item.id), after: newOrder }, session);
         if (getAuthToken() !== token) return;
-        messageApi.success(<Translate id="message.orderSaved">排列已保存</Translate>);
+        messageApi.success(<Translate id="message.orderSaved">排序已保存</Translate>);
       } catch (error) {
         console.error("Failed to save order:", error);
         // 回滚乐观更新：保存失败 → 卡片回到拖动前的位置，与 toast 一致
         if (getAuthToken() !== token) return;
         if (getUserAuth() === previousAuth) setSpaceItems(previousSpaceItems);
-        messageApi.error(error instanceof SpaceConflict ? conflictMessage : <Translate id="message.orderSaveFailed">排列保存失败，请稍后重试</Translate>);
+        messageApi.error(error instanceof SpaceConflict ? conflictMessage : <Translate id="message.orderSaveFailed">排序保存失败，请重试</Translate>);
       } finally {
         savingOrder.current = false;
       }
@@ -227,13 +234,6 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
     }
   };
 
-  const handleDeletePrompt = useCallback(
-    (promptId: number) => {
-      confirmRemovePrompt(promptId);
-    },
-    [confirmRemovePrompt],
-  );
-
   // 转换不可用的收藏提示词为私有提示词
   const handleConvertToPrivate = useCallback(
     async (data: FavoriteData) => {
@@ -255,14 +255,14 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
 
         const success = await addUserPrompt(promptData);
         if (success) {
-          messageApi.success(<Translate id="message.convertToPrivate.success">已转为私有提示词</Translate>);
+          messageApi.success(<Translate id="message.convertToPrivate.success">已保存为私密提示词</Translate>);
           // 用户点击“转为私有”按钮（FavoriteCard 失效横幅）即已表达意图，
           // 直接移除收藏；此处若用 confirmRemoveFavorite 会在转换成功后再弹一次确认框。
           // removeFavorite 自己吞错并提示，所以必须看返回值：移除失败时该条收藏仍在列表里，
           // 用户再点一次「转为私有」就会创建第二份一模一样的私有提示词，且无从分辨。
           const removed = await removeFavorite(data.id, !isDataCard);
           if (!removed) {
-            messageApi.warning(<Translate id="message.convertToPrivate.favoriteKept">已创建私有提示词，但原收藏未能移除，请手动删除以免重复</Translate>);
+            messageApi.warning(<Translate id="message.convertToPrivate.favoriteKept">已保存私密副本，请手动移除原收藏</Translate>);
           }
         }
       } catch (error) {
@@ -299,13 +299,12 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
         selectedTags={selectedTags}
         setSelectedTags={setSelectedTags}
         onManageTags={() => setTagManagerOpen(true)}
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
       />
+      {stats}
 
       {
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <Row gutter={[16, 16]}>
+          <Row data-search-results="" gutter={[16, 16]}>
             {filteredItems.length === 0 ? (
               <>
                 {fetchFailed && spaceItems.length === 0 ? (
@@ -317,9 +316,40 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
                     <EmptyState
                       compact
                       icon={<WarningOutlined />}
-                      title={<Translate id="message.loadFailed">加载数据失败，请稍后重试</Translate>}
+                      title={<Translate id="message.loadFailed">加载失败</Translate>}
                       action={
                         <Button type="primary" onClick={retry}>
+                          <Translate id="action.retry">重试</Translate>
+                        </Button>
+                      }
+                    />
+                  </Col>
+                ) : showFilterReset ? (
+                  <Col xs={24}>
+                    <EmptyState
+                      compact
+                      icon={<TagOutlined />}
+                      title={<Translate id="filter.noMatch">当前筛选条件下没有匹配项</Translate>}
+                      action={
+                        <Button icon={<CloseOutlined aria-hidden />} onClick={() => {
+                          setSelectedTags([]);
+                          setFilter("all");
+                        }}>
+                          <Translate id="action.clearFilters" values={{ count: filterCount }}>
+                            {"清除筛选 ({count})"}
+                          </Translate>
+                        </Button>
+                      }
+                    />
+                  </Col>
+                ) : fallbackFailed ? (
+                  <Col xs={24}>
+                    <EmptyState
+                      compact
+                      icon={<WarningOutlined />}
+                      title={<Translate id="myspace.fallbackFailed">收藏中没有匹配项，推荐提示词加载失败</Translate>}
+                      action={
+                        <Button type="primary" loading={isFallbackLoading} onClick={retryFallback}>
                           <Translate id="action.retry">重试</Translate>
                         </Button>
                       }
@@ -328,7 +358,16 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
                 ) : fallbackCards.length > 0 ? (
                   <>
                     <Col xs={24}>
-                      <EmptyState compact icon={<SearchOutlined />} title={<Translate id="myspace.fallbackHint">未找到匹配结果，为你推荐：</Translate>} />
+                      <EmptyState compact icon={<SearchOutlined />} title={<Translate id="myspace.fallbackHint">收藏中未找到，试试这些提示词</Translate>} />
+                    </Col>
+                    <Col xs={24}>
+                      <strong>
+                        {fallbackSource === "community" ? (
+                          <Translate id="link.communityPrompts">社区提示词</Translate>
+                        ) : (
+                          <Translate id="nav.explore">提示词库</Translate>
+                        )}
+                      </strong>
                     </Col>
                     {fallbackCards.map((card) => {
                       if (fallbackSource === "community") {
@@ -359,26 +398,14 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
                   </Col>
                 ) : (
                   <Col xs={24}>
-                    {searchQuery.trim() ? (
-                      <EmptyState icon={<SearchOutlined />} title={<Translate id="showcase.usersList.noResult">未找到相关结果，试试其他关键词</Translate>} />
-                    ) : selectedTags.length > 0 ? (
-                      <EmptyState
-                        icon={<TagOutlined />}
-                        title={<Translate id="noResults.title">没有找到匹配的提示词</Translate>}
-                        action={
-                          <Button icon={<CloseOutlined />} onClick={() => setSelectedTags([])}>
-                            <Translate id="action.clearFilters" values={{ count: selectedTags.length }}>
-                              {"清除筛选 ({count})"}
-                            </Translate>
-                          </Button>
-                        }
-                      />
+                    {searchQuery ? (
+                      <EmptyState icon={<SearchOutlined />} title={<Translate id="showcase.usersList.noResult">未找到相关提示词，试试其他关键词</Translate>} />
                     ) : filter === "prompt" ? (
-                      <EmptyState icon={<EditOutlined />} title={<Translate id="message.noPrompts">暂无提示词，去创建一个吧</Translate>} />
+                      <EmptyState icon={<EditOutlined />} title={<Translate id="message.noPrompts">还没有创建提示词</Translate>} />
                     ) : filter === "all" ? (
                       <EmptyState
                         icon={<AppstoreOutlined />}
-                        title={<Translate id="message.noSpaceItems">暂无内容，去创建提示词或收藏喜欢的吧</Translate>}
+                        title={<Translate id="message.noSpaceItems">还没有提示词或收藏</Translate>}
                         action={
                           <Button onClick={() => setViewMode("explore")}>
                             <Translate id="nav.explore">提示词库</Translate>
@@ -388,7 +415,7 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
                     ) : (
                       <EmptyState
                         icon={<HeartOutlined />}
-                        title={<Translate id="message.noFavorites">暂无收藏，去发现喜欢的提示词吧</Translate>}
+                        title={<Translate id="message.noFavorites">还没有收藏</Translate>}
                         action={
                           <Button onClick={() => setViewMode("explore")}>
                             <Translate id="nav.explore">提示词库</Translate>
@@ -412,7 +439,7 @@ const MySpace: React.FC<MySpaceProps> = ({ onOpenModal, onDataLoaded }) => {
                     setTagManagerOpen={setTagManagerOpen}
                     saveTagAssignment={saveTagAssignment}
                     dropdownEditRef={dropdownEditRef}
-                    handleDeletePrompt={handleDeletePrompt}
+                    handleDeletePrompt={confirmRemovePrompt}
                     handleEditPrompt={handleEditPrompt}
                     handleRemoveFavorite={handleRemoveFavorite}
                     handleConvertToPrivate={handleConvertToPrivate}

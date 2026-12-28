@@ -214,7 +214,7 @@ const UserProfile = () => {
           <EmptyState
             fullPage
             icon={<UserOutlined />}
-            title={<Translate id="message.loadFailed">加载数据失败，请稍后重试</Translate>}
+            title={<Translate id="message.loadFailed">加载失败</Translate>}
             action={
               <Button type="primary" onClick={fetchUserInfo}>
                 <Translate id="action.retry">重试</Translate>
@@ -245,15 +245,12 @@ const UserProfile = () => {
                 to: "/",
                 title: (
                   <>
-                    <HomeOutlined />
+                    <HomeOutlined aria-hidden />
                     <span>
                       <Translate id="link.home">首页</Translate>
                     </span>
                   </>
                 ),
-              },
-              {
-                title: <Translate id="link.myAccount">我的账户</Translate>,
               },
             ]}
           />
@@ -276,6 +273,7 @@ const UserProfile = () => {
                   {editUsername ? (
                     <Space.Compact style={{ width: "100%", maxWidth: 300 }}>
                       <Input
+                        aria-label={translate({ id: "placeholder.username", message: "用户名" })}
                         value={newUsername}
                         onChange={(e) => setNewUsername(e.target.value)}
                         onPressEnter={submitNewUsername}

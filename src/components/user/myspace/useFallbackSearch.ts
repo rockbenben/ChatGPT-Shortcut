@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getCommPrompts } from "@site/src/api/prompts";
 import { searchCardsLocally } from "@site/src/api/homepage";
 
@@ -13,45 +13,69 @@ interface UseFallbackSearchParams {
 export function useFallbackSearch({ filteredCount, searchQuery, currentLanguage }: UseFallbackSearchParams) {
   const [fallbackCards, setFallbackCards] = useState<any[]>([]);
   const [fallbackSource, setFallbackSource] = useState<"curated" | "community">("curated");
-  const [isFallbackLoading, setIsFallbackLoading] = useState(false);
+  // 在 effect 启动前就隔离上一轮推荐，避免新搜索先定位到旧卡片或临时空状态。
+  const query = filteredCount === 0 ? searchQuery : "";
+  const [settledQuery, setSettledQuery] = useState("");
+  const [failedQuery, setFailedQuery] = useState("");
+  const [retryNonce, setRetryNonce] = useState(0);
+  const retryFor = useRef("");
 
   useEffect(() => {
-    if (filteredCount > 0 || !searchQuery.trim()) {
+    const force = !!query && retryFor.current === query;
+    retryFor.current = "";
+    if (!force) setFailedQuery("");
+    if (!query) {
       setFallbackCards([]);
+      setSettledQuery("");
       return;
     }
 
     let cancelled = false;
-    setIsFallbackLoading(true);
+    setSettledQuery("");
 
     (async () => {
       try {
-        const data = await searchCardsLocally([], searchQuery, currentLanguage);
+        const data = await searchCardsLocally([], query, currentLanguage);
         if (cancelled) return;
 
         if (data.length > 0) {
+          setFailedQuery("");
           setFallbackSource("curated");
           setFallbackCards(data.slice(0, 12));
           return;
         }
 
         // 精选也无结果，尝试搜索社区提示词
-        const result = await getCommPrompts(1, 12, "upvoteDifference", "desc", searchQuery);
+        const result = await getCommPrompts(1, 12, "upvoteDifference", "desc", query, { force });
         if (cancelled) return;
         const commuPrompts = Array.isArray(result) ? result[0] : [];
+        setFailedQuery("");
         setFallbackSource("community");
         setFallbackCards(commuPrompts);
       } catch {
-        if (!cancelled) setFallbackCards([]);
+        if (!cancelled) {
+          setFallbackCards([]);
+          setFailedQuery(query);
+        }
       } finally {
-        if (!cancelled) setIsFallbackLoading(false);
+        if (!cancelled) setSettledQuery(query);
       }
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [filteredCount, searchQuery, currentLanguage]);
+  }, [query, currentLanguage, retryNonce]);
 
-  return { fallbackCards, fallbackSource, isFallbackLoading };
+  return {
+    fallbackCards: query && query === settledQuery ? fallbackCards : [],
+    fallbackSource,
+    isFallbackLoading: !!query && query !== settledQuery,
+    fallbackFailed: !!query && failedQuery === query,
+    retryFallback: () => {
+      if (!query || failedQuery !== query || settledQuery !== query) return;
+      retryFor.current = query;
+      setRetryNonce((n) => n + 1);
+    },
+  };
 }

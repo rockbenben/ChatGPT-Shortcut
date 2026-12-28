@@ -1,11 +1,9 @@
 import React, { useState } from "react";
 import Translate from "@docusaurus/Translate";
-import { Button, Popconfirm, Typography } from "antd";
+import { Button, Popconfirm } from "antd";
 import { DownloadOutlined, ImportOutlined, DeleteOutlined } from "@ant-design/icons";
 import clsx from "clsx";
 import styles from "./UserAccount.module.css";
-
-const { Text } = Typography;
 
 interface DataManagementCardProps {
   canExport: boolean;
@@ -83,8 +81,8 @@ const DataManagementCard: React.FC<DataManagementCardProps> = ({
             </span>
           </div>
           <div className={styles.settingAction}>
-            <Button icon={<DownloadOutlined />} onClick={onExport} disabled={!canExport}>
-              <Translate id="button.export">导出数据</Translate>
+            <Button icon={<DownloadOutlined aria-hidden />} onClick={onExport} disabled={!canExport}>
+              <Translate id="button.export">导出</Translate>
             </Button>
           </div>
         </div>
@@ -109,8 +107,8 @@ const DataManagementCard: React.FC<DataManagementCardProps> = ({
             </span>
           </div>
           <div className={styles.settingAction}>
-            <Button icon={<ImportOutlined />} loading={importing} onClick={onImportClick}>
-              <Translate id="button.import">导入数据</Translate>
+            <Button icon={<ImportOutlined aria-hidden />} loading={importing} onClick={onImportClick}>
+              <Translate id="button.import">导入</Translate>
             </Button>
           </div>
         </div>
@@ -127,18 +125,13 @@ const DataManagementCard: React.FC<DataManagementCardProps> = ({
           </div>
           <div className={styles.settingAction}>
             <Popconfirm
-              title={<Translate id="modal.clearCache.title">确认清除缓存？</Translate>}
-              description={
-                <Text type="warning">
-                  <Translate id="modal.clearCache.warning">清除后将重新加载所有数据</Translate>
-                </Text>
-              }
+              title={<Translate id="modal.clearCache.warning">清除后将重新加载所有数据</Translate>}
               onConfirm={onClearCache}
               okText={<Translate id="button.confirmClear">确认清除</Translate>}
               okButtonProps={{ danger: true }}
               cancelText={<Translate id="action.cancel">取消</Translate>}
               placement="topRight">
-              <Button icon={<DeleteOutlined />}>
+              <Button icon={<DeleteOutlined aria-hidden />}>
                 <Translate id="button.clearAllCache">清除所有缓存</Translate>
               </Button>
             </Popconfirm>

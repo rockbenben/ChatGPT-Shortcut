@@ -42,9 +42,8 @@
 }
 
 .segText {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-width: 0;
 }
 
@@ -66,19 +65,22 @@
 
 .loggedInBar :global(.ant-segmented-item-label) {
   min-width: 0;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding-block: 5px;
+  line-height: 1.4;
 }
 
 @media (max-width: 767px) {
-  .loggedInBar {
-    display: flex;
-    width: 100%;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 8px;
+  .loggedInBar,
+  .loggedOutBar {
+    display: contents;
   }
 
   .utilityGroup {
+    max-width: 100%;
     gap: 6px;
   }
 
@@ -87,7 +89,7 @@
   }
 
   .loggedInBar :global(.ant-segmented) {
-    flex: 1 1 auto;
+    flex: 1 1 0;
     padding: 3px;
   }
 
@@ -96,37 +98,37 @@
   }
 
   .loggedInBar :global(.ant-segmented-item) {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
   }
 
   .loggedInBar :global(.ant-segmented-item-label) {
-    min-height: 30px;
-    line-height: 30px;
-    padding-inline: 10px;
+    min-height: 34px;
+    font-weight: 500;
+    line-height: 1.3;
+    padding-inline: 4px;
     font-size: 13px;
   }
 
-  .loggedInBar :global(.ant-btn),
   .loggedOutBar :global(.ant-btn) {
     height: 36px;
     min-width: 36px;
     padding-inline: 12px;
   }
 
-  .loggedInBar :global(.ant-btn-icon-only),
-  .loggedInBar .createBtn {
-    width: 36px;
+  .loggedInBar :global(.ant-btn) {
+    width: 40px;
+    height: 40px;
     padding-inline: 0;
     gap: 0;
   }
 
-  .createLabel {
+  .createText {
     display: none;
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 480px) {
   .segIcon {
     display: none;
   }

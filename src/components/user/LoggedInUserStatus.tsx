@@ -1,4 +1,5 @@
 import React, { useContext, useState, useCallback, useMemo, useEffect, useLayoutEffect, useRef, useId, Suspense } from "react";
+import { flushSync } from "react-dom";
 import ExecutionEnvironment from "@docusaurus/ExecutionEnvironment";
 import { Button, Dropdown, Segmented } from "antd";
 import type { MenuProps } from "antd";
@@ -54,12 +55,10 @@ const LoggedInUserStatus: React.FC = () => {
 
   const onFinish = useCallback(
     async (values) => {
-      const success = await addPrompt(values, () => {
-        // 成功后自动切换到"我的收藏"视图
+      if (await addPrompt(values)) {
+        // 先卸载编辑器并解除草稿保护，再让路由切换到收藏。
+        flushSync(() => setOpen(false));
         setViewMode("collection");
-      });
-      if (success) {
-        setOpen(false);
       }
     },
     [addPrompt, setViewMode],
@@ -100,12 +99,11 @@ const LoggedInUserStatus: React.FC = () => {
         danger: true,
         onClick: () => {
           modal.confirm("logout", {
-            title: <Translate id="message.logout.confirm.title">确认退出</Translate>,
-            content: <Translate id="message.logout.confirm.content">确定要退出登录吗？</Translate>,
+            title: <Translate id="message.logout.confirm.content">确定要退出登录吗？</Translate>,
             icon: null,
             width: 400,
             onOk: handleLogout,
-            okText: <Translate id="button.confirm">确认</Translate>,
+            okText: <Translate id="button.logout">退出登录</Translate>,
             cancelText: <Translate id="action.cancel">取消</Translate>,
             centered: true,
           });
@@ -152,7 +150,7 @@ const LoggedInUserStatus: React.FC = () => {
             className={styles.createBtn}
             aria-label={translate({ id: "link.addprompt", message: "创建提示词" })}
             onClick={() => setOpen(true)}>
-            <span className={styles.createLabel}>
+            <span className={styles.createText}>
               <Translate id="link.addprompt">创建提示词</Translate>
             </span>
           </Button>
