@@ -7,6 +7,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2023-06-25T13:46:22.201Z",
     "updatedAt": "2026-04-13T20:38:12.400Z"
   },
   "952": {
@@ -17,6 +18,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2023-07-06T05:47:19.091Z",
     "updatedAt": "2026-04-13T20:38:13.624Z"
   },
   "1976": {
@@ -28,6 +30,7 @@
     "upvotes": 21,
     "downvotes": 0,
     "upvoteDifference": 21,
+    "createdAt": "2023-08-21T01:46:40.565Z",
     "updatedAt": "2026-12-17T07:38:55.016Z"
   },
   "2232": {
@@ -36,10 +39,11 @@
     "description": "请根据以下原则修改文章：\n1. 句子结构要完整：主谓宾，要齐全\n2. 其他需要注意的问题\n  - 被动句：慎重使用\n  - 专业术语：数量和解释\n  - 避免语病：成分缺失、搭配不当、句式杂糅\n  - 怎么练习：朗读一遍，微信注意\n3. 核心：用具体的描写代替抽象的概括和叙述\n\t- 感官细节：嗅觉触觉视觉\n\t- 情绪细节：结合感官，加强对情绪的描写\n\t- 场景细节：物品、地点、环境\n\t- 人物细节：拒绝直接定性，让读者自己推断\n4. 金句结构：\n\t- 数字冲击法：「很多」使用数字代替\n\t- 对比反差法：「奶茶店老板因为几万去色情直播」「ofo老板欠了20亿限制飞机，被人鸣不平」\n\t- 排比递进法：不要简单地堆砌事实，每一个分句应当比上一个视野更加宏观。\n\t- 化用经典法：不重新发明轮子，站在巨人的肩膀上，利用人们对名言警句（包括歌词、流行语、俗语）的熟悉度，让读者不知不觉加深记忆。\n\t- 灵魂追问法：通过不断的追问，让事件的荒诞之处充分暴露，激发共情，通过问题不断被揭开。\n\t- 概念重构法：拆解一个大家熟悉的概念，寻找其中隐含的趣味，让读者再次看到这个词语时，不由得想起另一种解读。\n\t- 实在没辙就给大家压个韵法\n\n我的文章是：“”",
     "remark": "避免文章显得过于说教，并从语法角度来修改文章，尤其适合故事、情感类文章。",
     "owner": "test",
-    "upvotes": 70,
+    "upvotes": 71,
     "downvotes": 1,
-    "upvoteDifference": 69,
-    "updatedAt": "2026-12-18T14:28:03.012Z"
+    "upvoteDifference": 70,
+    "createdAt": "2023-09-04T22:32:06.727Z",
+    "updatedAt": "2026-12-24T06:51:46.703Z"
   },
   "2744": {
     "id": 2744,
@@ -49,6 +53,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2023-10-12T11:38:13.257Z",
     "updatedAt": "2026-04-13T20:38:22.350Z"
   },
   "5048": {
@@ -60,6 +65,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2024-06-24T03:14:23.149Z",
     "updatedAt": "2026-04-13T20:38:33.520Z"
   },
   "5304": {
@@ -70,6 +76,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2024-08-11T06:20:22.118Z",
     "updatedAt": "2026-04-13T20:38:34.813Z"
   },
   "6072": {
@@ -81,6 +88,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2025-01-14T13:10:39.981Z",
     "updatedAt": "2026-04-13T20:38:38.528Z"
   },
   "7864": {
@@ -93,6 +101,7 @@
     "upvotes": 13,
     "downvotes": 1,
     "upvoteDifference": 12,
+    "createdAt": "2025-12-14T04:21:50.202Z",
     "updatedAt": "2026-10-15T07:37:05.996Z"
   },
   "9656": {
@@ -103,6 +112,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-02-19T13:04:58.421Z",
     "updatedAt": "2026-04-13T20:38:56.548Z"
   },
   "10424": {
@@ -113,6 +123,7 @@
     "upvotes": 3,
     "downvotes": 3,
     "upvoteDifference": 0,
+    "createdAt": "2026-03-09T01:43:22.390Z",
     "updatedAt": "2026-04-13T20:39:00.276Z"
   },
   "10936": {
@@ -124,6 +135,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-03-17T03:34:46.230Z",
     "updatedAt": "2026-06-22T18:29:19.544Z"
   },
   "11704": {
@@ -134,6 +146,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-04-06T02:04:50.444Z",
     "updatedAt": "2026-04-13T20:39:06.688Z"
   },
   "12472": {
@@ -144,6 +157,7 @@
     "upvotes": 0,
     "downvotes": 1,
     "upvoteDifference": -1,
+    "createdAt": "2026-05-01T07:23:49.130Z",
     "updatedAt": "2026-06-17T11:39:57.588Z"
   },
   "13752": {
@@ -154,6 +168,7 @@
     "upvotes": 4,
     "downvotes": 2,
     "upvoteDifference": 2,
+    "createdAt": "2026-06-09T02:11:20.782Z",
     "updatedAt": "2026-09-22T08:03:37.387Z"
   },
   "15800": {
@@ -164,6 +179,7 @@
     "upvotes": 1,
     "downvotes": 1,
     "upvoteDifference": 0,
+    "createdAt": "2026-09-15T02:26:55.696Z",
     "updatedAt": "2026-12-07T11:18:46.373Z"
   },
   "16568": {
@@ -174,6 +190,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-04T06:24:26.239Z",
     "updatedAt": "2026-10-08T00:51:52.368Z"
   },
   "16824": {
@@ -184,6 +201,7 @@
     "upvotes": 4,
     "downvotes": 1,
     "upvoteDifference": 4,
+    "createdAt": "2026-10-15T09:16:43.552Z",
     "updatedAt": "2026-10-16T12:46:15.920Z"
   },
   "17336": {
@@ -194,6 +212,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-11-13T08:17:40.876Z",
     "updatedAt": "2026-11-16T00:33:12.455Z"
   }
 }

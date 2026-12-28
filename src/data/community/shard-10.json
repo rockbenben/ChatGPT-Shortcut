@@ -8,6 +8,7 @@
     "upvotes": 14,
     "downvotes": 6,
     "upvoteDifference": 8,
+    "createdAt": "2023-06-02T05:12:26.260Z",
     "updatedAt": "2026-10-09T13:26:09.638Z"
   },
   "1034": {
@@ -18,6 +19,7 @@
     "upvotes": 73,
     "downvotes": 1,
     "upvoteDifference": 72,
+    "createdAt": "2023-07-07T04:08:27.470Z",
     "updatedAt": "2026-12-17T02:47:22.114Z"
   },
   "2570": {
@@ -30,6 +32,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2023-09-28T03:51:06.701Z",
     "updatedAt": "2026-04-13T20:38:21.491Z"
   },
   "6410": {
@@ -41,6 +44,7 @@
     "upvotes": 56,
     "downvotes": 1,
     "upvoteDifference": 55,
+    "createdAt": "2025-03-06T18:05:52.075Z",
     "updatedAt": "2026-12-18T14:30:28.881Z"
   },
   "6666": {
@@ -51,6 +55,7 @@
     "upvotes": 26,
     "downvotes": 1,
     "upvoteDifference": 25,
+    "createdAt": "2025-04-03T00:54:17.530Z",
     "updatedAt": "2026-04-13T20:38:41.568Z"
   },
   "8458": {
@@ -62,6 +67,7 @@
     "upvotes": 20,
     "downvotes": 1,
     "upvoteDifference": 19,
+    "createdAt": "2026-01-07T02:50:18.521Z",
     "updatedAt": "2026-11-05T03:37:39.049Z"
   },
   "11530": {
@@ -72,6 +78,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-30T11:17:01.662Z",
     "updatedAt": "2026-04-13T20:39:05.809Z"
   },
   "12042": {
@@ -83,6 +90,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-04-15T01:53:18.142Z",
     "updatedAt": "2026-04-19T11:14:14.932Z"
   },
   "12554": {
@@ -93,6 +101,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-05-05T09:34:02.177Z",
     "updatedAt": "2026-05-08T01:21:22.485Z"
   },
   "13834": {
@@ -104,6 +113,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-06-12T09:37:22.677Z",
     "updatedAt": "2026-08-13T02:45:02.268Z"
   },
   "17162": {
@@ -115,6 +125,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-11-03T03:00:58.224Z",
     "updatedAt": "2026-11-04T00:15:34.901Z"
   }
 }

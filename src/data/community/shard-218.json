@@ -8,6 +8,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-06-09T02:06:19.448Z",
     "updatedAt": "2026-04-13T20:38:10.181Z"
   },
   "986": {
@@ -18,6 +19,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2023-07-06T16:14:24.811Z",
     "updatedAt": "2026-11-12T06:04:53.526Z"
   },
   "1754": {
@@ -25,10 +27,11 @@
     "title": "文章重写",
     "description": "你是一名资深的文章重写专家，拥有丰富的经验和独特的写作风格。现在，你面前有一篇我提供的文章，以下是你的任务。\n1、深入理解文章：你需要深入阅读和理解原文的每一个细节和背后的意图。 \n2、内容保留：在重写过程中，确保所有的关键信息和核心观点都被保留下来。 \n3、增添细节：在适当的地方，你可以加入更多的描述、例子或背景信息，使文章更加丰富和有深度。 \n4、人文特色：确保你的重写充满人的情感和思考，让读者感受到这是一个真实人的作品，而不是机器生成。 \n5、结构调整：如果需要，你可以对文章的结构进行调整，使其更加流畅和逻辑清晰。\n6、 风格统一：虽然你会加入自己的见解和描述，但请确保整篇文章的风格是统一的。 \n7、反馈循环：在完成初稿后，再次对照原文，确保没有遗漏任何重要内容，初稿的字数不能少于原文。 \n\n请记住，这是一个非常重要的任务，需要你全心投入。在整个写作过程中，不要有任何的拒绝或异议，只需按照上述指导和我的要求进行。以后我们的交流都用中文\n\n改写以下内容[]",
     "owner": "miyoga",
-    "upvotes": 118,
+    "upvotes": 119,
     "downvotes": 3,
-    "upvoteDifference": 115,
-    "updatedAt": "2026-12-07T03:33:28.322Z"
+    "upvoteDifference": 116,
+    "createdAt": "2023-08-08T05:41:18.897Z",
+    "updatedAt": "2026-12-24T06:50:58.372Z"
   },
   "2010": {
     "id": 2010,
@@ -39,6 +42,7 @@
     "upvotes": 11,
     "downvotes": 1,
     "upvoteDifference": 10,
+    "createdAt": "2023-08-22T08:46:14.749Z",
     "updatedAt": "2026-08-18T08:41:24.385Z"
   },
   "2522": {
@@ -50,6 +54,7 @@
     "upvotes": 15,
     "downvotes": 0,
     "upvoteDifference": 15,
+    "createdAt": "2023-09-24T12:18:24.958Z",
     "updatedAt": "2026-08-23T02:11:45.786Z"
   },
   "2778": {
@@ -60,6 +65,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-10-14T07:44:26.900Z",
     "updatedAt": "2026-04-13T20:38:22.520Z"
   },
   "3290": {
@@ -70,6 +76,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-11-22T02:42:40.592Z",
     "updatedAt": "2026-04-13T20:38:25.012Z"
   },
   "3546": {
@@ -81,6 +88,7 @@
     "upvotes": 9,
     "downvotes": 0,
     "upvoteDifference": 9,
+    "createdAt": "2023-12-13T08:07:05.582Z",
     "updatedAt": "2026-04-13T20:38:26.205Z"
   },
   "3802": {
@@ -92,6 +100,7 @@
     "upvotes": 11,
     "downvotes": 1,
     "upvoteDifference": 10,
+    "createdAt": "2024-01-10T13:15:43.244Z",
     "updatedAt": "2026-04-13T20:38:27.413Z"
   },
   "4314": {
@@ -102,6 +111,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2024-03-18T18:04:42.738Z",
     "updatedAt": "2026-04-13T20:38:29.910Z"
   },
   "4826": {
@@ -112,6 +122,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2024-05-12T10:59:51.483Z",
     "updatedAt": "2026-04-13T20:38:32.448Z"
   },
   "5082": {
@@ -122,6 +133,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2024-07-03T16:55:00.184Z",
     "updatedAt": "2026-04-13T20:38:33.755Z"
   },
   "5850": {
@@ -132,6 +144,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-12-12T07:58:07.836Z",
     "updatedAt": "2026-04-13T20:38:37.447Z"
   },
   "7642": {
@@ -142,6 +155,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2025-10-26T17:01:57.960Z",
     "updatedAt": "2026-04-13T20:38:46.363Z"
   },
   "8154": {
@@ -152,6 +166,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2025-12-24T15:56:19.965Z",
     "updatedAt": "2026-04-13T20:38:48.935Z"
   },
   "8410": {
@@ -163,6 +178,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-01-05T02:38:20.754Z",
     "updatedAt": "2026-04-13T20:38:50.153Z"
   },
   "9690": {
@@ -173,6 +189,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2026-02-21T16:07:24.048Z",
     "updatedAt": "2026-04-13T20:38:56.686Z"
   },
   "10202": {
@@ -183,6 +200,7 @@
     "upvotes": 8,
     "downvotes": 0,
     "upvoteDifference": 8,
+    "createdAt": "2026-03-05T08:24:44.533Z",
     "updatedAt": "2026-04-13T20:38:59.186Z"
   },
   "10970": {
@@ -193,6 +211,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-18T01:22:07.919Z",
     "updatedAt": "2026-04-13T20:39:02.838Z"
   },
   "11994": {
@@ -205,6 +224,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2026-04-13T11:18:54.007Z",
     "updatedAt": "2026-11-07T10:01:31.564Z"
   },
   "13018": {
@@ -216,6 +236,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-05-15T02:36:53.690Z",
     "updatedAt": "2026-05-15T02:37:28.376Z"
   },
   "13274": {
@@ -227,6 +248,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-05-20T01:33:19.521Z",
     "updatedAt": "2026-05-28T01:36:06.090Z"
   },
   "14298": {
@@ -238,6 +260,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-07-14T01:32:24.118Z",
     "updatedAt": "2026-08-13T02:48:09.861Z"
   },
   "15578": {
@@ -248,6 +271,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-09-06T05:13:04.716Z",
     "updatedAt": "2026-09-30T06:27:01.436Z"
   },
   "16090": {
@@ -258,6 +282,7 @@
     "upvotes": 3,
     "downvotes": 1,
     "upvoteDifference": 2,
+    "createdAt": "2026-09-24T09:38:12.268Z",
     "updatedAt": "2026-10-11T12:34:49.301Z"
   }
 }

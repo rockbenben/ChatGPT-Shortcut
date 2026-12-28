@@ -9,6 +9,7 @@
     "upvotes": 8,
     "downvotes": 0,
     "upvoteDifference": 8,
+    "createdAt": "2023-06-06T02:49:28.049Z",
     "updatedAt": "2026-04-13T20:38:09.675Z"
   },
   "384": {
@@ -19,6 +20,7 @@
     "upvotes": 37,
     "downvotes": 1,
     "upvoteDifference": 36,
+    "createdAt": "2023-06-14T09:46:19.961Z",
     "updatedAt": "2026-06-23T06:38:54.543Z"
   },
   "896": {
@@ -29,6 +31,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2023-07-03T04:31:24.420Z",
     "updatedAt": "2026-04-13T20:38:13.365Z"
   },
   "1920": {
@@ -39,6 +42,7 @@
     "upvotes": 18,
     "downvotes": 0,
     "upvoteDifference": 18,
+    "createdAt": "2023-08-17T03:07:17.910Z",
     "updatedAt": "2026-07-03T01:43:00.551Z"
   },
   "2688": {
@@ -49,6 +53,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2023-10-09T02:38:32.098Z",
     "updatedAt": "2026-04-13T20:38:22.057Z"
   },
   "4480": {
@@ -59,6 +64,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-04-09T07:46:27.326Z",
     "updatedAt": "2026-04-13T20:38:30.723Z"
   },
   "4992": {
@@ -69,6 +75,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2024-06-15T06:41:47.438Z",
     "updatedAt": "2026-04-13T20:38:33.259Z"
   },
   "6528": {
@@ -79,6 +86,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-03-19T03:04:14.883Z",
     "updatedAt": "2026-04-13T20:38:40.847Z"
   },
   "6784": {
@@ -89,6 +97,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2025-04-18T02:39:16.287Z",
     "updatedAt": "2026-04-13T20:38:42.125Z"
   },
   "7040": {
@@ -99,6 +108,7 @@
     "upvotes": 11,
     "downvotes": 0,
     "upvoteDifference": 10,
+    "createdAt": "2025-06-06T00:57:34.997Z",
     "updatedAt": "2026-04-13T20:38:43.402Z"
   },
   "7296": {
@@ -109,6 +119,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2025-07-31T09:42:45.087Z",
     "updatedAt": "2026-07-28T05:53:16.446Z"
   },
   "7808": {
@@ -119,6 +130,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-12-05T08:29:40.093Z",
     "updatedAt": "2026-04-13T20:38:47.193Z"
   },
   "8320": {
@@ -129,6 +141,7 @@
     "upvotes": 8,
     "downvotes": 0,
     "upvoteDifference": 8,
+    "createdAt": "2026-01-02T05:42:42.243Z",
     "updatedAt": "2026-04-13T20:38:49.712Z"
   },
   "8576": {
@@ -139,6 +152,7 @@
     "upvotes": 11,
     "downvotes": 0,
     "upvoteDifference": 11,
+    "createdAt": "2026-01-11T03:17:24.025Z",
     "updatedAt": "2026-04-13T20:38:50.994Z"
   },
   "8832": {
@@ -149,6 +163,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-01-19T04:16:04.209Z",
     "updatedAt": "2026-04-13T20:38:52.291Z"
   },
   "9344": {
@@ -159,6 +174,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-02-02T04:32:53.174Z",
     "updatedAt": "2026-04-13T20:38:54.773Z"
   },
   "10368": {
@@ -170,6 +186,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-03-08T06:45:48.725Z",
     "updatedAt": "2026-04-13T20:39:00.016Z"
   },
   "10624": {
@@ -181,6 +198,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-12T03:25:01.324Z",
     "updatedAt": "2026-04-13T20:39:01.192Z"
   },
   "11904": {
@@ -192,6 +210,7 @@
     "upvotes": 14,
     "downvotes": 0,
     "upvoteDifference": 14,
+    "createdAt": "2026-04-11T02:46:24.746Z",
     "updatedAt": "2026-09-01T09:17:04.857Z"
   },
   "12160": {
@@ -202,6 +221,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-04-20T06:18:29.443Z",
     "updatedAt": "2026-05-04T08:00:56.387Z"
   },
   "12672": {
@@ -212,6 +232,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-05-10T09:13:17.345Z",
     "updatedAt": "2026-05-12T01:57:07.207Z"
   },
   "13184": {
@@ -223,6 +244,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-05-17T15:29:32.545Z",
     "updatedAt": "2026-06-11T08:17:50.388Z"
   },
   "14720": {
@@ -234,6 +256,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-08-10T23:44:21.953Z",
     "updatedAt": "2026-08-27T16:10:38.462Z"
   },
   "15488": {
@@ -244,6 +267,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-08-31T06:44:12.949Z",
     "updatedAt": "2026-09-01T00:37:36.723Z"
   },
   "16000": {
@@ -254,6 +278,7 @@
     "upvotes": 1,
     "downvotes": 1,
     "upvoteDifference": 0,
+    "createdAt": "2026-09-22T06:44:06.232Z",
     "updatedAt": "2026-09-23T01:15:20.869Z"
   },
   "16768": {
@@ -266,6 +291,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-14T08:00:14.196Z",
     "updatedAt": "2026-10-15T02:40:10.015Z"
   },
   "17792": {
@@ -275,8 +301,10 @@
     "remark": "有些书也许对我很有用，可我要是连自己缺哪一课都不知道，怎么想得到去找它呢？所以这回，连写什么也交给 AI 来定。",
     "notes": "我收到的那本叫《第二眼》。封面上有个小细节，我一眼就认出来了。书还没读完，我就把那张图换成了朋友圈的背景。\n\n我把当时的愿望改成了这个短书版。手边没有笔记也能试，直接把这段话发给 AI 就行。如果想附几段笔记，记得先删掉姓名和私事。\n\n如果你也收到了自己的那一本，愿意的话，只告诉我书名就好。\n我想逛逛这家只有书名的书店。\n\n原文和试读示例 → https://github.com/dalaofei1154/a-book-for-one",
     "owner": "dalaofei1154",
-    "upvotes": 0,
+    "upvotes": 1,
     "downvotes": 0,
-    "updatedAt": "2026-12-23T09:54:23.055Z"
+    "upvoteDifference": 1,
+    "createdAt": "2026-12-23T03:45:14.243Z",
+    "updatedAt": "2026-12-24T00:36:02.411Z"
   }
 }

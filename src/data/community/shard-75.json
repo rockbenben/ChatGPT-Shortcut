@@ -7,6 +7,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2023-07-08T16:12:48.559Z",
     "updatedAt": "2026-04-13T20:38:14.406Z"
   },
   "1611": {
@@ -17,6 +18,7 @@
     "upvotes": 8,
     "downvotes": 0,
     "upvoteDifference": 8,
+    "createdAt": "2023-07-31T03:43:43.500Z",
     "updatedAt": "2026-04-13T20:38:16.829Z"
   },
   "3659": {
@@ -27,6 +29,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-12-24T11:16:57.918Z",
     "updatedAt": "2026-04-13T20:38:26.761Z"
   },
   "5195": {
@@ -39,6 +42,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2024-07-26T03:37:35.377Z",
     "updatedAt": "2026-04-13T20:38:34.299Z"
   },
   "6219": {
@@ -49,6 +53,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-02-12T13:46:50.656Z",
     "updatedAt": "2026-04-13T20:38:39.281Z"
   },
   "6475": {
@@ -60,6 +65,7 @@
     "upvotes": 25,
     "downvotes": 2,
     "upvoteDifference": 23,
+    "createdAt": "2025-03-14T03:38:36.014Z",
     "updatedAt": "2026-12-17T06:10:51.430Z"
   },
   "8011": {
@@ -70,6 +76,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2025-12-22T07:38:21.759Z",
     "updatedAt": "2026-04-13T20:38:48.183Z"
   },
   "9547": {
@@ -82,6 +89,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2026-02-13T02:25:48.204Z",
     "updatedAt": "2026-07-29T03:18:27.078Z"
   },
   "9803": {
@@ -92,6 +100,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2026-02-24T15:33:18.845Z",
     "updatedAt": "2026-08-31T09:18:05.955Z"
   },
   "13899": {
@@ -104,6 +113,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-06-16T16:06:59.271Z",
     "updatedAt": "2026-06-26T00:59:16.353Z"
   },
   "14155": {
@@ -114,6 +124,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-07-03T08:44:37.983Z",
     "updatedAt": "2026-07-03T09:56:38.757Z"
   }
 }

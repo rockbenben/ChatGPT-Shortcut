@@ -7,6 +7,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2023-06-14T11:01:10.797Z",
     "updatedAt": "2026-04-13T20:38:10.893Z"
   },
   "643": {
@@ -18,6 +19,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2023-06-24T10:12:36.710Z",
     "updatedAt": "2026-11-10T01:42:30.474Z"
   },
   "899": {
@@ -28,6 +30,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2023-07-03T04:36:34.607Z",
     "updatedAt": "2026-04-13T20:38:13.381Z"
   },
   "2691": {
@@ -38,6 +41,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2023-10-09T07:07:16.548Z",
     "updatedAt": "2026-04-13T20:38:22.067Z"
   },
   "2947": {
@@ -48,6 +52,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2023-10-26T07:06:39.251Z",
     "updatedAt": "2026-09-09T02:05:41.591Z"
   },
   "3203": {
@@ -58,6 +63,7 @@
     "upvotes": 4,
     "downvotes": 1,
     "upvoteDifference": 3,
+    "createdAt": "2023-11-15T02:15:09.647Z",
     "updatedAt": "2026-06-27T22:03:11.350Z"
   },
   "6275": {
@@ -68,6 +74,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-02-16T11:19:58.575Z",
     "updatedAt": "2026-04-13T20:38:39.573Z"
   },
   "7299": {
@@ -78,6 +85,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2025-08-01T01:09:54.937Z",
     "updatedAt": "2026-04-13T20:38:44.684Z"
   },
   "8067": {
@@ -90,6 +98,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2025-12-22T17:13:13.761Z",
     "updatedAt": "2026-10-24T23:21:36.598Z"
   },
   "8323": {
@@ -100,6 +109,7 @@
     "upvotes": 9,
     "downvotes": 0,
     "upvoteDifference": 9,
+    "createdAt": "2026-01-02T05:45:47.882Z",
     "updatedAt": "2026-04-13T20:38:49.727Z"
   },
   "8579": {
@@ -110,6 +120,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-01-11T03:45:02.589Z",
     "updatedAt": "2026-05-21T06:34:10.675Z"
   },
   "8835": {
@@ -120,6 +131,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-01-19T04:19:52.666Z",
     "updatedAt": "2026-11-07T10:40:31.862Z"
   },
   "9091": {
@@ -130,6 +142,7 @@
     "upvotes": 11,
     "downvotes": 1,
     "upvoteDifference": 10,
+    "createdAt": "2026-01-27T06:05:47.248Z",
     "updatedAt": "2026-04-13T20:38:53.530Z"
   },
   "9859": {
@@ -141,6 +154,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-02-26T06:59:51.388Z",
     "updatedAt": "2026-04-13T20:38:57.539Z"
   },
   "12163": {
@@ -151,6 +165,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-04-20T06:23:19.102Z",
     "updatedAt": "2026-04-23T01:01:38.934Z"
   },
   "13187": {
@@ -161,6 +176,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-05-17T17:37:10.001Z",
     "updatedAt": "2026-05-18T06:14:09.943Z"
   },
   "13443": {
@@ -171,6 +187,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-05-26T07:48:46.207Z",
     "updatedAt": "2026-05-26T09:48:31.120Z"
   },
   "15747": {
@@ -181,6 +198,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-09-11T13:16:21.208Z",
     "updatedAt": "2026-09-14T00:11:01.741Z"
   },
   "17795": {
@@ -188,8 +206,10 @@
     "title": "课程论文文献研读-1文献检索（以《人工智能中的矩阵方法》为例，可相应替换）",
     "description": "背景课程：人工智能中的矩阵方法 课程项目报告，下面是硬性课程要求，请你严格对照全部条件，帮我筛选合适英文文献，输出候选论文清单，并逐条核验每篇论文是否满足全部约束。\n课程硬性约束（必须全部满足）\n1. 来源：研究生课题领域，权威英文期刊 / 顶级国际 AI 会议论文（NeurIPS / ICML / JMLR / IEEE‑TIT / TPAMI 等）。\n2. 内容条件：论文必须大量用到矩阵分析、矩阵计算相关数学知识 / 工具，例如矩阵乘法、奇异值分解 SVD、低秩矩阵、矩阵求逆、核范数、矩阵分解、稀疏矩阵、矩阵函数等；不能只是浅层次调用矩阵算子。\n3. 任务：我要写文献阅读复现报告；需要使用Python 完成关键理论计算或核心算法的部分复现，不需要完整跑通全部大规模实验，但核心矩阵相关计算逻辑必须可实现。\n4. 报告输出物说明（你不需要生成报告，仅作为筛选依据）：\n   - 使用 LaTeX 写报告输出 PDF；报告写问题背景、算法原理技术要点；标注完整文献题录；最多插入 3 张论文原图。\n   - 额外交付：Code.zip（Python 源代码）、ReadMe运行说明、课程演示 PPT。\n   - 可以使用开源代码，必须标注源码网址；使用 AI 工具需要在附录写明版本、网址与使用过程。\n   - 报告内要描述开发环境、参数配置，结果以表格、矢量曲线图展示，图由我复现代码生成。\n我的需求\n请输出 3‑5 篇候选论文，每一篇包含：\n1. 完整 MLA/APA 题录、论文标题、会议 / 期刊、DOI；\n2. 摘要中文简述；\n3. 该论文用到哪些矩阵分析 / 矩阵计算知识点（重点）；\n4. Python 复现可行性：哪些核心模块可以复现，复现难度，是否有公开参考代码；\n5. 逐条核验：是否满足上面全部课程约束。\n额外偏好：优先选择经典高引用论文，不要过于冷门；优先理论 + 算法结合，兼顾数学矩阵推导与算法实现；Transformer、矩阵补全、低秩近似、矩阵量化、稀疏矩阵方向优先。",
     "owner": "Vortex",
-    "upvotes": 0,
+    "upvotes": 1,
     "downvotes": 0,
-    "updatedAt": "2026-12-23T05:53:59.698Z"
+    "upvoteDifference": 1,
+    "createdAt": "2026-12-23T05:52:50.500Z",
+    "updatedAt": "2026-12-24T00:36:10.810Z"
   }
 }

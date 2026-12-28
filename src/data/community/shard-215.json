@@ -8,6 +8,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2023-06-27T02:05:58.057Z",
     "updatedAt": "2026-04-13T20:38:12.543Z"
   },
   "983": {
@@ -15,10 +16,11 @@
     "title": "4 公文写作-函",
     "description": "“函”在政府公文中通常是指一种书信或信函的形式，通常是指由某个政府机关、单位或个人发出的对其他机关、单位或个人的书面请求、通知、回复、询问等事项。函件的格式通常较为固定，需要遵循一定的规范和要求，以表达出明确、规范的意思，并避免出现歧义或误解。\n\nPrompt：帮我写一篇与某某高校建立科研可做关系的政府公函",
     "owner": "fjh7912",
-    "upvotes": 8,
+    "upvotes": 9,
     "downvotes": 0,
-    "upvoteDifference": 8,
-    "updatedAt": "2026-11-12T06:04:57.554Z"
+    "upvoteDifference": 9,
+    "createdAt": "2023-07-06T16:12:19.764Z",
+    "updatedAt": "2026-12-24T01:13:18.261Z"
   },
   "1239": {
     "id": 1239,
@@ -28,6 +30,7 @@
     "upvotes": 33,
     "downvotes": 1,
     "upvoteDifference": 32,
+    "createdAt": "2023-07-12T05:27:39.356Z",
     "updatedAt": "2026-11-20T07:37:57.360Z"
   },
   "1495": {
@@ -38,6 +41,7 @@
     "upvotes": 10,
     "downvotes": 0,
     "upvoteDifference": 10,
+    "createdAt": "2023-07-24T09:47:20.687Z",
     "updatedAt": "2026-04-13T20:38:16.306Z"
   },
   "1751": {
@@ -49,6 +53,7 @@
     "upvotes": 11,
     "downvotes": 0,
     "upvoteDifference": 11,
+    "createdAt": "2023-08-08T04:40:32.383Z",
     "updatedAt": "2026-04-13T20:38:17.495Z"
   },
   "4311": {
@@ -59,6 +64,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2024-03-18T18:00:30.152Z",
     "updatedAt": "2026-05-17T14:06:48.351Z"
   },
   "5079": {
@@ -69,6 +75,7 @@
     "upvotes": 10,
     "downvotes": 0,
     "upvoteDifference": 10,
+    "createdAt": "2024-07-02T10:21:06.243Z",
     "updatedAt": "2026-04-13T20:38:33.735Z"
   },
   "5591": {
@@ -79,6 +86,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-10-19T16:36:23.064Z",
     "updatedAt": "2026-04-13T20:38:36.266Z"
   },
   "5847": {
@@ -89,6 +97,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-12-12T06:34:41.706Z",
     "updatedAt": "2026-04-13T20:38:37.430Z"
   },
   "6615": {
@@ -99,6 +108,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2025-03-27T12:42:10.057Z",
     "updatedAt": "2026-04-13T20:38:41.287Z"
   },
   "6871": {
@@ -110,6 +120,7 @@
     "upvotes": 8,
     "downvotes": 0,
     "upvoteDifference": 8,
+    "createdAt": "2025-05-08T17:04:07.512Z",
     "updatedAt": "2026-05-26T07:14:42.240Z"
   },
   "8151": {
@@ -120,6 +131,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2025-12-24T15:43:18.019Z",
     "updatedAt": "2026-04-13T20:38:48.919Z"
   },
   "9687": {
@@ -131,6 +143,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-02-21T11:51:03.369Z",
     "updatedAt": "2026-04-13T20:38:56.669Z"
   },
   "10199": {
@@ -141,6 +154,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2026-03-05T08:19:08.389Z",
     "updatedAt": "2026-04-13T20:38:59.171Z"
   },
   "10967": {
@@ -153,6 +167,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-03-18T00:51:32.660Z",
     "updatedAt": "2026-04-13T20:39:02.822Z"
   },
   "11223": {
@@ -164,6 +179,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-03-24T02:22:38.296Z",
     "updatedAt": "2026-04-13T20:39:04.229Z"
   },
   "12503": {
@@ -173,6 +189,7 @@
     "owner": "2881143@qq.com",
     "upvotes": 0,
     "downvotes": 0,
+    "createdAt": "2026-05-03T00:49:03.901Z",
     "updatedAt": "2026-05-03T00:49:03.901Z"
   },
   "14295": {
@@ -184,6 +201,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-07-14T01:30:53.950Z",
     "updatedAt": "2026-08-13T09:16:28.280Z"
   },
   "14807": {
@@ -194,6 +212,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-08-18T01:57:48.748Z",
     "updatedAt": "2026-09-15T14:43:31.070Z"
   },
   "16599": {
@@ -204,6 +223,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-10-05T05:17:49.972Z",
     "updatedAt": "2026-10-08T00:42:44.580Z"
   },
   "17367": {
@@ -214,6 +234,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-11-17T09:24:15.257Z",
     "updatedAt": "2026-11-18T00:28:46.021Z"
   },
   "17623": {
@@ -224,6 +245,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-12-04T13:22:26.653Z",
     "updatedAt": "2026-12-17T02:52:31.309Z"
   }
 }

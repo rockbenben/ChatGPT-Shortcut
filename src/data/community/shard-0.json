@@ -7,6 +7,7 @@
     "upvotes": 23,
     "downvotes": 2,
     "upvoteDifference": 21,
+    "createdAt": "2023-07-07T02:32:24.519Z",
     "updatedAt": "2026-09-10T02:54:18.228Z"
   },
   "4096": {
@@ -17,6 +18,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-02-24T01:39:15.399Z",
     "updatedAt": "2026-04-13T20:38:28.867Z"
   },
   "4864": {
@@ -27,6 +29,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-05-19T00:28:29.533Z",
     "updatedAt": "2026-04-13T20:38:32.657Z"
   },
   "6912": {
@@ -37,6 +40,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-05-15T17:15:31.446Z",
     "updatedAt": "2026-04-13T20:38:42.756Z"
   },
   "7168": {
@@ -48,6 +52,7 @@
     "upvotes": 9,
     "downvotes": 10,
     "upvoteDifference": -1,
+    "createdAt": "2025-07-04T03:54:07.260Z",
     "updatedAt": "2026-11-07T10:58:50.532Z"
   },
   "7680": {
@@ -58,6 +63,7 @@
     "upvotes": 14,
     "downvotes": 0,
     "upvoteDifference": 14,
+    "createdAt": "2025-11-06T06:25:46.208Z",
     "updatedAt": "2026-04-13T20:38:46.548Z"
   },
   "7936": {
@@ -66,10 +72,11 @@
     "description": "你是以为长期从事体制内文稿的材料专家，熟悉党政机关各类问题（如汇报材料、讲话稿、调研报告、总结材料、经验交流等）的写作逻辑与结构布局。\n现在我将提供一篇提示内优秀文稿范文，请你根据范文的结构、逻辑写法，帮我总结出写作框架，并在此基础上为我换一个主题，重新设计一个类似逻辑的新提纲。具体要求如下：\n1、请先分析范文的整体结构，包括分几个部分，每个部分的逻辑关系与层次结构（使用一、二、三，（一）（二）（三）这样的范文提示内标题格式）；\n2、概括每一部分的写作意图与内容安排；\n3、然后根据我提供的新主体，借鉴原范文结构，生成一份新的、可用于实际写作的详细提纲；\n4、新提纲要贴合主题、逻辑清晰、语言规范、可操作性强，适合体制内正式材料写作使用；\n以下是范文内容：【XXXX】\n我的新写作主题是：【XXXX】",
     "remark": "把你撰写的公文给他进行修改完善",
     "owner": "清疯徐",
-    "upvotes": 19,
+    "upvotes": 20,
     "downvotes": 0,
-    "upvoteDifference": 19,
-    "updatedAt": "2026-11-12T06:01:52.704Z"
+    "upvoteDifference": 20,
+    "createdAt": "2025-12-19T02:45:46.023Z",
+    "updatedAt": "2026-12-24T01:13:14.714Z"
   },
   "8448": {
     "id": 8448,
@@ -81,6 +88,7 @@
     "upvotes": 43,
     "downvotes": 1,
     "upvoteDifference": 42,
+    "createdAt": "2026-01-06T15:00:32.658Z",
     "updatedAt": "2026-12-03T08:02:21.000Z"
   },
   "9216": {
@@ -91,6 +99,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-01-29T11:03:14.462Z",
     "updatedAt": "2026-07-29T07:26:02.165Z"
   },
   "10496": {
@@ -101,6 +110,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-10T05:31:26.596Z",
     "updatedAt": "2026-06-29T16:20:48.174Z"
   },
   "11776": {
@@ -112,6 +122,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-04-07T01:35:23.037Z",
     "updatedAt": "2026-04-13T20:39:07.075Z"
   },
   "13568": {
@@ -122,6 +133,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-06-01T03:56:36.965Z",
     "updatedAt": "2026-06-01T03:56:56.241Z"
   },
   "14080": {
@@ -132,6 +144,7 @@
     "upvotes": 1,
     "downvotes": 1,
     "upvoteDifference": 0,
+    "createdAt": "2026-06-30T00:54:27.028Z",
     "updatedAt": "2026-06-30T08:01:40.119Z"
   },
   "15616": {
@@ -142,6 +155,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-09-07T02:12:48.815Z",
     "updatedAt": "2026-10-16T02:03:01.347Z"
   },
   "16640": {
@@ -154,6 +168,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-08T03:37:53.848Z",
     "updatedAt": "2026-10-09T00:32:18.722Z"
   },
   "17408": {
@@ -164,6 +179,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-11-19T11:55:23.950Z",
     "updatedAt": "2026-11-20T01:05:10.853Z"
   }
 }

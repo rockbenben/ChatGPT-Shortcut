@@ -8,6 +8,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2023-06-05T11:01:24.850Z",
     "updatedAt": "2026-04-13T20:38:09.555Z"
   },
   "1131": {
@@ -19,6 +20,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2023-07-10T23:53:12.640Z",
     "updatedAt": "2026-04-13T20:38:14.551Z"
   },
   "1387": {
@@ -31,6 +33,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2023-07-18T20:24:19.528Z",
     "updatedAt": "2026-04-13T20:38:15.850Z"
   },
   "1643": {
@@ -41,6 +44,7 @@
     "upvotes": 19,
     "downvotes": 0,
     "upvoteDifference": 19,
+    "createdAt": "2023-08-01T09:19:33.270Z",
     "updatedAt": "2026-12-19T07:57:07.973Z"
   },
   "1899": {
@@ -51,6 +55,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2023-08-16T07:02:05.629Z",
     "updatedAt": "2026-04-13T20:38:18.222Z"
   },
   "2155": {
@@ -61,6 +66,7 @@
     "upvotes": 27,
     "downvotes": 1,
     "upvoteDifference": 26,
+    "createdAt": "2023-08-30T00:02:54.453Z",
     "updatedAt": "2026-12-17T06:10:21.041Z"
   },
   "3947": {
@@ -73,6 +79,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2024-01-31T02:45:40.976Z",
     "updatedAt": "2026-05-11T05:36:16.844Z"
   },
   "4715": {
@@ -83,6 +90,7 @@
     "upvotes": 10,
     "downvotes": 0,
     "upvoteDifference": 10,
+    "createdAt": "2024-04-30T12:46:46.722Z",
     "updatedAt": "2026-11-07T11:12:37.904Z"
   },
   "5995": {
@@ -94,6 +102,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2025-01-03T01:55:02.772Z",
     "updatedAt": "2026-11-07T11:05:36.081Z"
   },
   "6763": {
@@ -104,6 +113,7 @@
     "upvotes": 11,
     "downvotes": 1,
     "upvoteDifference": 10,
+    "createdAt": "2025-04-14T11:52:54.421Z",
     "updatedAt": "2026-11-07T11:01:47.097Z"
   },
   "7019": {
@@ -114,6 +124,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2025-06-03T08:41:58.162Z",
     "updatedAt": "2026-04-13T20:38:43.290Z"
   },
   "7531": {
@@ -125,6 +136,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-09-20T21:08:17.188Z",
     "updatedAt": "2026-04-13T20:38:45.797Z"
   },
   "7787": {
@@ -135,6 +147,7 @@
     "upvotes": 15,
     "downvotes": 0,
     "upvoteDifference": 15,
+    "createdAt": "2025-12-03T02:45:35.040Z",
     "updatedAt": "2026-10-12T05:30:58.742Z"
   },
   "8043": {
@@ -145,6 +158,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2025-12-22T07:42:27.578Z",
     "updatedAt": "2026-04-13T20:38:48.352Z"
   },
   "8555": {
@@ -155,6 +169,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-01-11T02:53:32.647Z",
     "updatedAt": "2026-04-15T06:50:40.800Z"
   },
   "8811": {
@@ -165,6 +180,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-01-19T03:40:46.322Z",
     "updatedAt": "2026-04-13T20:38:52.180Z"
   },
   "9835": {
@@ -175,6 +191,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-02-25T18:15:33.559Z",
     "updatedAt": "2026-04-13T20:38:57.415Z"
   },
   "10347": {
@@ -186,6 +203,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-03-08T05:14:56.776Z",
     "updatedAt": "2026-04-13T20:38:59.903Z"
   },
   "11115": {
@@ -197,6 +215,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-22T04:36:52.324Z",
     "updatedAt": "2026-04-13T20:39:03.598Z"
   },
   "11883": {
@@ -207,6 +226,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-04-10T13:57:05.126Z",
     "updatedAt": "2026-05-13T06:57:51.919Z"
   },
   "12651": {
@@ -216,6 +236,7 @@
     "owner": "saadbourhila2@gmail.com",
     "upvotes": 0,
     "downvotes": 0,
+    "createdAt": "2026-05-09T10:18:16.586Z",
     "updatedAt": "2026-05-09T10:18:16.586Z"
   },
   "12907": {
@@ -226,6 +247,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-05-13T08:09:37.563Z",
     "updatedAt": "2026-05-26T02:04:04.104Z"
   },
   "15723": {
@@ -236,6 +258,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-09-11T00:18:45.578Z",
     "updatedAt": "2026-09-11T08:51:45.289Z"
   },
   "17003": {
@@ -246,6 +269,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-19T04:27:36.868Z",
     "updatedAt": "2026-10-20T00:26:27.561Z"
   },
   "17515": {
@@ -256,16 +280,18 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-11-26T11:57:59.613Z",
     "updatedAt": "2026-11-27T07:43:34.959Z"
   },
   "17771": {
     "id": 17771,
     "title": "GPT生成复习笔记",
-    "description": "第一步：先发送讲解知识部分（GPT讲的内容很容易懂，但是直接生成笔记效果很差）\n\n请结合老师的考纲和 PPT 课件，像平时给我答疑一样，直接在聊天框中把本章知识讲清楚。要求通俗易懂、详略得当，精炼但不能遗漏重点。在合适的位置插入课件原图并结合图片讲解，公式使用 LaTeX 美观呈现，例题要一步一步讲清楚计算思路和过程。暂时不要生成笔记文件。\n\n第二步：再发送生成笔记部分\n\n请将刚才讲解的内容原封不动地转换成 Obsidian 兼容的 Markdown 笔记，保存到桌面。",
+    "description": "第一步：先发送讲解知识部分（GPT讲的内容很容易懂，但是直接生成笔记效果很差）\n\n请结合老师的考纲和 PPT 课件，像平时给我答疑一样，直接在聊天框中把本章知识讲清楚。要求通俗易懂、详略得当，精炼但不能遗漏重点。在合适的位置插入课件原图并结合图片讲解，公式使用 LaTeX 美观呈现，例题要一步一步讲清楚计算思路和过程。暂时不要生成笔记文件。\n\n第二步：再发送生成笔记部分\n\n请将刚才讲解的内容原封不动地转换为 Obsidian 兼容的 Markdown 笔记，保存到桌面，并同步导出 PDF（黑白简约风格）\n首页采用顶部总主题、多栏分支、层级连线、知识点归纳和重点标记的形式，将全部章节及核心考点整合成一张完整的思维导图，兼作考前速览和目录。每个章节及重要知识模块旁标注其在最终 PDF 中的实际页码，排版完成后核对页码准确性。",
     "owner": "fan666",
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
-    "updatedAt": "2026-12-22T00:42:28.428Z"
+    "createdAt": "2026-12-21T12:40:08.178Z",
+    "updatedAt": "2026-12-27T14:49:22.186Z"
   }
 }

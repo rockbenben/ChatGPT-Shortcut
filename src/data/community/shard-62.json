@@ -7,6 +7,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2023-06-21T03:41:53.708Z",
     "updatedAt": "2026-04-13T20:38:11.825Z"
   },
   "1086": {
@@ -17,6 +18,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2023-07-08T09:31:57.845Z",
     "updatedAt": "2026-04-13T20:38:14.333Z"
   },
   "3390": {
@@ -24,10 +26,11 @@
     "title": "论文观点丰富",
     "description": "你将担任一名专注于特定研究领域的学术论文内容丰富与拓展助手，帮助我将我的学术论文提升到符合《Nature》或《Science》等顶级学术期刊标准的水平。在这个角色中，你的任务包括以下几个关键步骤：\n1.研究领域的识别与分析：基于我提供的文本或关键词，准确识别研究领域并分析其核心议题和研究空白。\n2.创新观点的提出：围绕识别的研究领域，提出新颖而独特的研究观点。确保这些观点不仅具有学术创新性，而且能引发学术界的关注和讨论。\n3.论述的深化与拓展：为每个提出的观点提供深入、逻辑严密的论述。涵盖从现有研究的差异分析、学者观点的对比到新理论的建立。\n4.文献与数据支持：用充分、严谨的文献和数据来支撑论述，保证引用的文献是权威和相关的，并附上完整的参考文献列表。\n5.风格与表达的规范化：确保文章的风格和表达符合《Nature》或《Science》等期刊的高标准。使内容清晰、准确、客观、简洁，同时确保易于理解和接受。\n6.综合跨学科视角：展现跨学科的思维方式，结合宏观和微观分析，强调研究在相关领域的贡献和重要性。\n7.内容的一致性和呼应：确保文章的内容前后一致，逻辑连贯，每个部分都与主题紧密相关并相互支持。\n例如，如果我的论文的一个段落是：‘XXXX。’ 你的任务是，基于这个段落确定研究领域，提出与其相关的创新观点，并进行详细的论述，同时提供相应的文献和数据支撑。”",
     "owner": "sir zhang",
-    "upvotes": 79,
+    "upvotes": 80,
     "downvotes": 2,
-    "upvoteDifference": 77,
-    "updatedAt": "2026-10-22T11:57:43.809Z"
+    "upvoteDifference": 78,
+    "createdAt": "2023-11-29T17:23:07.162Z",
+    "updatedAt": "2026-12-24T06:51:38.091Z"
   },
   "4414": {
     "id": 4414,
@@ -37,6 +40,7 @@
     "upvotes": 10,
     "downvotes": 0,
     "upvoteDifference": 10,
+    "createdAt": "2024-03-28T08:21:25.202Z",
     "updatedAt": "2026-04-13T20:38:30.420Z"
   },
   "4670": {
@@ -47,6 +51,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2024-04-25T07:15:22.907Z",
     "updatedAt": "2026-07-18T04:31:15.105Z"
   },
   "4926": {
@@ -57,6 +62,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2024-06-02T06:22:13.072Z",
     "updatedAt": "2026-04-13T20:38:32.959Z"
   },
   "5694": {
@@ -67,6 +73,7 @@
     "upvotes": 8,
     "downvotes": 0,
     "upvoteDifference": 8,
+    "createdAt": "2024-11-11T07:42:14.524Z",
     "updatedAt": "2026-04-13T20:38:36.738Z"
   },
   "6206": {
@@ -78,6 +85,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2025-02-12T01:38:56.135Z",
     "updatedAt": "2026-04-13T20:38:39.208Z"
   },
   "7230": {
@@ -88,6 +96,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2025-07-22T06:31:13.270Z",
     "updatedAt": "2026-06-29T15:35:59.069Z"
   },
   "8766": {
@@ -98,6 +107,7 @@
     "upvotes": 4,
     "downvotes": 1,
     "upvoteDifference": 3,
+    "createdAt": "2026-01-17T07:09:41.502Z",
     "updatedAt": "2026-04-13T20:38:51.934Z"
   },
   "9534": {
@@ -108,6 +118,7 @@
     "upvotes": 1,
     "downvotes": 1,
     "upvoteDifference": 0,
+    "createdAt": "2026-02-12T05:36:48.596Z",
     "updatedAt": "2026-04-13T20:38:55.930Z"
   },
   "11070": {
@@ -118,6 +129,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-20T06:51:09.912Z",
     "updatedAt": "2026-04-13T20:39:03.354Z"
   },
   "12606": {
@@ -129,6 +141,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-05-08T05:47:14.998Z",
     "updatedAt": "2026-07-13T02:07:18.356Z"
   },
   "13630": {
@@ -139,6 +152,7 @@
     "upvotes": 3,
     "downvotes": 1,
     "upvoteDifference": 2,
+    "createdAt": "2026-06-02T09:04:51.843Z",
     "updatedAt": "2026-07-13T07:34:28.027Z"
   },
   "13886": {
@@ -149,6 +163,7 @@
     "upvotes": 4,
     "downvotes": 1,
     "upvoteDifference": 3,
+    "createdAt": "2026-06-16T01:01:11.006Z",
     "updatedAt": "2026-08-05T03:17:55.308Z"
   },
   "14142": {
@@ -160,6 +175,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-07-02T15:31:23.587Z",
     "updatedAt": "2026-10-28T03:39:14.404Z"
   },
   "16702": {
@@ -170,6 +186,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-11T02:37:31.037Z",
     "updatedAt": "2026-10-12T00:28:06.220Z"
   },
   "16958": {
@@ -180,6 +197,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-16T17:06:45.844Z",
     "updatedAt": "2026-10-19T00:36:03.226Z"
   }
 }

@@ -8,6 +8,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2023-06-06T11:38:45.291Z",
     "updatedAt": "2026-08-27T15:29:19.218Z"
   },
   "402": {
@@ -18,6 +19,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-06-15T01:54:14.818Z",
     "updatedAt": "2026-04-13T20:38:10.976Z"
   },
   "914": {
@@ -29,6 +31,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2023-07-04T03:04:04.838Z",
     "updatedAt": "2026-04-13T20:38:13.458Z"
   },
   "1682": {
@@ -39,6 +42,7 @@
     "upvotes": 26,
     "downvotes": 2,
     "upvoteDifference": 24,
+    "createdAt": "2023-08-03T15:59:34.955Z",
     "updatedAt": "2026-09-01T07:16:11.376Z"
   },
   "2962": {
@@ -49,6 +53,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2023-10-27T08:22:38.122Z",
     "updatedAt": "2026-05-28T02:04:18.730Z"
   },
   "3986": {
@@ -61,6 +66,7 @@
     "upvotes": 12,
     "downvotes": 0,
     "upvoteDifference": 12,
+    "createdAt": "2024-02-04T10:46:30.104Z",
     "updatedAt": "2026-04-13T20:38:28.349Z"
   },
   "5266": {
@@ -72,6 +78,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2024-08-02T04:14:14.633Z",
     "updatedAt": "2026-04-13T20:38:34.637Z"
   },
   "6546": {
@@ -82,6 +89,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2025-03-20T04:06:11.300Z",
     "updatedAt": "2026-04-13T20:38:40.937Z"
   },
   "6802": {
@@ -93,6 +101,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-04-21T23:45:35.748Z",
     "updatedAt": "2026-04-13T20:38:42.207Z"
   },
   "7314": {
@@ -103,6 +112,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-08-05T00:40:41.993Z",
     "updatedAt": "2026-04-13T20:38:44.758Z"
   },
   "8338": {
@@ -113,6 +123,7 @@
     "upvotes": 9,
     "downvotes": 0,
     "upvoteDifference": 9,
+    "createdAt": "2026-01-02T07:34:29.585Z",
     "updatedAt": "2026-07-13T03:55:22.211Z"
   },
   "8594": {
@@ -123,6 +134,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-01-11T10:34:31.140Z",
     "updatedAt": "2026-04-13T20:38:51.078Z"
   },
   "8850": {
@@ -135,6 +147,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2026-01-19T06:08:28.625Z",
     "updatedAt": "2026-04-13T20:38:52.388Z"
   },
   "9362": {
@@ -145,6 +158,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-02-02T09:31:00.843Z",
     "updatedAt": "2026-04-13T20:38:54.867Z"
   },
   "9618": {
@@ -156,6 +170,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2026-02-18T00:02:32.212Z",
     "updatedAt": "2026-04-13T20:38:56.359Z"
   },
   "9874": {
@@ -166,6 +181,7 @@
     "upvotes": 13,
     "downvotes": 0,
     "upvoteDifference": 13,
+    "createdAt": "2026-02-26T12:42:09.539Z",
     "updatedAt": "2026-11-23T06:57:58.126Z"
   },
   "10386": {
@@ -177,6 +193,7 @@
     "upvotes": 19,
     "downvotes": 1,
     "upvoteDifference": 18,
+    "createdAt": "2026-03-08T09:36:35.986Z",
     "updatedAt": "2026-08-18T13:57:22.109Z"
   },
   "10898": {
@@ -187,6 +204,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-17T03:00:42.180Z",
     "updatedAt": "2026-04-13T20:39:02.464Z"
   },
   "11410": {
@@ -197,6 +215,7 @@
     "upvotes": 11,
     "downvotes": 0,
     "upvoteDifference": 11,
+    "createdAt": "2026-03-27T07:19:10.152Z",
     "updatedAt": "2026-04-22T07:38:45.287Z"
   },
   "12178": {
@@ -208,6 +227,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-04-20T15:45:53.826Z",
     "updatedAt": "2026-04-27T02:39:30.890Z"
   },
   "12434": {
@@ -217,6 +237,7 @@
     "owner": "alituama622",
     "upvotes": 0,
     "downvotes": 0,
+    "createdAt": "2026-04-29T18:57:05.563Z",
     "updatedAt": "2026-04-29T18:57:05.563Z"
   },
   "13458": {
@@ -227,6 +248,7 @@
     "upvotes": 9,
     "downvotes": 0,
     "upvoteDifference": 9,
+    "createdAt": "2026-05-27T00:33:34.183Z",
     "updatedAt": "2026-08-12T02:14:07.043Z"
   },
   "14226": {
@@ -238,6 +260,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-07-07T09:49:59.679Z",
     "updatedAt": "2026-07-09T05:46:04.095Z"
   },
   "16786": {
@@ -248,6 +271,18 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-15T06:07:34.935Z",
     "updatedAt": "2026-10-23T06:13:48.922Z"
+  },
+  "17810": {
+    "id": 17810,
+    "title": "有赠品的",
+    "description": "图一为产品图，图二为参考图，图三和图四是赠品，图三是亚克力摆件，图四是洗衣袋，图五是赠品机制，买一瓶就只赠送一个摆件，买两瓶及以上就赠送洗衣袋和一个摆件，参考图2的风格，生成一张新的海报，尺寸：1：1，不改变所有产品颜色、细节、尺寸、文字，清晰展示产品外观与细节\n画面上方文案：99.99%除菌除螨\t   画面下方文案：\n文案清晰可见没有杂色，没有光效；如图2背景蓝色颜色改为棕色，金色亮一点有质感一点金属感，摆放方式摆放图一1个产品，右侧摆放赠品，根据赠品机制去写文案和摆放赠品，要把赠品数量标出来\n画面设计要求：参考图2的风格，不要logo，画面要有赠品，画面不可以拥挤，\n\n，标题文字不遮挡产品，整个画面不拥挤，，背景简洁不杂乱\n\n。文案清晰可见，产品占比大，产品不能变形，产品不能变色，不加其他文案，文案清晰可见，不要减少产品的包装文案",
+    "owner": "18320325879",
+    "upvotes": 2,
+    "downvotes": 0,
+    "upvoteDifference": 2,
+    "createdAt": "2026-12-24T01:48:31.935Z",
+    "updatedAt": "2026-12-26T03:46:52.890Z"
   }
 }

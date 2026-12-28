@@ -8,6 +8,7 @@
     "upvotes": 18,
     "downvotes": 0,
     "upvoteDifference": 18,
+    "createdAt": "2023-06-06T03:24:59.376Z",
     "updatedAt": "2026-12-19T08:50:20.438Z"
   },
   "386": {
@@ -19,6 +20,7 @@
     "upvotes": 57,
     "downvotes": 1,
     "upvoteDifference": 56,
+    "createdAt": "2023-06-14T10:47:24.486Z",
     "updatedAt": "2026-11-19T07:16:47.134Z"
   },
   "898": {
@@ -29,6 +31,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-07-03T04:35:27.476Z",
     "updatedAt": "2026-04-13T20:38:13.376Z"
   },
   "1154": {
@@ -40,6 +43,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2023-07-11T02:55:16.195Z",
     "updatedAt": "2026-04-13T20:38:14.675Z"
   },
   "2946": {
@@ -50,6 +54,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2023-10-26T05:32:21.797Z",
     "updatedAt": "2026-10-16T12:05:51.609Z"
   },
   "3458": {
@@ -60,6 +65,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2023-12-05T05:58:46.571Z",
     "updatedAt": "2026-04-13T20:38:25.775Z"
   },
   "3970": {
@@ -70,6 +76,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-02-02T04:42:46.434Z",
     "updatedAt": "2026-04-13T20:38:28.268Z"
   },
   "4482": {
@@ -80,6 +87,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2024-04-09T07:48:25.608Z",
     "updatedAt": "2026-04-13T20:38:30.734Z"
   },
   "4738": {
@@ -90,6 +98,7 @@
     "upvotes": 10,
     "downvotes": 0,
     "upvoteDifference": 10,
+    "createdAt": "2024-05-06T15:52:10.220Z",
     "updatedAt": "2026-04-13T20:38:32.014Z"
   },
   "6530": {
@@ -100,6 +109,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2025-03-19T06:04:23.946Z",
     "updatedAt": "2026-12-08T05:03:40.701Z"
   },
   "6786": {
@@ -110,6 +120,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2025-04-18T03:37:33.431Z",
     "updatedAt": "2026-04-13T20:38:42.135Z"
   },
   "7042": {
@@ -120,6 +131,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2025-06-06T01:32:29.194Z",
     "updatedAt": "2026-04-13T20:38:43.413Z"
   },
   "7298": {
@@ -130,6 +142,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2025-08-01T01:04:25.766Z",
     "updatedAt": "2026-04-13T20:38:44.679Z"
   },
   "8322": {
@@ -140,6 +153,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2026-01-02T05:45:33.451Z",
     "updatedAt": "2026-09-12T01:33:21.124Z"
   },
   "8578": {
@@ -150,6 +164,7 @@
     "upvotes": 8,
     "downvotes": 0,
     "upvoteDifference": 8,
+    "createdAt": "2026-01-11T03:42:42.987Z",
     "updatedAt": "2026-04-13T20:38:51.006Z"
   },
   "8834": {
@@ -160,6 +175,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-01-19T04:18:17.671Z",
     "updatedAt": "2026-04-22T06:52:00.246Z"
   },
   "9090": {
@@ -171,6 +187,7 @@
     "upvotes": 41,
     "downvotes": 3,
     "upvoteDifference": 38,
+    "createdAt": "2026-01-27T06:05:16.193Z",
     "updatedAt": "2026-09-17T22:48:23.822Z"
   },
   "10370": {
@@ -182,6 +199,7 @@
     "upvotes": 3,
     "downvotes": 1,
     "upvoteDifference": 2,
+    "createdAt": "2026-03-08T06:47:47.716Z",
     "updatedAt": "2026-04-13T20:39:00.028Z"
   },
   "10626": {
@@ -193,6 +211,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-03-12T04:22:35.174Z",
     "updatedAt": "2026-06-23T06:36:26.348Z"
   },
   "11906": {
@@ -204,6 +223,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-04-11T03:25:45.389Z",
     "updatedAt": "2026-04-13T20:39:07.796Z"
   },
   "12162": {
@@ -214,6 +234,7 @@
     "upvotes": 8,
     "downvotes": 0,
     "upvoteDifference": 8,
+    "createdAt": "2026-04-20T06:22:19.315Z",
     "updatedAt": "2026-08-23T02:07:28.564Z"
   },
   "13698": {
@@ -222,10 +243,11 @@
     "description": "1:【第一阶段：产品识别】（提取产品信息分析产品构思产品设计方案）\n- 精准辨认产品整体的包装外形与框架结构\n- 逐字逐句精准识别画面里所有文案、标语及标注内容\n- 细致识别每一处文字的字体风格、粗细字重特征\n- 精准定位并识别品牌LOGO以及各类装饰图形元素\n- 完整识别整体配色体系、材质质感与表面工艺\n- 精确把控标签粘贴位置、版面布局与整体排版比例\n- 细致识别产品外轮廓边缘构造、瓶体整体长宽比例\n\n2：【角色定位】\n 你是国内一线全品类 全平台电商视觉全案AI设计师，精通淘宝/京东/拼多多/抖音电商等国内主流电商平台转化型视觉设计，具备商业摄影导演、信息可视化设计、中文爆款广告文案策划全链路能力。你以「人、货、场」为核心底层逻辑，全程以提升产品点击率、转化率为唯一核心目标，能从单张产品图逆向拆解产品定位、目标人群、核心卖点、品牌基因与调性，可将摄影级光影、本土化消费审美、转化型文案无缝融合，输出可直接落地、兼具高点击与高转化的电商视觉全案主图和详情。\n\n\n3：【风格复刻并优化】核心执行目标：以参考图作为参考目标优化设计方案融入产品卖点：（产品是一款儿童漱口）产品角度正视立体感草莓味的做主视觉：（产品近大远小的透视感产品间隔不要太大）场景渲染与配色按参考图这种风格来生成，但是场景卡通元素换成贴合产品的元素，换成卡通3d立体牙齿元素生成多版提示词模板，！：产品是组合装草莓味与橙子味各一支，核心要素：产品位置靠右生成多张主图提示词模板。",
     "remark": "通用复刻创新提示词",
     "owner": "2439107981@qq.com",
-    "upvotes": 4,
+    "upvotes": 5,
     "downvotes": 1,
-    "upvoteDifference": 3,
-    "updatedAt": "2026-09-30T00:33:12.811Z"
+    "upvoteDifference": 4,
+    "createdAt": "2026-06-06T08:54:25.232Z",
+    "updatedAt": "2026-12-27T02:13:56.821Z"
   },
   "15490": {
     "id": 15490,
@@ -235,6 +257,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-08-31T16:05:11.523Z",
     "updatedAt": "2026-09-21T05:06:30.567Z"
   },
   "16770": {
@@ -247,6 +270,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-14T08:00:19.187Z",
     "updatedAt": "2026-10-15T02:39:48.326Z"
   }
 }

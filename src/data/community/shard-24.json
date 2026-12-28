@@ -8,6 +8,7 @@
     "upvotes": 24,
     "downvotes": 1,
     "upvoteDifference": 23,
+    "createdAt": "2023-06-02T13:54:30.635Z",
     "updatedAt": "2026-06-23T06:49:50.018Z"
   },
   "536": {
@@ -20,6 +21,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2023-06-19T15:03:29.291Z",
     "updatedAt": "2026-04-13T20:38:11.637Z"
   },
   "792": {
@@ -30,6 +32,7 @@
     "upvotes": 15,
     "downvotes": 0,
     "upvoteDifference": 15,
+    "createdAt": "2023-06-29T04:09:37.099Z",
     "updatedAt": "2026-10-01T12:21:52.667Z"
   },
   "1048": {
@@ -40,6 +43,7 @@
     "upvotes": 21,
     "downvotes": 0,
     "upvoteDifference": 21,
+    "createdAt": "2023-07-07T08:56:10.771Z",
     "updatedAt": "2026-04-13T20:38:14.155Z"
   },
   "1304": {
@@ -51,6 +55,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2023-07-16T12:30:21.483Z",
     "updatedAt": "2026-04-13T20:38:15.475Z"
   },
   "1560": {
@@ -62,6 +67,7 @@
     "upvotes": 17,
     "downvotes": 0,
     "upvoteDifference": 17,
+    "createdAt": "2023-07-28T08:43:07.084Z",
     "updatedAt": "2026-04-13T20:38:16.605Z"
   },
   "7448": {
@@ -72,6 +78,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2025-08-28T06:49:15.663Z",
     "updatedAt": "2026-04-13T20:38:45.403Z"
   },
   "7960": {
@@ -83,6 +90,7 @@
     "upvotes": 19,
     "downvotes": 2,
     "upvoteDifference": 17,
+    "createdAt": "2025-12-20T09:51:54.683Z",
     "updatedAt": "2026-12-04T12:18:09.356Z"
   },
   "8472": {
@@ -94,6 +102,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2026-01-08T00:47:42.249Z",
     "updatedAt": "2026-04-13T20:38:50.462Z"
   },
   "8728": {
@@ -105,6 +114,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-01-16T01:17:18.943Z",
     "updatedAt": "2026-10-28T03:39:35.856Z"
   },
   "9240": {
@@ -115,6 +125,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-01-30T03:05:35.214Z",
     "updatedAt": "2026-04-13T20:38:54.297Z"
   },
   "10264": {
@@ -127,6 +138,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-06T15:24:12.964Z",
     "updatedAt": "2026-04-13T20:38:59.500Z"
   },
   "11800": {
@@ -135,10 +147,11 @@
     "description": "(目标产品主体居中，画面唯一视觉重心为产品本体，产品全范围100%清晰锐利、焦点完全实焦，无任何局部虚化、模糊，核心展示面洁净无脏污、划痕，产品每一处细节完整可辨:1.4)\n专业商业产品白底图实拍，佳能5D4 Mark IV全画幅相机，f/9光圈，ISO100，1/100s快门，佳能100mm f/2.8微距镜头，严格遵循真实相机物理光学逻辑\n无影棚柔和均匀漫反射光，无投影、无阴影，光影均匀，无死黑、无过曝，无AI式虚假光影，1:1还原产品原生材质纹理，无AI式过度美化、塑料质感\n纯白背景，无任何多余元素、装饰，画面完全聚焦产品主体，色彩真实还原，不过饱和、不偏色，画面通透干净\n8K超清分辨率，300dpi高清，无噪点、无颗粒感，专业电商白底图标准\n负面提示词：\n模糊，失焦，跑焦，虚焦，主体虚化，边缘模糊，局部虚化，动态模糊，画面发虚，细节丢失，分辨率低，锯齿，白边，黑边\nAI生成感，卡通，插画，手绘，3D渲染，数字绘画，AI式塑料质感，虚假反光，重复纹理，过度完美，畸形物体，产品变形，透视错误，虚假光影\n背景杂乱，多余元素，投影，阴影，抢镜装饰，人物，动物，文字错误，logo错误，色彩过艳，画面发灰，噪点，颗粒感，过曝，死黑",
     "remark": "",
     "owner": "805278630@qq.com",
-    "upvotes": 14,
+    "upvotes": 15,
     "downvotes": 0,
-    "upvoteDifference": 14,
-    "updatedAt": "2026-07-29T07:42:07.611Z"
+    "upvoteDifference": 15,
+    "createdAt": "2026-04-07T08:18:50.908Z",
+    "updatedAt": "2026-12-27T09:00:03.089Z"
   },
   "12056": {
     "id": 12056,
@@ -148,6 +161,7 @@
     "upvotes": 1,
     "downvotes": 1,
     "upvoteDifference": 0,
+    "createdAt": "2026-04-15T04:22:56.767Z",
     "updatedAt": "2026-06-19T04:29:18.823Z"
   },
   "13848": {
@@ -158,6 +172,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-06-12T20:53:50.623Z",
     "updatedAt": "2026-06-15T00:31:45.800Z"
   },
   "14104": {
@@ -169,6 +184,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-07-01T06:10:30.056Z",
     "updatedAt": "2026-07-12T03:41:07.623Z"
   },
   "14360": {
@@ -179,6 +195,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-07-17T04:13:39.895Z",
     "updatedAt": "2026-08-10T17:01:10.361Z"
   },
   "16664": {
@@ -189,6 +206,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-08T12:49:24.301Z",
     "updatedAt": "2026-10-09T00:27:32.373Z"
   },
   "17176": {
@@ -201,6 +219,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-11-03T10:46:00.887Z",
     "updatedAt": "2026-11-04T00:16:14.072Z"
   },
   "17432": {
@@ -211,6 +230,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-11-21T10:37:06.288Z",
     "updatedAt": "2026-11-23T00:39:41.677Z"
   }
 }

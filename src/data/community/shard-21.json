@@ -8,6 +8,7 @@
     "upvotes": 23,
     "downvotes": 0,
     "upvoteDifference": 23,
+    "createdAt": "2023-06-02T13:49:31.739Z",
     "updatedAt": "2026-04-25T13:01:18.919Z"
   },
   "1557": {
@@ -18,6 +19,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2023-07-27T18:36:45.149Z",
     "updatedAt": "2026-04-13T20:38:16.590Z"
   },
   "2837": {
@@ -29,6 +31,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2023-10-19T03:41:32.600Z",
     "updatedAt": "2026-04-13T20:38:22.818Z"
   },
   "3605": {
@@ -36,10 +39,11 @@
     "title": "论文润色",
     "description": "1.更精确的措辞:选择更精确的词汇更简练的表达:消除不必要的词语和短语，使句子更加清晰、直接更客观的语言:删除主观性语言以中立的方式呈现信息；\n2.更具体的描述:提供更具体的细节，以支持论点或想法；\n3.更连贯的表达:确保句子组织良好，逻辑流畅；\n4.更一致的风格:确保子所使用的语言和风格与论文的其余部分一致更符合学术风格: 使用学术写作中常用的术语和短语；\n5.更正式的语法:使用正确的语法和句法，例如避免句子碎片或跑题的句子；\n6.更具细节的描述:通过使用词语或短语来传达更复杂或微妙的含义使句子更具细节。\n",
     "owner": "15116424946",
-    "upvotes": 108,
+    "upvotes": 109,
     "downvotes": 2,
-    "upvoteDifference": 106,
-    "updatedAt": "2026-11-17T07:53:15.892Z"
+    "upvoteDifference": 107,
+    "createdAt": "2023-12-18T07:09:39.093Z",
+    "updatedAt": "2026-12-24T06:51:10.576Z"
   },
   "5141": {
     "id": 5141,
@@ -49,6 +53,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2024-07-18T17:21:28.755Z",
     "updatedAt": "2026-04-13T20:38:34.039Z"
   },
   "6677": {
@@ -59,6 +64,7 @@
     "upvotes": 61,
     "downvotes": 3,
     "upvoteDifference": 58,
+    "createdAt": "2025-04-03T09:39:37.800Z",
     "updatedAt": "2026-10-24T23:13:12.755Z"
   },
   "7445": {
@@ -69,6 +75,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2025-08-28T06:43:18.269Z",
     "updatedAt": "2026-04-13T20:38:45.383Z"
   },
   "7701": {
@@ -79,6 +86,7 @@
     "upvotes": 9,
     "downvotes": 0,
     "upvoteDifference": 9,
+    "createdAt": "2025-11-14T11:58:34.642Z",
     "updatedAt": "2026-04-13T20:38:46.656Z"
   },
   "8725": {
@@ -90,6 +98,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-01-16T01:08:22.096Z",
     "updatedAt": "2026-05-29T13:24:25.602Z"
   },
   "8981": {
@@ -100,6 +109,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-01-23T06:07:32.204Z",
     "updatedAt": "2026-04-13T20:38:53.042Z"
   },
   "9493": {
@@ -110,6 +120,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-02-09T00:26:29.509Z",
     "updatedAt": "2026-04-13T20:38:55.637Z"
   },
   "13589": {
@@ -120,6 +131,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-06-01T09:20:33.133Z",
     "updatedAt": "2026-06-01T15:04:16.914Z"
   },
   "13845": {
@@ -131,6 +143,7 @@
     "upvotes": 1,
     "downvotes": 2,
     "upvoteDifference": -1,
+    "createdAt": "2026-06-12T10:42:02.286Z",
     "updatedAt": "2026-06-18T20:34:03.471Z"
   },
   "14101": {
@@ -141,6 +154,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-07-01T02:05:07.061Z",
     "updatedAt": "2026-07-01T02:48:29.279Z"
   },
   "15893": {
@@ -153,6 +167,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-09-20T03:05:36.973Z",
     "updatedAt": "2026-09-21T03:45:16.987Z"
   },
   "16661": {
@@ -164,6 +179,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-08T09:25:03.872Z",
     "updatedAt": "2026-10-09T00:30:35.173Z"
   },
   "17685": {
@@ -174,6 +190,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-12-11T04:04:18.931Z",
     "updatedAt": "2026-12-12T00:38:10.425Z"
   }
 }

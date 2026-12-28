@@ -8,6 +8,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-06-25T13:43:31.526Z",
     "updatedAt": "2026-04-13T20:38:12.389Z"
   },
   "950": {
@@ -19,6 +20,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2023-07-06T05:44:50.205Z",
     "updatedAt": "2026-04-13T20:38:13.614Z"
   },
   "1974": {
@@ -29,6 +31,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-08-21T00:38:41.492Z",
     "updatedAt": "2026-04-13T20:38:18.593Z"
   },
   "2230": {
@@ -40,6 +43,7 @@
     "upvotes": 35,
     "downvotes": 0,
     "upvoteDifference": 35,
+    "createdAt": "2023-09-04T17:10:54.839Z",
     "updatedAt": "2026-11-20T07:37:46.144Z"
   },
   "2998": {
@@ -50,6 +54,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2023-10-29T08:34:12.022Z",
     "updatedAt": "2026-04-13T20:38:23.548Z"
   },
   "3510": {
@@ -61,6 +66,7 @@
     "upvotes": 13,
     "downvotes": 1,
     "upvoteDifference": 12,
+    "createdAt": "2023-12-09T14:46:47.468Z",
     "updatedAt": "2026-04-13T20:38:26.031Z"
   },
   "4278": {
@@ -73,6 +79,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-03-16T12:29:49.262Z",
     "updatedAt": "2026-04-13T20:38:29.718Z"
   },
   "5046": {
@@ -84,6 +91,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2024-06-24T03:12:38.025Z",
     "updatedAt": "2026-09-20T07:49:38.096Z"
   },
   "6070": {
@@ -94,6 +102,7 @@
     "upvotes": 9,
     "downvotes": 0,
     "upvoteDifference": 9,
+    "createdAt": "2025-01-14T10:31:45.536Z",
     "updatedAt": "2026-04-13T20:38:38.523Z"
   },
   "6838": {
@@ -104,6 +113,7 @@
     "upvotes": 18,
     "downvotes": 0,
     "upvoteDifference": 18,
+    "createdAt": "2025-04-29T12:21:13.229Z",
     "updatedAt": "2026-04-13T20:38:42.391Z"
   },
   "7094": {
@@ -115,6 +125,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2025-06-17T06:50:04.655Z",
     "updatedAt": "2026-04-13T20:38:43.670Z"
   },
   "7350": {
@@ -125,6 +136,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-08-10T09:56:47.698Z",
     "updatedAt": "2026-04-13T20:38:44.938Z"
   },
   "8374": {
@@ -135,6 +147,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2026-01-04T04:43:00.016Z",
     "updatedAt": "2026-04-13T20:38:49.975Z"
   },
   "8630": {
@@ -145,6 +158,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-01-12T09:47:16.103Z",
     "updatedAt": "2026-04-13T20:38:51.275Z"
   },
   "8886": {
@@ -157,6 +171,7 @@
     "upvotes": 11,
     "downvotes": 0,
     "upvoteDifference": 11,
+    "createdAt": "2026-01-19T06:36:03.621Z",
     "updatedAt": "2026-06-23T06:42:26.039Z"
   },
   "9142": {
@@ -167,6 +182,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-01-28T06:48:45.029Z",
     "updatedAt": "2026-04-13T20:38:53.797Z"
   },
   "9398": {
@@ -179,6 +195,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-02-03T11:52:14.657Z",
     "updatedAt": "2026-06-09T04:36:33.979Z"
   },
   "9654": {
@@ -189,6 +206,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-02-19T12:37:06.837Z",
     "updatedAt": "2026-10-25T06:28:06.560Z"
   },
   "10166": {
@@ -200,6 +218,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-03-04T07:40:45.649Z",
     "updatedAt": "2026-04-13T20:38:59.028Z"
   },
   "10934": {
@@ -211,6 +230,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-17T03:33:43.768Z",
     "updatedAt": "2026-04-13T20:39:02.670Z"
   },
   "14262": {
@@ -221,6 +241,7 @@
     "upvotes": 9,
     "downvotes": 1,
     "upvoteDifference": 8,
+    "createdAt": "2026-07-10T14:13:01.746Z",
     "updatedAt": "2026-11-13T00:59:00.875Z"
   },
   "15798": {
@@ -231,6 +252,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-09-14T18:16:22.755Z",
     "updatedAt": "2026-09-15T00:11:45.474Z"
   },
   "16566": {
@@ -241,6 +263,20 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-04T06:23:30.324Z",
     "updatedAt": "2026-10-08T00:52:14.798Z"
+  },
+  "17846": {
+    "id": 17846,
+    "title": "《虚构概念军官·铁血礼服持枪肖像（非官方艺术设定）》",
+    "description": "虚构成年男性军官，约30 岁，非真实军人，非官方宣传形象；五官硬朗端正，面部轮廓坚毅，短寸发，剑眉星目，神情威严庄重，具有铁血军魂与正义感。身穿2026款概念版正式军官礼服，艺术化设计、非真实制式复刻：军绿色礼服上衣，剪裁挺括合体，军绿色衬衫，军绿色领带，领带结端正；佩戴大檐帽，金灿灿的军徽帽徽清晰锐利；肩章（带星徽）、领花、胸标、资历章、左臂臂章完整清晰佩戴，金属徽章具有真实的浮雕、拉丝和高光质感；佩戴纯白礼服手套；人物身体笔直，标准立正跨立姿态，右手佩戴白手套，紧紧握住一把现代化的黑色突击步枪（类似QBZ-191，枪身泛着冷峻真实的金属光泽，机械结构和纹理清晰），枪托抵在腰间，枪口斜向上；左手自然握拳或辅助握枪，姿态充满力量感与纪律性，手指握持结构准确，不穿模。眼神坚毅锐利，直视镜头前方，目光如炬；表情严肃，不夸张微笑，不皱眉。正面略偏3/4角度，轻微低机位仰拍，七分身构图，人物居中，帽檐与钢枪完整入镜；85mm人像镜头，f/2.8浅景深，眼睛、钢枪、帽徽、肩章、领花清晰锐利。柔和主光加侧后方轮廓光，面部立体，礼服织物纹理和枪械金属哑光质感清晰，金属高光不溢出；背景为虚化的中国人民解放军军旗（红底金黄五角星与“八一”字样，仅做艺术氛围渲染，不出现杂乱文字），背景干净庄重，充满军营肃穆感。16K级超高清细节摄影质感，超写实官方军事海报风格，电影级质感；真实皮肤纹理、布料纹理、枪械磨损与金属细节；色彩沉稳，庄重、刚毅、威武；高分辨率，高细节，无AI塑料感。避免手部畸形、多指少指、手指粘连、枪管弯曲、多出枪管、枪械结构错误、面部扭曲、制服错误、帽子缺失、徽章模糊变形漂浮、文字、水印、背景杂乱、过曝。",
+    "remark": "生图",
+    "notes": "提示词来源：AI 优化",
+    "owner": "🍎清静·龙🍀🌟",
+    "upvotes": 1,
+    "downvotes": 0,
+    "upvoteDifference": 1,
+    "createdAt": "2026-12-26T16:13:49.363Z",
+    "updatedAt": "2026-12-28T00:34:54.460Z"
   }
 }

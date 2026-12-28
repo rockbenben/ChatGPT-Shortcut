@@ -7,6 +7,7 @@
     "upvotes": 24,
     "downvotes": 1,
     "upvoteDifference": 23,
+    "createdAt": "2023-07-07T11:49:27.297Z",
     "updatedAt": "2026-06-29T07:33:32.790Z"
   },
   "3362": {
@@ -18,6 +19,7 @@
     "upvotes": 18,
     "downvotes": 4,
     "upvoteDifference": 14,
+    "createdAt": "2023-11-28T00:47:47.050Z",
     "updatedAt": "2026-04-25T13:11:48.825Z"
   },
   "3618": {
@@ -28,6 +30,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2023-12-19T14:56:59.990Z",
     "updatedAt": "2026-04-13T20:38:26.549Z"
   },
   "4386": {
@@ -38,6 +41,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2024-03-26T07:37:25.782Z",
     "updatedAt": "2026-04-13T20:38:30.281Z"
   },
   "5154": {
@@ -48,6 +52,7 @@
     "upvotes": 5,
     "downvotes": 1,
     "upvoteDifference": 4,
+    "createdAt": "2024-07-21T08:17:22.268Z",
     "updatedAt": "2026-07-14T06:27:09.999Z"
   },
   "6178": {
@@ -58,6 +63,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-02-06T19:27:28.376Z",
     "updatedAt": "2026-04-13T20:38:39.069Z"
   },
   "7970": {
@@ -69,6 +75,7 @@
     "upvotes": 9,
     "downvotes": 0,
     "upvoteDifference": 9,
+    "createdAt": "2025-12-20T13:37:43.357Z",
     "updatedAt": "2026-04-13T20:38:47.979Z"
   },
   "8994": {
@@ -79,6 +86,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-01-23T09:43:15.383Z",
     "updatedAt": "2026-04-13T20:38:53.092Z"
   },
   "9506": {
@@ -90,6 +98,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-02-09T16:24:17.140Z",
     "updatedAt": "2026-04-13T20:38:55.707Z"
   },
   "10018": {
@@ -101,6 +110,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-03-01T08:58:33.973Z",
     "updatedAt": "2026-04-13T20:38:58.327Z"
   },
   "12322": {
@@ -111,6 +121,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-04-26T16:00:35.346Z",
     "updatedAt": "2026-05-22T13:03:11.499Z"
   },
   "12834": {
@@ -122,6 +133,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-05-12T03:24:31.260Z",
     "updatedAt": "2026-05-13T00:45:12.925Z"
   },
   "17698": {
@@ -133,6 +145,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-12-13T08:11:03.741Z",
     "updatedAt": "2026-12-13T09:39:18.395Z"
   }
 }

@@ -5,10 +5,11 @@
     "description": "修改全文的格式，改进文章的结构、语言和流畅性，使其更加整齐、流畅、具有连贯性和易读性。\n1. 结构修改：\n   - 调整段落组织，使得观点更加清晰有序。\n   - 添加或删除段落以平衡文章结构。\n   - 简化或重新安排句子，以提升段落间的过渡和连贯性。\n   - 确保逻辑关系清晰明确，避免重复或冗余信息。\n2. 语言修改：\n   - 使用恰当的词汇和词组，强化文章的表达力。\n   - 检查并更正语法错误或语法结构问题。\n   - 确保句子长度适中，避免过长或过短的句子影响阅读体验。\n   - 替换重复性的词汇以提高文章的流畅性。\n3. 辅助工具修改：\n   - 利用适当的连接词和过渡词来加强段落间的关联。\n   - 使用修辞手法（比喻、拟人等）来增强描述的效果。\n   - 考虑使用引用、事例或数据来支持观点和论证。\n4. 格式修改：\n   - 调整标题和子标题格式，使其更加醒目。\n   - 调整段落间的空白，提高可读性。\n   - 检查字体、字号、行间距等细节，确保整体呈现清晰舒适。",
     "remark": "使其更加整齐、流畅、具有连贯性和易读性。",
     "owner": "Rocky",
-    "upvotes": 102,
+    "upvotes": 103,
     "downvotes": 0,
-    "upvoteDifference": 102,
-    "updatedAt": "2026-12-17T02:53:03.471Z"
+    "upvoteDifference": 103,
+    "createdAt": "2023-07-20T02:53:41.348Z",
+    "updatedAt": "2026-12-24T06:51:05.870Z"
   },
   "2950": {
     "id": 2950,
@@ -18,6 +19,7 @@
     "upvotes": 16,
     "downvotes": 0,
     "upvoteDifference": 16,
+    "createdAt": "2023-10-26T11:06:26.950Z",
     "updatedAt": "2026-04-13T20:38:23.340Z"
   },
   "5254": {
@@ -30,6 +32,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2024-07-31T15:40:10.289Z",
     "updatedAt": "2026-04-13T20:38:34.578Z"
   },
   "6278": {
@@ -40,6 +43,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2025-02-16T11:32:34.138Z",
     "updatedAt": "2026-04-13T20:38:39.589Z"
   },
   "7302": {
@@ -51,6 +55,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2025-08-01T03:30:20.810Z",
     "updatedAt": "2026-04-13T20:38:44.700Z"
   },
   "8326": {
@@ -61,6 +66,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-01-02T05:47:01.943Z",
     "updatedAt": "2026-04-13T20:38:49.743Z"
   },
   "8582": {
@@ -71,6 +77,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2026-01-11T03:49:30.191Z",
     "updatedAt": "2026-04-13T20:38:51.028Z"
   },
   "9094": {
@@ -81,6 +88,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-01-27T06:18:12.759Z",
     "updatedAt": "2026-04-13T20:38:53.547Z"
   },
   "9350": {
@@ -91,6 +99,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-02-02T06:59:17.631Z",
     "updatedAt": "2026-04-13T20:38:54.808Z"
   },
   "10374": {
@@ -102,6 +111,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-03-08T06:51:53.627Z",
     "updatedAt": "2026-04-13T20:39:00.044Z"
   },
   "11910": {
@@ -112,6 +122,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-04-11T06:59:14.113Z",
     "updatedAt": "2026-04-13T20:39:07.817Z"
   },
   "12166": {
@@ -122,6 +133,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2026-04-20T06:24:31.240Z",
     "updatedAt": "2026-05-09T14:59:30.764Z"
   },
   "12934": {
@@ -134,6 +146,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-05-14T05:00:02.185Z",
     "updatedAt": "2026-06-11T08:18:40.397Z"
   },
   "14214": {
@@ -144,6 +157,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-07-06T08:06:27.289Z",
     "updatedAt": "2026-07-10T03:27:52.147Z"
   },
   "15750": {
@@ -154,6 +168,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-09-12T02:30:01.669Z",
     "updatedAt": "2026-09-14T00:11:45.730Z"
   },
   "16774": {
@@ -164,6 +179,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-14T09:46:39.325Z",
     "updatedAt": "2026-10-15T02:39:24.536Z"
   },
   "17030": {
@@ -175,6 +191,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-22T02:32:25.590Z",
     "updatedAt": "2026-10-23T00:39:27.140Z"
   }
 }

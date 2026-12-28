@@ -8,6 +8,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2023-06-19T01:13:38.318Z",
     "updatedAt": "2026-06-11T13:10:16.702Z"
   },
   "1032": {
@@ -18,6 +19,7 @@
     "upvotes": 47,
     "downvotes": 0,
     "upvoteDifference": 47,
+    "createdAt": "2023-07-07T03:57:23.005Z",
     "updatedAt": "2026-12-17T03:02:46.864Z"
   },
   "2056": {
@@ -28,6 +30,7 @@
     "upvotes": 12,
     "downvotes": 0,
     "upvoteDifference": 12,
+    "createdAt": "2023-08-23T09:42:38.556Z",
     "updatedAt": "2026-04-13T20:38:18.986Z"
   },
   "2312": {
@@ -38,6 +41,7 @@
     "upvotes": 11,
     "downvotes": 0,
     "upvoteDifference": 11,
+    "createdAt": "2023-09-08T14:29:06.100Z",
     "updatedAt": "2026-04-13T20:38:20.220Z"
   },
   "2568": {
@@ -48,6 +52,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2023-09-28T00:41:45.907Z",
     "updatedAt": "2026-04-13T20:38:21.481Z"
   },
   "3080": {
@@ -58,6 +63,7 @@
     "upvotes": 3,
     "downvotes": 1,
     "upvoteDifference": 2,
+    "createdAt": "2023-11-04T05:06:30.862Z",
     "updatedAt": "2026-04-13T20:38:23.984Z"
   },
   "4104": {
@@ -70,6 +76,7 @@
     "upvotes": 6,
     "downvotes": 2,
     "upvoteDifference": 4,
+    "createdAt": "2024-02-25T03:55:49.408Z",
     "updatedAt": "2026-11-25T09:36:27.779Z"
   },
   "4360": {
@@ -80,6 +87,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2024-03-23T10:25:27.312Z",
     "updatedAt": "2026-04-13T20:38:30.146Z"
   },
   "4616": {
@@ -90,6 +98,7 @@
     "upvotes": 27,
     "downvotes": 0,
     "upvoteDifference": 27,
+    "createdAt": "2024-04-18T15:07:06.267Z",
     "updatedAt": "2026-06-23T06:40:57.103Z"
   },
   "5640": {
@@ -100,6 +109,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-10-31T00:55:52.709Z",
     "updatedAt": "2026-05-20T01:32:41.857Z"
   },
   "5896": {
@@ -110,6 +120,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-12-18T09:33:43.152Z",
     "updatedAt": "2026-04-13T20:38:37.688Z"
   },
   "7688": {
@@ -120,6 +131,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2025-11-10T12:27:15.689Z",
     "updatedAt": "2026-04-13T20:38:46.592Z"
   },
   "7944": {
@@ -131,6 +143,7 @@
     "upvotes": 38,
     "downvotes": 1,
     "upvoteDifference": 37,
+    "createdAt": "2025-12-19T07:26:14.551Z",
     "updatedAt": "2026-11-20T07:37:34.367Z"
   },
   "9480": {
@@ -141,6 +154,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2026-02-07T15:55:58.960Z",
     "updatedAt": "2026-04-13T20:38:55.573Z"
   },
   "11016": {
@@ -151,6 +165,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-03-19T02:55:45.760Z",
     "updatedAt": "2026-04-13T20:39:03.067Z"
   },
   "11528": {
@@ -162,6 +177,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-30T09:17:37.280Z",
     "updatedAt": "2026-04-13T20:39:05.804Z"
   },
   "13320": {
@@ -172,6 +188,7 @@
     "upvotes": 8,
     "downvotes": 1,
     "upvoteDifference": 7,
+    "createdAt": "2026-05-21T02:56:08.357Z",
     "updatedAt": "2026-11-09T04:50:28.989Z"
   },
   "13832": {
@@ -182,6 +199,7 @@
     "upvotes": 3,
     "downvotes": 1,
     "upvoteDifference": 2,
+    "createdAt": "2026-06-12T09:33:11.186Z",
     "updatedAt": "2026-09-20T12:36:17.382Z"
   },
   "15880": {
@@ -193,6 +211,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-09-19T10:46:29.077Z",
     "updatedAt": "2026-09-24T07:31:16.760Z"
   },
   "16136": {
@@ -203,6 +222,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-01T06:32:56.446Z",
     "updatedAt": "2026-10-08T00:58:32.899Z"
   },
   "17416": {
@@ -213,6 +233,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-11-20T03:29:14.985Z",
     "updatedAt": "2026-11-23T00:37:51.274Z"
   }
 }

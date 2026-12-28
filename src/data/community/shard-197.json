@@ -7,6 +7,7 @@
     "upvotes": 8,
     "downvotes": 0,
     "upvoteDifference": 8,
+    "createdAt": "2023-07-11T10:39:05.846Z",
     "updatedAt": "2026-04-13T20:38:15.051Z"
   },
   "1477": {
@@ -17,6 +18,7 @@
     "upvotes": 148,
     "downvotes": 6,
     "upvoteDifference": 142,
+    "createdAt": "2023-07-23T13:08:34.869Z",
     "updatedAt": "2026-11-17T07:53:35.236Z"
   },
   "2501": {
@@ -28,6 +30,7 @@
     "upvotes": 64,
     "downvotes": 0,
     "upvoteDifference": 64,
+    "createdAt": "2023-09-21T09:09:20.558Z",
     "updatedAt": "2026-11-20T07:36:18.904Z"
   },
   "3781": {
@@ -38,6 +41,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2024-01-09T03:17:28.347Z",
     "updatedAt": "2026-04-13T20:38:27.310Z"
   },
   "4037": {
@@ -50,6 +54,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2024-02-18T14:48:24.444Z",
     "updatedAt": "2026-04-13T20:38:28.591Z"
   },
   "4293": {
@@ -60,6 +65,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-03-18T12:41:25.631Z",
     "updatedAt": "2026-04-13T20:38:29.797Z"
   },
   "5061": {
@@ -70,6 +76,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2024-06-26T01:51:50.505Z",
     "updatedAt": "2026-04-13T20:38:33.606Z"
   },
   "7621": {
@@ -80,6 +87,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2025-10-20T03:11:46.154Z",
     "updatedAt": "2026-04-13T20:38:46.260Z"
   },
   "8133": {
@@ -90,6 +98,7 @@
     "upvotes": 44,
     "downvotes": 1,
     "upvoteDifference": 43,
+    "createdAt": "2025-12-24T13:27:49.228Z",
     "updatedAt": "2026-10-16T09:42:05.013Z"
   },
   "8389": {
@@ -101,6 +110,7 @@
     "upvotes": 5,
     "downvotes": 1,
     "upvoteDifference": 4,
+    "createdAt": "2026-01-04T08:08:02.693Z",
     "updatedAt": "2026-04-13T20:38:50.047Z"
   },
   "8901": {
@@ -110,10 +120,11 @@
     "remark": "搭建智能体的系统提示词",
     "notes": "要12张独立照片",
     "owner": "753835404@qq.com",
-    "upvotes": 75,
+    "upvotes": 76,
     "downvotes": 6,
-    "upvoteDifference": 69,
-    "updatedAt": "2026-12-10T18:35:19.271Z"
+    "upvoteDifference": 70,
+    "createdAt": "2026-01-20T02:32:01.908Z",
+    "updatedAt": "2026-12-26T10:53:15.369Z"
   },
   "9925": {
     "id": 9925,
@@ -123,6 +134,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-02-27T07:47:31.163Z",
     "updatedAt": "2026-04-13T20:38:57.894Z"
   },
   "10949": {
@@ -133,6 +145,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-17T08:49:45.021Z",
     "updatedAt": "2026-04-13T20:39:02.745Z"
   },
   "11461": {
@@ -144,6 +157,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-03-28T10:20:40.230Z",
     "updatedAt": "2026-04-13T20:39:05.473Z"
   },
   "12997": {
@@ -155,6 +169,7 @@
     "upvotes": 4,
     "downvotes": 1,
     "upvoteDifference": 3,
+    "createdAt": "2026-05-14T14:15:21.337Z",
     "updatedAt": "2026-08-23T10:49:30.286Z"
   },
   "14277": {
@@ -165,6 +180,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-07-13T02:37:05.840Z",
     "updatedAt": "2026-07-13T06:27:43.075Z"
   },
   "14789": {
@@ -175,6 +191,7 @@
     "upvotes": 4,
     "downvotes": 1,
     "upvoteDifference": 3,
+    "createdAt": "2026-08-16T08:07:48.026Z",
     "updatedAt": "2026-11-20T03:31:04.746Z"
   },
   "17093": {
@@ -185,6 +202,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-28T06:44:10.968Z",
     "updatedAt": "2026-10-29T06:25:53.936Z"
   }
 }

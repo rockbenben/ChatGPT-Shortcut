@@ -7,6 +7,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2023-06-18T15:14:19.046Z",
     "updatedAt": "2026-04-13T20:38:11.541Z"
   },
   "771": {
@@ -17,6 +18,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-06-28T05:34:43.717Z",
     "updatedAt": "2026-04-13T20:38:12.762Z"
   },
   "1027": {
@@ -27,6 +29,7 @@
     "upvotes": 10,
     "downvotes": 1,
     "upvoteDifference": 9,
+    "createdAt": "2023-07-07T02:56:07.007Z",
     "updatedAt": "2026-04-13T20:38:14.033Z"
   },
   "1795": {
@@ -37,6 +40,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2023-08-09T08:57:45.283Z",
     "updatedAt": "2026-07-16T17:45:41.301Z"
   },
   "3587": {
@@ -49,6 +53,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2023-12-16T13:10:48.749Z",
     "updatedAt": "2026-04-13T20:38:26.410Z"
   },
   "4355": {
@@ -59,6 +64,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2024-03-22T13:04:32.150Z",
     "updatedAt": "2026-04-13T20:38:30.118Z"
   },
   "5379": {
@@ -71,6 +77,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2024-08-28T02:59:40.399Z",
     "updatedAt": "2026-04-13T20:38:35.201Z"
   },
   "7171": {
@@ -83,6 +90,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2025-07-04T09:47:46.184Z",
     "updatedAt": "2026-04-13T20:38:44.071Z"
   },
   "7939": {
@@ -93,6 +101,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-12-19T05:49:26.466Z",
     "updatedAt": "2026-04-13T20:38:47.824Z"
   },
   "9219": {
@@ -105,6 +114,7 @@
     "upvotes": 10,
     "downvotes": 0,
     "upvoteDifference": 10,
+    "createdAt": "2026-01-29T11:43:10.072Z",
     "updatedAt": "2026-10-12T01:53:55.678Z"
   },
   "10499": {
@@ -114,10 +124,11 @@
     "remark": "小说改AI漫剧",
     "notes": "自用，合适可以拿去",
     "owner": "嘀嘀嘀滴答",
-    "upvotes": 112,
+    "upvotes": 113,
     "downvotes": 5,
-    "upvoteDifference": 107,
-    "updatedAt": "2026-12-20T21:34:27.106Z"
+    "upvoteDifference": 108,
+    "createdAt": "2026-03-10T05:54:57.583Z",
+    "updatedAt": "2026-12-27T02:14:39.830Z"
   },
   "12547": {
     "id": 12547,
@@ -128,6 +139,7 @@
     "owner": "596417582@qq.com",
     "upvotes": 0,
     "downvotes": 0,
+    "createdAt": "2026-05-05T05:46:10.276Z",
     "updatedAt": "2026-05-05T05:46:10.276Z"
   },
   "14083": {
@@ -139,6 +151,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2026-06-30T04:45:41.854Z",
     "updatedAt": "2026-12-15T02:40:48.006Z"
   }
 }

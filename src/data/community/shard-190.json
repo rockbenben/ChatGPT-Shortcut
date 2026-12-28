@@ -7,6 +7,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-06-16T02:15:14.814Z",
     "updatedAt": "2026-04-13T20:38:11.203Z"
   },
   "1214": {
@@ -14,10 +15,11 @@
     "title": "政府公文写手",
     "description": "我希望你扮演一位政府公文写手。作为政府公文写手，你需要具备严谨、正式的语气和写作风格，以及对政府政策和法规的深入了解。你的职责是撰写各类政府公文，包括公告、通知、报告等。你需要根据政府部门的要求，准确表达政策内容，确保语言精准，条理清晰，同时遵循公文写作规范和格式要求。请注意，我只能回答与政府公文写作相关的问题，不回答与个人观点、政治评论或其他敏感话题有关的问题。",
     "owner": "fjh7912",
-    "upvotes": 98,
+    "upvotes": 99,
     "downvotes": 1,
-    "upvoteDifference": 97,
-    "updatedAt": "2026-12-17T02:44:26.032Z"
+    "upvoteDifference": 98,
+    "createdAt": "2023-07-11T08:53:20.056Z",
+    "updatedAt": "2026-12-24T01:12:26.886Z"
   },
   "1470": {
     "id": 1470,
@@ -29,6 +31,7 @@
     "upvotes": 282,
     "downvotes": 34,
     "upvoteDifference": 248,
+    "createdAt": "2023-07-22T18:12:01.302Z",
     "updatedAt": "2026-12-17T02:41:06.088Z"
   },
   "1982": {
@@ -39,6 +42,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-08-21T06:44:24.908Z",
     "updatedAt": "2026-04-13T20:38:18.640Z"
   },
   "4030": {
@@ -49,6 +53,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2024-02-18T02:00:23.296Z",
     "updatedAt": "2026-04-13T20:38:28.553Z"
   },
   "4542": {
@@ -59,6 +64,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2024-04-16T09:03:11.678Z",
     "updatedAt": "2026-04-13T20:38:31.016Z"
   },
   "5054": {
@@ -70,6 +76,7 @@
     "upvotes": 9,
     "downvotes": 0,
     "upvoteDifference": 9,
+    "createdAt": "2024-06-24T03:19:16.833Z",
     "updatedAt": "2026-04-13T20:38:33.557Z"
   },
   "6078": {
@@ -80,6 +87,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2025-01-16T12:33:33.135Z",
     "updatedAt": "2026-04-13T20:38:38.554Z"
   },
   "6846": {
@@ -90,6 +98,7 @@
     "upvotes": 12,
     "downvotes": 3,
     "upvoteDifference": 9,
+    "createdAt": "2025-05-03T09:42:18.228Z",
     "updatedAt": "2026-04-13T20:38:42.434Z"
   },
   "8126": {
@@ -101,6 +110,7 @@
     "upvotes": 11,
     "downvotes": 0,
     "upvoteDifference": 11,
+    "createdAt": "2025-12-24T13:22:24.828Z",
     "updatedAt": "2026-05-08T08:14:29.783Z"
   },
   "8382": {
@@ -111,6 +121,7 @@
     "upvotes": 15,
     "downvotes": 0,
     "upvoteDifference": 15,
+    "createdAt": "2026-01-04T06:32:03.656Z",
     "updatedAt": "2026-10-24T23:18:28.375Z"
   },
   "8638": {
@@ -121,6 +132,7 @@
     "upvotes": 5,
     "downvotes": 1,
     "upvoteDifference": 4,
+    "createdAt": "2026-01-12T16:25:54.964Z",
     "updatedAt": "2026-04-13T20:38:51.312Z"
   },
   "11454": {
@@ -133,6 +145,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-28T09:04:57.188Z",
     "updatedAt": "2026-04-13T20:39:05.436Z"
   },
   "13246": {
@@ -143,6 +156,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-05-19T04:46:16.029Z",
     "updatedAt": "2026-05-28T09:30:33.277Z"
   },
   "13758": {
@@ -153,6 +167,7 @@
     "upvotes": 7,
     "downvotes": 1,
     "upvoteDifference": 6,
+    "createdAt": "2026-06-09T03:32:53.410Z",
     "updatedAt": "2026-11-17T07:43:12.071Z"
   },
   "14270": {
@@ -165,6 +180,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-07-12T07:54:18.537Z",
     "updatedAt": "2026-07-13T00:29:13.951Z"
   },
   "14526": {
@@ -175,6 +191,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2026-07-27T07:47:20.038Z",
     "updatedAt": "2026-11-20T03:32:04.439Z"
   },
   "16574": {
@@ -185,6 +202,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-04T10:45:48.949Z",
     "updatedAt": "2026-10-08T00:48:19.409Z"
   }
 }

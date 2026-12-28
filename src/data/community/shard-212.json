@@ -7,6 +7,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2023-07-06T16:10:18.436Z",
     "updatedAt": "2026-11-12T06:04:59.775Z"
   },
   "2004": {
@@ -18,6 +19,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-08-22T08:42:04.185Z",
     "updatedAt": "2026-04-13T20:38:18.741Z"
   },
   "4308": {
@@ -29,6 +31,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2024-03-18T17:56:32.432Z",
     "updatedAt": "2026-04-13T20:38:29.879Z"
   },
   "4820": {
@@ -39,6 +42,7 @@
     "upvotes": 8,
     "downvotes": 1,
     "upvoteDifference": 7,
+    "createdAt": "2024-05-11T13:33:13.899Z",
     "updatedAt": "2026-04-13T20:38:32.417Z"
   },
   "5332": {
@@ -51,6 +55,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2024-08-16T07:39:47.193Z",
     "updatedAt": "2026-04-13T20:38:34.964Z"
   },
   "5844": {
@@ -62,6 +67,7 @@
     "upvotes": 8,
     "downvotes": 0,
     "upvoteDifference": 8,
+    "createdAt": "2024-12-12T05:19:14.869Z",
     "updatedAt": "2026-04-13T20:38:37.414Z"
   },
   "6868": {
@@ -72,6 +78,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2025-05-07T10:16:42.951Z",
     "updatedAt": "2026-04-13T20:38:42.550Z"
   },
   "8148": {
@@ -82,6 +89,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2025-12-24T15:28:57.800Z",
     "updatedAt": "2026-11-07T10:51:21.556Z"
   },
   "8660": {
@@ -93,6 +101,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-01-13T10:31:35.449Z",
     "updatedAt": "2026-04-13T20:38:51.412Z"
   },
   "10964": {
@@ -105,6 +114,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2026-03-17T14:43:10.838Z",
     "updatedAt": "2026-08-20T06:30:20.164Z"
   },
   "11220": {
@@ -116,6 +126,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-03-24T02:11:54.192Z",
     "updatedAt": "2026-04-13T20:39:04.213Z"
   },
   "11988": {
@@ -124,10 +135,11 @@
     "description": "请扮演一位资深导演，依据以下具体文本内容，精心构思镜头语言与氛围营造，细致指导AI创作每一个场景和运用镜头。确保视频不仅准确传达话语意境，而且视觉表现力丰富、情感充沛、引人入胜。请详细描述每一个场景的视觉效果、镜头运动、灯光设置和音乐配合，以达到最佳效果。\n",
     "remark": "提示词",
     "owner": "26989090373@qq.com",
-    "upvotes": 8,
+    "upvotes": 9,
     "downvotes": 1,
-    "upvoteDifference": 7,
-    "updatedAt": "2026-11-07T07:57:14.443Z"
+    "upvoteDifference": 8,
+    "createdAt": "2026-04-13T07:52:31.249Z",
+    "updatedAt": "2026-12-27T02:14:57.069Z"
   },
   "12244": {
     "id": 12244,
@@ -136,6 +148,7 @@
     "owner": "lee yat tsun",
     "upvotes": 0,
     "downvotes": 0,
+    "createdAt": "2026-04-23T09:59:07.443Z",
     "updatedAt": "2026-04-23T09:59:07.443Z"
   },
   "13268": {
@@ -147,6 +160,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-05-20T01:26:00.575Z",
     "updatedAt": "2026-05-28T01:35:50.714Z"
   },
   "13780": {
@@ -158,6 +172,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-06-10T06:37:36.560Z",
     "updatedAt": "2026-09-30T00:32:57.338Z"
   },
   "14036": {
@@ -169,6 +184,7 @@
     "upvotes": 3,
     "downvotes": 1,
     "upvoteDifference": 2,
+    "createdAt": "2026-06-27T00:58:31.106Z",
     "updatedAt": "2026-07-27T14:38:32.841Z"
   },
   "14292": {
@@ -179,6 +195,7 @@
     "upvotes": 9,
     "downvotes": 0,
     "upvoteDifference": 9,
+    "createdAt": "2026-07-14T01:27:22.648Z",
     "updatedAt": "2026-11-18T02:10:29.284Z"
   },
   "16596": {
@@ -189,6 +206,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-05T05:11:28.557Z",
     "updatedAt": "2026-10-08T00:44:02.228Z"
   }
 }

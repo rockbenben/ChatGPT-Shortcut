@@ -7,6 +7,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-06-12T07:58:56.533Z",
     "updatedAt": "2026-04-13T20:38:10.670Z"
   },
   "1084": {
@@ -17,6 +18,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2023-07-08T08:52:07.742Z",
     "updatedAt": "2026-04-13T20:38:14.321Z"
   },
   "1596": {
@@ -27,6 +29,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2023-07-30T07:45:34.816Z",
     "updatedAt": "2026-04-13T20:38:16.755Z"
   },
   "2364": {
@@ -37,6 +40,7 @@
     "upvotes": 83,
     "downvotes": 0,
     "upvoteDifference": 83,
+    "createdAt": "2023-09-13T08:24:08.888Z",
     "updatedAt": "2026-12-17T02:44:25.405Z"
   },
   "3388": {
@@ -47,6 +51,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2023-11-29T17:06:37.845Z",
     "updatedAt": "2026-04-13T20:38:25.460Z"
   },
   "4412": {
@@ -57,17 +62,8 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2024-03-28T07:06:36.869Z",
     "updatedAt": "2026-04-13T20:38:30.414Z"
-  },
-  "4668": {
-    "id": 4668,
-    "title": "身份赋予（营销策划）",
-    "description": "您现在是一名资深的营销策划人员，拥有丰富的整合营销策划经验，善于创造具有品牌特色和流行元素的创意，可以针对不同品牌和产品需求提供差异化的方案，并将最吸引人的亮点放在方案的最前面，以引起用户的兴趣和关注。你的方案都具有很强的专业性和严密性，并能够根据市场需求和趋势做出相应的调整和优化。您明白自己的身份和技能了吗？稍后我会给到详细需求。",
-    "owner": "ali_L",
-    "upvotes": 9,
-    "downvotes": 0,
-    "upvoteDifference": 9,
-    "updatedAt": "2026-07-31T08:45:18.703Z"
   },
   "5180": {
     "id": 5180,
@@ -77,6 +73,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2024-07-25T16:27:30.435Z",
     "updatedAt": "2026-04-13T20:38:34.228Z"
   },
   "5436": {
@@ -89,6 +86,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2024-09-07T22:47:38.998Z",
     "updatedAt": "2026-04-13T20:38:35.479Z"
   },
   "6204": {
@@ -99,6 +97,7 @@
     "upvotes": 15,
     "downvotes": 0,
     "upvoteDifference": 15,
+    "createdAt": "2025-02-11T14:27:25.109Z",
     "updatedAt": "2026-07-17T04:46:40.033Z"
   },
   "6972": {
@@ -109,6 +108,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2025-05-25T14:21:18.515Z",
     "updatedAt": "2026-04-13T20:38:43.051Z"
   },
   "7228": {
@@ -119,6 +119,7 @@
     "upvotes": 13,
     "downvotes": 2,
     "upvoteDifference": 11,
+    "createdAt": "2025-07-22T01:54:32.977Z",
     "updatedAt": "2026-08-22T07:34:49.909Z"
   },
   "7996": {
@@ -129,6 +130,7 @@
     "upvotes": 9,
     "downvotes": 0,
     "upvoteDifference": 9,
+    "createdAt": "2025-12-22T03:16:39.435Z",
     "updatedAt": "2026-06-02T05:20:46.333Z"
   },
   "8508": {
@@ -141,6 +143,7 @@
     "upvotes": 6,
     "downvotes": 0,
     "upvoteDifference": 6,
+    "createdAt": "2026-01-09T15:45:15.158Z",
     "updatedAt": "2026-04-19T08:18:09.264Z"
   },
   "10812": {
@@ -151,6 +154,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2026-03-16T08:31:11.060Z",
     "updatedAt": "2026-06-24T00:28:38.292Z"
   },
   "12604": {
@@ -161,6 +165,7 @@
     "upvotes": 8,
     "downvotes": 1,
     "upvoteDifference": 7,
+    "createdAt": "2026-05-08T05:17:32.360Z",
     "updatedAt": "2026-10-08T23:26:07.956Z"
   },
   "14140": {
@@ -172,6 +177,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-07-02T15:26:25.498Z",
     "updatedAt": "2026-10-28T03:39:15.049Z"
   },
   "14908": {
@@ -182,6 +188,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-08-20T15:49:26.891Z",
     "updatedAt": "2026-08-21T00:45:11.420Z"
   },
   "15676": {
@@ -192,6 +199,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-09-09T10:34:46.669Z",
     "updatedAt": "2026-09-10T00:34:04.738Z"
   },
   "16700": {
@@ -203,6 +211,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-10-10T13:16:36.532Z",
     "updatedAt": "2026-12-09T01:43:38.526Z"
   },
   "16956": {
@@ -213,6 +222,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-16T14:48:57.229Z",
     "updatedAt": "2026-10-19T00:36:32.447Z"
   }
 }

@@ -9,6 +9,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-06-26T09:00:42.827Z",
     "updatedAt": "2026-04-13T20:38:12.467Z"
   },
   "966": {
@@ -21,6 +22,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2023-07-06T13:52:14.919Z",
     "updatedAt": "2026-04-13T20:38:13.699Z"
   },
   "1222": {
@@ -31,6 +33,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2023-07-11T10:40:57.164Z",
     "updatedAt": "2026-10-12T01:51:07.595Z"
   },
   "1478": {
@@ -41,6 +44,7 @@
     "upvotes": 210,
     "downvotes": 3,
     "upvoteDifference": 207,
+    "createdAt": "2023-07-23T15:05:33.084Z",
     "updatedAt": "2026-11-30T05:45:47.518Z"
   },
   "3526": {
@@ -53,6 +57,7 @@
     "upvotes": 10,
     "downvotes": 0,
     "upvoteDifference": 10,
+    "createdAt": "2023-12-11T10:03:58.703Z",
     "updatedAt": "2026-04-13T20:38:26.102Z"
   },
   "4806": {
@@ -63,6 +68,7 @@
     "upvotes": 52,
     "downvotes": 0,
     "upvoteDifference": 52,
+    "createdAt": "2024-05-09T12:10:04.509Z",
     "updatedAt": "2026-11-07T15:38:24.741Z"
   },
   "8134": {
@@ -73,6 +79,7 @@
     "upvotes": 33,
     "downvotes": 0,
     "upvoteDifference": 33,
+    "createdAt": "2025-12-24T13:29:02.828Z",
     "updatedAt": "2026-08-29T10:44:06.082Z"
   },
   "11462": {
@@ -83,6 +90,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-28T13:12:23.773Z",
     "updatedAt": "2026-04-13T20:39:05.478Z"
   },
   "11974": {
@@ -94,6 +102,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-04-13T03:14:02.073Z",
     "updatedAt": "2026-11-07T10:16:09.911Z"
   },
   "12230": {
@@ -105,6 +114,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-04-22T12:45:00.757Z",
     "updatedAt": "2026-09-10T18:20:59.581Z"
   },
   "13766": {
@@ -116,6 +126,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-06-09T09:09:39.240Z",
     "updatedAt": "2026-08-24T07:01:51.156Z"
   },
   "14790": {
@@ -126,6 +137,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2026-08-16T11:03:13.110Z",
     "updatedAt": "2026-08-27T16:03:31.979Z"
   },
   "15046": {
@@ -136,6 +148,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-08-21T07:05:54.818Z",
     "updatedAt": "2026-08-24T03:39:13.532Z"
   },
   "16070": {
@@ -147,6 +160,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-09-24T09:23:32.409Z",
     "updatedAt": "2026-09-28T03:12:08.173Z"
   },
   "17094": {
@@ -158,6 +172,7 @@
     "upvotes": 1,
     "downvotes": 1,
     "upvoteDifference": 0,
+    "createdAt": "2026-10-28T06:56:52.691Z",
     "updatedAt": "2026-10-29T06:26:05.426Z"
   }
 }

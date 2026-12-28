@@ -7,6 +7,7 @@
     "upvotes": 70,
     "downvotes": 1,
     "upvoteDifference": 69,
+    "createdAt": "2023-07-08T09:01:48.328Z",
     "updatedAt": "2026-10-22T12:02:36.930Z"
   },
   "1853": {
@@ -18,6 +19,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2023-08-12T23:15:08.993Z",
     "updatedAt": "2026-04-13T20:38:18.014Z"
   },
   "2877": {
@@ -28,6 +30,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2023-10-21T14:55:38.169Z",
     "updatedAt": "2026-04-13T20:38:23.008Z"
   },
   "3389": {
@@ -38,6 +41,7 @@
     "upvotes": 53,
     "downvotes": 1,
     "upvoteDifference": 52,
+    "createdAt": "2023-11-29T17:07:36.193Z",
     "updatedAt": "2026-10-22T12:08:07.986Z"
   },
   "3645": {
@@ -48,6 +52,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2023-12-23T15:03:57.230Z",
     "updatedAt": "2026-04-13T20:38:26.688Z"
   },
   "4157": {
@@ -59,17 +64,8 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2024-03-01T04:53:07.525Z",
     "updatedAt": "2026-04-13T20:38:29.162Z"
-  },
-  "4669": {
-    "id": 4669,
-    "title": "初始目标（视频策划）",
-    "description": "我将向你简单介绍一下我需要您配合的视频策划的情况，后续我们将针对这个项目进行一个完整的视频脚本撰写，在你了解基本情况后，我将按我的撰写步骤陆续给到你需求。\n视频简介：",
-    "owner": "ali_L",
-    "upvotes": 7,
-    "downvotes": 0,
-    "upvoteDifference": 7,
-    "updatedAt": "2026-04-13T20:38:31.645Z"
   },
   "4925": {
     "id": 4925,
@@ -80,6 +76,7 @@
     "upvotes": 7,
     "downvotes": 1,
     "upvoteDifference": 6,
+    "createdAt": "2024-06-02T01:13:31.024Z",
     "updatedAt": "2026-04-13T20:38:32.954Z"
   },
   "5437": {
@@ -90,6 +87,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2024-09-08T07:50:09.381Z",
     "updatedAt": "2026-04-13T20:38:35.484Z"
   },
   "6461": {
@@ -100,6 +98,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2025-03-12T13:04:34.236Z",
     "updatedAt": "2026-04-13T20:38:40.512Z"
   },
   "7997": {
@@ -107,10 +106,11 @@
     "title": "服装详情页",
     "description": "请扮演资深电商文案师，为一款 [服装类型，如连衣裙] 撰写详情页文案，包含核心卖点（材质、版型、穿搭场景、尺码建议）、痛点解决、情感化描述，语言风格适配 [平台，如淘宝 / 抖音]，最后加 3 条买家秀短评。变量：{服装类型}、{核心材质}、{适用季节}、{目标人群}、{平台风格}。",
     "owner": "coachyin",
-    "upvotes": 15,
+    "upvotes": 16,
     "downvotes": 3,
-    "upvoteDifference": 12,
-    "updatedAt": "2026-08-11T01:23:35.519Z"
+    "upvoteDifference": 13,
+    "createdAt": "2025-12-22T03:25:03.197Z",
+    "updatedAt": "2026-12-26T14:20:01.923Z"
   },
   "8509": {
     "id": 8509,
@@ -120,6 +120,7 @@
     "upvotes": 8,
     "downvotes": 1,
     "upvoteDifference": 7,
+    "createdAt": "2026-01-09T17:12:27.681Z",
     "updatedAt": "2026-04-13T20:38:50.628Z"
   },
   "8765": {
@@ -130,6 +131,7 @@
     "upvotes": 10,
     "downvotes": 0,
     "upvoteDifference": 10,
+    "createdAt": "2026-01-17T07:08:14.095Z",
     "updatedAt": "2026-10-13T06:14:01.853Z"
   },
   "11069": {
@@ -141,6 +143,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-03-20T06:01:06.157Z",
     "updatedAt": "2026-04-13T20:39:03.345Z"
   },
   "12093": {
@@ -152,6 +155,7 @@
     "upvotes": 3,
     "downvotes": 1,
     "upvoteDifference": 2,
+    "createdAt": "2026-04-16T14:53:36.190Z",
     "updatedAt": "2026-08-25T02:21:38.653Z"
   },
   "12605": {
@@ -161,6 +165,7 @@
     "owner": "造相师",
     "upvotes": 0,
     "downvotes": 0,
+    "createdAt": "2026-05-08T05:42:14.492Z",
     "updatedAt": "2026-05-08T05:42:14.492Z"
   },
   "13373": {
@@ -171,6 +176,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2026-05-23T09:44:01.494Z",
     "updatedAt": "2026-10-28T03:39:12.910Z"
   },
   "13629": {
@@ -182,6 +188,7 @@
     "upvotes": 1,
     "downvotes": 1,
     "upvoteDifference": 0,
+    "createdAt": "2026-06-02T08:48:43.933Z",
     "updatedAt": "2026-06-03T08:06:00.907Z"
   },
   "13885": {
@@ -194,6 +201,7 @@
     "upvotes": 1,
     "downvotes": 1,
     "upvoteDifference": 0,
+    "createdAt": "2026-06-15T23:09:25.279Z",
     "updatedAt": "2026-06-16T02:19:18.809Z"
   },
   "14141": {
@@ -205,6 +213,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-07-02T15:28:05.233Z",
     "updatedAt": "2026-10-28T03:38:56.706Z"
   },
   "14653": {
@@ -216,6 +225,7 @@
     "upvotes": 1,
     "downvotes": 1,
     "upvoteDifference": 0,
+    "createdAt": "2026-08-04T00:27:12.595Z",
     "updatedAt": "2026-08-04T01:53:34.359Z"
   },
   "16701": {
@@ -226,6 +236,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-10T15:35:32.671Z",
     "updatedAt": "2026-10-28T14:58:46.506Z"
   },
   "16957": {
@@ -236,6 +247,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-10-16T16:55:56.144Z",
     "updatedAt": "2026-10-19T00:36:19.448Z"
   },
   "17469": {
@@ -246,6 +258,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-11-24T01:45:00.643Z",
     "updatedAt": "2026-11-27T11:11:51.234Z"
   }
 }

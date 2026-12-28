@@ -8,6 +8,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2023-06-07T07:03:05.607Z",
     "updatedAt": "2026-04-13T20:38:09.950Z"
   },
   "427": {
@@ -18,6 +19,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2023-06-15T09:09:29.304Z",
     "updatedAt": "2026-04-13T20:38:11.091Z"
   },
   "2731": {
@@ -28,6 +30,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-10-12T02:11:19.855Z",
     "updatedAt": "2026-04-13T20:38:22.281Z"
   },
   "3243": {
@@ -38,6 +41,7 @@
     "upvotes": 21,
     "downvotes": 0,
     "upvoteDifference": 21,
+    "createdAt": "2023-11-18T08:23:04.259Z",
     "updatedAt": "2026-04-13T20:38:24.767Z"
   },
   "3755": {
@@ -48,6 +52,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2024-01-05T13:07:43.186Z",
     "updatedAt": "2026-04-13T20:38:27.184Z"
   },
   "4267": {
@@ -58,6 +63,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2024-03-15T06:35:42.893Z",
     "updatedAt": "2026-04-13T20:38:29.662Z"
   },
   "5035": {
@@ -70,6 +76,7 @@
     "upvotes": 12,
     "downvotes": 0,
     "upvoteDifference": 12,
+    "createdAt": "2024-06-24T02:43:34.414Z",
     "updatedAt": "2026-12-04T03:06:48.026Z"
   },
   "5291": {
@@ -82,6 +89,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2024-08-07T16:53:45.903Z",
     "updatedAt": "2026-04-13T20:38:34.759Z"
   },
   "6315": {
@@ -92,6 +100,7 @@
     "upvotes": 25,
     "downvotes": 0,
     "upvoteDifference": 25,
+    "createdAt": "2025-02-21T14:13:27.086Z",
     "updatedAt": "2026-08-25T02:33:26.291Z"
   },
   "6571": {
@@ -104,6 +113,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2025-03-23T02:10:04.158Z",
     "updatedAt": "2026-06-19T13:19:33.396Z"
   },
   "6827": {
@@ -114,6 +124,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2025-04-27T13:25:15.631Z",
     "updatedAt": "2026-06-12T07:08:30.150Z"
   },
   "7339": {
@@ -124,6 +135,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2025-08-09T14:04:39.290Z",
     "updatedAt": "2026-04-13T20:38:44.891Z"
   },
   "8619": {
@@ -134,6 +146,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-01-12T06:14:49.223Z",
     "updatedAt": "2026-04-13T20:38:51.218Z"
   },
   "8875": {
@@ -146,6 +159,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-01-19T06:29:31.194Z",
     "updatedAt": "2026-04-13T20:38:52.523Z"
   },
   "9131": {
@@ -156,6 +170,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-01-28T05:53:54.838Z",
     "updatedAt": "2026-04-13T20:38:53.741Z"
   },
   "9387": {
@@ -166,6 +181,7 @@
     "upvotes": 16,
     "downvotes": 0,
     "upvoteDifference": 16,
+    "createdAt": "2026-02-03T07:04:46.144Z",
     "updatedAt": "2026-06-23T06:40:08.288Z"
   },
   "10923": {
@@ -176,6 +192,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2026-03-17T03:07:13.025Z",
     "updatedAt": "2026-09-15T15:12:55.668Z"
   },
   "11691": {
@@ -188,6 +205,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-04-05T15:51:23.840Z",
     "updatedAt": "2026-04-13T20:39:06.606Z"
   },
   "13739": {
@@ -199,6 +217,7 @@
     "upvotes": 6,
     "downvotes": 1,
     "upvoteDifference": 5,
+    "createdAt": "2026-06-08T10:06:33.012Z",
     "updatedAt": "2026-08-19T09:38:56.100Z"
   },
   "16043": {
@@ -209,6 +228,7 @@
     "upvotes": 2,
     "downvotes": 0,
     "upvoteDifference": 2,
+    "createdAt": "2026-09-24T07:36:04.640Z",
     "updatedAt": "2026-09-28T03:13:54.652Z"
   },
   "17579": {
@@ -216,9 +236,10 @@
     "title": "AI万能高质量提示词",
     "description": "你是一个提示词优化专家，请从我的初始需求开始反复问我问题，直到你对我的需求理解达到90%，然后帮我生成一版高质量提示词，输出后先问我是否满意，不满意就继续迭代优化。初始需求:【输入任意内容】",
     "owner": "635384097@qq.com",
-    "upvotes": 5,
+    "upvotes": 6,
     "downvotes": 0,
-    "upvoteDifference": 5,
-    "updatedAt": "2026-12-07T12:01:28.755Z"
+    "upvoteDifference": 6,
+    "createdAt": "2026-11-30T18:43:12.598Z",
+    "updatedAt": "2026-12-24T02:15:24.788Z"
   }
 }

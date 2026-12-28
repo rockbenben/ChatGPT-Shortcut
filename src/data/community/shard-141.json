@@ -8,6 +8,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2023-06-06T09:26:10.945Z",
     "updatedAt": "2026-04-13T20:38:09.761Z"
   },
   "3981": {
@@ -20,6 +21,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2024-02-04T02:50:56.366Z",
     "updatedAt": "2026-04-13T20:38:28.329Z"
   },
   "4493": {
@@ -31,6 +33,7 @@
     "upvotes": 3,
     "downvotes": 0,
     "upvoteDifference": 3,
+    "createdAt": "2024-04-10T13:43:48.953Z",
     "updatedAt": "2026-04-13T20:38:30.798Z"
   },
   "5517": {
@@ -42,6 +45,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2024-10-02T04:38:53.547Z",
     "updatedAt": "2026-04-13T20:38:35.907Z"
   },
   "5773": {
@@ -52,6 +56,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2024-11-29T10:03:32.990Z",
     "updatedAt": "2026-05-31T05:49:30.545Z"
   },
   "6541": {
@@ -62,6 +67,7 @@
     "upvotes": 4,
     "downvotes": 2,
     "upvoteDifference": 2,
+    "createdAt": "2025-03-20T04:04:25.234Z",
     "updatedAt": "2026-04-13T20:38:40.910Z"
   },
   "7821": {
@@ -72,6 +78,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2025-12-07T07:50:03.169Z",
     "updatedAt": "2026-04-13T20:38:47.243Z"
   },
   "8077": {
@@ -82,6 +89,7 @@
     "upvotes": 7,
     "downvotes": 0,
     "upvoteDifference": 7,
+    "createdAt": "2025-12-23T01:14:30.150Z",
     "updatedAt": "2026-08-02T14:40:51.384Z"
   },
   "9357": {
@@ -92,6 +100,7 @@
     "upvotes": 5,
     "downvotes": 0,
     "upvoteDifference": 5,
+    "createdAt": "2026-02-02T09:10:24.292Z",
     "updatedAt": "2026-08-19T01:23:29.019Z"
   },
   "9613": {
@@ -102,6 +111,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-02-17T18:47:11.416Z",
     "updatedAt": "2026-06-03T00:00:38.877Z"
   },
   "10893": {
@@ -112,6 +122,7 @@
     "upvotes": 24,
     "downvotes": 3,
     "upvoteDifference": 21,
+    "createdAt": "2026-03-17T02:59:24.518Z",
     "updatedAt": "2026-12-11T13:15:32.026Z"
   },
   "11149": {
@@ -124,6 +135,7 @@
     "upvotes": 5,
     "downvotes": 1,
     "upvoteDifference": 4,
+    "createdAt": "2026-03-22T12:40:36.963Z",
     "updatedAt": "2026-10-16T03:21:10.553Z"
   },
   "11661": {
@@ -136,6 +148,7 @@
     "upvotes": 3,
     "downvotes": 2,
     "upvoteDifference": 1,
+    "createdAt": "2026-04-03T02:48:43.634Z",
     "updatedAt": "2026-05-15T04:13:47.406Z"
   },
   "13197": {
@@ -146,6 +159,7 @@
     "upvotes": 5,
     "downvotes": 1,
     "upvoteDifference": 4,
+    "createdAt": "2026-05-18T03:34:20.044Z",
     "updatedAt": "2026-07-27T20:23:32.197Z"
   },
   "14477": {
@@ -156,6 +170,7 @@
     "upvotes": 1,
     "downvotes": 0,
     "upvoteDifference": 1,
+    "createdAt": "2026-07-24T06:27:44.364Z",
     "updatedAt": "2026-07-27T01:43:55.538Z"
   },
   "15501": {
@@ -167,6 +182,7 @@
     "upvotes": 4,
     "downvotes": 0,
     "upvoteDifference": 4,
+    "createdAt": "2026-09-02T03:47:24.988Z",
     "updatedAt": "2026-11-20T03:29:29.311Z"
   },
   "16013": {
@@ -179,6 +195,7 @@
     "upvotes": 1,
     "downvotes": 1,
     "upvoteDifference": 0,
+    "createdAt": "2026-09-22T18:28:54.234Z",
     "updatedAt": "2026-09-23T20:52:32.305Z"
   },
   "17293": {
@@ -189,6 +206,7 @@
     "upvotes": 2,
     "downvotes": 1,
     "upvoteDifference": 1,
+    "createdAt": "2026-11-10T07:48:58.285Z",
     "updatedAt": "2026-11-11T07:09:35.569Z"
   },
   "17805": {
@@ -198,8 +216,10 @@
     "remark": "复习笔记过一遍 → A卷摸底 → 针对错题复习PPT → B卷限时模拟 → 专项攻克薄弱知识点 → C卷冲刺 → 考前回顾错题。",
     "notes": "本次请生成三套相互独立的模拟试卷。\nA卷：基础知识摸底卷。\n重点考查核心概念、基本原理、基础计算及老师强调的必备知识，帮助我全面排查知识漏洞。\nB卷：全真期末模拟卷。\n严格参考老师提供的考试题型、分值、历年真题及命题难度，尽可能还原正式期末考试。\nC卷：90分以上高分冲刺卷。\n在不超出考试范围的前提下，适当增加易错题、易混知识点、综合应用题、变式题及具有区分度的题目。\n三套试卷必须满足以下要求：\n1. 考试范围、基本题型、题量及总分保持一致。\n2. 三套试卷难度逐步提高。\n3. 不允许简单地将上一套试卷更换数字后作为新试卷。\n4. 核心知识点可以重复考查，但必须改变考查角度。\n5. 三套试卷共同覆盖考试范围内的全部核心知识点。\n6. 每套试卷均有独立的详细答案、评分标准及最后一页答案速查表。\n7. 三套试卷分别生成独立的PDF文件，方便我分阶段打印和练习。\n8. 额外提供三套试卷的知识点覆盖对照表。",
     "owner": "gonghaoyi5",
-    "upvotes": 0,
+    "upvotes": 2,
     "downvotes": 0,
-    "updatedAt": "2026-12-23T12:44:14.484Z"
+    "upvoteDifference": 2,
+    "createdAt": "2026-12-23T12:40:54.649Z",
+    "updatedAt": "2026-12-24T09:26:34.198Z"
   }
 }
