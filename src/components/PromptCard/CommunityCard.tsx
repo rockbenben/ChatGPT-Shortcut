@@ -70,6 +70,12 @@ const CommunityCardComponent = ({ data: user, filterableTags = false, isFavorite
       title={
         <CardTitle href={`/community-prompt?id=${user.id}`}>{user.title}</CardTitle>
       }
+      titleExtra={user.owner && (
+        <span className={styles.cardAuthor} title={user.owner}>
+          <UserOutlined style={{ flexShrink: 0 }} />
+          <bdi className={styles.cardOwnerName}>{user.owner}</bdi>
+        </span>
+      )}
       footer={
         <>
           <Flex align="center" gap={4} style={{ minWidth: 0 }}>
@@ -105,12 +111,6 @@ const CommunityCardComponent = ({ data: user, filterableTags = false, isFavorite
         </>
       }
       onCardClick={onOpenModal ? handleCardClick : undefined}>
-      {user.owner && (
-        <div className={styles.cardAuthor} title={user.owner}>
-          <UserOutlined />
-          <bdi className={styles.cardOwnerName}>{user.owner}</bdi>
-        </div>
-      )}
       <PromptRemark remark={user.remark} />
       <div className={hasRemark ? styles.promptBodyAfterRemark : undefined}>
         <ClampBox>

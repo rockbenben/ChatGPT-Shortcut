@@ -225,6 +225,8 @@
 .cardAuthor {
   display: flex;
   align-items: center;
+  max-inline-size: 96px;
+  line-height: 24px;
   gap: 5px;
   font-size: 12px;
   color: var(--site-color-text-tertiary);
