@@ -64,6 +64,13 @@ jobs:
         with:
           ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || '' }}
 
+      # 补发旧版本和构建离线版时，沿用触发工作流的 Dockerfile，应用源码仍取自上面的 ref。
+      - name: Use the workflow revision's Dockerfile
+        if: inputs.release_tag
+        run: &use_workflow_dockerfile |
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git show "${GITHUB_SHA}:Dockerfile" > Dockerfile
+
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
 
@@ -121,7 +128,7 @@ jobs:
   push_offline_image:
     # 离线镜像跟在线镜像一起出：同一个 tag 触发，构建的是 **offline 分支的代码**
     # （那份没有远程 API 的离线版），而不是 tag 指向的那份 main 代码。
-    # 两者 Dockerfile 完全一致，差别只在代码与快照脚本。
+    # 两者共用触发工作流的 Dockerfile，差别只在代码与快照脚本。
     if: ${{ !inputs.release_tag && github.repository_owner == 'rockbenben' && (github.event_name != 'push' || !contains(github.ref_name, '-')) }}
     name: Push offline Docker image
     runs-on: ubuntu-latest
@@ -132,6 +139,9 @@ jobs:
         with:
           # 关键：离线镜像取 offline 分支当前代码，不是 tag 指向的提交
           ref: offline
+
+      - name: Use the workflow revision's Dockerfile
+        run: *use_workflow_dockerfile
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4

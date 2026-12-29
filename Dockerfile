@@ -11,6 +11,9 @@ WORKDIR /app
 # 从而完全不依赖 git/.git —— 无需装 git，并可把 .git 排除出构建上下文（context 从 ~1.2GB 大幅缩小）。
 ENV SKIP_GIT_INFO=true
 
+# Node 26 镜像不再预装 Yarn，项目的 yarn.lock 使用 Classic 格式。
+RUN npm install --global yarn@1.22.22
+
 # 复制项目中的 package.json 和 yarn.lock 到工作目录中
 COPY package.json yarn.lock ./
 
